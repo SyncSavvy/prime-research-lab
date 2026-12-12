@@ -1,0 +1,37 @@
+# Dependencies & builds
+node_modules/
+dist/
+.astro/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Lean 4 / Lake build artifacts
+formal/.lake/
+formal/build/
+formal/axiom-audit.json
+orchestrator-report.json
+
+# LaTeX auxiliary and generated PDF artifacts
+papers/**/*.pdf
+papers/**/*.aux
+papers/**/*.log
+papers/**/*.out
+papers/**/*.toc
+papers/**/*.bbl
+papers/**/*.blg
+papers/**/*.fdb_latexmk
+papers/**/*.fls
+papers/**/*.synctex.gz
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+
+# OS & editor
+.DS_Store
+Thumbs.db

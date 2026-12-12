@@ -1,0 +1,59 @@
+name: CI — LaTeX Scientific Papers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/**'
+      - '.github/workflows/ci-latex.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'papers/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-papers:
+    name: Compile LaTeX Papers (latexmk)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Compile multiplicative-geometry paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: papers/multiplicative-geometry
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Compile divisor-geometry paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: papers/divisor-geometry
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Compile riemann-zeta paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: papers/riemann-zeta
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: prime-research-lab-papers
+          path: papers/**/main.pdf

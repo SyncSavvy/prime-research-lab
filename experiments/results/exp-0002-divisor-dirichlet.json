@@ -1,0 +1,37 @@
+{
+  "experimentId": "EXP-0002",
+  "domainBound": "1 <= n <= 10000 (inteiros exatos)",
+  "epistemicNote": "Verificacao finita exata + somas parciais truncadas (aproximacao numerica, nao prova formal).",
+  "tauIdentityOk": true,
+  "primalityForNGe2Ok": true,
+  "edgeCaseN1TriggeredInFloorInvC": true,
+  "fermatBijectionOk": true,
+  "dirichletPartialChecks": [
+    {
+      "s": 2,
+      "N": 10000,
+      "lhsPartialSum": 1.8934973563,
+      "rhsFromPartialZeta": 1.8939011788,
+      "absDiffPartial": 0.0004038224898039733,
+      "rhsExactClosedForm": 1.894065659,
+      "absDiffExact": 0.0005683026727221208
+    },
+    {
+      "s": 3,
+      "N": 10000,
+      "lhsPartialSum": 1.231141903,
+      "rhsFromPartialZeta": 1.2311419242,
+      "absDiffPartial": 2.1151997486867913e-08
+    },
+    {
+      "s": 4,
+      "N": 10000,
+      "lhsPartialSum": 1.0877504692,
+      "rhsFromPartialZeta": 1.0877504692,
+      "absDiffPartial": 1.4950263249602358e-12,
+      "rhsExactClosedForm": 1.0877504692,
+      "absDiffExact": 1.795008586213953e-12
+    }
+  ],
+  "generatedAt": "2026-12-12T20:22:40.532489+00:00"
+}

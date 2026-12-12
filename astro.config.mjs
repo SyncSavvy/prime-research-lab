@@ -1,0 +1,83 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import react from '@astrojs/react';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+
+export default defineConfig({
+  site: 'https://syncsavvy.github.io',
+  markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
+  },
+  integrations: [
+    starlight({
+      title: 'Prime Research Lab',
+      description:
+        'Laboratório científico dedicado à teoria dos números, números primos, geometria multiplicativa, experimentação computacional e formalização em Lean 4.',
+      defaultLocale: 'root',
+      locales: {
+        root: {
+          label: 'Português',
+          lang: 'pt-BR',
+        },
+      },
+      social: {
+        github: 'https://github.com/SyncSavvy/prime-research-lab',
+      },
+      customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+      sidebar: [
+        {
+          label: 'Investigações (Hub)',
+          items: [
+            { label: 'Painel de Investigações', slug: 'investigations' },
+            { label: 'INV-0001: Monoide Livre de Expoentes', slug: 'investigations/inv-0001-exponent-monoid' },
+            { label: 'INV-0002: Adição Transportada (⊕)', slug: 'investigations/inv-0002-transported-addition' },
+            { label: 'INV-0003: Geometria dos Divisores & c(n)', slug: 'investigations/inv-0003-divisor-geometry' },
+            { label: 'INV-0004: Ponte Analítica & Dirichlet', slug: 'investigations/inv-0004-analytic-bridge' },
+          ],
+        },
+        {
+          label: '1–2. Fundamentos',
+          items: [
+            { label: '1. Naturais e Inteiros Positivos', slug: 'fundamentals/natural-numbers' },
+            { label: '2. Teorema Fundamental da Aritmética', slug: 'fundamentals/fundamental-theorem' },
+          ],
+        },
+        {
+          label: '3–6. Geometria Multiplicativa',
+          items: [
+            { label: '3–4. Espaço de Expoentes Primos (A/B)', slug: 'multiplicative-geometry/exponent-space' },
+            { label: '5. Operadores de Translação (T_p, S_p)', slug: 'multiplicative-geometry/translation-operators' },
+            { label: '6. Adição Transportada & Multiplicação', slug: 'multiplicative-geometry/addition-vs-multiplication' },
+          ],
+        },
+        {
+          label: '7–8. Geometria dos Divisores',
+          items: [
+            { label: '7. Divisores e Famílias de Circunferências', slug: 'divisor-geometry/divisor-circles' },
+            { label: '8. Hipérboles, k²−h²=4n e Primalidade', slug: 'divisor-geometry/hyperbolas-primality' },
+          ],
+        },
+        {
+          label: '9–12. Teoria Analítica & Abertos',
+          items: [
+            { label: '9. Séries de Dirichlet e c(n)', slug: 'analytic-number-theory/dirichlet-series' },
+            { label: '10. Produto de Euler e Função Zeta', slug: 'analytic-number-theory/euler-product-zeta' },
+            { label: '11. Distribuição dos Números Primos', slug: 'analytic-number-theory/prime-distribution' },
+            { label: '12. Problemas em Aberto', slug: 'analytic-number-theory/open-problems' },
+          ],
+        },
+        {
+          label: 'Métodos Formais & Publicações',
+          items: [
+            { label: 'Lean 4 & Mathlib', slug: 'formal-methods/lean4-mathlib' },
+            { label: 'Artigos Científicos (LaTeX)', slug: 'publications/latex-papers' },
+            { label: 'Arquitetura de Agentes & ChatGPT', slug: 'formal-methods/agents-and-protocol' },
+          ],
+        },
+      ],
+    }),
+    react(),
+  ],
+});

@@ -1,0 +1,68 @@
+name: CI — Lean 4 & Mathlib Formal Verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/**'
+      - 'scripts/check-lean-policy.mjs'
+      - 'scripts/audit-lean-axioms.mjs'
+      - '.github/workflows/ci-lean.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'formal/**'
+      - 'scripts/check-lean-policy.mjs'
+      - 'scripts/audit-lean-axioms.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-build:
+    name: Lake Build, Sorry-Free Policy & Transitive Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (for policy & axiom audit scripts)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check Lean zero-sorry policy
+        run: node scripts/check-lean-policy.mjs
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib precompiled oleans cache
+        working-directory: formal
+        run: lake exe cache get
+
+      - name: Build PrimeLab certified library
+        working-directory: formal
+        run: lake build
+
+      - name: Run automated transitive axiom audit (#print axioms)
+        run: node scripts/audit-lean-axioms.mjs --out formal/axiom-audit.json
+
+      - name: Upload Lean axiom audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-axiom-audit
+          path: formal/axiom-audit.json
+          if-no-files-found: ignore

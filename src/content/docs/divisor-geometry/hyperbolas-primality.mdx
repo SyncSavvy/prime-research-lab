@@ -1,0 +1,54 @@
+---
+title: "8. Hipérboles, Equação k² − h² = 4n e Critérios de Primalidade"
+description: Caracterização de primos e quadrados por c(n), caso de fronteira n=1 no filtro ⌊1/c(n)⌋ e bijeção com k² − h² = 4n (THM-0003, LEM-0003).
+---
+
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import Counterexample from '../../../components/mathematics/Counterexample.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+<Theorem id="THM-0003">
+  Para todo $n \in \mathbb{Z}_{>0}$:
+  1. $c(n) = \lceil \tau(n)/2 \rceil = \dfrac{\tau(n) + \mathbf{1}_{n = m^2}}{2}$;
+  2. $c(1) = 1$;
+  3. Para todo $n \ge 2$, vale $c(n) = 1 \iff n \in \mathbb{P}$;
+  4. O filtro $f(n) := \lfloor 1/c(n) \rfloor$ assume valor $1$ exatamente em $\{1\} \cup \mathbb{P}$ e $0$ nos compostos.
+</Theorem>
+
+<Proof title="Demonstração" status="Verificado Informalmente (Lean em progresso)">
+  1. O emparelhamento $d \leftrightarrow n/d$ particiona $D(n)$ em pares de 2 elementos, exceto o ponto fixo $d = \sqrt{n}$ que existe se e somente se $n$ é quadrado perfeito. Logo $\tau(n)$ é ímpar se e somente se $n = m^2$, o que equivale a $\lceil \tau(n)/2 \rceil = (\tau(n) + \mathbf{1}_{n=m^2})/2$.
+  2. Para $n = 1$, $D(1) = \{1\}$, $\tau(1) = 1$ e $c(1) = \lceil 1/2 \rceil = 1$.
+  3. Para $n \ge 2$, temos $\tau(n) \ge 2$, logo $c(n) = 1 \iff \tau(n) \in \{1, 2\} \iff \tau(n) = 2 \iff n \in \mathbb{P}$.
+  4. Como $c(n) \in \mathbb{Z}_{>0}$, tem-se $\lfloor 1/c(n) \rfloor = 1 \iff c(n) = 1 \iff n = 1 \text{ ou } n \in \mathbb{P}$.
+</Proof>
+
+<Counterexample
+  title="Armadilha de Fronteira em n = 1"
+  witness="n = 1 ⇒ c(1) = 1 ⇒ ⌊1/c(1)⌋ = 1, mas 1 não é primo"
+  recordPath="research/refuted/2026-12-12-edge-case-n1.md"
+>
+  Afirmar que $\lfloor 1/c(n) \rfloor$ é a função indicadora dos primos sobre todo $\mathbb{Z}_{>0}$ é falso em $n = 1$. A forma exata é $\mathbf{1}_{\mathbb{P}}(n) = \lfloor 1/c(n) \rfloor - \delta_{n, 1}$ para $n \ge 1$.
+</Counterexample>
+
+<Lemma id="LEM-0003">
+  Para todo $n \in \mathbb{Z}_{>0}$, os pares de divisores $(d, n/d)$ com $1 \le d \le \sqrt{n}$ estão em bijeção com as soluções inteiras $(k, h)$ de:
+  $$
+  k^2 - h^2 = 4n, \qquad k > 0, \quad h \ge 0, \quad k \equiv h \pmod{2},
+  $$
+  via $k = n/d + d$ e $h = n/d - d$ (inversa: $d = (k - h)/2$, $n/d = (k + h)/2$). Além disso, $k^2 + h^2 = 2\big(d^2 + (n/d)^2\big) = 2 R_d^2$.
+</Lemma>
+
+<Proof title="Demonstração" status="Verificado Informalmente (Lean em progresso)">
+  Se $d \mid n$ e $1 \le d \le q = n/d$, definindo $k = q + d$ e $h = q - d$ obtemos $k > 0$, $h \ge 0$, $k - h = 2d \equiv 0 \pmod{2}$, $k^2 - h^2 = (k-h)(k+h) = (2d)(2q) = 4n$, e $k^2 + h^2 = (q+d)^2 + (q-d)^2 = 2(d^2 + q^2)$.
+
+  Reciprocamente, dada $(k, h)$ com $k^2 - h^2 = 4n$, $k > 0$, $h \ge 0$ e $k \equiv h \pmod{2}$, os inteiros $d = (k - h)/2$ e $q = (k + h)/2$ satisfazem $d q = (k^2 - h^2)/4 = n$, $q \ge d$ e $d > 0$ (pois $d q = n > 0$ e $q > 0$).
+</Proof>
+
+## Formalização em Lean 4
+
+<LeanProof id="THM-0003" />
+
+<ResearchHistory id="LEM-0003" />

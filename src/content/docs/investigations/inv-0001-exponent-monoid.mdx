@@ -1,0 +1,35 @@
+---
+title: "INV-0001: Monoide Livre de Expoentes e Translações Primas"
+description: Dossiê da investigação A/B sobre a geometria multiplicativa de inteiros positivos e operadores T_p e S_p.
+---
+
+import ResearchStatus from '../../../components/research/ResearchStatus.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import { MultiplicativeSpace } from '../../../components/visualizations/MultiplicativeSpace';
+
+<ResearchStatus id="INV-0001" />
+
+## Problema e Motivação
+
+Traduzir a estrutura multiplicativa de $(\mathbb{Z}_{>0}, \cdot, 1)$ para a geometria aditiva do monoide comutativo livre $M = \mathbb{N}^{(\mathbb{P})}$ gerado pelos números primos, no qual cada inteiro positivo corresponde a um ponto de suporte finito $v(n) = (\nu_p(n))_{p \in \mathbb{P}}$ e a multiplicação por um primo $p$ atua como uma translação ortogonal elementar $T_p(a) = a + e_p$.
+
+## Definições, Hipóteses e Resultados Vinculados
+
+- **Domínio:** $n, m \in \mathbb{Z}_{>0}$, expoentes em $\mathbb{N}$ com suporte finito.
+- **Distinção estrutural obrigatória:** $M = \mathbb{N}^{(\mathbb{P})}$ é um **monoide comutativo livre**, não um espaço vetorial sobre um corpo (falta de inversos aditivos e multiplicativos em $\mathbb{N}$).
+- **Fatos clássicos vs. reformulação:** O isomorfismo $(\mathbb{Z}_{>0}, \cdot) \cong (\mathbb{N}^{(\mathbb{P})}, +)$ é corolário clássico do TFA (`THM-0001`, `THM-0002`); a formulação operacional com $T_p$, $S_p$ e visualizações de projeção finita está detalhada em [Espaço de Expoentes Primos](/multiplicative-geometry/exponent-space/) e [Operadores de Translação](/multiplicative-geometry/translation-operators/).
+
+## Exploração Interativa (A/B)
+
+<MultiplicativeSpace client:load />
+
+## Formalização em Lean 4
+
+<LeanProof id="THM-0002" />
+
+## Artigo Científico Associado
+
+O manuscrito em LaTeX encontra-se em `papers/multiplicative-geometry/main.tex` (ver [Publicações](/publications/latex-papers/)).
+
+<ResearchHistory id="INV-0001" />

@@ -1,0 +1,32 @@
+---
+title: "Arquitetura de Agentes & Protocolo ChatGPT"
+description: Papéis independentes, orquestrador manual/dry-run e fluxo permanente de ingestão crítica de contribuições do ChatGPT.
+---
+
+## Separação de Papéis (`agents/`)
+
+O laboratório divide responsabilidades em seis papéis explícitos, cujos contratos estão em `agents/prompts/` e implementações modulares em `agents/`:
+
+1. **Orchestrator (`agents/orchestrator/`)** — lê `research/registry.json` e `STATE.json`, resolve a ordem topológica de dependências, aplica orçamento/limites e gera planos de execução em modo `--dry-run` ou provedor configurável.
+2. **Researcher (`agents/researcher/`)** — propõe estratégias de demonstração, decomposições em lemas e novas hipóteses. **Não pode aprovar suas próprias provas.**
+3. **Experimentalist (`agents/experimentalist/`)** — executa verificações numéricas exatas em TypeScript/Python e busca ativa por contraexemplos e casos de fronteira.
+4. **Formalizer (`agents/formalizer/`)** — traduz definições e lemas para Lean 4 + Mathlib sem `sorry`.
+5. **Reviewer (`agents/reviewer/`)** — revisa independentemente domínio, quantificadores, fontes, contraexemplos e correspondência semântica formal.
+6. **Publisher (`agents/publisher/`)** — sincroniza registro, páginas MDX, artigos LaTeX, `CONTEXT.md`, `STATE.json` e relatórios de sessão.
+
+## Execução Segura em Modo Dry-Run (Sem API Paga)
+
+```bash
+npm run orchestrate -- --dry-run
+```
+
+Nenhuma chave de API externa é armazenada no código ou exigida para desenvolvimento local. Execuções autônomas com chamadas pagas exigem configuração explícita de credenciais e autorização humana.
+
+## Protocolo Permanente de Integração com o ChatGPT
+
+Quando Mateus encaminhar novas conversas, fórmulas, conjecturas ou correções produzidas no ChatGPT:
+
+1. **Arquivamento:** Executar `npm run ingest:chatgpt -- --title "..." --file nota.md` para salvar o material em `research/inbox/<data>-INB-XXXX.md` (sem segredos ou dados pessoais).
+2. **Decomposição atômica:** Separar definições, lemas, teoremas, conjecturas e experimentos, deduplicando por conteúdo contra `research/registry.json`.
+3. **Crítica científica:** Nunca aceitar afirmações como verdadeiras a priori — verificar domínio, casos de fronteira ($n = 1$, quadrados, primos), literatura anterior e buscar contraexemplos.
+4. **Formalização & PR:** Abrir branch `research/<id>-<slug>`, registrar resultados (inclusive tentativas refutadas em `research/refuted/`), atualizar `CONTEXT.md` e `STATE.json` e submeter Pull Request para revisão humana.

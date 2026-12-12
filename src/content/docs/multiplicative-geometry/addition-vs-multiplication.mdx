@@ -1,0 +1,58 @@
+---
+title: "6. Interação entre Adição Aritmética e Multiplicação (⊕)"
+description: Estudo da adição aritmética transportada a ⊕ b = v(Φ(a) + Φ(b)), LEM-0002 revisado e formalizado em Lean 4 e questão QST-0001.
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+## C. Adição Aritmética Transportada no Monoide de Expoentes
+
+<Definition id="DEF-0004">
+  Para quaisquer $a, b \in \mathbb{N}^{(\mathbb{P})}$, definimos a **adição aritmética transportada**:
+  $$
+  a \oplus b := v(\Phi(a) + \Phi(b)) \in \mathbb{N}^{(\mathbb{P})}.
+  $$
+</Definition>
+
+### Exemplo Canônico de Não-Linearidade
+
+Tomando $a = v(2) = e_2$ e $b = v(3) = e_3$:
+- A soma no monoide é $e_2 + e_3 = v(6)$, preservando o suporte $\{2, 3\}$.
+- A adição transportada é $e_2 \oplus e_3 = v(2 + 3) = v(5) = e_5$: **os suportes originais $\{2\}$ e $\{3\}$ desaparecem e surge um novo eixo primo $\{5\}$**.
+
+<Lemma id="LEM-0002">
+  Para todos $a, b \in \mathbb{N}^{(\mathbb{P})}$ (funções $\mathbb{P} \to \mathbb{N}$ de suporte finito) e todo primo $p \in \mathbb{P}$:
+  1. **(Desigualdade $p$-ádica):** $(a \oplus b)_p \ge \min(a_p, b_p)$, com **igualdade** $(a \oplus b)_p = \min(a_p, b_p)$ sempre que $a_p \neq b_p$ (podendo ocorrer salto estrito $(a \oplus b)_p > a_p$ quando $a_p = b_p$, como em $e_2 \oplus e_2 = 2 e_2$).
+  2. **(Decomposição pelo suporte comum):** Definindo $g \in \mathbb{N}^{(\mathbb{P})}$ por $g_p := \min(a_p, b_p)$, como $g_p \le a_p, b_p$ existem **únicos** $a', b' \in \mathbb{N}^{(\mathbb{P})}$ tais que $a = g + a'$, $b = g + b'$, $\operatorname{mdc}(\Phi(a'), \Phi(b')) = 1$ e:
+  $$
+  a \oplus b = g + (a' \oplus b').
+  $$
+  3. **(Emergência obrigatória de suporte disjunto):** O suporte $\operatorname{supp}(a' \oplus b')$ é **sempre não vazio** e **disjunto** de $\operatorname{supp}(a') \cup \operatorname{supp}(b')$ (incluindo o caso de fronteira $a = b = 0$, onde $0 \oplus 0 = v(2) = e_2$).
+</Lemma>
+
+<Proof title="Demonstração Revisada (REV-0002)" status="Verificado Informalmente — Lean em progresso">
+  Sejam $m = \Phi(a)$, $n = \Phi(b)$ e $d = \operatorname{mdc}(m, n) = \Phi(g)$, onde $g_p = \min(a_p, b_p)$. Como $g_p \le a_p$ e $g_p \le b_p$ para todo $p \in \mathbb{P}$, a subtração coordenada a coordenada define unicamente $a', b' \in \mathbb{N}^{(\mathbb{P})}$ satisfazendo $a = g + a'$ e $b = g + b'$, com $m' = \Phi(a')$, $n' = \Phi(b')$, $m = d m'$, $n = d n'$ e $\operatorname{mdc}(m', n') = 1$.
+
+  1. Para todo primo $p$, $p^{\min(a_p, b_p)}$ divide $m$ e $n$, logo divide $m + n$, dando $(a \oplus b)_p \ge \min(a_p, b_p)$. Se $a_p < b_p$, então $p^{a_p + 1} \mid n$; se $p^{a_p + 1}$ também dividisse $m + n$, dividiria $m$, contradição. Logo $(a \oplus b)_p = a_p = \min(a_p, b_p)$ (e simetricamente para $b_p < a_p$).
+  2. Como $m + n = d(m' + n')$ com $d, m' + n' \in \mathbb{Z}_{>0}$, o `THM-0002` fornece $a \oplus b = v(d) + v(m' + n') = g + (a' \oplus b')$.
+  3. Como $m' \ge 1$ e $n' \ge 1$, temos $m' + n' \ge 2$, garantindo existência de ao menos um primo $q \mid (m' + n')$, isto é, $\operatorname{supp}(a' \oplus b') \neq \emptyset$. Se $q \in \operatorname{supp}(a')$, então $q \mid m'$ e $q \mid (m' + n')$, logo $q \mid n'$, contradizendo $\operatorname{mdc}(m', n') = 1$ (e simetricamente para $\operatorname{supp}(b')$).
+</Proof>
+
+## Formalização em Lean 4 (`LEM-0002`)
+
+<LeanProof id="LEM-0002" />
+
+## Questão de Investigação Aberta (Reclassificada de `CON-0001`)
+
+<OpenProblem id="QST-0001">
+  Para pares $a, b \in \mathbb{N}^{(\mathbb{P})}$ com suportes disjuntos e $\Phi(a), \Phi(b) \ge 2$, qual é o comportamento quantitativo de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em função de $\|a\|_1, \|b\|_1, \|a\|_\infty, \|b\|_\infty$, e que desigualdade precisa e falsificável pode ser formulada em contraste com a hipótese `abc` (`OPN-0002`)?
+
+  *Nota de histórico:* O registro anterior `CON-0001` foi preservado como `SUPERSEDED` e reclassificado nesta questão `QST-0001` após auditoria externa (`INB-0002`), pois uma conjectura formal exige proposição precisa e falsificável.
+</OpenProblem>
+
+<ResearchHistory id="LEM-0002" />

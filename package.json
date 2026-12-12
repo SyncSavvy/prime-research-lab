@@ -1,0 +1,51 @@
+{
+  "name": "prime-research-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratório científico aberto para investigação dos números primos, geometria multiplicativa, experimentação computacional e formalização em Lean 4.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SyncSavvy/prime-research-lab.git"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "npm run validate:registry && npm run check:lean-policy && astro check && tsc --noEmit",
+    "validate:registry": "node scripts/validate-registry.mjs",
+    "check:lean-policy": "node scripts/check-lean-policy.mjs",
+    "audit:lean-axioms": "node scripts/audit-lean-axioms.mjs",
+    "ingest:chatgpt": "node scripts/ingest-chatgpt.mjs",
+    "orchestrate": "tsx agents/orchestrator/cli.ts",
+    "experiment:ts": "tsx experiments/typescript/multiplicative-checks.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.0",
+    "@astrojs/starlight": "^0.32.0",
+    "astro": "^5.5.0",
+    "katex": "^0.16.21",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

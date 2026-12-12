@@ -1,0 +1,29 @@
+---
+interface Props {
+  title?: string;
+  witness?: string;
+  recordPath?: string;
+}
+
+const { title = 'Contraexemplo / Caso de Fronteira', witness, recordPath } = Astro.props;
+---
+
+<section class="prl-box prl-box-ce">
+  <header class="prl-box-header">
+    <span class="prl-box-title">{title}</span>
+    <span class="prl-pill prl-pill-err">Contraexemplo Verificado</span>
+  </header>
+  <div class="prl-box-body">
+    <slot />
+    {witness && (
+      <p style="margin-top: 0.5rem;">
+        <strong>Testemunha exata:</strong> <code>{witness}</code>
+      </p>
+    )}
+  </div>
+  {recordPath && (
+    <footer class="prl-meta-footer">
+      <span>Registro preservado: <code>{recordPath}</code></span>
+    </footer>
+  )}
+</section>

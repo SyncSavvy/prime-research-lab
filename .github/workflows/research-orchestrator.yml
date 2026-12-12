@@ -1,0 +1,78 @@
+name: Research Orchestrator (Manual Safe Mode)
+
+# Strictly manual dispatch (no autonomous paid schedule without explicit human authorization).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo de execução do orquestrador (dry-run ou mock)'
+        required: true
+        default: 'dry-run'
+        type: choice
+        options:
+          - dry-run
+          - mock
+      max_tasks:
+        description: 'Número máximo de tarefas na fila (1–20)'
+        required: true
+        default: '5'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  orchestrate:
+    name: Plan Scientific Queue (Safe Mode, No Secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies (locked)
+        run: npm ci
+
+      - name: Validate canonical registry before planning
+        run: npm run validate:registry
+
+      - name: Execute orchestrator safely (sanitized env inputs, paid runs disabled)
+        env:
+          ORCH_MODE: ${{ inputs.mode }}
+          ORCH_MAX_TASKS: ${{ inputs.max_tasks }}
+          AGENT_ALLOW_PAID_RUN: 'false'
+        run: |
+          set -euo pipefail
+          if ! [[ "$ORCH_MAX_TASKS" =~ ^[1-9][0-9]?$ ]] || [ "$ORCH_MAX_TASKS" -gt 20 ]; then
+            echo "Parâmetro max_tasks inválido (permitido: inteiro entre 1 e 20)."
+            exit 1
+          fi
+          if [ "$ORCH_MODE" = "mock" ]; then
+            npm run orchestrate -- --mock --max-tasks "$ORCH_MAX_TASKS" --persist orchestrator-report.json
+          elif [ "$ORCH_MODE" = "dry-run" ]; then
+            npm run orchestrate -- --dry-run --max-tasks "$ORCH_MAX_TASKS" --persist orchestrator-report.json
+          else
+            echo "Modo não permitido em workflow seguro: $ORCH_MODE"
+            exit 1
+          fi
+
+      - name: Upload persisted orchestrator report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orchestrator-report
+          path: orchestrator-report.json
+          if-no-files-found: ignore

@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{definition}{Defini\c{c}\~ao}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}{Lema}[section]
+
+\title{Geometria dos Divisores: Hip\'erbole $xy = n$, Circunfer\^encias Conc\^entricas e a Equa\c{c}\~ao $k^2 - h^2 = 4n$}
+\author{Prime Research Lab -- IDs can\^onicos: \texttt{INV-0003}, \texttt{DEF-0005}, \texttt{THM-0003}, \texttt{LEM-0003}}
+\date{12 de dezembro de 2026 -- Rascunho Estruturado v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Estudamos a contagem $c(n) = \lceil \tau(n)/2 \rceil$ dos pares positivos n\~ao ordenados de divisores $\{d, n/d\}$ de $n \in \mathbb{Z}_{>0}$, sua realiza\c{c}\~ao geom\'etrica como interse\c{c}\~oes da hip\'erbole $xy = n$ com a fam\'ilia de circunfer\^encias $x^2 + y^2 = d^2 + (n/d)^2$, o caso de fronteira $n = 1$ no filtro $\lfloor 1/c(n) \rfloor$ e a bije\c{c}\~ao com solu\c{c}\~oes de $k^2 - h^2 = 4n$.
+\end{abstract}
+
+\section{Defini\c{c}\~ao e Propriedades Fundamentais}
+
+\begin{definition}[\texttt{DEF-0005}]
+Para $n \in \mathbb{Z}_{>0}$, definimos $c(n) := \lceil \tau(n)/2 \rceil$. Cada par $(d, n/d)$ com $1 \le d \le \sqrt{n}$ e $d \mid n$ define a circunfer\^encia $x^2 + y^2 = R_d^2$ com $R_d^2 = d^2 + (n/d)^2$.
+\end{definition}
+
+\begin{theorem}[\texttt{THM-0003}]
+Para todo $n \in \mathbb{Z}_{>0}$: $c(n) = (\tau(n) + \mathbf{1}_{n=m^2})/2$, $c(1) = 1$, e para $n \ge 2$ tem-se $c(n) = 1 \iff n \in \mathbb{P}$. Em particular, $\lfloor 1/c(n) \rfloor = \mathbf{1}_{n=1} + \mathbf{1}_{n \in \mathbb{P}}$.
+\end{theorem}
+
+\begin{lemma}[\texttt{LEM-0003}]
+Os pares $(d, n/d)$ com $1 \le d \le \sqrt{n}$ est\~ao em bije\c{c}\~ao com $(k, h) \in \mathbb{Z}^2$ satisfazendo $k^2 - h^2 = 4n$, $k > 0$, $h \ge 0$ e $k \equiv h \pmod{2}$, via $k = n/d + d$ e $h = n/d - d$, valendo $k^2 + h^2 = 2 R_d^2$.
+\end{lemma}
+
+\bibliographystyle{plain}
+\bibliography{../bibliography}
+\end{document}

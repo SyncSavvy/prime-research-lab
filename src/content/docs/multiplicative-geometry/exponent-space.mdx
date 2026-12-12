@@ -1,0 +1,61 @@
+---
+title: "3–4. Geometria Multiplicativa e Espaço de Expoentes Primos (A/B)"
+description: Representação de inteiros positivos como pontos no monoide comutativo livre de expoentes primos N^(P) com visualização 2D/3D interativa.
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import { MultiplicativeSpace } from '../../../components/visualizations/MultiplicativeSpace';
+
+## A. Inteiros Positivos como Monoide Comutativo Livre
+
+<Definition id="DEF-0002">
+  Seja $M := \mathbb{N}^{(\mathbb{P})}$ o conjunto das funções $a : \mathbb{P} \to \mathbb{N}$ de **suporte finito**, isto é, tais que $\operatorname{supp}(a) := \{p \in \mathbb{P} : a_p > 0\}$ é finito, munido da soma coordenada a coordenada $(a + b)_p = a_p + b_p$ e do elemento neutro $0$ (sequência identicamente nula).
+
+  Definimos os mapas canônicos:
+  $$
+  v : \mathbb{Z}_{>0} \to \mathbb{N}^{(\mathbb{P})}, \quad v(n) = (\nu_p(n))_{p \in \mathbb{P}},
+  $$
+  $$
+  \Phi : \mathbb{N}^{(\mathbb{P})} \to \mathbb{Z}_{>0}, \quad \Phi(a) = \prod_{p \in \mathbb{P}} p^{a_p}.
+  $$
+
+  **Precisão algébrica obrigatória:** $(\mathbb{N}^{(\mathbb{P})}, +, 0)$ é um **monoide comutativo livre** gerado pela base $\{e_p : p \in \mathbb{P}\}$. Ele **não** é um espaço vetorial sobre um corpo, pois $\mathbb{N}$ não possui inversos aditivos nem multiplicativos. (Para obter um grupo abeliano livre $\mathbb{Z}^{(\mathbb{P})}$, seria necessário estender o domínio para $\mathbb{Q}_{>0}$.)
+</Definition>
+
+<Theorem id="THM-0002">
+  Para todos $m, n \in \mathbb{Z}_{>0}$, valem $v(1) = 0$ e $v(mn) = v(m) + v(n)$. Além disso, $\Phi(v(n)) = n$ para todo $n \in \mathbb{Z}_{>0}$ e $v(\Phi(a)) = a$ para todo $a \in \mathbb{N}^{(\mathbb{P})}$, de modo que $v$ e $\Phi$ são isomorfismos mutuamente inversos entre $(\mathbb{Z}_{>0}, \cdot, 1)$ e $(\mathbb{N}^{(\mathbb{P})}, +, 0)$.
+</Theorem>
+
+<Proof title="Demonstração (Via Teorema Fundamental da Aritmética)" status="Fato Clássico — Verificado Informalmente">
+  Para $n = 1$, nenhum primo divide $1$, logo $\nu_p(1) = 0$ para todo $p \in \mathbb{P}$ e $v(1) = 0$. Dados $m, n \in \mathbb{Z}_{>0}$, pelo `THM-0001` escrevemos $m = \prod_p p^{\nu_p(m)}$ e $n = \prod_p p^{\nu_p(n)}$; como ambos têm suporte finito,
+  $$
+  mn = \prod_{p \in \mathbb{P}} p^{\nu_p(m) + \nu_p(n)}.
+  $$
+  Pela unicidade da fatoração, $\nu_p(mn) = \nu_p(m) + \nu_p(n)$ para todo $p \in \mathbb{P}$, isto é, $v(mn) = v(m) + v(n)$. A identidade $\Phi(v(n)) = n$ é o próprio enunciado do TFA, e $v(\Phi(a)) = a$ decorre da unicidade dos expoentes.
+</Proof>
+
+## Laboratório Interativo A/B: Projeções 2D/3D, Translações e Coordenadas
+
+Explore abaixo os exemplos de referência ($2 \times 2 = 4$, $6 \times 5 = 30$, $20 = 2^2 \cdot 5$, $100 = 2^2 \cdot 5^2$), selecione eixos primos arbitrários, aplique translações elementares $T_p(a) = a + e_p$ e inspecione a tabela completa de coordenadas de suporte finito:
+
+<MultiplicativeSpace client:load />
+
+## Exemplos Canônicos de Referência
+
+| Inteiro $n$ | Fatoração | Coordenadas nos eixos $(2, 3, 5)$ | Sequência de translações a partir de $1$ |
+| :--- | :--- | :--- | :--- |
+| $1$ | produto vazio | $(0, 0, 0)$ | Origem $0 = v(1)$ |
+| $4 = 2 \times 2$ | $2^2$ | $(2, 0, 0)$ | $T_2^2(0)$ |
+| $20$ | $2^2 \cdot 5$ | $(2, 0, 1)$ | $T_5(T_2^2(0))$ |
+| $30 = 6 \times 5$ | $2 \cdot 3 \cdot 5$ | $(1, 1, 1)$ | $T_5(T_3(T_2(0)))$ |
+| $100$ | $2^2 \cdot 5^2$ | $(2, 0, 2)$ | $T_5^2(T_2^2(0))$ |
+
+## Formalização em Lean 4
+
+<LeanProof id="THM-0002" />
+
+<ResearchHistory id="DEF-0002" />

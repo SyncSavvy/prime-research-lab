@@ -1,0 +1,43 @@
+---
+title: "Métodos Formais: Lean 4 & Mathlib"
+description: Infraestrutura de verificação formal, política zero-sorry, inspeção de axiomas e correspondência semântica.
+---
+
+## Arquitetura Formal (`formal/`)
+
+O projeto Lean 4 vive em `formal/` com toolchain e revisão de Mathlib fixadas:
+
+- `formal/lean-toolchain` — `leanprover/lean4:v4.14.0`
+- `formal/lakefile.toml` — dependência `mathlib` fixada em `v4.14.0` e biblioteca certificada `PrimeLab`
+- `formal/PrimeLab/Foundations/PositiveNaturals.lean` — base `PosNat` e utilitários (`DEF-0001`)
+- `formal/PrimeLab/Primes/ExponentMonoid.lean` — `expVec`, `primeTrans`, `expVec_one`, `expVec_mul`, `expVec_mulPrime`, `primeTrans_comm`, `primeTrans_iterate` (`THM-0001`, `DEF-0002`, `THM-0002`, `DEF-0003`, `LEM-0001`)
+- `formal/PrimeLab/Primes/TransportedAddition.lean` — `PrimeSupported`, `phi`, `transportedAdd`, `expVec_min_le_add`, `expVec_add_eq_min_of_ne`, `expVec_mul_add_mul`, `coprime_add_disjoint_support`, `add_support_nonempty` (`DEF-0004`, `LEM-0002`)
+- `formal/PrimeLab/Geometry/DivisorCount.lean` — `cFun`, `cFun_one`, `cFun_eq_one_iff_prime` e identidades `k² − h² = 4n` (`DEF-0005`, `THM-0003`, `LEM-0003`)
+- `formal/PrimeLab/Analysis/DirichletBridge.lean` — preparação da ponte analítica (`THM-0004`, lemas pendentes isolados)
+- `formal/PrimeLab/AuditAxioms.lean` — script formal de auditoria `#print axioms` executado automaticamente por `npm run audit:lean-axioms` e pelo CI `ci-lean.yml`
+
+## Política de Certificação e Axiomas
+
+1. **Zero `sorry` na biblioteca certificada (`formal/PrimeLab/`):** Verificado automaticamente por `npm run check:lean-policy` (`scripts/check-lean-policy.mjs`) que bloqueia `sorry`, `admit`, `sorryAx` e declarações `axiom` customizadas.
+2. **Auditoria automatizada de axiomas transitivos:** `scripts/audit-lean-axioms.mjs` executa `lake env lean PrimeLab/AuditAxioms.lean` no CI (`ci-lean.yml`), rejeitando qualquer axioma fora da whitelist `propext`, `Classical.choice`, `Quot.sound` (bloqueando `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler` ou axiomas customizados) e gerando o artefato `formal/axiom-audit.json` vinculado ao commit.
+3. **Correspondência semântica independente:** Compilar sem erros não garante que o tipo Lean formaliza fielmente o enunciado matemático humano; o papel `Reviewer` audita separadamente hipóteses, domínios e quantificadores, e `validate-registry.mjs` exige `semanticMatchVerified: true`, `verifiedCommit` (SHA) e `reviewStatus: "APPROVED"` para permitir `FORMALLY_VERIFIED`.
+4. **Honestidade de execução:** Neste ambiente inicial, `elan`/`lake` não estava instalado localmente, razão pela qual os itens permanecem em `formalizationStatus: "IN_PROGRESS"` até a execução real de `lake build` (local ou via `.github/workflows/ci-lean.yml`).
+
+## Como Instalar e Executar Localmente
+
+### Windows (PowerShell)
+```powershell
+winget install --id LeanProver.elan -e
+# Reinicie o terminal e execute:
+cd formal
+lake exe cache get
+lake build
+```
+
+### Linux / macOS
+```bash
+curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+cd formal
+lake exe cache get
+lake build
+```

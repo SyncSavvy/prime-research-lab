@@ -1,0 +1,79 @@
+---
+title: Investigations
+description: Painel central de investigações científicas, estatísticas canônicas e grafo navegável de dependências matemáticas do Prime Research Lab.
+---
+
+import { DependencyGraph } from '../../../components/research/DependencyGraph';
+import { getItemsByType, getRegistryStats, STATUS_LABELS, FORMAL_LABELS } from '../../../lib/registry';
+
+export const stats = getRegistryStats();
+export const investigations = getItemsByType('investigation');
+
+O **Prime Research Lab** organiza todo o conhecimento matemático a partir de uma fonte canônica única (`research/registry.json`), separando rigorosamente **estado científico**, **estado editorial** e **estado de formalização em Lean 4**.
+
+<div class="prl-grid-cards">
+  <div class="prl-stat-card">
+    <div class="prl-stat-value">{stats.total}</div>
+    <div class="prl-stat-label">Registros Canônicos</div>
+  </div>
+  <div class="prl-stat-card">
+    <div class="prl-stat-value">{stats.byType.investigation ?? 0}</div>
+    <div class="prl-stat-label">Investigações Ativas</div>
+  </div>
+  <div class="prl-stat-card">
+    <div class="prl-stat-value">{(stats.byType.theorem ?? 0) + (stats.byType.lemma ?? 0)}</div>
+    <div class="prl-stat-label">Teoremas & Lemas</div>
+  </div>
+  <div class="prl-stat-card">
+    <div class="prl-stat-value">{stats.byFormal.VERIFIED ?? 0}</div>
+    <div class="prl-stat-label">Provas Lean Verificadas (CI)</div>
+  </div>
+</div>
+
+> **Regra de integridade:** Publicar documentação não equivale a provar um resultado, e escrever código Lean sem executar `lake build` mantém o estado honestamente em `IN_PROGRESS` até verificação real.
+
+## Investigações Ativas
+
+<table class="prl-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Investigação</th>
+      <th>Status Científico</th>
+      <th>Formalização Lean</th>
+      <th>Revisão</th>
+    </tr>
+  </thead>
+  <tbody>
+    {investigations.map((inv) => (
+      <tr>
+        <td><code>{inv.id}</code></td>
+        <td><a href={`/${inv.docSlug}/`}>{inv.title}</a></td>
+        <td>{STATUS_LABELS[inv.status]}</td>
+        <td>{FORMAL_LABELS[inv.formalizationStatus]}</td>
+        <td><code>{inv.reviewStatus}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Grafo Navegável de Dependências Matemáticas
+
+As setas sólidas representam **dependências lógicas de demonstração** (validadas automaticamente como DAG acíclico por `npm run validate:registry`). Ligações temáticas podem ser exibidas opcionalmente como linhas tracejadas.
+
+<DependencyGraph client:load />
+
+## Mapa das 12 Linhas Permanentes de Pesquisa
+
+1. [Fundamentos dos Números Naturais e Inteiros Positivos](/fundamentals/natural-numbers/) (`DEF-0001`)
+2. [Teorema Fundamental da Aritmética](/fundamentals/fundamental-theorem/) (`THM-0001`)
+3. [Geometria Multiplicativa dos Inteiros Positivos](/multiplicative-geometry/exponent-space/) (`DEF-0002`, `INV-0001`)
+4. [Representação Multidimensional por Expoentes Primos](/multiplicative-geometry/exponent-space/) (`THM-0002`)
+5. [Operadores de Translação Elementar ($T_p$ e $S_p$)](/multiplicative-geometry/translation-operators/) (`DEF-0003`, `LEM-0001`)
+6. [Interação entre Adição Aritmética e Multiplicação ($\oplus$)](/multiplicative-geometry/addition-vs-multiplication/) (`DEF-0004`, `LEM-0002`, `CON-0001`)
+7. [Geometria dos Divisores e Famílias de Circunferências](/divisor-geometry/divisor-circles/) (`DEF-0005`, `INV-0003`)
+8. [Hipérboles, $k^2 - h^2 = 4n$ e Critérios de Primalidade](/divisor-geometry/hyperbolas-primality/) (`THM-0003`, `LEM-0003`)
+9. [Séries de Dirichlet e Identidade de $c(n)$](/analytic-number-theory/dirichlet-series/) (`THM-0004`, `INV-0004`)
+10. [Produto de Euler e Função Zeta de Riemann](/analytic-number-theory/euler-product-zeta/) (`DEF-0006`, `THM-0005`)
+11. [Distribuição dos Números Primos](/analytic-number-theory/prime-distribution/)
+12. [Problemas em Aberto da Teoria dos Números](/analytic-number-theory/open-problems/) (`OPN-0001`, `OPN-0002`)

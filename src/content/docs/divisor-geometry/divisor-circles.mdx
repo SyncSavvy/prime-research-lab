@@ -1,0 +1,40 @@
+---
+title: "7. Geometria dos Divisores e Famílias de Circunferências"
+description: Representação dos pares de divisores (d, n/d) sobre a hipérbole xy = n e circunferências x² + y² = d² + (n/d)² (DEF-0005).
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import { DivisorGeometry } from '../../../components/visualizations/DivisorGeometry';
+
+## D. Pares de Divisores, Hipérbole e Circunferências Concêntricas
+
+<Definition id="DEF-0005">
+  Para $n \in \mathbb{Z}_{>0}$, seja $D(n) = \{d \in \mathbb{Z}_{>0} : d \mid n\}$ o conjunto dos divisores positivos de $n$ e $\tau(n) = |D(n)|$. Os **pares positivos não ordenados de divisores** são representados unicamente pelos pares ordenados $(d, n/d)$ com $d \mid n$ e $1 \le d \le \sqrt{n}$.
+
+  Geometricamente, no primeiro quadrante do plano cartesiano $\mathbb{R}_{>0}^2$:
+  - Cada par $(d, n/d)$ é um ponto inteiro sobre a hipérbole $xy = n$.
+  - A distância euclidiana ao quadrado até a origem define a circunferência
+    $$
+    x^2 + y^2 = R_d^2, \qquad R_d^2 := d^2 + \left(\frac{n}{d}\right)^2.
+    $$
+  - Definimos a função de contagem de pares (ou circunferências distintas) por:
+    $$
+    c(n) := \left\lceil \frac{\tau(n)}{2} \right\rceil.
+    $$
+</Definition>
+
+### Monotonicidade dos Raios
+
+A função $g(t) = t^2 + n^2/t^2$ satisfaz $g'(t) = 2t - 2n^2/t^3 < 0$ para todo $t \in (0, \sqrt{n})$. Portanto, divisores distintos $1 \le d_1 < d_2 \le \sqrt{n}$ determinam **circunferências estritamente concêntricas de raios distintos** $R_{d_1} > R_{d_2} \ge \sqrt{2n}$, com igualdade $R_d = \sqrt{2n}$ se, e somente se, $n$ é um quadrado perfeito e $d = \sqrt{n}$.
+
+## Visualização Interativa
+
+<DivisorGeometry client:load initialN={12} />
+
+## Formalização em Lean 4
+
+<LeanProof id="DEF-0005" />
+
+<ResearchHistory id="DEF-0005" />

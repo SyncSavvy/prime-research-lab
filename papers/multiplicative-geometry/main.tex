@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{definition}{Defini\c{c}\~ao}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}{Lema}[section]
+\newtheorem{question}{Quest\~ao de Investiga\c{c}\~ao}[section]
+\newtheorem{remark}{Observa\c{c}\~ao}[section]
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Zpos}{\mathbb{Z}_{>0}}
+\newcommand{\Primes}{\mathbb{P}}
+
+\title{Geometria Multiplicativa dos Inteiros Positivos:\\Monoide Livre de Expoentes Primos, Transla\c{c}\~oes Elementares e Adi\c{c}\~ao Transportada}
+\author{Prime Research Lab (Dire\c{c}\~ao cient\'ifica: Mateus Nunes / SyncSavvy)\\
+\small Documento versionado -- IDs can\^onicos: \texttt{INV-0001}, \texttt{INV-0002}}
+\date{12 de dezembro de 2026 -- Rascunho Cient\'ifico v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este manuscrito sistematiza a representa\c{c}\~ao geom\'etrica dos inteiros positivos $\Zpos$ no monoide comutativo livre $M = \N^{(\Primes)}$ de suporte finito gerado pelos n\'umeros primos, distinguindo rigorosamente fatos cl\'assicos da teoria dos n\'umeros da formula\c{c}\~ao operacional adotada no \emph{Prime Research Lab}. Estudam-se os operadores de transla\c{c}\~ao prima $T_p(a) = a + e_p$ e $S_p(n) = p n$, bem como a opera\c{c}\~ao n\~ao-linear de adi\c{c}\~ao transportada $a \oplus b = v(\Phi(a) + \Phi(b))$ e a emerg\^encia de novos suportes primos. Todos os enunciados est\~ao vinculados aos seus identificadores permanentes em \texttt{research/registry.json} e aos m\'odulos Lean~4 em \texttt{formal/PrimeLab/Primes/ExponentMonoid.lean}.
+\end{abstract}
+
+\section{Escopo e Distin\c{c}\~ao Epist\^emica}
+Em conformidade com o protocolo do laborat\'orio, separamos explicitamente:
+\begin{enumerate}
+  \item \textbf{Fatos cl\'assicos conhecidos:} o Teorema Fundamental da Aritm\'etica (\texttt{THM-0001}) e o isomorfismo de monoides $(\Zpos, \cdot, 1) \cong (\N^{(\Primes)}, +, 0)$ (\texttt{THM-0002}) \cite{euclid_elements,gauss1801,hardywright}.
+  \item \textbf{Reformula\c{c}\~ao geom\'etrica e operacional:} a interpreta\c{c}\~ao din\^amica por operadores de transla\c{c}\~ao $T_p$ e $S_p$ (\texttt{DEF-0003}, \texttt{LEM-0001}) e proje\c{c}\~oes de baixa dimens\~ao.
+  \item \textbf{Investiga\c{c}\~ao aberta:} o comportamento do suporte primo sob a adi\c{c}\~ao transportada $\oplus$ (\texttt{DEF-0004}, \texttt{LEM-0002}, \texttt{QST-0001}).
+\end{enumerate}
+
+\section{O Monoide Comutativo Livre de Expoentes Primos}
+
+\begin{definition}[\texttt{DEF-0002}]
+Seja $\Primes$ o conjunto enumer\'avel dos n\'umeros primos e seja $M := \N^{(\Primes)}$ o conjunto das fun\c{c}\~oes $a : \Primes \to \N$ de suporte finito $\operatorname{supp}(a) := \{p \in \Primes : a_p > 0\}$, equipado com a adi\c{c}\~ao coordenada a coordenada e elemento neutro $0$. Definimos:
+\[
+  v : \Zpos \to \N^{(\Primes)}, \quad v(n) = (\nu_p(n))_{p \in \Primes},
+  \qquad
+  \Phi : \N^{(\Primes)} \to \Zpos, \quad \Phi(a) = \prod_{p \in \Primes} p^{a_p}.
+\]
+\end{definition}
+
+\begin{remark}
+A estrutura $(M, +, 0)$ \'e um \emph{monoide comutativo livre} de posto enumeravelmente infinito, \textbf{n\~ao} um espa\c{c}o vetorial sobre um corpo, pois $\N$ carece de inversos aditivos e multiplicativos.
+\end{remark}
+
+\begin{theorem}[\texttt{THM-0002} -- Fato Cl\'assico]
+Para todos $m, n \in \Zpos$, valem $v(1) = 0$ e $v(mn) = v(m) + v(n)$. Al\'em disso, $\Phi \circ v = \mathrm{id}_{\Zpos}$ e $v \circ \Phi = \mathrm{id}_{M}$.
+\end{theorem}
+
+\begin{proof}
+Pelo Teorema Fundamental da Aritm\'etica (\texttt{THM-0001}), $m = \prod_p p^{\nu_p(m)}$ e $n = \prod_p p^{\nu_p(n)}$ com suportes finitos. Logo $mn = \prod_p p^{\nu_p(m)+\nu_p(n)}$, e pela unicidade da fatora\c{c}\~ao segue $\nu_p(mn) = \nu_p(m) + \nu_p(n)$ para todo $p \in \Primes$. Para $n = 1$, o produto vazio fornece $v(1) = 0$.
+\end{proof}
+
+\section{Operadores de Transla\c{c}\~ao Elementar}
+
+\begin{definition}[\texttt{DEF-0003}]
+Para cada $p \in \Primes$, seja $e_p \in M$ o vetor can\^onico com $(e_p)_p = 1$ e $(e_p)_q = 0$ para $q \neq p$. Definimos $T_p : M \to M$ por $T_p(a) = a + e_p$ e $S_p : \Zpos \to \Zpos$ por $S_p(n) = p n$.
+\end{definition}
+
+\begin{lemma}[\texttt{LEM-0001}]
+Para todos $p, q \in \Primes$, $n \in \Zpos$, $a \in M$ e $k \in \N$:
+\begin{enumerate}
+  \item $v(S_p(n)) = T_p(v(n))$;
+  \item $T_p^k(a) = a + k e_p$;
+  \item $T_p \circ T_q = T_q \circ T_p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Como $v(p) = e_p$, o Teorema~\texttt{THM-0002} implica $v(pn) = v(n) + v(p) = T_p(v(n))$. A f\'ormula de itera\c{c}\~ao decorre por indu\c{c}\~ao em $k$, e a comutatividade segue imediatamente da comutatividade e associatividade de $(M, +)$.
+\end{proof}
+
+\section{Adi\c{c}\~ao Aritm\'etica Transportada}
+
+\begin{definition}[\texttt{DEF-0004}]
+Para $a, b \in M$, definimos a adi\c{c}\~ao aritm\'etica transportada por
+\[
+  a \oplus b := v(\Phi(a) + \Phi(b)).
+\]
+\end{definition}
+
+Por exemplo, $v(2) \oplus v(3) = v(5) = e_5 \neq e_2 + e_3 = v(6)$, evidenciando que $\oplus$ n\~ao \'e coordenada a coordenada e cria novos suportes primos.
+
+\begin{lemma}[\texttt{LEM-0002} -- Revis\~ao 2, \texttt{REV-0002}]
+Para todos $a, b \in M$ (fun\c{c}\~oes $\Primes \to \N$ de suporte finito) e todo $p \in \Primes$:
+\begin{enumerate}
+  \item $(a \oplus b)_p \ge \min(a_p, b_p)$, com igualdade $(a \oplus b)_p = \min(a_p, b_p)$ sempre que $a_p \neq b_p$ (podendo ocorrer salto estrito quando $a_p = b_p$);
+  \item definindo $g_p := \min(a_p, b_p)$, existem \'unicos $a', b' \in M$ tais que $a = g + a'$, $b = g + b'$, $\operatorname{mdc}(\Phi(a'), \Phi(b')) = 1$ e $a \oplus b = g + (a' \oplus b')$;
+  \item o suporte $\operatorname{supp}(a' \oplus b')$ \'e sempre n\~ao vazio e disjunto de $\operatorname{supp}(a') \cup \operatorname{supp}(b')$ (incluindo o caso de fronteira $a = b = 0$, no qual $0 \oplus 0 = e_2$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Sejam $m = \Phi(a)$, $n = \Phi(b)$ e $d = \operatorname{mdc}(m, n) = \Phi(g)$. Como $g_p \le a_p, b_p$ para todo $p \in \Primes$, a subtra\c{c}\~ao coordenada a coordenada define unicamente $a', b' \in M$ com $m = d m'$, $n = d n'$ e $\operatorname{mdc}(m', n') = 1$. Pela divisibilidade de $p^{\min(a_p, b_p)}$ em $m + n$, segue $(a \oplus b)_p \ge \min(a_p, b_p)$; quando $a_p < b_p$, $p^{a_p+1} \mid n$ impede que $p^{a_p+1} \mid (m+n)$, for\c{c}ando igualdade. Como $m + n = d(m' + n')$, o Teorema~\texttt{THM-0002} d\'a $a \oplus b = g + (a' \oplus b')$. Por fim, $m', n' \ge 1 \implies m' + n' \ge 2$, donde $\operatorname{supp}(a' \oplus b') \neq \emptyset$; e nenhum primo $p \mid m'$ pode dividir $m' + n'$ pois implicaria $p \mid n'$, contradizendo $\operatorname{mdc}(m', n') = 1$.
+\end{proof}
+
+\begin{question}[\texttt{QST-0001} -- Reclassificada de \texttt{CON-0001}]
+Para pares $a, b \in M$ de suportes disjuntos com $\Phi(a), \Phi(b) \ge 2$, qual \'e o comportamento quantitativo de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em fun\c{c}\~ao das normas $\|a\|_1, \|b\|_1, \|a\|_\infty, \|b\|_\infty$, em contraste com a hip\'otese \texttt{abc} (\texttt{OPN-0002})? (Mantida como quest\~ao explorat\'oria at\'e formula\c{c}\~ao de desigualdade falsific\'avel.)
+\end{question}
+
+\section{Estado de Formaliza\c{c}\~ao e Reprodutibilidade}
+Os resultados \texttt{THM-0001}, \texttt{DEF-0002}, \texttt{THM-0002}, \texttt{DEF-0003}, \texttt{LEM-0001} e \texttt{LEM-0002} possuem formaliza\c{c}\~ao escrita em Lean~4 + Mathlib \cite{mathlib4} em \texttt{formal/PrimeLab/Primes/ExponentMonoid.lean} e \texttt{formal/PrimeLab/Primes/TransportedAddition.lean} (sem \texttt{sorry}, com auditoria automatizada de axiomas em \texttt{formal/PrimeLab/AuditAxioms.lean}), mantidos honestamente em \texttt{IN\_PROGRESS} at\'e execu\c{c}\~ao real de \texttt{lake build}. O experimento computacional exato correspondente encontra-se em \texttt{experiments/typescript/multiplicative-checks.ts} (\texttt{EXP-0001}).
+
+\bibliographystyle{plain}
+\bibliography{../bibliography}
+
+\end{document}

@@ -1,0 +1,62 @@
+name: CI — Registry, Tests & Web Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    name: Registry, Lean Policy, Security, Tests & Astro Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies (locked)
+        run: npm ci
+
+      - name: Verify no committed .env secrets
+        run: |
+          if git ls-files | grep -E '^\.env(\..+)?$' | grep -v '^\.env\.example$'; then
+            echo "Erro de segurança: arquivo .env versionado no repositório."
+            exit 1
+          fi
+
+      - name: Validate canonical scientific registry (Schema + DAG + Anti-Forgery Gates)
+        run: npm run validate:registry
+
+      - name: Enforce Lean 4 zero-sorry certification policy
+        run: npm run check:lean-policy
+
+      - name: Run unit, math, security & orchestrator tests
+        run: npm test
+
+      - name: Run Astro & TypeScript checks
+        run: npm run check
+
+      - name: Build Starlight documentation site
+        run: npm run build
+
+      - name: Run reproducible TypeScript & Python experiments
+        run: |
+          npm run experiment:ts
+          python3 experiments/python/divisor_and_dirichlet_exp.py

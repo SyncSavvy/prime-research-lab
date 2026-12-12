@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{remark}{Observa\c{c}\~ao}[section]
+
+\title{Ponte Anal\'itica de $c(n)$, Produto de Euler e Fun\c{c}\~ao Zeta de Riemann}
+\author{Prime Research Lab -- IDs can\^onicos: \texttt{INV-0004}, \texttt{THM-0004}, \texttt{DEF-0006}, \texttt{THM-0005}}
+\date{12 de dezembro de 2026 -- Rascunho Estruturado v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conectamos a contagem geom\'etrica $c(n) = \lceil \tau(n)/2 \rceil$ \`a teoria anal\'itica cl\'assica via s\'eries de Dirichlet em $\operatorname{Re}(s) > 1$, destacando o papel do Produto de Euler como tradu\c{c}\~ao anal\'itica do monoide livre $\mathbb{N}^{(\mathbb{P})}$ e separando rigorosamente os dom\'inios anal\'iticos de $\zeta(s)$ e da fun\c{c}\~ao zeta dos primos $P(s)$.
+\end{abstract}
+
+\section{S\'erie de Dirichlet de $c(n)$}
+
+\begin{theorem}[\texttt{THM-0004}]
+Para todo $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 1$:
+\[
+  \sum_{n=1}^{\infty} \frac{c(n)}{n^s} = \frac{\zeta(s)^2 + \zeta(2s)}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+De $c(n) = (\tau(n) + \mathbf{1}_{n=m^2})/2$ e da converg\^encia absoluta de $\sum \tau(n)n^{-s} = \zeta(s)^2$ e $\sum m^{-2s} = \zeta(2s)$ em $\operatorname{Re}(s) > 1$ \cite{apostol1976,titchmarsh1986}, segue imediatamente o resultado por linearidade.
+\end{proof}
+
+\begin{remark}
+O filtro $\lfloor 1/c(n) \rfloor$ satisfaz $\sum_{n=1}^{\infty} \lfloor 1/c(n) \rfloor n^{-s} = 1 + P(s)$ para $\operatorname{Re}(s) > 1$, onde $P(s) = \sum_{p} p^{-s}$ possui fronteira natural em $\operatorname{Re}(s) = 0$ \cite{froberg1968}. Nenhuma alega\c{c}\~ao de extens\~ao anal\'itica indevida de $P(s)$ ou de resolu\c{c}\~ao da Hip\'otese de Riemann \cite{riemann1859} \'e formulada neste trabalho.
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{../bibliography}
+\end{document}

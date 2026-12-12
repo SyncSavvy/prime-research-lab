@@ -1,0 +1,41 @@
+---
+title: "INV-0003: Geometria dos Divisores, Circunferências e c(n)"
+description: Dossiê da investigação D sobre pares de divisores (d, n/d), hipérbole xy=n, circunferências e equação k²−h²=4n.
+---
+
+import ResearchStatus from '../../../components/research/ResearchStatus.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import Counterexample from '../../../components/mathematics/Counterexample.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import { DivisorGeometry } from '../../../components/visualizations/DivisorGeometry';
+
+<ResearchStatus id="INV-0003" />
+
+## Problema e Motivação
+
+Representar os divisores positivos de $n \in \mathbb{Z}_{>0}$ como pontos inteiros $(d, n/d)$ sobre a hipérbole $xy = n$ e associar a cada par não ordenado $\{d, n/d\}$ uma circunferência centrada na origem $x^2 + y^2 = d^2 + (n/d)^2$. A quantidade de tais circunferências distintas é $c(n) = \lceil \tau(n)/2 \rceil$.
+
+## Visualização Interativa
+
+<DivisorGeometry client:load initialN={24} />
+
+## Caso de Fronteira Preservado ($n = 1$)
+
+<Counterexample
+  title="Caso de Fronteira: Filtro ⌊1/c(n)⌋ em n = 1"
+  witness="n = 1 ⇒ τ(1) = 1, c(1) = 1, ⌊1/c(1)⌋ = 1, porém 1 ∉ ℙ"
+  recordPath="research/refuted/2026-12-12-edge-case-n1.md"
+>
+  O filtro $\lfloor 1/c(n) \rfloor$ assume valor $1$ tanto para primos quanto para a unidade $n = 1$. Toda fórmula analítica ou critério de primalidade baseado em $\lfloor 1/c(n) \rfloor$ deve restringir explicitamente $n \ge 2$ ou subtrair o termo $n = 1$.
+</Counterexample>
+
+## Formalização em Lean 4
+
+<LeanProof id="THM-0003" />
+
+## Páginas Detalhadas
+
+- [Divisores e Famílias de Circunferências](/divisor-geometry/divisor-circles/)
+- [Hipérboles, $k^2 - h^2 = 4n$ e Primalidade](/divisor-geometry/hyperbolas-primality/)
+
+<ResearchHistory id="INV-0003" />

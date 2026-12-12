@@ -1,0 +1,41 @@
+---
+import { FORMAL_LABELS, getItemById, STATUS_LABELS } from '../../lib/registry';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const item = getItemById(id);
+---
+
+{item ? (
+  <div class="prl-box" style="border-left-color: var(--sl-color-accent);">
+    <div class="prl-box-header" style="margin-bottom: 0.4rem;">
+      <span class="prl-box-title">
+        <span class="prl-id-badge">{item.id}</span>
+        <span>Estado Canônico</span>
+      </span>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+        <span class={`prl-pill ${item.status === 'FORMALLY_VERIFIED' ? 'prl-pill-ok' : 'prl-pill-info'}`}>
+          Científico: {STATUS_LABELS[item.status]}
+        </span>
+        <span class="prl-pill">Editorial: {item.editorialStatus}</span>
+        <span class={`prl-pill ${item.formalizationStatus === 'VERIFIED' ? 'prl-pill-ok' : 'prl-pill-warn'}`}>
+          Lean: {FORMAL_LABELS[item.formalizationStatus]}
+        </span>
+        <span class="prl-pill">Revisão: {item.reviewStatus}</span>
+      </div>
+    </div>
+    <div style="font-size: 0.82rem; color: var(--prl-text-muted); display: flex; flex-wrap: wrap; gap: 1rem;">
+      <span>Domínio: <code>{item.domain}</code></span>
+      <span>Originalidade: <strong>{item.originalityAssessment}</strong></span>
+      <span>Revisão nº: <code>{item.revision}</code></span>
+      {item.dependencies.length > 0 && (
+        <span>Depende de: <code>{item.dependencies.join(', ')}</code></span>
+      )}
+    </div>
+  </div>
+) : (
+  <div class="prl-box prl-box-ce">ID <code>{id}</code> não encontrado em <code>research/registry.json</code>.</div>
+)}
