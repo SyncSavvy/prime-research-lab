@@ -2,7 +2,7 @@
 
 Este roadmap evolui conforme novos resultados, contraexemplos, verificações Lean e contribuições do ChatGPT — não é uma lista fixa.
 
-## Fase 1 — Infraestrutura Inicial e Confiabilidade (`SES-0001`–`SES-0002`)
+## Fase 1 — Infraestrutura Inicial e Confiabilidade (`SES-0001`–`SES-0002`, integradas via PR #2 / PR #3)
 - [x] Interface Astro Starlight + React + TypeScript + MDX + KaTeX (`npm run dev`, `npm run build`, `npm run check`)
 - [x] Registro científico canônico (`research/registry.json`), JSON Schema, validador DAG e gates anti-falsificação
 - [x] 14 componentes científicos + visualizações interativas A/B (`MultiplicativeSpace`) e D (`DivisorGeometry`)
@@ -13,15 +13,19 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Orquestrador endurecido (dependências verificadas, orçamento prévio, concorrência, cancelamento, persistência, separação de papéis e `OpenAICompatibleProvider` com trava dupla)
 - [x] Segurança endurecida nos workflows GitHub Actions e em `scripts/ingest-chatgpt.mjs`
 
-## Fase 2 — Execução Real de CI, `lake build` e Certificação Formal (Prioridade Imediata)
-- [ ] Publicar branch `feat/initial-lab-infrastructure` e abrir Pull Request para `main`
-- [ ] Verificar execução real de `ci-web-and-registry.yml`, `ci-lean.yml` (`lake build` + `lean-axiom-audit`) e `ci-latex.yml`
-- [ ] Corrigir qualquer eventual ajuste de API Mathlib v4.14.0 apontado pelo primeiro `lake build` real
-- [ ] Após `lake build` + auditoria de axiomas + revisão semântica independente, promover `THM-0001`, `THM-0002`, `LEM-0001`, `LEM-0002`, `THM-0003` para `FORMALLY_VERIFIED` com `verifiedCommit`
-- [ ] Configurar proteção da branch `main` no GitHub (PR obrigatório, revisão humana e status checks)
+## Fase 2 — Correção Real do Lean 4, Auditoria Semântica e Governança (`SES-0003` — Atual)
+- [x] Corrigir erros reais do workflow Lean `49024193594` (`DivisorCount.lean:26,52`, `ExponentMonoid.lean:22,25`) e falhas subsequentes em `TransportedAddition.lean` (API Mathlib v4.14.0)
+- [x] Executar localmente `lake build` real + auditoria transitiva de axiomas (`#print axioms`) em Lean 4.14.0 + Mathlib v4.14.0 (via WSL Ubuntu) e fixar `formal/lake-manifest.json`
+- [x] Auditar correspondência semântica Lean ↔ Registro Científico (`research/reviews/2026-12-12-REV-0003.md`)
+- [x] Substituir tarifa fixa do orquestrador por configuração específica por modelo (`agents/orchestrator/pricing.ts`) e ampliar o contexto matemático fornecido aos agentes (`agents/orchestrator/context.ts`)
+- [x] Documentar configuração de Branch Protection / Rulesets na `main` para impedir merges com CI reprovado (`CONTRIBUTING.md`, `DEC-0011`)
+- [ ] Confirmar aprovação efetiva de `ci-lean.yml` no GitHub Actions no novo Pull Request
+- [ ] Ativar proteção da branch `main` no GitHub (etapa manual administrativa de Mateus Nunes)
+- [ ] Promover para `FORMALLY_VERIFIED` apenas após CI Lean verde os itens com correspondência semântica completa (`THM-0001`, `THM-0002`), e fechar lacunas parciais de `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003` antes de promovê-los
 
 ## Fase 3 — Aprofundamento Científico (`INV-0002`, `INV-0004`)
-- [ ] Ampliar `EXP-0001` sobre pares coprimos $\{2,3,5,7\}$-suaves para formular hipótese falsificável a partir de `QST-0001`
+- [x] Registrar nova frente `QST-0002` vinculada a `INV-0002`: previsibilidade das coordenadas primas e condições necessárias e suficientes para saltos de valoração em $a \oplus b$ quando $a_p = b_p$ (com lemas auxiliares formais `expVec_add_jump_iff` e `expVec_add_two_strict_jump`)
+- [ ] Ampliar `EXP-0001` sobre pares coprimos e pares com $a_p = b_p$ em famílias $\{2,3,5,7\}$-suaves para alimentar `QST-0001` e `QST-0002`
 - [ ] Estudar métricas ($\ell^1$, $\ell^2$, Hamming, peso logarítmico $\sum a_p \ln p$) no monoide livre $\mathbb{N}^{(\mathbb{P})}$
 - [ ] Formalizar `THM-0004` em Lean 4 usando módulos `LSeries` de Mathlib4
 - [ ] Preparar primeira revisão completa do artigo `papers/multiplicative-geometry/main.tex`

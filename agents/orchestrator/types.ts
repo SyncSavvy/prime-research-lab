@@ -16,6 +16,55 @@ export interface OrchestratorLimits {
   maxBudgetUsd: number;
 }
 
+export interface DependencyContextSummary {
+  id: string;
+  type: string;
+  title: string;
+  status: string;
+  formalizationStatus: string;
+  statement: string;
+  formalDeclaration: string | null;
+}
+
+export interface ThematicLinkSummary {
+  id: string;
+  title: string;
+  status: string;
+}
+
+export interface MathematicalTaskContext {
+  itemId: string;
+  type: string;
+  title: string;
+  domain: string;
+  status: string;
+  formalizationStatus: string;
+  reviewStatus: string;
+  originalityAssessment: string;
+  statement: string;
+  assumptions: string[];
+  sourceRefs: string[];
+  nextSteps: string[];
+  counterexamples: Array<{
+    summary: string;
+    witness: string;
+    recordPath: string | null;
+  }>;
+  dependencies: DependencyContextSummary[];
+  thematicLinks: ThematicLinkSummary[];
+  proofPath: string | null;
+  priorProofExcerpt: string | null;
+  formalization: {
+    file: string;
+    declaration: string;
+    state: string;
+    axioms: string[];
+    notes: string | null;
+  } | null;
+  formalCodeExcerpt: string | null;
+  reviewExcerpt: string | null;
+}
+
 export interface AgentTask {
   taskId: string;
   itemId: string;
@@ -28,6 +77,7 @@ export interface AgentTask {
   totalDeps: number;
   unverifiedDepIds: string[];
   dependencyNote: string;
+  mathContext?: MathematicalTaskContext;
 }
 
 export interface AgentExecutionResult {

@@ -1,0 +1,6 @@
+# Enforce LF line endings for executable/shebang scripts and Lean formalization files
+# to prevent CRLF shebang parse errors on Windows checkouts with core.autocrlf=true.
+*.mjs text eol=lf
+*.sh text eol=lf
+*.lean text eol=lf
+*.toml text eol=lf

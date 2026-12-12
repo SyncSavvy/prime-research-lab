@@ -324,14 +324,14 @@
       "proofPath": "src/content/docs/multiplicative-geometry/addition-vs-multiplication.mdx",
       "formalization": {
         "file": "formal/PrimeLab/Primes/TransportedAddition.lean",
-        "declaration": "PrimeLab.Primes.expVec_add_eq_min_of_ne",
+        "declaration": "PrimeLab.Primes.transportedAdd_eq_min_of_ne",
         "state": "IN_PROGRESS",
         "axioms": [],
         "lastCheckedAt": null,
         "verifiedCommit": null,
         "semanticMatchVerified": false,
-        "semanticReviewRef": "research/reviews/2026-12-12-REV-0002.md",
-        "notes": "Formalizado sem sorry em TransportedAddition.lean (expVec_min_le_add, expVec_add_eq_min_of_ne, expVec_mul_add_mul, coprime_add_disjoint_support, add_support_nonempty); aguardando execução real de lake build + audit-lean-axioms."
+        "semanticReviewRef": "research/reviews/2026-12-12-REV-0003.md",
+        "notes": "Compilou localmente em Lean 4.14.0 sem sorry (expVec_phi, transportedAdd_min_le, transportedAdd_eq_min_of_ne, expVec_mul_add_mul, coprime_add_disjoint_support, add_support_nonempty); aguardando aprovação efetiva de ci-lean.yml e elevação vetorial completa de partes (2)-(3) (REV-0003)."
       },
       "experiments": ["experiments/typescript/multiplicative-checks.ts"],
       "counterexamples": [],
@@ -650,6 +650,55 @@
       "nextSteps": ["Expandir EXP-0001 sobre pares {2,3,5,7}-suaves e formular proposição quantitativa falsificável antes de abrir nova CON-XXXX."]
     },
     {
+      "id": "QST-0002",
+      "type": "research_question",
+      "title": "Previsibilidade das Coordenadas Primas e Saltos de Valoração em a ⊕ b quando a_p = b_p",
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "statement": "Para a, b ∈ ℕ^{(ℙ)} e um primo p ∈ ℙ com expoentes iguais a_p = b_p = k, escrevendo Φ(a) = p^k u e Φ(b) = p^k w com p ∤ u e p ∤ w (u = ∏_{q ≠ p} q^{a_q}, w = ∏_{q ≠ p} q^{b_q}), tem-se (a ⊕ b)_p = k + ν_p(u + w). Consequentemente, para todo r ≥ 1, o incremento de valoração satisfaz Δ_p := (a ⊕ b)_p − k ≥ r se, e somente se, ∏_{q ≠ p} q^{a_q} + ∏_{q ≠ p} q^{b_q} ≡ 0 (mod p^r); em particular, para p = 2, o salto (a ⊕ b)_2 ≥ k + 1 ocorre incondicionalmente (soma de ímpares). Investiga-se quão previsíveis são as coordenadas primas de a ⊕ b a partir dessas congruências modulares, da ordem multiplicativa dos primos q ≠ p módulo p^r e de famílias S-suaves.",
+      "assumptions": [
+        "a, b ∈ ℕ^{(ℙ)} com suporte finito sobre ℙ",
+        "p ∈ ℙ com a_p = b_p = k",
+        "u = Φ(a)/p^k, w = Φ(b)/p^k com p ∤ u e p ∤ w",
+        "r ∈ ℤ_{>0}"
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": ["DEF-0004", "LEM-0002"],
+      "thematicLinks": ["INV-0002", "QST-0001", "OPN-0002"],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0003.md",
+        "research/reviews/2026-12-12-REV-0002.md",
+        "Propriedades p-ádicas da valoração ν_p e Lema de Levantamento de Expoentes (LTE)"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "Nova direção de investigação vinculada a INV-0002 proposta por ChatGPT via Mateus (INB-0003)",
+        "inboxPath": "research/inbox/2026-12-12-INB-0003.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/multiplicative-geometry/addition-vs-multiplication.mdx",
+      "docSlug": "multiplicative-geometry/addition-vs-multiplication",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": ["experiments/typescript/multiplicative-checks.ts"],
+      "counterexamples": [],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-12T19:20:00-03:00",
+      "updatedAt": "2026-12-12T19:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Formalizar em Lean 4 (TransportedAddition.lean) a caracterização necessária e suficiente (a ⊕ b)_p ≥ k + r ⇔ p^r ∣ (u + w) e o caso incondicional p = 2.",
+        "Estender EXP-0001 para medir a distribuição empírica de Δ_p = (a ⊕ b)_p − a_p em pares com a_p = b_p.",
+        "Investigar previsibilidade modular das coordenadas primas de a ⊕ b via ordens multiplicativas de q mod p^r."
+      ]
+    },
+    {
       "id": "OPN-0001",
       "type": "open_problem",
       "title": "Hipótese de Riemann (Problema Aberto Clássico)",
@@ -765,17 +814,17 @@
       "title": "Investigação C: Adição Aritmética Transportada (a ⊕ b) no Espaço de Expoentes",
       "domain": "multiplicative-geometry",
       "researchLine": 6,
-      "statement": "Analisar como a adição usual de inteiros se manifesta como operação não-linear a ⊕ b = v(Φ(a) + Φ(b)) em ℕ^{(ℙ)}, estudando o surgimento de novos primos no suporte, fatoração do mdc coordenada a coordenada e conexões com congruências e abc.",
+      "statement": "Analisar como a adição usual de inteiros se manifesta como operação não-linear a ⊕ b = v(Φ(a) + Φ(b)) em ℕ^{(ℙ)}, estudando o surgimento de novos primos no suporte, fatoração do mdc coordenada a coordenada, previsibilidade das coordenadas primas (condições necessárias e suficientes para saltos de valoração quando a_p = b_p em QST-0002) e conexões com congruências e abc.",
       "assumptions": ["a, b ∈ ℕ^{(ℙ)} com suporte finito"],
       "status": "INVESTIGATING",
       "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_STARTED",
-      "dependencies": ["DEF-0004", "LEM-0002", "QST-0001"],
+      "dependencies": ["DEF-0004", "LEM-0002", "QST-0001", "QST-0002"],
       "thematicLinks": ["INV-0001", "CON-0001", "OPN-0002"],
-      "sourceRefs": ["Protocolo Prime Research Lab (Seção 9C)"],
+      "sourceRefs": ["Protocolo Prime Research Lab (Seção 9C)", "research/inbox/2026-12-12-INB-0003.md"],
       "origin": {
         "kind": "hybrid",
-        "attribution": "Linha C definida por Mateus Nunes",
+        "attribution": "Linha C definida por Mateus Nunes; direção QST-0002 adicionada via ChatGPT (INB-0003)",
         "inboxPath": "research/inbox/2026-12-12-INB-0001.md"
       },
       "originalityAssessment": "nao_avaliado",
@@ -786,12 +835,16 @@
       "experiments": ["experiments/typescript/multiplicative-checks.ts"],
       "counterexamples": [],
       "createdAt": "2026-12-12T16:30:00-03:00",
-      "updatedAt": "2026-12-12T16:30:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-12T19:20:00-03:00",
+      "revision": 2,
+      "reviewStatus": "IN_REVIEW",
       "relatedIssues": [],
       "relatedPRs": [],
-      "nextSteps": ["Revisar LEM-0002", "Coletar estatísticas exatas de surgimento de novos primos para pares {2,3,5}-suaves."]
+      "nextSteps": [
+        "Validar aprovação do workflow ci-lean.yml para DEF-0004 e LEM-0002 antes de qualquer promoção formal.",
+        "Estudar QST-0002: condições necessárias e suficientes para saltos Δ_p = (a ⊕ b)_p − a_p ≥ r quando a_p = b_p e previsibilidade modular das coordenadas primas.",
+        "Coletar estatísticas exatas em EXP-0001 sobre surgimento de novos primos e saltos de valoração em pares {2,3,5,7}-suaves."
+      ]
     },
     {
       "id": "INV-0003",

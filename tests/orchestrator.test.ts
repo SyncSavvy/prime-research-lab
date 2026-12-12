@@ -5,6 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { assertRoleSeparation, evaluateDependencyReadiness } from '../agents/orchestrator/governance';
 import { buildScientificQueue, runOrchestrator } from '../agents/orchestrator/index';
 import {
+  calculateTokenCostUsd,
+  DEFAULT_MODEL_PRICING,
+  parseEnvModelPricing,
+  resolveModelPricing,
+} from '../agents/orchestrator/pricing';
+import {
   DryRunProvider,
   ExternalProviderGuard,
   MockProvider,
@@ -133,5 +139,95 @@ describe('Multi-Agent Orchestrator Governance, Dependencies, Budget, Persistence
       signal: ac.signal,
     });
     expect(report.results.some((r) => r.status === 'CANCELLED')).toBe(true);
+  });
+
+  it('computes per-model token pricing (defaults, snapshot prefixes, custom overrides, env JSON, fallback)', () => {
+    const mini = resolveModelPricing('gpt-4o-mini');
+    const full = resolveModelPricing('gpt-4o');
+    expect(mini.isFallback).toBe(false);
+    expect(full.isFallback).toBe(false);
+    expect(full.pricing.inputPer1MTokensUsd).toBeGreaterThan(mini.pricing.inputPer1MTokensUsd);
+
+    // Versioned snapshot resolves to base model pricing
+    const snap = resolveModelPricing('gpt-4o-mini-2024-07-18');
+    expect(snap.isFallback).toBe(false);
+    expect(snap.matchedKey).toBe('gpt-4o-mini');
+
+    // Exact cost scales with each model's rates (not a single fixed constant)
+    const costMini = calculateTokenCostUsd(10_000, 5_000, mini.pricing);
+    const costFull = calculateTokenCostUsd(10_000, 5_000, full.pricing);
+    expect(costMini).toBeCloseTo(
+      (10_000 / 1_000_000) * DEFAULT_MODEL_PRICING['gpt-4o-mini'].inputPer1MTokensUsd +
+        (5_000 / 1_000_000) * DEFAULT_MODEL_PRICING['gpt-4o-mini'].outputPer1MTokensUsd,
+      6
+    );
+    expect(costFull).toBeGreaterThan(costMini * 10);
+
+    // Env JSON parsing & custom model override
+    const parsedEnv = parseEnvModelPricing(
+      JSON.stringify({
+        'custom-math-llm': { inputPer1MTokensUsd: 0.75, outputPer1MTokensUsd: 2.25 },
+      })
+    );
+    const custom = resolveModelPricing('custom-math-llm', undefined, parsedEnv);
+    expect(custom.isFallback).toBe(false);
+    expect(custom.pricing.inputPer1MTokensUsd).toBe(0.75);
+    expect(custom.pricing.outputPer1MTokensUsd).toBe(2.25);
+
+    // Unknown model uses conservative fallback explicitly flagged
+    const unknown = resolveModelPricing('unknown-experimental-model');
+    expect(unknown.isFallback).toBe(true);
+  });
+
+  it('supplies rich mathematical context (statement, dependencies, proofs, Lean code, refs) and per-model cost to external provider', async () => {
+    const queue = buildScientificQueue();
+    const lem2Task = queue.find((t) => t.itemId === 'LEM-0002');
+    expect(lem2Task).toBeDefined();
+    expect(lem2Task!.mathContext).toBeDefined();
+    expect(lem2Task!.mathContext!.statement).toContain('min(a_p, b_p)');
+    expect(lem2Task!.mathContext!.dependencies.map((d) => d.id)).toContain('DEF-0004');
+    expect(lem2Task!.mathContext!.formalization?.file).toContain('TransportedAddition.lean');
+    expect(lem2Task!.mathContext!.formalCodeExcerpt).toContain('transportedAdd');
+    expect(lem2Task!.mathContext!.priorProofExcerpt).toContain('LEM-0002');
+    expect(lem2Task!.mathContext!.sourceRefs.length).toBeGreaterThan(0);
+
+    let capturedBody: { model?: string; messages?: Array<{ role: string; content: string }> } | null = null;
+    const prevEnv = process.env.AGENT_ALLOW_PAID_RUN;
+    process.env.AGENT_ALLOW_PAID_RUN = 'true';
+    try {
+      const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+        capturedBody = JSON.parse(String(init?.body ?? '{}'));
+        return new Response(
+          JSON.stringify({
+            choices: [{ message: { content: 'Revisão offline com contexto completo.' } }],
+            usage: { prompt_tokens: 2000, completion_tokens: 500 },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }) as unknown as typeof fetch;
+
+      const provider = new OpenAICompatibleProvider({
+        apiKey: 'offline-test-token',
+        model: 'gpt-4o',
+        explicitPaidAuthorization: true,
+        fetchImpl: mockFetch,
+      });
+
+      const res = await provider.executeTask(lem2Task!, new AbortController().signal);
+      // 2000 * $2.50/1M + 500 * $10.00/1M = $0.005 + $0.005 = $0.01
+      expect(res.actualCostUsd).toBeCloseTo(0.01, 6);
+      expect(capturedBody).not.toBeNull();
+      const sysMsg = capturedBody!.messages!.find((m) => m.role === 'system')?.content ?? '';
+      const usrMsg = capturedBody!.messages!.find((m) => m.role === 'user')?.content ?? '';
+      expect(sysMsg).toContain('Formalizer');
+      expect(usrMsg).toContain('Enunciado Matemático');
+      expect(usrMsg).toContain('Dependências Lógicas Diretas');
+      expect(usrMsg).toContain('DEF-0004');
+      expect(usrMsg).toContain('Referências e Fontes');
+      expect(usrMsg).toContain('TransportedAddition.lean');
+    } finally {
+      if (prevEnv === undefined) delete process.env.AGENT_ALLOW_PAID_RUN;
+      else process.env.AGENT_ALLOW_PAID_RUN = prevEnv;
+    }
   });
 });

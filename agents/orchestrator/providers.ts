@@ -1,3 +1,11 @@
+import { formatMathematicalPrompt, loadRolePrompt } from './context';
+import {
+  calculateTokenCostUsd,
+  estimateTaskCostFromPricing,
+  resolveModelPricing,
+  type ModelPricing,
+  type ResolvedModelPricing,
+} from './pricing';
 import type { AgentProviderAdapter, AgentTask, OrchestratorLimits } from './types';
 
 export const DEFAULT_ORCHESTRATOR_LIMITS: OrchestratorLimits = {
@@ -108,8 +116,12 @@ export interface OpenAICompatibleOptions {
   model?: string;
   /** Must be explicitly set to true alongside AGENT_ALLOW_PAID_RUN=true to permit real calls. */
   explicitPaidAuthorization?: boolean;
-  /** Conservative pre-call USD estimate per task for budget enforcement. */
+  /** Optional explicit upfront USD estimate override per task (otherwise computed per model). */
   estimatedCostPerTaskUsd?: number;
+  /** Optional per-model token pricing map overriding DEFAULT_MODEL_PRICING / AGENT_MODEL_PRICING_JSON. */
+  modelPricing?: Record<string, ModelPricing>;
+  /** Optional workspace root directory for loading role prompt contracts. */
+  rootDir?: string;
   /** Optional custom fetch implementation for deterministic unit tests without network access. */
   fetchImpl?: typeof fetch;
 }
@@ -119,6 +131,8 @@ export interface OpenAICompatibleOptions {
  *  - Paid/external execution stays DISABLED by default.
  *  - Requires BOTH env `AGENT_ALLOW_PAID_RUN=true` AND constructor `explicitPaidAuthorization: true`
  *    AND a non-empty API key (never hardcoded in source).
+ *  - Uses explicit per-model token pricing (input/output USD per 1M tokens) and rich
+ *    mathematical task context (statement, prior proofs, dependencies, Lean code, references).
  */
 export class OpenAICompatibleProvider implements AgentProviderAdapter {
   public readonly name: string;
@@ -127,7 +141,9 @@ export class OpenAICompatibleProvider implements AgentProviderAdapter {
   private readonly apiKey: string;
   private readonly model: string;
   private readonly explicitPaidAuthorization: boolean;
-  private readonly estimatedCostPerTaskUsd: number;
+  private readonly explicitEstimatedCostOverride?: number;
+  private readonly resolvedPricing: ResolvedModelPricing;
+  private readonly rootDir: string;
   private readonly fetchImpl: typeof fetch;
 
   constructor(options: OpenAICompatibleOptions = {}) {
@@ -135,13 +151,52 @@ export class OpenAICompatibleProvider implements AgentProviderAdapter {
     this.apiKey = options.apiKey ?? process.env.AGENT_API_KEY ?? '';
     this.model = options.model ?? process.env.AGENT_MODEL ?? 'gpt-4o-mini';
     this.explicitPaidAuthorization = options.explicitPaidAuthorization === true;
-    this.estimatedCostPerTaskUsd = Math.max(0.001, options.estimatedCostPerTaskUsd ?? 0.02);
+    this.explicitEstimatedCostOverride =
+      options.estimatedCostPerTaskUsd !== undefined
+        ? Math.max(0, options.estimatedCostPerTaskUsd)
+        : undefined;
+    this.resolvedPricing = resolveModelPricing(this.model, options.modelPricing);
+    this.rootDir = options.rootDir ?? process.cwd();
     this.fetchImpl = options.fetchImpl ?? fetch;
     this.name = `openai-compatible:${this.model}`;
   }
 
-  public estimateTaskCostUsd(_task: AgentTask): number {
-    return this.estimatedCostPerTaskUsd;
+  public getModelPricingInfo(): ResolvedModelPricing {
+    return this.resolvedPricing;
+  }
+
+  public buildPrompts(task: AgentTask): { systemPrompt: string; userPrompt: string } {
+    const roleContract = loadRolePrompt(task.role, this.rootDir);
+    const systemPrompt = [
+      roleContract,
+      '',
+      'Regras inegociáveis do protocolo:',
+      '- Declare domínio, quantificadores, hipóteses, casos de fronteira e limitações.',
+      '- Nunca aprove suas próprias provas nem promova itens a FORMALLY_VERIFIED sem lake build + revisão independente.',
+      '- Distinga fatos conhecidos, reformulações, evidências finitas e provas formais.',
+      '- Responda em português técnico preciso.',
+    ].join('\n');
+
+    const userPrompt = formatMathematicalPrompt(
+      task.taskId,
+      task.role,
+      task.reason,
+      task.dependencyNote,
+      task.mathContext
+    );
+
+    return { systemPrompt, userPrompt };
+  }
+
+  public estimateTaskCostUsd(task: AgentTask): number {
+    if (this.explicitEstimatedCostOverride !== undefined) {
+      return this.explicitEstimatedCostOverride;
+    }
+    const { systemPrompt, userPrompt } = this.buildPrompts(task);
+    return estimateTaskCostFromPricing(
+      this.resolvedPricing.pricing,
+      systemPrompt.length + userPrompt.length
+    );
   }
 
   public async executeTask(
@@ -158,14 +213,8 @@ export class OpenAICompatibleProvider implements AgentProviderAdapter {
       throw new Error('Cancelado por AbortSignal antes da chamada externa.');
     }
 
-    const systemPrompt = [
-      `Você atua exclusivamente no papel '${task.role}' do Prime Research Lab.`,
-      'Declare domínio, quantificadores, hipóteses e casos de fronteira.',
-      'Você NUNCA pode aprovar suas próprias provas nem promover itens a FORMALLY_VERIFIED.',
-      'Responda de forma concisa em português técnico.',
-    ].join(' ');
-
-    const userPrompt = `Tarefa ${task.taskId} | Item ${task.itemId} | Objetivo: ${task.reason} | Dependências: ${task.dependencyNote}`;
+    const { systemPrompt, userPrompt } = this.buildPrompts(task);
+    const estimatedCostUsd = this.estimateTaskCostUsd(task);
 
     const resp = await this.fetchImpl(`${this.baseUrl}/chat/completions`, {
       method: 'POST',
@@ -177,7 +226,7 @@ export class OpenAICompatibleProvider implements AgentProviderAdapter {
       body: JSON.stringify({
         model: this.model,
         temperature: 0.1,
-        max_tokens: 600,
+        max_tokens: 900,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
@@ -198,14 +247,19 @@ export class OpenAICompatibleProvider implements AgentProviderAdapter {
       throw new Error('Resposta vazia recebida do provedor externo.');
     }
 
-    const promptTokens = payload.usage?.prompt_tokens ?? 300;
-    const completionTokens = payload.usage?.completion_tokens ?? 250;
-    // Conservative cost accounting (USD)
-    const actualCostUsd = Number(((promptTokens * 0.000001 + completionTokens * 0.000003)).toFixed(6));
+    const fallbackPromptTokens = Math.ceil((systemPrompt.length + userPrompt.length) / 4);
+    const fallbackCompletionTokens = Math.ceil(content.length / 4);
+    const promptTokens = payload.usage?.prompt_tokens ?? fallbackPromptTokens;
+    const completionTokens = payload.usage?.completion_tokens ?? fallbackCompletionTokens;
+    const actualCostUsd = calculateTokenCostUsd(
+      promptTokens,
+      completionTokens,
+      this.resolvedPricing.pricing
+    );
 
     return {
       summary: content,
-      estimatedCostUsd: this.estimatedCostPerTaskUsd,
+      estimatedCostUsd,
       actualCostUsd,
     };
   }

@@ -14,13 +14,19 @@ O laboratório divide responsabilidades em seis papéis explícitos, cujos contr
 5. **Reviewer (`agents/reviewer/`)** — revisa independentemente domínio, quantificadores, fontes, contraexemplos e correspondência semântica formal.
 6. **Publisher (`agents/publisher/`)** — sincroniza registro, páginas MDX, artigos LaTeX, `CONTEXT.md`, `STATE.json` e relatórios de sessão.
 
-## Execução Segura em Modo Dry-Run (Sem API Paga)
+## Execução Segura, Custos por Modelo e Contexto Matemático
 
 ```bash
 npm run orchestrate -- --dry-run
 ```
 
-Nenhuma chave de API externa é armazenada no código ou exigida para desenvolvimento local. Execuções autônomas com chamadas pagas exigem configuração explícita de credenciais e autorização humana.
+- Nenhuma chave de API externa é armazenada no código ou exigida para desenvolvimento local. Execuções autônomas com chamadas pagas exigem trava dupla (`AGENT_ALLOW_PAID_RUN=true`, `--allow-paid-run` e `AGENT_API_KEY`).
+- **Contabilização específica por modelo (`agents/orchestrator/pricing.ts`):** Em vez de tarifas fixas, cada modelo possui tarifas explícitas em USD por 1M de tokens de entrada/saída (`DEFAULT_MODEL_PRICING`, resolução automática de snapshots versionados e sobrescrita por `AGENT_MODEL_PRICING_JSON` ou `modelPricing`). Modelos desconhecidos usam tarifa conservadora explicitamente sinalizada (`isFallback: true`).
+- **Contexto matemático estruturado (`agents/orchestrator/context.ts`):** Cada tarefa gerada pelo orquestrador inclui contrato do papel (`agents/prompts/<role>.md`), enunciado canônico, hipóteses, dependências lógicas resolvidas (com enunciados e declarações Lean), contraexemplos, referências bibliográficas, trecho da demonstração anterior e código Lean existente.
+
+## Proteção de Merge na Branch `main`
+
+Para impedir merges com workflows reprovados, configure **Branch protection rules / Rulesets** na branch `main` exigindo aprovação humana, `Do not allow bypassing the above settings`, e aprovação obrigatória dos jobs `Registry, Lean Policy, Security, Tests & Astro Build`, `Lake Build, Sorry-Free Policy & Transitive Axiom Audit` e `Compile LaTeX Papers (latexmk)` (observando o tratamento de `paths:` descrito em `CONTRIBUTING.md`).
 
 ## Protocolo Permanente de Integração com o ChatGPT
 
