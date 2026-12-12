@@ -23,7 +23,6 @@ theorem cFun_one : cFun 1 = 1 := by
 theorem cFun_prime {p : ℕ} (hp : Nat.Prime p) : cFun p = 1 := by
   unfold cFun
   rw [hp.divisors, Finset.card_pair hp.ne_one.symm]
-  rfl
 
 /-- For `n ≥ 2`, `c(n) = 1 ↔ Nat.Prime n` (`THM-0003`). -/
 theorem cFun_eq_one_iff_prime {n : ℕ} (hn : 2 ≤ n) :
@@ -34,14 +33,14 @@ theorem cFun_eq_one_iff_prime {n : ℕ} (hn : 2 ≤ n) :
     have h1 : 1 ∈ n.divisors := Nat.one_mem_divisors.mpr hpos
     have hn_mem : n ∈ n.divisors := Nat.mem_divisors_self n hpos
     have hne : (1 : ℕ) ≠ n := by omega
+    have hsub : ({1, n} : Finset ℕ) ⊆ n.divisors := by
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl
+      · exact h1
+      · exact hn_mem
+    have hcard : ({1, n} : Finset ℕ).card = 2 := Finset.card_pair hne
     have hge2 : 2 ≤ n.divisors.card := by
-      have hsub : ({1, n} : Finset ℕ) ⊆ n.divisors := by
-        intro x hx
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-        rcases hx with rfl | rfl
-        · exact h1
-        · exact hn_mem
-      have hcard : ({1, n} : Finset ℕ).card = 2 := Finset.card_pair hne
       calc
         2 = ({1, n} : Finset ℕ).card := hcard.symm
         _ ≤ n.divisors.card := Finset.card_le_card hsub
@@ -49,7 +48,14 @@ theorem cFun_eq_one_iff_prime {n : ℕ} (hn : 2 ≤ n) :
       unfold cFun at hc
       omega
     have hcard2 : n.divisors.card = 2 := le_antisymm hle2 hge2
-    exact Nat.prime_iff_card_divisors_eq_two.mpr hcard2
+    have hdiv_eq : n.divisors = {1, n} :=
+      (Finset.eq_of_subset_of_card_le hsub (by omega)).symm
+    rw [Nat.prime_def]
+    refine ⟨hn, ?_⟩
+    intro d hd
+    have hmem : d ∈ n.divisors := Nat.mem_divisors.mpr ⟨hd, hpos⟩
+    rw [hdiv_eq] at hmem
+    simpa only [Finset.mem_insert, Finset.mem_singleton] using hmem
   · intro hp
     exact cFun_prime hp
 

@@ -19,10 +19,10 @@ namespace PrimeLab.Primes
 def expVec (n : ℕ) : ℕ →₀ ℕ := n.factorization
 
 /-- Canonical basis vector `e_p` supported at `p` (`DEF-0003`). -/
-def basisVec (p : ℕ) : ℕ →₀ ℕ := Finsupp.single p 1
+noncomputable def basisVec (p : ℕ) : ℕ →₀ ℕ := Finsupp.single p 1
 
 /-- Elementary prime translation operator `T_p(a) = a + e_p` (`DEF-0003`). -/
-def primeTrans (p : ℕ) (a : ℕ →₀ ℕ) : ℕ →₀ ℕ := a + basisVec p
+noncomputable def primeTrans (p : ℕ) (a : ℕ →₀ ℕ) : ℕ →₀ ℕ := a + basisVec p
 
 /-- Multiplication by prime `S_p(n) = p * n` (`DEF-0003`). -/
 def mulPrime (p n : ℕ) : ℕ := p * n

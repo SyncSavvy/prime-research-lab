@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { computeTopologicalDepths, getAllItems, type RegistryItem } from '../../src/lib/registry';
+import { buildMathematicalContext } from './context';
 import { evaluateDependencyReadiness } from './governance';
 import { BudgetTracker, DEFAULT_ORCHESTRATOR_LIMITS, DryRunProvider } from './providers';
 import type {
@@ -59,6 +60,7 @@ export function buildScientificQueue(items: RegistryItem[] = getAllItems()): Age
     if (!chosenRole) continue;
 
     const depCheck = evaluateDependencyReadiness(item, byId, chosenRole);
+    const mathContext = buildMathematicalContext(item, byId);
     tasks.push({
       taskId: `TASK-${String(seq++).padStart(3, '0')}`,
       itemId: item.id,
@@ -71,6 +73,7 @@ export function buildScientificQueue(items: RegistryItem[] = getAllItems()): Age
       totalDeps: depCheck.totalDeps,
       unverifiedDepIds: depCheck.unverifiedDepIds,
       dependencyNote: depCheck.reason,
+      mathContext,
     });
   }
 

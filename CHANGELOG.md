@@ -2,6 +2,18 @@
 
 Todas as alterações relevantes do **Prime Research Lab** são registradas em ordem cronológica preservando integralmente o histórico científico e técnico.
 
+## [0.1.2] — 2026-12-12 (`research/inv-0002-lean-build-fixes` / `SES-0003` — Correção Lean 4, Custos por Modelo, Contexto Rico & `QST-0002`)
+
+### Corrigido e Adicionado
+- **Compilação Formal Lean 4.14.0 + Mathlib v4.14.0 (`formal/`):**
+  - Corrigidos todos os erros do workflow `49024193594`: `DivisorCount.lean:26` (`rfl` redundante removido), `DivisorCount.lean:52` (prova direta com `Finset.eq_of_subset_of_card_le` + `Nat.prime_def`), `ExponentMonoid.lean:22,25` (`noncomputable def` em `basisVec` e `primeTrans`).
+  - Corrigidos erros subsequentes reais em `TransportedAddition.lean` (`Nat.support_factorization` e helper `expVec_eq_zero_of_not_prime` no lugar de `Nat.factorization_eq_zero_of_not_prime`), eliminando também avisos de variáveis não utilizadas.
+  - Adicionados teoremas sem `sorry`: `expVec_phi`, `transportedAdd_min_le`, `transportedAdd_eq_min_of_ne`, `expVec_add_jump_iff` e `expVec_add_two_strict_jump`, todos auditados em `AuditAxioms.lean` (exclusivamente `propext`, `Classical.choice`, `Quot.sound`).
+  - Adicionado `formal/lake-manifest.json` fixado em Mathlib `v4.14.0` e revisão semântica independente `research/reviews/2026-12-12-REV-0003.md`. Nenhum resultado promovido a `FORMALLY_VERIFIED` antes da aprovação efetiva do CI Lean no PR.
+- **Nova Direção em `INV-0002` (`QST-0002`, `INB-0003`):** Registrada questão canônica `QST-0002` sobre previsibilidade das coordenadas primas sob $a \oplus b$ e condições necessárias e suficientes para incrementos de valoração quando $a_p = b_p$, sincronizada em `research/registry.json`, `addition-vs-multiplication.mdx` e `inv-0002-transported-addition.mdx`.
+- **Orquestrador de Agentes (`agents/orchestrator/`):** Substituída contabilização fixa de custos por configuração específica por modelo (`pricing.ts`, suportando `DEFAULT_MODEL_PRICING`, prefixos de snapshots e `AGENT_MODEL_PRICING_JSON`) e adicionado construtor de contexto matemático rico (`context.ts`), com cobertura de testes unitários em `tests/orchestrator.test.ts`.
+- **Governança e Compatibilidade:** Atualizado `STATE.json` (removendo pendências obsoletas do PR #2), confirmada presença de `SES-0002.md` na `main` (via PR #3), documentada proteção de branch `main` em `CONTRIBUTING.md`/`DEC-0011` e adicionado `.gitattributes` para fins de linha LF em `scripts/*.mjs` e `*.lean`.
+
 ## [0.1.1] — 2026-12-12 (`feat/initial-lab-infrastructure` / `SES-0002` — Consolidação & Auditoria)
 
 ### Alterado e Adicionado

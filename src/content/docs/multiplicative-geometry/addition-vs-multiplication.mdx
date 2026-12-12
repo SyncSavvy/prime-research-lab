@@ -47,12 +47,25 @@ Tomando $a = v(2) = e_2$ e $b = v(3) = e_3$:
 
 <LeanProof id="LEM-0002" />
 
-## Questão de Investigação Aberta (Reclassificada de `CON-0001`)
+## Questões de Investigação Abertas
 
 <OpenProblem id="QST-0001">
   Para pares $a, b \in \mathbb{N}^{(\mathbb{P})}$ com suportes disjuntos e $\Phi(a), \Phi(b) \ge 2$, qual é o comportamento quantitativo de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em função de $\|a\|_1, \|b\|_1, \|a\|_\infty, \|b\|_\infty$, e que desigualdade precisa e falsificável pode ser formulada em contraste com a hipótese `abc` (`OPN-0002`)?
 
   *Nota de histórico:* O registro anterior `CON-0001` foi preservado como `SUPERSEDED` e reclassificado nesta questão `QST-0001` após auditoria externa (`INB-0002`), pois uma conjectura formal exige proposição precisa e falsificável.
+</OpenProblem>
+
+<OpenProblem id="QST-0002">
+  **Previsibilidade das coordenadas primas e saltos de valoração quando $a_p = b_p$ (`INB-0003`):**
+  Quando $a_p = b_p = k$ para um primo $p \in \mathbb{P}$, escrevemos $\Phi(a) = p^k u$ e $\Phi(b) = p^k w$ com $p \nmid u$ e $p \nmid w$, onde $u = \prod_{q \neq p} q^{a_q}$ e $w = \prod_{q \neq p} q^{b_q}$. Então:
+  $$
+  (a \oplus b)_p = k + \nu_p(u + w),
+  $$
+  de modo que, para todo $r \ge 1$, o salto $\Delta_p := (a \oplus b)_p - k \ge r$ ocorre **se, e somente se**:
+  $$
+  \prod_{q \neq p} q^{a_q} + \prod_{q \neq p} q^{b_q} \equiv 0 \pmod{p^r}.
+  $$
+  Em particular, para $p = 2$, como $u$ e $w$ são ambos ímpares, o incremento $\Delta_2 \ge 1$ é **incondicional** (e $\Delta_2 \ge 2 \iff u \not\equiv w \pmod 4$). Investiga-se o alcance preditivo dessas condições modulares sobre o vetor completo $a \oplus b$ em famílias $S$-suaves e sua conexão com ordens multiplicativas e levantamento de expoentes (LTE).
 </OpenProblem>
 
 <ResearchHistory id="LEM-0002" />

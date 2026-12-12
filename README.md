@@ -76,4 +76,4 @@ O ChatGPT atua como colaborador científico externo. Para incorporar novas conve
 2. Execute `npm run ingest:chatgpt -- --title "Título" --file caminho.txt` para registrar em `research/inbox/<data>-INB-XXXX.md`.
 3. Encaminhe o material ao agente de desenvolvimento/formalização em uma branch `research/<id>-<slug>`. Cada afirmação será analisada criticamente, testada contra contraexemplos, vinculada ao registro canônico e formalizada em Lean quando viável.
 
-Consulte [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`RESEARCH.md`](./RESEARCH.md) e [`CONTEXT.md`](./CONTEXT.md) para detalhes de governança e continuidade.
+Consulte [`CONTRIBUTING.md`](./CONTRIBUTING.md) (incluindo a configuração obrigatória de **Branch Protection / Rulesets** no GitHub para bloquear merges com CI reprovado), [`RESEARCH.md`](./RESEARCH.md) e [`CONTEXT.md`](./CONTEXT.md) para detalhes de governança e continuidade.

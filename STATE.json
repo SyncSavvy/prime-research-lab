@@ -1,45 +1,61 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T18:05:00-03:00",
-  "lastSessionId": "SES-0002",
-  "activeBranch": "feat/initial-lab-infrastructure",
+  "updatedAt": "2026-12-12T19:58:00-03:00",
+  "lastSessionId": "SES-0003",
+  "activeBranch": "research/inv-0002-lean-build-fixes",
+  "mainHeadCommit": "f3525638b8629792844292bbd29e28beac98d734",
   "activeIds": [
     "INV-0001",
     "INV-0002",
     "INV-0003",
     "INV-0004",
     "LEM-0002",
-    "QST-0001"
+    "QST-0001",
+    "QST-0002"
   ],
   "queue": [
     {
       "priority": "P0",
-      "id": "PR-BOOTSTRAP",
+      "id": "CI-LEAN-PR",
+      "role": "formalizer",
+      "task": "Publicar branch research/inv-0002-lean-build-fixes, abrir Pull Request para main e confirmar aprovação real do workflow .github/workflows/ci-lean.yml (lake build + audit-lean-axioms) no GitHub Actions antes de qualquer promoção a FORMALLY_VERIFIED.",
+      "status": "READY"
+    },
+    {
+      "priority": "P0",
+      "id": "MAIN-PROTECTION",
       "role": "publisher",
-      "task": "Publicar commit de endurecimento (SES-0002) em origin/feat/initial-lab-infrastructure, abrir o Pull Request para main e inspecionar a execução real de ci-web-and-registry, ci-lean (lake build + audit-lean-axioms) e ci-latex.",
-      "status": "BLOCKED_NETWORK_LOCAL"
+      "task": "Aplicar configuração administrativa de Branch Protection / Rulesets na branch main (documentada em CONTRIBUTING.md e DEC-0011) para impedir merges com workflows obrigatórios reprovados.",
+      "status": "WAITING_HUMAN_ADMIN"
     },
     {
-      "priority": "P0",
-      "id": "INV-0001",
+      "priority": "P1",
+      "id": "LEM-0002",
       "role": "formalizer",
-      "task": "Verificar saída real de lake build + formal/axiom-audit.json para PositiveNaturals.lean, ExponentMonoid.lean e TransportedAddition.lean (LEM-0002); somente promover após semanticMatchVerified=true e verifiedCommit.",
-      "status": "BLOCKED_TOOLCHAIN_LOCAL"
+      "task": "Elevar as partes (2) e (3) de LEM-0002 (decomposição vetorial a = g + a', b = g + b' com g_p = min(a_p, b_p)) diretamente ao nível de transportedAdd em TransportedAddition.lean, fechando a lacuna semântica registrada em REV-0003.",
+      "status": "READY"
     },
     {
-      "priority": "P0",
-      "id": "INV-0003",
-      "role": "formalizer",
-      "task": "Verificar saída real de lake build + formal/axiom-audit.json para DivisorCount.lean (THM-0003, LEM-0003).",
-      "status": "BLOCKED_TOOLCHAIN_LOCAL"
+      "priority": "P1",
+      "id": "QST-0002",
+      "role": "researcher",
+      "task": "Investigar previsibilidade das coordenadas primas sob a ⊕ b quando a_p = b_p = k (critério u + w ≡ 0 mod p^r, ordens multiplicativas de q mod p^r e frequências empíricas de Δ_p em famílias S-suaves).",
+      "status": "READY"
     },
     {
       "priority": "P1",
       "id": "QST-0001",
       "role": "experimentalist",
-      "task": "Expandir EXP-0001 sobre pares coprimos {2,3,5,7}-suaves para formular desigualdade quantitativa falsificável antes de propor nova CON-XXXX.",
+      "task": "Expandir EXP-0001 sobre pares coprimos {2,3,5,7}-suaves para coletar estatísticas de P+(Φ(a ⊕ b)), |supp(a ⊕ b)| e saltos Δ_p (QST-0002) antes de propor nova CON-XXXX.",
       "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0003",
+      "role": "formalizer",
+      "task": "Formalizar a parte (1) de THM-0003 (paridade de τ(n) para quadrados perfeitos) e a bijeção completa de conjuntos finitos em LEM-0003 (DivisorCount.lean), conforme lacunas catalogadas em REV-0003.",
+      "status": "PENDING"
     },
     {
       "priority": "P2",
@@ -52,24 +68,19 @@
   "blockers": [
     {
       "id": "BLK-0001",
-      "area": "formalization",
-      "description": "Lean 4 / elan / lake não instalados localmente neste host Windows; verificação formal real + auditoria de axiomas aguardam execução do workflow .github/workflows/ci-lean.yml no PR ou instalação local de elan."
+      "area": "github-admin",
+      "description": "Configuração de Branch Protection / Rulesets na branch main exige permissões administrativas humanas de Mateus Nunes no repositório GitHub (etapa manual documentada em CONTRIBUTING.md)."
     },
     {
       "id": "BLK-0002",
       "area": "agents",
       "description": "Execução paga com OpenAICompatibleProvider bloqueada por trava dupla (AGENT_ALLOW_PAID_RUN=true + --allow-paid-run + AGENT_API_KEY) até autorização explícita."
-    },
-    {
-      "id": "BLK-0003",
-      "area": "github",
-      "description": "gh CLI ausente e acesso HTTPS externo para github.com bloqueado neste shell por schannel SEC_E_UNTRUSTED_ROOT; git push e abertura do PR devem ser executados pelo usuário fora do sandbox."
     }
   ],
   "nextSteps": [
-    "Executar `git push origin feat/initial-lab-infrastructure` e abrir o Pull Request para `main` no GitHub.",
-    "Inspecionar os logs reais de `ci-lean.yml` (`lake build` + `lean-axiom-audit` artifact) e corrigir qualquer eventual ajuste de API Mathlib v4.14.0.",
-    "Ativar proteção da branch `main` no GitHub exigindo PR, revisão humana e status checks.",
-    "Após `lake build` + revisão semântica independente, promover os teoremas verificados registrando `verifiedCommit` e `semanticMatchVerified: true`."
+    "Confirmar aprovação real de `ci-lean.yml`, `ci-web-and-registry.yml` e `ci-latex.yml` no Pull Request da branch `research/inv-0002-lean-build-fixes`.",
+    "Ativar proteção da branch `main` no GitHub exigindo PR, revisão humana de Mateus Nunes e aprovação obrigatória dos workflows (sem bypass).",
+    "Após aprovação do CI Lean e revisão humana do PR, promover somente os itens com correspondência semântica completa confirmada em `REV-0003` (`THM-0001`, `THM-0002`) registrando `verifiedCommit` e `semanticMatchVerified: true`; completar primeiro as lacunas parciais de `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003`.",
+    "Avançar `INV-0002` com a nova frente `QST-0002` (previsibilidade modular e saltos de valoração quando `a_p = b_p`) em conjunto com `QST-0001` e `EXP-0001`."
   ]
 }

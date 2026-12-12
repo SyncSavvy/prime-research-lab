@@ -45,3 +45,18 @@
 - **Data:** 2026-12-12 (`SES-0002`)
 - **Decisão:** Adicionar `persist-credentials: false` em todos os workflows, eliminar interpolação direta de `${{ inputs.* }}` em comandos shell (usando `env:` + regex de validação), verificar ausência de arquivos `.env` versionados no CI e equipar `scripts/ingest-chatgpt.mjs` com scanner automático anti-segredos/PII + fronteiras de conteúdo não confiável.
 - **Justificativa:** Mitiga injeção de comandos em GitHub Actions, vazamento acidental de chaves/e-mails em `research/inbox/` e ataques de prompt injection a partir de texto externo.
+
+## DEC-0010 — Tarifação Específica por Modelo e Contexto Matemático Rico no Orquestrador
+- **Data:** 2026-12-12 (`SES-0003`, em resposta à auditoria `INB-0003`)
+- **Decisão:** Substituir a constante fixa de custo em `OpenAICompatibleProvider` por um catálogo configurável por modelo (`agents/orchestrator/pricing.ts`, suportando `DEFAULT_MODEL_PRICING`, casamento por prefixo de snapshots versionados, sobrescrita via `modelPricing` ou `AGENT_MODEL_PRICING_JSON` e fallback conservador explicitamente sinalizado), e introduzir `agents/orchestrator/context.ts` para injetar contratos de papel (`agents/prompts/<role>.md`), enunciados, hipóteses, dependências resolvidas, contraexemplos, referências, demonstrações anteriores e código Lean nos prompts dos agentes.
+- **Justificativa:** Tarifas fixas distorcem o controle real de orçamento entre modelos com ordens de grandeza distintas (ex.: `gpt-4o-mini` vs `gpt-4o` / `claude-3-7-sonnet`), e prompts reduzidos a uma linha impedem rigor científico na investigação assistida.
+
+## DEC-0011 — Governança de Merge na `main` (Branch Protection / Rulesets) e Alerta de Filtros `paths:`
+- **Data:** 2026-12-12 (`SES-0003`)
+- **Decisão:** Documentar em `CONTRIBUTING.md` e `agents-and-protocol.mdx` a configuração administrativa obrigatória na branch `main` (PR + aprovação humana de Mateus Nunes + `Do not allow bypassing the above settings` + checks obrigatórios `Registry, Lean Policy, Security, Tests & Astro Build`, `Lake Build, Sorry-Free Policy & Transitive Axiom Audit` e `Compile LaTeX Papers (latexmk)`), registrando explicitamente o risco de deadlock quando workflows com filtro `paths:` são marcados como obrigatórios sem tratamento por Ruleset ou job agregador.
+- **Justificativa:** No PR #2, o merge ocorreu mesmo com o workflow Lean `49024193594` reprovado. Como proteção de branch exige privilégios administrativos no repositório GitHub, a configuração manual deve ser aplicada por Mateus Nunes e preservada como regra permanente.
+
+## DEC-0012 — Reprodutibilidade Lean 4 (`lake-manifest.json`), LF em Scripts (`.gitattributes`) e Honestidade na Promoção Formal
+- **Data:** 2026-12-12 (`SES-0003`)
+- **Decisão:** Versionar `formal/lake-manifest.json` fixado em Mathlib `v4.14.0` (`4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`), adicionar `.gitattributes` impondo `eol=lf` para `*.mjs`, `*.lean`, `*.sh` e `*.toml` (prevenindo falhas de shebang CRLF no Vitest em Windows), e manter todos os itens em `formalizationStatus: "IN_PROGRESS"` até a aprovação efetiva de `ci-lean.yml` no Pull Request e conclusão das lacunas semânticas catalogadas em `REV-0003`.
+- **Justificativa:** Garante builds Lean determinísticos em Linux/CI e Windows/WSL, elimina divergência de fins de linha entre Windows e CI e preserva a integridade do gate `FORMALLY_VERIFIED`.
