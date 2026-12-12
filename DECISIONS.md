@@ -25,3 +25,23 @@
 - **Data:** 2026-12-12
 - **Decisão:** Implementar o orquestrador (`agents/orchestrator/`) com `DryRunProvider`, `MockProvider` e `ExternalProviderGuard` bloqueando execuções pagas sem `AGENT_API_KEY` + `AGENT_ALLOW_PAID_RUN=true`, e configurar `.github/workflows/research-orchestrator.yml` apenas com `workflow_dispatch`.
 - **Justificativa:** Cumpre a Seção 6 e Seção 7 de `prompt.txt`: zero chaves no código, zero gastos autônomos sem autorização e nenhum agente capaz de autoaprovar provas.
+
+## DEC-0006 — Reclassificação de `CON-0001` para Questão de Investigação (`QST-0001`)
+- **Data:** 2026-12-12 (`SES-0002`, após auditoria `INB-0002`)
+- **Decisão:** Introduzir o tipo canônico `research_question` (prefixo `QST-XXXX`), marcar `CON-0001` como `SUPERSEDED` (`supersededBy: "QST-0001"`) sem apagar nem reutilizar seu ID, e reservar `CON-XXXX` estritamente para proposições matemáticas precisas e falsificáveis.
+- **Justificativa:** O enunciado original de `CON-0001` era exploratório ("investiga-se o crescimento..."), não uma conjectura falsificável.
+
+## DEC-0007 — Auditoria Automatizada de Axiomas Lean e Gate de Correspondência Semântica
+- **Data:** 2026-12-12 (`SES-0002`)
+- **Decisão:** Criar `formal/PrimeLab/AuditAxioms.lean` + `scripts/audit-lean-axioms.mjs` (whitelist estrita `propext`, `Classical.choice`, `Quot.sound`), integrá-lo ao `ci-lean.yml` e exigir em `scripts/validate-registry.mjs` tanto `verifiedCommit` (SHA) quanto `semanticMatchVerified: true`, `reviewStatus: "APPROVED"` e existência real do símbolo declarado no arquivo Lean.
+- **Justificativa:** Impede promoções indevidas a `FORMALLY_VERIFIED`, detecta axiomas ocultos (`sorryAx`, `Lean.trustCompiler`, axiomas customizados) e garante correspondência real entre o registro e o código Lean.
+
+## DEC-0008 — Orquestrador com Dependências Verificadas, Orçamento Prévio, Persistência e Adaptador IA com Trava Dupla
+- **Data:** 2026-12-12 (`SES-0002`)
+- **Decisão:** Adicionar `agents/orchestrator/governance.ts` (`assertRoleSeparation`, `evaluateDependencyReadiness`), reserva de orçamento anterior à execução (`BudgetTracker.reserve`), pool de concorrência limitada, persistência de relatórios em JSON (`--persist`) e `OpenAICompatibleProvider` exigindo trava dupla (`AGENT_ALLOW_PAID_RUN=true` + `--allow-paid-run` + `AGENT_API_KEY`).
+- **Justificativa:** Garante que tarefas com pré-requisitos não verificados ou custo previsto acima do teto sejam bloqueadas antes da execução, mantendo a integração com provedores reais pronta mas estritamente desativada até autorização humana explícita.
+
+## DEC-0009 — Endurecimento de Segurança em Workflows e Ingestão Externa (`ingest-chatgpt.mjs`)
+- **Data:** 2026-12-12 (`SES-0002`)
+- **Decisão:** Adicionar `persist-credentials: false` em todos os workflows, eliminar interpolação direta de `${{ inputs.* }}` em comandos shell (usando `env:` + regex de validação), verificar ausência de arquivos `.env` versionados no CI e equipar `scripts/ingest-chatgpt.mjs` com scanner automático anti-segredos/PII + fronteiras de conteúdo não confiável.
+- **Justificativa:** Mitiga injeção de comandos em GitHub Actions, vazamento acidental de chaves/e-mails em `research/inbox/` e ataques de prompt injection a partir de texto externo.

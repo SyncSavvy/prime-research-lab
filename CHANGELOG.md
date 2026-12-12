@@ -2,6 +2,17 @@
 
 Todas as alterações relevantes do **Prime Research Lab** são registradas em ordem cronológica preservando integralmente o histórico científico e técnico.
 
+## [0.1.1] — 2026-12-12 (`feat/initial-lab-infrastructure` / `SES-0002` — Consolidação & Auditoria)
+
+### Alterado e Adicionado
+- **Ingestão de Auditoria:** Arquivada em `research/inbox/2026-12-12-INB-0002.md`.
+- **Revisão & Formalização de `LEM-0002`:** Revisado independentemente (`research/reviews/2026-12-12-REV-0002.md`, rev 2, corrigindo ambiguidades de subtração no monoide, salto em $a_p = b_p$ e caso $a = b = 0$) e formalizado sem `sorry` em `formal/PrimeLab/Primes/TransportedAddition.lean`.
+- **Correções Estáticas em Lean 4 + Auditoria de Axiomas:** Corrigidos `ExponentMonoid.lean` (`Function.iterate_succ_apply'`), `DivisorCount.lean` (`rfl`) e `DirichletBridge.lean` (`import Mathlib.Tactic.NormNum`); adicionados `formal/PrimeLab/AuditAxioms.lean` e `scripts/audit-lean-axioms.mjs` (integrado ao `ci-lean.yml`).
+- **Reclassificação Científica:** `CON-0001` preservado como `SUPERSEDED` e substituído por `QST-0001` (`type: "research_question"`); corrigido o limite documentado de `EXP-0001` para `N ≤ 120`.
+- **Gates de Registro:** `scripts/validate-registry.mjs` agora verifica existência real do símbolo Lean declarado, whitelist de axiomas e exige `verifiedCommit` (SHA) + `semanticMatchVerified: true` + `reviewStatus: "APPROVED"` para `FORMALLY_VERIFIED`.
+- **Orquestrador & Provedor IA:** Adicionados `agents/orchestrator/governance.ts`, reserva de orçamento prévia à execução (`BLOCKED_BUDGET`), bloqueio explícito por dependências não verificadas (`BLOCKED_UNVERIFIED_DEPS`), concorrência controlada, persistência JSON e `OpenAICompatibleProvider` com trava dupla (execução paga desativada por padrão).
+- **Segurança:** `scripts/ingest-chatgpt.mjs` equipado com scanner anti-segredos/PII e sanitização YAML; workflows em `.github/workflows/` endurecidos com `persist-credentials: false`, sanitização via `env:` e verificação anti-`.env`.
+
 ## [0.1.0] — 2026-12-12 (`feat/initial-lab-infrastructure` / `SES-0001`)
 
 ### Adicionado

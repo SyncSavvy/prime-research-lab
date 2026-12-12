@@ -23,6 +23,7 @@ theorem cFun_one : cFun 1 = 1 := by
 theorem cFun_prime {p : ℕ} (hp : Nat.Prime p) : cFun p = 1 := by
   unfold cFun
   rw [hp.divisors, Finset.card_pair hp.ne_one.symm]
+  rfl
 
 /-- For `n ≥ 2`, `c(n) = 1 ↔ Nat.Prime n` (`THM-0003`). -/
 theorem cFun_eq_one_iff_prime {n : ℕ} (hn : 2 ≤ n) :

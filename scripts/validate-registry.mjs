@@ -29,10 +29,13 @@ const TYPE_TO_PREFIX = {
   theorem: 'THM',
   lemma: 'LEM',
   conjecture: 'CON',
+  research_question: 'QST',
   open_problem: 'OPN',
   investigation: 'INV',
   experiment: 'EXP',
 };
+
+const ALLOWED_LEAN_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
 
 export function validateRegistry(rootDir = ROOT) {
   const errors = [];
@@ -120,24 +123,48 @@ export function validateRegistry(rootDir = ROOT) {
     }
     if (item.formalization) {
       checkFileExists(item.formalization.file, `${item.id}.formalization.file`);
+      checkFileExists(item.formalization.semanticReviewRef, `${item.id}.formalization.semanticReviewRef`);
       if (item.formalization.state !== item.formalizationStatus) {
         errors.push(
           `Incoerência em ${item.id}: formalizationStatus='${item.formalizationStatus}' difere de formalization.state='${item.formalization.state}'.`
         );
       }
+      // Verify that the referenced Lean declaration symbol actually exists in the Lean file
+      const leanFull = path.join(rootDir, item.formalization.file);
+      if (fs.existsSync(leanFull) && item.formalization.declaration) {
+        const src = fs.readFileSync(leanFull, 'utf8');
+        const shortName = item.formalization.declaration.split('.').pop();
+        const declRegex = new RegExp(`\\b(?:def|abbrev|theorem|lemma|structure|inductive)\\s+${shortName}\\b`);
+        if (shortName && !declRegex.test(src)) {
+          errors.push(
+            `Declaração Lean não encontrada em ${item.id}: '${item.formalization.declaration}' ausente em ${item.formalization.file}.`
+          );
+        }
+      }
+      // Check axiom whitelist whenever axioms are listed
+      for (const ax of item.formalization.axioms ?? []) {
+        if (!ALLOWED_LEAN_AXIOMS.has(ax)) {
+          errors.push(`Axioma não permitido em ${item.id}: '${ax}' fora da whitelist oficial.`);
+        }
+      }
     }
 
-    // Strict anti-forgery gate: FORMALLY_VERIFIED requires verified Lean evidence
+    // Strict anti-forgery gate: FORMALLY_VERIFIED requires verified Lean evidence tied to commit + semantic review
     if (item.status === 'FORMALLY_VERIFIED') {
+      const commitValid =
+        typeof item.formalization?.verifiedCommit === 'string' &&
+        /^[0-9a-f]{7,40}$/i.test(item.formalization.verifiedCommit);
       if (
         item.formalizationStatus !== 'VERIFIED' ||
         !item.formalization ||
         item.formalization.state !== 'VERIFIED' ||
-        !item.formalization.verifiedCommit ||
-        !item.formalization.lastCheckedAt
+        !commitValid ||
+        !item.formalization.lastCheckedAt ||
+        item.formalization.semanticMatchVerified !== true ||
+        item.reviewStatus !== 'APPROVED'
       ) {
         errors.push(
-          `GATE VIOLADO em ${item.id}: status='FORMALLY_VERIFIED' exige formalization.state='VERIFIED', verifiedCommit e lastCheckedAt reais.`
+          `GATE VIOLADO em ${item.id}: status='FORMALLY_VERIFIED' exige formalization.state='VERIFIED', verifiedCommit (SHA), lastCheckedAt, semanticMatchVerified=true e reviewStatus='APPROVED'.`
         );
       } else {
         const leanFull = path.join(rootDir, item.formalization.file);

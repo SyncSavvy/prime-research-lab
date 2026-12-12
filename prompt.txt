@@ -1,3 +1,6 @@
+
+
+
 PRIME RESEARCH LAB — PROTOCOLO PERMANENTE E PROMPT DE INICIALIZAÇÃO
 Repositório: https://github.com/SyncSavvy/prime-research-lab
 Versão inicial: 1.0 | 2026-12-12

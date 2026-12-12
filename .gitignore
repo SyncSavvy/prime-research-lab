@@ -12,6 +12,8 @@ dist/
 # Lean 4 / Lake build artifacts
 formal/.lake/
 formal/build/
+formal/axiom-audit.json
+orchestrator-report.json
 
 # LaTeX auxiliary and generated PDF artifacts
 papers/**/*.pdf

@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NormNum
 import PrimeLab.Geometry.DivisorCount
 
 /-!

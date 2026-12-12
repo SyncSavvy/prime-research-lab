@@ -1,21 +1,21 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
-> Última atualização: 2026-12-12 | Sessão: `SES-0001` | Branch: `feat/initial-lab-infrastructure`
+> Última atualização: 2026-12-12 | Sessão: `SES-0002` | Branch: `feat/initial-lab-infrastructure`
 
 ## Estado Atual do Laboratório
 
-A infraestrutura inicial completa do **Prime Research Lab** foi implementada conforme a Seção 10 de `prompt.txt`:
+Após a inicialização (`SES-0001`), a sessão `SES-0002` consolidou a confiabilidade científica, formal e de segurança em resposta à auditoria do ChatGPT (`research/inbox/2026-12-12-INB-0002.md`):
 
-1. **Interface Web (Astro Starlight + React + TypeScript + MDX + KaTeX):** configurada na raiz (`package.json`, `astro.config.mjs`), executável por `npm run dev`, com página principal `Investigations`, 14 componentes científicos reutilizáveis (incluindo `MultiplicativeSpace`, `DivisorGeometry`, `PrimeFactorization`, `DependencyGraph`, `LeanProof`) e cobertura de todas as 12 linhas de pesquisa.
-2. **Registro Canônico (`research/registry.json`):** 23 unidades atômicas (`DEF-0001`..`DEF-0006`, `THM-0001`..`THM-0005`, `LEM-0001`..`LEM-0003`, `CON-0001`, `OPN-0001`..`OPN-0002`, `INV-0001`..`INV-0004`, `EXP-0001`..`EXP-0002`) validadas por `research/schemas/registry.schema.json` e `scripts/validate-registry.mjs` (esquema, caminhos, DAG acíclico e bloqueio anti-falsificação de `FORMALLY_VERIFIED`).
-3. **Formalização Lean 4 + Mathlib (`formal/`):** projeto Lake configurado em `leanprover/lean4:v4.14.0` + Mathlib `v4.14.0` com provas escritas sem `sorry` em `PositiveNaturals.lean`, `ExponentMonoid.lean`, `DivisorCount.lean` e `DirichletBridge.lean`. **Importante:** `elan`/`lake` não estava instalado nesta máquina local, portanto todos os módulos estão honestamente em `formalizationStatus: "IN_PROGRESS"` até execução real de `lake build` (local ou via `.github/workflows/ci-lean.yml`).
-4. **Artigos LaTeX (`papers/`):** `bibliography.bib` compartilhada e manuscritos em `multiplicative-geometry/`, `divisor-geometry/` e `riemann-zeta/`.
-5. **Experimentos Computacionais (`experiments/`):** `EXP-0001` (TypeScript, pares exatos) e `EXP-0002` (Python, $n \le 10\,000$ e somas parciais de Dirichlet).
-6. **Agentes & CI (`agents/`, `.github/`):** 6 papéis independentes, orquestrador manual/dry-run sem credenciais no código, workflows com permissões mínimas e templates de PR/Issue.
+1. **Interface Web (Astro 5 Starlight + React 19 + MDX + KaTeX):** 20 páginas cobrindo todas as 12 linhas de pesquisa, 14 componentes reutilizáveis e visualizações interativas (`MultiplicativeSpace`, `DivisorGeometry`, `PrimeFactorization`, `DependencyGraph` com suporte ao tipo `research_question`).
+2. **Registro Canônico (`research/registry.json`):** 24 registros (`DEF-0001`..`DEF-0006`, `THM-0001`..`THM-0005`, `LEM-0001`..`LEM-0003`, `CON-0001` [`SUPERSEDED`], `QST-0001` [`OPEN`], `OPN-0001`..`OPN-0002`, `INV-0001`..`INV-0004`, `EXP-0001`..`EXP-0002`). O validador `scripts/validate-registry.mjs` agora também verifica a existência real do símbolo Lean declarado em cada arquivo e exige `verifiedCommit` (SHA), `lastCheckedAt`, `semanticMatchVerified: true`, `reviewStatus: "APPROVED"` e whitelist de axiomas para `FORMALLY_VERIFIED`.
+3. **Revisão e Formalização de `LEM-0002`:** Revisado independentemente em `research/reviews/2026-12-12-REV-0002.md` (rev 2: subtração bem-definida no monoide, salto estrito quando $a_p = b_p$, suporte sempre não vazio e disjunto incluindo $a = b = 0$, e predicado `PrimeSupported`) e formalizado sem `sorry` em `formal/PrimeLab/Primes/TransportedAddition.lean`.
+4. **Reclassificação de `CON-0001` → `QST-0001`:** `CON-0001` preservado como `SUPERSEDED` e substituído por `QST-0001` (`type: "research_question"`) até que exista proposição quantitativa falsificável.
+5. **Lean 4 + Auditoria Automatizada de Axiomas (`formal/`):** 3 detalhes estáticos corrigidos em `ExponentMonoid.lean`, `DivisorCount.lean` e `DirichletBridge.lean`; criado `formal/PrimeLab/AuditAxioms.lean` e `scripts/audit-lean-axioms.mjs` (integrado ao `ci-lean.yml`), admitindo apenas `propext`, `Classical.choice`, `Quot.sound`. **Atenção:** `elan`/`lake` não está instalado neste host Windows, portanto todos os itens permanecem honestamente em `formalizationStatus: "IN_PROGRESS"` até execução real de `lake build` no CI.
+6. **Orquestrador & Provedor IA (`agents/orchestrator/`):** Governança (`assertRoleSeparation`, `evaluateDependencyReadiness`), reserva de orçamento ANTES da execução (`BLOCKED_BUDGET`), concorrência limitada, cancelamento via `AbortSignal`, persistência JSON e `OpenAICompatibleProvider` com trava dupla (execução paga desativada por padrão).
+7. **Segurança de Workflows e Ingestão:** `scripts/ingest-chatgpt.mjs` bloqueia segredos/tokens/chaves PEM/e-mails (PII) e neutraliza injeções; workflows `.github/workflows/` endurecidos com `persist-credentials: false`, sanitização via `env:` e auditoria automatizada de axiomas.
 
 ## Pontos Críticos para a Próxima IA
 
-- **Não promover a `FORMALLY_VERIFIED` sem `lake build` real** + saída de `#print axioms` + registro de `verifiedCommit`.
-- **Preservar o caso de fronteira $n = 1$** (`research/refuted/2026-12-12-edge-case-n1.md`) sempre que $\lfloor 1/c(n) \rfloor$ for usado.
-- **Fila prioritária imediata:** consultar `STATE.json` e `research/pending/queue.md`.
-- **Registros canônicos de referência:** `research/registry.json`, `research/sessions/2026-12-12-SES-0001.md`, `DECISIONS.md`, `ROADMAP.md`.
+- **Bloqueios externos neste host:** `elan`/`lake` ausente, `gh` CLI ausente e HTTPS externo para GitHub bloqueado por certificado TLS (`SEC_E_UNTRUSTED_ROOT`). Push e abertura do PR devem ser feitos por Mateus para disparar `ci-lean.yml`, `ci-web-and-registry.yml` e `ci-latex.yml`.
+- **Nunca promover a `FORMALLY_VERIFIED`** sem execução real de `lake build` + `audit-lean-axioms.mjs` + `verifiedCommit` + `semanticMatchVerified: true`.
+- **Registros canônicos de referência:** `research/registry.json`, `STATE.json`, `DECISIONS.md`, `ROADMAP.md`, `research/sessions/2026-12-12-SES-0002.md`.

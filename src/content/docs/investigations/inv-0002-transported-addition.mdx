@@ -5,7 +5,8 @@ description: Dossiê da investigação C sobre a interação entre adição arit
 
 import ResearchStatus from '../../../components/research/ResearchStatus.astro';
 import ResearchHistory from '../../../components/research/ResearchHistory.astro';
-import Conjecture from '../../../components/mathematics/Conjecture.astro';
+import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
 
 <ResearchStatus id="INV-0002" />
 
@@ -17,14 +18,18 @@ a \oplus b := v(\Phi(a) + \Phi(b)).
 $$
 O exemplo mínimo $v(2) \oplus v(3) = v(5) = e_5 \neq e_2 + e_3 = v(6)$ ilustra o fenômeno central: somar dois vetores com suportes disjuntos destrói os suportes originais e faz emergir novos eixos primos.
 
-## Resultados Parciais e Questão Aberta
+## Resultados Revisados e Formalização
 
 - `DEF-0004`: Definição formal de $\oplus$ em $\mathbb{N}^{(\mathbb{P})}$.
-- `LEM-0002`: Fatoração do máximo divisor comum coordenada a coordenada $g = \min(a, b)$ e separação da parte coprima cujo suporte é obrigatoriamente disjunto de $\operatorname{supp}(a - g) \cup \operatorname{supp}(b - g)$.
-- Ver exposição completa e demonstração proposta em [Adição Transportada e Multiplicação](/multiplicative-geometry/addition-vs-multiplication/).
+- `LEM-0002` (**Revisão 2 — aprovado informalmente em `REV-0002`**): Desigualdade $p$-ádica com igualdade para $a_p \neq b_p$, decomposição única $a = g + a'$, $b = g + b'$ pelo suporte comum $g = \min(a, b)$ e emergência obrigatória de suporte não vazio e disjunto em $a' \oplus b'$ (incluindo $a = b = 0$).
+- Ver demonstração detalhada em [Adição Transportada e Multiplicação](/multiplicative-geometry/addition-vs-multiplication/).
 
-<Conjecture id="CON-0001">
-  Para $a, b \in \mathbb{N}^{(\mathbb{P})}$ com suportes disjuntos e $\Phi(a), \Phi(b) \ge 2$, busca-se caracterizar quantitativamente o crescimento de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em função das normas $\ell^1$ e $\ell^\infty$ de $a$ e $b$, comparando o comportamento empírico (`EXP-0001`) com as restrições teóricas ligadas à Conjectura abc (`OPN-0002`).
-</Conjecture>
+<LeanProof id="LEM-0002" />
+
+## Questão de Investigação (`QST-0001`, substituindo `CON-0001`)
+
+<OpenProblem id="QST-0001">
+  Investigar quantitativamente o crescimento de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ para pares coprimos $a, b \in \mathbb{N}^{(\mathbb{P})}$ com $\Phi(a), \Phi(b) \ge 2$, usando experimentos exatos (`EXP-0001`) em contraste com a Conjectura abc (`OPN-0002`) até formular uma proposição matemática falsificável.
+</OpenProblem>
 
 <ResearchHistory id="INV-0002" />

@@ -29,7 +29,7 @@
   "$defs": {
     "idPattern": {
       "type": "string",
-      "pattern": "^(DEF|THM|LEM|CON|OPN|INV|EXP|REF)-\\d{4}$"
+      "pattern": "^(DEF|THM|LEM|CON|QST|OPN|INV|EXP|REF)-\\d{4}$"
     },
     "scientificStatus": {
       "type": "string",
@@ -89,7 +89,7 @@
         "id": { "$ref": "#/$defs/idPattern" },
         "type": {
           "type": "string",
-          "enum": ["definition", "theorem", "lemma", "conjecture", "open_problem", "investigation", "experiment"]
+          "enum": ["definition", "theorem", "lemma", "conjecture", "research_question", "open_problem", "investigation", "experiment"]
         },
         "title": { "type": "string", "minLength": 3 },
         "domain": {
@@ -157,6 +157,8 @@
             },
             "lastCheckedAt": { "type": ["string", "null"] },
             "verifiedCommit": { "type": ["string", "null"] },
+            "semanticMatchVerified": { "type": "boolean" },
+            "semanticReviewRef": { "type": ["string", "null"] },
             "notes": { "type": "string" }
           }
         },

@@ -20,6 +20,7 @@
     "check": "npm run validate:registry && npm run check:lean-policy && astro check && tsc --noEmit",
     "validate:registry": "node scripts/validate-registry.mjs",
     "check:lean-policy": "node scripts/check-lean-policy.mjs",
+    "audit:lean-axioms": "node scripts/audit-lean-axioms.mjs",
     "ingest:chatgpt": "node scripts/ingest-chatgpt.mjs",
     "orchestrate": "tsx agents/orchestrator/cli.ts",
     "experiment:ts": "tsx experiments/typescript/multiplicative-checks.ts",

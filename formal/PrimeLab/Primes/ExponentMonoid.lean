@@ -61,12 +61,12 @@ theorem primeTrans_comm (p q : ℕ) (a : ℕ →₀ ℕ) :
 /-- Iteration formula `T_p^[k](a) = a + k • e_p` (`LEM-0001` part 2). -/
 theorem primeTrans_iterate (p k : ℕ) (a : ℕ →₀ ℕ) :
     (primeTrans p)^[k] a = a + k • basisVec p := by
-  induction k generalizing a with
+  induction k with
   | zero =>
     simp
   | succ k ih =>
-    rw [Function.iterate_succ_apply, ih]
+    rw [Function.iterate_succ_apply', ih]
     unfold primeTrans
-    rw [succ_nsmul, add_assoc, add_comm (basisVec p) (k • basisVec p), ← add_assoc]
+    rw [succ_nsmul, add_assoc]
 
 end PrimeLab.Primes

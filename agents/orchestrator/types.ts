@@ -23,6 +23,11 @@ export interface AgentTask {
   priority: number;
   reason: string;
   dependenciesSatisfied: boolean;
+  verifiedDeps: number;
+  formallyVerifiedDeps: number;
+  totalDeps: number;
+  unverifiedDepIds: string[];
+  dependencyNote: string;
 }
 
 export interface AgentExecutionResult {
@@ -31,18 +36,53 @@ export interface AgentExecutionResult {
   role: Exclude<AgentRole, 'orchestrator'>;
   providerMode: ProviderMode;
   simulated: boolean;
-  status: 'PLANNED_DRY_RUN' | 'COMPLETED_MOCK' | 'COMPLETED_REAL' | 'BLOCKED' | 'FAILED' | 'CANCELLED';
+  status:
+    | 'PLANNED_DRY_RUN'
+    | 'COMPLETED_MOCK'
+    | 'COMPLETED_REAL'
+    | 'BLOCKED_UNVERIFIED_DEPS'
+    | 'BLOCKED_BUDGET'
+    | 'BLOCKED'
+    | 'FAILED'
+    | 'CANCELLED';
   summary: string;
   estimatedCostUsd: number;
+  actualCostUsd: number;
   durationMs: number;
   selfApprovalBlocked: true;
+  humanMergeRequired: true;
 }
 
 export interface AgentProviderAdapter {
   readonly name: string;
   readonly mode: ProviderMode;
+  /** Upfront cost forecast checked BEFORE executing the task against remaining budget. */
+  estimateTaskCostUsd(task: AgentTask): number;
   executeTask(
     task: AgentTask,
     signal: AbortSignal
-  ): Promise<{ summary: string; estimatedCostUsd: number }>;
+  ): Promise<{ summary: string; estimatedCostUsd: number; actualCostUsd?: number }>;
+}
+
+export interface OrchestratorRunReport {
+  runId: string;
+  startedAt: string;
+  finishedAt: string;
+  provider: string;
+  mode: ProviderMode;
+  simulated: boolean;
+  totalQueued: number;
+  executedCount: number;
+  blockedByDepsCount: number;
+  blockedByBudgetCount: number;
+  persistedTo: string | null;
+  budget: {
+    estimatedSpentUsd: number;
+    spentUsd: number;
+    remainingUsd: number;
+    tasksRun: number;
+    maxTasks: number;
+    maxBudgetUsd: number;
+  };
+  results: AgentExecutionResult[];
 }

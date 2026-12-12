@@ -15,13 +15,15 @@ concurrency:
 
 jobs:
   validate-and-build:
-    name: Registry, Lean Policy, Tests & Astro Build
+    name: Registry, Lean Policy, Security, Tests & Astro Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (no persisted credentials)
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -32,13 +34,20 @@ jobs:
       - name: Install dependencies (locked)
         run: npm ci
 
-      - name: Validate canonical scientific registry (Schema + DAG + Gates)
+      - name: Verify no committed .env secrets
+        run: |
+          if git ls-files | grep -E '^\.env(\..+)?$' | grep -v '^\.env\.example$'; then
+            echo "Erro de segurança: arquivo .env versionado no repositório."
+            exit 1
+          fi
+
+      - name: Validate canonical scientific registry (Schema + DAG + Anti-Forgery Gates)
         run: npm run validate:registry
 
       - name: Enforce Lean 4 zero-sorry certification policy
         run: npm run check:lean-policy
 
-      - name: Run unit, math & orchestrator tests
+      - name: Run unit, math, security & orchestrator tests
         run: npm test
 
       - name: Run Astro & TypeScript checks

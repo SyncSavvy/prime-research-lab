@@ -26,8 +26,10 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (no persisted credentials)
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Compile multiplicative-geometry paper
         uses: xu-cheng/latex-action@v3

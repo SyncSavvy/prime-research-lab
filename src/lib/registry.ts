@@ -20,6 +20,7 @@ export type ItemType =
   | 'theorem'
   | 'lemma'
   | 'conjecture'
+  | 'research_question'
   | 'open_problem'
   | 'investigation'
   | 'experiment';
@@ -31,6 +32,8 @@ export interface FormalizationInfo {
   axioms: string[];
   lastCheckedAt: string | null;
   verifiedCommit: string | null;
+  semanticMatchVerified?: boolean;
+  semanticReviewRef?: string | null;
   notes?: string;
 }
 

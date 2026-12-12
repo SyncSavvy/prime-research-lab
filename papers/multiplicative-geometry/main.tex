@@ -11,7 +11,7 @@
 \newtheorem{definition}{Defini\c{c}\~ao}[section]
 \newtheorem{theorem}{Teorema}[section]
 \newtheorem{lemma}{Lema}[section]
-\newtheorem{conjecture}{Conjectura}[section]
+\newtheorem{question}{Quest\~ao de Investiga\c{c}\~ao}[section]
 \newtheorem{remark}{Observa\c{c}\~ao}[section]
 
 \newcommand{\N}{\mathbb{N}}
@@ -35,7 +35,7 @@ Em conformidade com o protocolo do laborat\'orio, separamos explicitamente:
 \begin{enumerate}
   \item \textbf{Fatos cl\'assicos conhecidos:} o Teorema Fundamental da Aritm\'etica (\texttt{THM-0001}) e o isomorfismo de monoides $(\Zpos, \cdot, 1) \cong (\N^{(\Primes)}, +, 0)$ (\texttt{THM-0002}) \cite{euclid_elements,gauss1801,hardywright}.
   \item \textbf{Reformula\c{c}\~ao geom\'etrica e operacional:} a interpreta\c{c}\~ao din\^amica por operadores de transla\c{c}\~ao $T_p$ e $S_p$ (\texttt{DEF-0003}, \texttt{LEM-0001}) e proje\c{c}\~oes de baixa dimens\~ao.
-  \item \textbf{Investiga\c{c}\~ao aberta:} o comportamento do suporte primo sob a adi\c{c}\~ao transportada $\oplus$ (\texttt{DEF-0004}, \texttt{LEM-0002}, \texttt{CON-0001}).
+  \item \textbf{Investiga\c{c}\~ao aberta:} o comportamento do suporte primo sob a adi\c{c}\~ao transportada $\oplus$ (\texttt{DEF-0004}, \texttt{LEM-0002}, \texttt{QST-0001}).
 \end{enumerate}
 
 \section{O Monoide Comutativo Livre de Expoentes Primos}
@@ -91,20 +91,25 @@ Para $a, b \in M$, definimos a adi\c{c}\~ao aritm\'etica transportada por
 
 Por exemplo, $v(2) \oplus v(3) = v(5) = e_5 \neq e_2 + e_3 = v(6)$, evidenciando que $\oplus$ n\~ao \'e coordenada a coordenada e cria novos suportes primos.
 
-\begin{lemma}[\texttt{LEM-0002} -- Prova Proposta]
-Para todos $a, b \in M$ e $p \in \Primes$, vale $(a \oplus b)_p \ge \min(a_p, b_p)$ com igualdade se $a_p \neq b_p$. Definindo $g = \min(a, b)$ coordenada a coordenada, tem-se $a \oplus b = g + ((a - g) \oplus (b - g))$ e $\operatorname{supp}((a-g)\oplus(b-g)) \cap (\operatorname{supp}(a-g) \cup \operatorname{supp}(b-g)) = \emptyset$.
+\begin{lemma}[\texttt{LEM-0002} -- Revis\~ao 2, \texttt{REV-0002}]
+Para todos $a, b \in M$ (fun\c{c}\~oes $\Primes \to \N$ de suporte finito) e todo $p \in \Primes$:
+\begin{enumerate}
+  \item $(a \oplus b)_p \ge \min(a_p, b_p)$, com igualdade $(a \oplus b)_p = \min(a_p, b_p)$ sempre que $a_p \neq b_p$ (podendo ocorrer salto estrito quando $a_p = b_p$);
+  \item definindo $g_p := \min(a_p, b_p)$, existem \'unicos $a', b' \in M$ tais que $a = g + a'$, $b = g + b'$, $\operatorname{mdc}(\Phi(a'), \Phi(b')) = 1$ e $a \oplus b = g + (a' \oplus b')$;
+  \item o suporte $\operatorname{supp}(a' \oplus b')$ \'e sempre n\~ao vazio e disjunto de $\operatorname{supp}(a') \cup \operatorname{supp}(b')$ (incluindo o caso de fronteira $a = b = 0$, no qual $0 \oplus 0 = e_2$).
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Sejam $m = \Phi(a)$, $n = \Phi(b)$ e $d = \operatorname{mdc}(m, n) = \Phi(g)$, de modo que $m = d m'$ e $n = d n'$ com $\operatorname{mdc}(m', n') = 1$. Pela desigualdade ultram\'etrica de $\nu_p$, $\nu_p(m+n) \ge \min(\nu_p(m), \nu_p(n))$ com igualdade estrita quando os expoentes diferem. Como $m + n = d(m' + n')$, segue $a \oplus b = g + v(m'+n')$. Nenhum primo $p \mid m'$ pode dividir $m' + n'$, pois implicaria $p \mid n'$, contradizendo $\operatorname{mdc}(m', n') = 1$.
+Sejam $m = \Phi(a)$, $n = \Phi(b)$ e $d = \operatorname{mdc}(m, n) = \Phi(g)$. Como $g_p \le a_p, b_p$ para todo $p \in \Primes$, a subtra\c{c}\~ao coordenada a coordenada define unicamente $a', b' \in M$ com $m = d m'$, $n = d n'$ e $\operatorname{mdc}(m', n') = 1$. Pela divisibilidade de $p^{\min(a_p, b_p)}$ em $m + n$, segue $(a \oplus b)_p \ge \min(a_p, b_p)$; quando $a_p < b_p$, $p^{a_p+1} \mid n$ impede que $p^{a_p+1} \mid (m+n)$, for\c{c}ando igualdade. Como $m + n = d(m' + n')$, o Teorema~\texttt{THM-0002} d\'a $a \oplus b = g + (a' \oplus b')$. Por fim, $m', n' \ge 1 \implies m' + n' \ge 2$, donde $\operatorname{supp}(a' \oplus b') \neq \emptyset$; e nenhum primo $p \mid m'$ pode dividir $m' + n'$ pois implicaria $p \mid n'$, contradizendo $\operatorname{mdc}(m', n') = 1$.
 \end{proof}
 
-\begin{conjecture}[\texttt{CON-0001} -- Problema de Investiga\c{c}\~ao Aberto]
-Caracterizar quantitativamente a emerg\^encia de novos fatores primos em $\operatorname{supp}(a \oplus b)$ para pares $a, b \in M$ de suportes disjuntos com $\Phi(a), \Phi(b) \ge 2$, em conex\~ao com a hip\'otese \texttt{abc} (\texttt{OPN-0002}).
-\end{conjecture}
+\begin{question}[\texttt{QST-0001} -- Reclassificada de \texttt{CON-0001}]
+Para pares $a, b \in M$ de suportes disjuntos com $\Phi(a), \Phi(b) \ge 2$, qual \'e o comportamento quantitativo de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em fun\c{c}\~ao das normas $\|a\|_1, \|b\|_1, \|a\|_\infty, \|b\|_\infty$, em contraste com a hip\'otese \texttt{abc} (\texttt{OPN-0002})? (Mantida como quest\~ao explorat\'oria at\'e formula\c{c}\~ao de desigualdade falsific\'avel.)
+\end{question}
 
 \section{Estado de Formaliza\c{c}\~ao e Reprodutibilidade}
-Os resultados \texttt{THM-0001}, \texttt{DEF-0002}, \texttt{THM-0002}, \texttt{DEF-0003} e \texttt{LEM-0001} possuem formaliza\c{c}\~ao escrita em Lean~4 + Mathlib \cite{mathlib4} em \texttt{formal/PrimeLab/Primes/ExponentMonoid.lean} (sem \texttt{sorry}), com estado honesto \texttt{IN\_PROGRESS} aguardando execu\c{c}\~ao de \texttt{lake build}. O experimento computacional exato correspondente encontra-se em \texttt{experiments/typescript/multiplicative-checks.ts} (\texttt{EXP-0001}).
+Os resultados \texttt{THM-0001}, \texttt{DEF-0002}, \texttt{THM-0002}, \texttt{DEF-0003}, \texttt{LEM-0001} e \texttt{LEM-0002} possuem formaliza\c{c}\~ao escrita em Lean~4 + Mathlib \cite{mathlib4} em \texttt{formal/PrimeLab/Primes/ExponentMonoid.lean} e \texttt{formal/PrimeLab/Primes/TransportedAddition.lean} (sem \texttt{sorry}, com auditoria automatizada de axiomas em \texttt{formal/PrimeLab/AuditAxioms.lean}), mantidos honestamente em \texttt{IN\_PROGRESS} at\'e execu\c{c}\~ao real de \texttt{lake build}. O experimento computacional exato correspondente encontra-se em \texttt{experiments/typescript/multiplicative-checks.ts} (\texttt{EXP-0001}).
 
 \bibliographystyle{plain}
 \bibliography{../bibliography}
