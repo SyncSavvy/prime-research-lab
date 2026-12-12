@@ -1,0 +1,200 @@
+/* Prime Research Lab — Scientific Starlight Theme */
+
+:root {
+  --sl-color-accent-low: #172554;
+  --sl-color-accent: #3b82f6;
+  --sl-color-accent-high: #bfdbfe;
+  --prl-surface: #0f172a;
+  --prl-surface-alt: #131c31;
+  --prl-border: #24324c;
+  --prl-text-muted: #94a3b8;
+  --prl-def: #38bdf8;
+  --prl-thm: #6366f1;
+  --prl-lem: #8b5cf6;
+  --prl-con: #f59e0b;
+  --prl-opn: #ec4899;
+  --prl-err: #ef4444;
+  --prl-ok: #10b981;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbeafe;
+  --sl-color-accent: #1d4ed8;
+  --sl-color-accent-high: #1e3a8a;
+  --prl-surface: #f8fafc;
+  --prl-surface-alt: #f1f5f9;
+  --prl-border: #cbd5e1;
+  --prl-text-muted: #475569;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+.prl-box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--prl-border);
+  border-left-width: 4px;
+  background: var(--prl-surface);
+}
+
+.prl-box-def { border-left-color: var(--prl-def); }
+.prl-box-thm { border-left-color: var(--prl-thm); }
+.prl-box-lem { border-left-color: var(--prl-lem); }
+.prl-box-prf { border-left-color: #64748b; background: var(--prl-surface-alt); }
+.prl-box-con { border-left-color: var(--prl-con); }
+.prl-box-opn { border-left-color: var(--prl-opn); }
+.prl-box-ce  { border-left-color: var(--prl-err); }
+.prl-box-lean { border-left-color: var(--prl-ok); }
+
+.prl-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.prl-box-title {
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.prl-id-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.prl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface-alt);
+}
+
+.prl-pill-ok { border-color: rgba(16, 185, 129, 0.5); color: #10b981; }
+.prl-pill-warn { border-color: rgba(245, 158, 11, 0.5); color: #f59e0b; }
+.prl-pill-info { border-color: rgba(56, 189, 248, 0.5); color: #38bdf8; }
+.prl-pill-err { border-color: rgba(239, 68, 68, 0.5); color: #ef4444; }
+
+.prl-meta-footer {
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--prl-border);
+  font-size: 0.8rem;
+  color: var(--prl-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.prl-viz-card {
+  margin: 1.5rem 0;
+  padding: 1.15rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface);
+}
+
+.prl-viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.prl-btn {
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface-alt);
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.prl-btn:hover {
+  border-color: var(--sl-color-accent);
+}
+
+.prl-btn-primary {
+  background: var(--sl-color-accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.prl-input {
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface-alt);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}
+
+.prl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-top: 0.75rem;
+}
+
+.prl-table th,
+.prl-table td {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--prl-border);
+  text-align: left;
+}
+
+.prl-table th {
+  background: var(--prl-surface-alt);
+  font-weight: 600;
+}
+
+.prl-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.prl-stat-card {
+  padding: 0.85rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface);
+}
+
+.prl-stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.prl-stat-label {
+  font-size: 0.78rem;
+  color: var(--prl-text-muted);
+}

@@ -1,0 +1,48 @@
+---
+title: "6. Interação entre Adição Aritmética e Multiplicação (⊕)"
+description: Estudo da adição aritmética transportada a ⊕ b = v(Φ(a) + Φ(b)), desigualdade p-ádica e surgimento de novos suportes primos.
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import Conjecture from '../../../components/mathematics/Conjecture.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+## C. Adição Aritmética Transportada no Monoide de Expoentes
+
+<Definition id="DEF-0004">
+  Para quaisquer $a, b \in \mathbb{N}^{(\mathbb{P})}$, definimos a **adição aritmética transportada**:
+  $$
+  a \oplus b := v(\Phi(a) + \Phi(b)) \in \mathbb{N}^{(\mathbb{P})}.
+  $$
+</Definition>
+
+### Exemplo Canônico de Não-Linearidade
+
+Tomando $a = v(2) = e_2$ e $b = v(3) = e_3$:
+- A soma no monoide é $e_2 + e_3 = v(6)$, preservando o suporte $\{2, 3\}$.
+- A adição transportada é $e_2 \oplus e_3 = v(2 + 3) = v(5) = e_5$: **os suportes originais $\{2\}$ e $\{3\}$ desaparecem e surge um novo eixo primo $\{5\}$**.
+
+<Lemma id="LEM-0002">
+  Para todos $a, b \in \mathbb{N}^{(\mathbb{P})}$ e todo $p \in \mathbb{P}$:
+  1. $(a \oplus b)_p \ge \min(a_p, b_p)$, com **igualdade estrita** sempre que $a_p \neq b_p$;
+  2. Definindo $g := \min(a, b)$ coordenada a coordenada (correspondente a $\operatorname{mdc}(\Phi(a), \Phi(b))$), vale a decomposição:
+  $$
+  a \oplus b = g + \big((a - g) \oplus (b - g)\big),
+  $$
+  onde $a' = a - g$ e $b' = b - g$ têm suportes disjuntos e $\operatorname{supp}(a' \oplus b') \cap (\operatorname{supp}(a') \cup \operatorname{supp}(b')) = \emptyset$.
+</Lemma>
+
+<Proof title="Demonstração Proposta (Aguardando Revisão Independente)" status="Prova Proposta">
+  Sejam $m = \Phi(a)$, $n = \Phi(b)$ e $d = \operatorname{mdc}(m, n) = \Phi(g)$, onde $g_p = \min(a_p, b_p)$. Escrevemos $m = d m'$ e $n = d n'$ com $\operatorname{mdc}(m', n') = 1$, $m' = \Phi(a - g)$ e $n' = \Phi(b - g)$.
+
+  1. Pela propriedade ultramétrica da valoração $p$-ádica, $\nu_p(m + n) \ge \min(\nu_p(m), \nu_p(n))$, e se $\nu_p(m) < \nu_p(n)$, então $m + n = p^{\nu_p(m)}(u + p^{\nu_p(n)-\nu_p(m)} w)$ com $p \nmid u$, logo $\nu_p(m + n) = \nu_p(m)$.
+  2. Como $m + n = d(m' + n')$, o `THM-0002` fornece $a \oplus b = v(d) + v(m' + n') = g + ((a - g) \oplus (b - g))$. Se algum primo $p$ pertencesse a $\operatorname{supp}(a')$ e a $\operatorname{supp}(a' \oplus b')$, teríamos $p \mid m'$ e $p \mid (m' + n')$, implicando $p \mid n'$, contradizendo $\operatorname{mdc}(m', n') = 1$. Simetricamente para $\operatorname{supp}(b')$.
+</Proof>
+
+<Conjecture id="CON-0001">
+  Para pares com suportes disjuntos $\operatorname{supp}(a) \cap \operatorname{supp}(b) = \emptyset$ e $\Phi(a), \Phi(b) \ge 2$, investigar leis quantitativas para $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em função de $\|a\|_1, \|b\|_1$, conectando os experimentos finitos (`EXP-0001`) às restrições profundas da Conjectura abc (`OPN-0002`).
+</Conjecture>
+
+<ResearchHistory id="LEM-0002" />

@@ -1,0 +1,47 @@
+---
+import { getItemById } from '../../lib/registry';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const item = getItemById(id);
+---
+
+{item && (
+  <section class="prl-box">
+    <header class="prl-box-header">
+      <span class="prl-box-title">Histórico, Fontes e Próximos Passos ({item.id})</span>
+      <span class="prl-pill">Atualizado em {item.updatedAt.slice(0, 10)}</span>
+    </header>
+    <div style="font-size: 0.86rem; display: grid; gap: 0.6rem;">
+      <div>
+        <strong>Origem:</strong> {item.origin.attribution} (<code>{item.origin.kind}</code>)
+        {item.origin.inboxPath && (
+          <> · Entrada: <code>{item.origin.inboxPath}</code></>
+        )}
+      </div>
+      {item.sourceRefs.length > 0 && (
+        <div>
+          <strong>Referências:</strong> {item.sourceRefs.join(' · ')}
+        </div>
+      )}
+      {item.experiments && item.experiments.length > 0 && (
+        <div>
+          <strong>Experimentos vinculados:</strong> <code>{item.experiments.join(', ')}</code>
+        </div>
+      )}
+      {item.nextSteps.length > 0 && (
+        <div>
+          <strong>Próximos passos registrados:</strong>
+          <ul style="margin: 0.35rem 0 0 1.2rem;">
+            {item.nextSteps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}

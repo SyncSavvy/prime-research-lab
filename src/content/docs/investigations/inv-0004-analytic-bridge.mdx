@@ -1,0 +1,38 @@
+---
+title: "INV-0004: Ponte Analítica de c(n), Produto de Euler e Zeta"
+description: Dossiê das investigações E/F conectando a função geométrica c(n) às séries de Dirichlet, ζ(s) e P(s).
+---
+
+import ResearchStatus from '../../../components/research/ResearchStatus.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+
+<ResearchStatus id="INV-0004" />
+
+## Problema e Motivação
+
+Conectar a contagem geométrica de circunferências de divisores $c(n) = \lceil \tau(n)/2 \rceil$ à teoria analítica clássica por meio de séries de Dirichlet no semiplano de convergência absoluta $\operatorname{Re}(s) > 1$.
+
+<Theorem id="THM-0004">
+  Para todo $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 1$:
+  $$
+  \sum_{n=1}^{\infty} \frac{c(n)}{n^s} = \frac{\zeta(s)^2 + \zeta(2s)}{2}.
+  $$
+</Theorem>
+
+## Separação Rigorosa de Domínios e Séries
+
+- $\sum_{n=1}^{\infty} \tau(n) n^{-s} = \zeta(s)^2$ e $\sum_{m=1}^{\infty} m^{-2s} = \zeta(2s)$ convergem absolutamente para $\operatorname{Re}(s) > 1$.
+- O filtro de primalidade $\lfloor 1/c(n) \rfloor$ produz, com exclusão de $n = 1$, a **função zeta dos primos**:
+  $$
+  P(s) = \sum_{p \in \mathbb{P}} p^{-s} = \sum_{n=2}^{\infty} \frac{\lfloor 1/c(n) \rfloor}{n^s}, \quad \operatorname{Re}(s) > 1.
+  $$
+- **Alerta analítico:** $\zeta(s)$ possui continuação meromorfa a todo $\mathbb{C} \setminus \{1\}$, ao passo que $P(s)$ possui **fronteira natural** em $\operatorname{Re}(s) = 0$. As duas séries não devem ser confundidas nem prolongadas além de seus domínios sem justificativa rigorosa.
+
+## Páginas Detalhadas
+
+- [Séries de Dirichlet e $c(n)$](/analytic-number-theory/dirichlet-series/)
+- [Produto de Euler e Função Zeta](/analytic-number-theory/euler-product-zeta/)
+- [Problemas em Aberto](/analytic-number-theory/open-problems/)
+
+<ResearchHistory id="INV-0004" />

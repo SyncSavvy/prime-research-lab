@@ -1,0 +1,30 @@
+---
+title: "1. Fundamentos dos Números Naturais e Inteiros Positivos"
+description: Domínio aritmético, divisibilidade, unidade e definição rigorosa de número primo (DEF-0001).
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+## Domínio e Convenções do Laboratório
+
+Para evitar ambiguidades entre convenções de análise, álgebra e Lean/Mathlib:
+
+- $\mathbb{N} = \{0, 1, 2, 3, \dots\}$ denota os números naturais incluindo $0$ (compatível com `Nat` em Lean 4).
+- $\mathbb{Z}_{>0} = \{1, 2, 3, \dots\}$ denota o conjunto dos inteiros positivos (domínio da fatoração prima).
+- $\mathbb{P} = \{2, 3, 5, 7, 11, \dots\}$ denota o conjunto enumerável dos números primos.
+
+<Definition id="DEF-0001">
+  Sejam $a, b \in \mathbb{Z}_{>0}$. Dizemos que $a$ divide $b$ ($a \mid b$) se existe $q \in \mathbb{Z}_{>0}$ tal que $b = a q$. Um inteiro positivo $p \in \mathbb{Z}_{>0}$ é **primo** se $p > 1$ e seus únicos divisores positivos são $1$ e $p$. O inteiro $1$ é a **unidade** multiplicativa e **não é primo** nem composto.
+</Definition>
+
+## Importância da Exclusão de $1 \notin \mathbb{P}$
+
+Excluir $1$ do conjunto $\mathbb{P}$ é indispensável para a unicidade da fatoração no Teorema Fundamental da Aritmética (`THM-0001`). Além disso, no estudo de critérios geométricos de primalidade (`THM-0003`), o caso de fronteira $n = 1$ exige tratamento explícito.
+
+## Formalização Associada
+
+<LeanProof id="DEF-0001" />
+
+<ResearchHistory id="DEF-0001" />

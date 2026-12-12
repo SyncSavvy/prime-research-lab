@@ -1,0 +1,43 @@
+---
+title: "5. Operadores de Translação Elementar (T_p e S_p)"
+description: Definição formal dos operadores de translação prima T_p(a) = a + e_p e S_p(n) = pn, iteração e comutatividade (DEF-0003, LEM-0001).
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+## B. Multiplicação por Primo como Translação Geométrica
+
+<Definition id="DEF-0003">
+  Para cada primo $p \in \mathbb{P}$, seja $e_p \in \mathbb{N}^{(\mathbb{P})}$ o vetor canônico dado por $(e_p)_p = 1$ e $(e_p)_q = 0$ para todo primo $q \neq p$. Definimos:
+  $$
+  T_p : \mathbb{N}^{(\mathbb{P})} \to \mathbb{N}^{(\mathbb{P})}, \quad T_p(a) := a + e_p,
+  $$
+  $$
+  S_p : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}, \quad S_p(n) := p \cdot n.
+  $$
+</Definition>
+
+<Lemma id="LEM-0001">
+  Para todos $p, q \in \mathbb{P}$, $n \in \mathbb{Z}_{>0}$, $a \in \mathbb{N}^{(\mathbb{P})}$ e $k \in \mathbb{N}$:
+  1. **Conjugação:** $v(S_p(n)) = v(pn) = v(n) + e_p = T_p(v(n))$;
+  2. **Iteração:** $T_p^k(a) = a + k \cdot e_p$;
+  3. **Comutatividade:** $T_p \circ T_q = T_q \circ T_p$;
+  4. **Unicidade das contagens:** Todo $n \in \mathbb{Z}_{>0}$ escreve-se de maneira única (a menos da ordem de composição) como $v(n) = \left(\bigcirc_{p \in \operatorname{supp}(n)} T_p^{\nu_p(n)}\right)(0)$.
+</Lemma>
+
+<Proof title="Demonstração" status="Verificado Informalmente (Lean em progresso)">
+  1. Como $p \in \mathbb{P}$, tem-se $v(p) = e_p$. Pelo `THM-0002`, $v(S_p(n)) = v(pn) = v(n) + v(p) = v(n) + e_p = T_p(v(n))$.
+  2. Por indução em $k \in \mathbb{N}$: para $k = 0$, $T_p^0(a) = a = a + 0 \cdot e_p$; no passo indutivo, $T_p^{k+1}(a) = T_p(a + k e_p) = a + k e_p + e_p = a + (k+1) e_p$.
+  3. Pela associatividade e comutatividade da soma coordenada a coordenada em $\mathbb{N}^{(\mathbb{P})}$, $(T_p \circ T_q)(a) = (a + e_q) + e_p = (a + e_p) + e_q = (T_q \circ T_p)(a)$.
+  4. Decorre imediatamente da unicidade de $v(n)$ no Teorema Fundamental da Aritmética (`THM-0001`).
+</Proof>
+
+## Formalização em Lean 4
+
+<LeanProof id="LEM-0001" />
+
+<ResearchHistory id="LEM-0001" />

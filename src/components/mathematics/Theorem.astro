@@ -1,0 +1,43 @@
+---
+import { getItemById, STATUS_LABELS } from '../../lib/registry';
+
+interface Props {
+  id?: string;
+  title?: string;
+}
+
+const { id, title } = Astro.props;
+const record = id ? getItemById(id) : undefined;
+const displayTitle = title ?? record?.title ?? 'Teorema';
+const statusClass =
+  record?.status === 'FORMALLY_VERIFIED'
+    ? 'prl-pill-ok'
+    : record?.status === 'REFUTED'
+      ? 'prl-pill-err'
+      : 'prl-pill-info';
+---
+
+<section class="prl-box prl-box-thm" id={id}>
+  <header class="prl-box-header">
+    <span class="prl-box-title">
+      <span>Teorema</span>
+      {id && <span class="prl-id-badge">{id}</span>}
+      <span>— {displayTitle}</span>
+    </span>
+    {record && <span class={`prl-pill ${statusClass}`}>{STATUS_LABELS[record.status]}</span>}
+  </header>
+  <div class="prl-box-body">
+    <slot />
+  </div>
+  {record && (
+    <footer class="prl-meta-footer">
+      <span>Originalidade: <strong>{record.originalityAssessment}</strong></span>
+      {record.dependencies.length > 0 && (
+        <span>Dependências: <code>{record.dependencies.join(', ')}</code></span>
+      )}
+      {record.formalization && (
+        <span>Formalização: <code>{record.formalization.declaration}</code> ({record.formalization.state})</span>
+      )}
+    </footer>
+  )}
+</section>

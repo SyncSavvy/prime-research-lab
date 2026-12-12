@@ -1,0 +1,48 @@
+name: CI — Lean 4 & Mathlib Formal Verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/**'
+      - 'scripts/check-lean-policy.mjs'
+      - '.github/workflows/ci-lean.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'formal/**'
+      - 'scripts/check-lean-policy.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-build:
+    name: Lake Build & Sorry-Free Policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Lean zero-sorry policy
+        run: node scripts/check-lean-policy.mjs
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib precompiled oleans cache
+        working-directory: formal
+        run: lake exe cache get
+
+      - name: Build PrimeLab certified library
+        working-directory: formal
+        run: lake build

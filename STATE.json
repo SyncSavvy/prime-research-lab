@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": "SyncSavvy/prime-research-lab",
+  "updatedAt": "2026-12-12T16:45:00-03:00",
+  "lastSessionId": "SES-0001",
+  "activeBranch": "feat/initial-lab-infrastructure",
+  "activeIds": [
+    "INV-0001",
+    "INV-0002",
+    "INV-0003",
+    "INV-0004",
+    "LEM-0002",
+    "CON-0001"
+  ],
+  "queue": [
+    {
+      "priority": "P0",
+      "id": "INV-0001",
+      "role": "formalizer",
+      "task": "Executar lake build em formal/ (CI ou host com Lean 4) para verificar PositiveNaturals.lean e ExponentMonoid.lean e registrar #print axioms.",
+      "status": "BLOCKED_TOOLCHAIN_LOCAL"
+    },
+    {
+      "priority": "P0",
+      "id": "INV-0003",
+      "role": "formalizer",
+      "task": "Executar lake build para DivisorCount.lean (cFun, cFun_eq_one_iff_prime, fermat_diff_squares) e registrar commit verificado.",
+      "status": "BLOCKED_TOOLCHAIN_LOCAL"
+    },
+    {
+      "priority": "P1",
+      "id": "LEM-0002",
+      "role": "reviewer",
+      "task": "Revisar independentemente a prova proposta de fatoração de suporte comum em a ⊕ b e formalizá-la em Lean 4 usando padicValNat.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "CON-0001",
+      "role": "experimentalist",
+      "task": "Expandir EXP-0001 sobre pares coprimos {2,3,5,7}-suaves para quantificar P+(Phi(a ⊕ b)) e comparar com qualidade abc.",
+      "status": "READY"
+    },
+    {
+      "priority": "P2",
+      "id": "THM-0004",
+      "role": "formalizer",
+      "task": "Formalizar a identidade de Dirichlet sum c(n)/n^s = (zeta(s)^2 + zeta(2s))/2 usando módulos LSeries de Mathlib4.",
+      "status": "PENDING"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-0001",
+      "area": "formalization",
+      "description": "Lean 4 / elan / lake não estão instalados localmente nesta máquina Windows; verificação formal real aguarda execução do workflow .github/workflows/ci-lean.yml ou instalação local de elan."
+    },
+    {
+      "id": "BLK-0002",
+      "area": "agents",
+      "description": "Execução autônoma com provedores pagos desativada por padrão (dry-run/mock ativos); requer configuração explícita de credenciais e aprovação humana."
+    }
+  ],
+  "nextSteps": [
+    "Revisar e abrir Pull Request da branch feat/initial-lab-infrastructure para main.",
+    "Ativar proteção da branch main no GitHub exigindo ci-web-and-registry e revisão humana.",
+    "Rodar ci-lean.yml no PR para verificar formal/PrimeLab com lake build real.",
+    "Ingerir próxima rodada de investigações do ChatGPT via npm run ingest:chatgpt."
+  ]
+}

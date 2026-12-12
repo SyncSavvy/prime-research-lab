@@ -1,0 +1,34 @@
+---
+title: "2. Teorema Fundamental da Aritmética"
+description: Existência e unicidade da fatoração em potências de primos para todo inteiro positivo (THM-0001).
+---
+
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import { PrimeFactorization } from '../../../components/visualizations/PrimeFactorization';
+
+<Theorem id="THM-0001">
+  Para todo inteiro positivo $n \in \mathbb{Z}_{>0}$, existe uma única família de expoentes $(\nu_p(n))_{p \in \mathbb{P}}$ com $\nu_p(n) \in \mathbb{N}$ e suporte finito $\{p \in \mathbb{P} : \nu_p(n) > 0\}$ tal que:
+  $$
+  n = \prod_{p \in \mathbb{P}} p^{\nu_p(n)},
+  $$
+  com a convenção usual de que o produto vazio (para $n = 1$) é igual a $1$.
+</Theorem>
+
+<Proof title="Esboço de Demonstração Clássica (Euclides / Gauss)" status="Fato Clássico — Verificado Informalmente">
+  **Existência (Indução forte em $n \ge 1$):** Para $n = 1$, toma-se $\nu_p(1) = 0$ para todo $p \in \mathbb{P}$ (produto vazio $= 1$). Para $n > 1$, se $n$ é primo a representação é $n = n^1$; se $n$ é composto, escreve-se $n = ab$ com $1 < a, b < n$ e aplica-se a hipótese de indução a $a$ e $b$, somando os expoentes.
+
+  **Unicidade (Lema de Euclides):** Se $p \in \mathbb{P}$ e $p \mid ab$, então $p \mid a$ ou $p \mid b$. Supondo duas fatorações distintas de um mesmo $n$ mínimo, um primo $p$ que divide o lado esquerdo deve dividir algum fator primo $q$ do lado direito, forçando $p = q$; dividindo ambos os lados por $p$ obtém-se contradição com a minimalidade de $n$.
+</Proof>
+
+## Calculadora Exata de Fatoração e Vetor de Expoentes
+
+<PrimeFactorization client:load initialN={100} />
+
+## Formalização em Lean 4
+
+<LeanProof id="THM-0001" />
+
+<ResearchHistory id="THM-0001" />

@@ -1,0 +1,32 @@
+---
+title: Prime Research Lab
+description: Laboratório científico aberto de teoria dos números, geometria multiplicativa, experimentação computacional e formalização em Lean 4.
+template: splash
+hero:
+  tagline: Investigação rigorosa dos números primos combinando documentação matemática canônica, geometria multiplicativa interativa, experimentos exatos, formalização em Lean 4 e pesquisa assistida por IA.
+  actions:
+    - text: Abrir Painel de Investigações
+      link: /investigations/
+      icon: right-arrow
+      variant: primary
+    - text: Explorar Espaço de Expoentes (A/B)
+      link: /multiplicative-geometry/exponent-space/
+      icon: open-book
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Registro Científico Canônico" icon="document">
+    Todos os teoremas, definições, lemas, conjecturas e experimentos possuem IDs permanentes (`DEF`, `THM`, `LEM`, `CON`, `INV`, `EXP`), grafo acíclico de dependências e estados auditáveis em `research/registry.json`.
+  </Card>
+  <Card title="Geometria Multiplicativa Interativa" icon="puzzle">
+    Explore o monoide comutativo livre $\mathbb{N}^{(\mathbb{P})}$, translações elementares $T_p(a) = a + e_p$, adição transportada $a \oplus b$ e a geometria dos divisores sobre a hipérbole $xy = n$.
+  </Card>
+  <Card title="Lean 4 + Mathlib & Artigos LaTeX" icon="approve-check">
+    Infraestrutura formal sem `sorry` na biblioteca certificada, política explícita de axiomas (`#print axioms`) e artigos reproduzíveis em `papers/`.
+  </Card>
+  <Card title="Integração Crítica com ChatGPT" icon="comment-alt">
+    Contribuições externas são arquivadas em `research/inbox/`, decompostas em unidades atômicas, testadas contra contraexemplos e nunca aceitas como verdade sem demonstração.
+  </Card>
+</CardGrid>

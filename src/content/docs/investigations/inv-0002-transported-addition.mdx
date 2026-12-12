@@ -1,0 +1,30 @@
+---
+title: "INV-0002: Adição Aritmética Transportada (a ⊕ b)"
+description: Dossiê da investigação C sobre a interação entre adição aritmética e multiplicação no espaço de expoentes primos.
+---
+
+import ResearchStatus from '../../../components/research/ResearchStatus.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import Conjecture from '../../../components/mathematics/Conjecture.astro';
+
+<ResearchStatus id="INV-0002" />
+
+## Problema e Motivação
+
+Enquanto a multiplicação de inteiros positivos se torna uma soma coordenada a coordenada no monoide de expoentes $v(mn) = v(m) + v(n)$, a **adição aritmética** induz em $M = \mathbb{N}^{(\mathbb{P})}$ uma operação altamente não-linear:
+$$
+a \oplus b := v(\Phi(a) + \Phi(b)).
+$$
+O exemplo mínimo $v(2) \oplus v(3) = v(5) = e_5 \neq e_2 + e_3 = v(6)$ ilustra o fenômeno central: somar dois vetores com suportes disjuntos destrói os suportes originais e faz emergir novos eixos primos.
+
+## Resultados Parciais e Questão Aberta
+
+- `DEF-0004`: Definição formal de $\oplus$ em $\mathbb{N}^{(\mathbb{P})}$.
+- `LEM-0002`: Fatoração do máximo divisor comum coordenada a coordenada $g = \min(a, b)$ e separação da parte coprima cujo suporte é obrigatoriamente disjunto de $\operatorname{supp}(a - g) \cup \operatorname{supp}(b - g)$.
+- Ver exposição completa e demonstração proposta em [Adição Transportada e Multiplicação](/multiplicative-geometry/addition-vs-multiplication/).
+
+<Conjecture id="CON-0001">
+  Para $a, b \in \mathbb{N}^{(\mathbb{P})}$ com suportes disjuntos e $\Phi(a), \Phi(b) \ge 2$, busca-se caracterizar quantitativamente o crescimento de $P^+(\Phi(a \oplus b))$ e $|\operatorname{supp}(a \oplus b)|$ em função das normas $\ell^1$ e $\ell^\infty$ de $a$ e $b$, comparando o comportamento empírico (`EXP-0001`) com as restrições teóricas ligadas à Conjectura abc (`OPN-0002`).
+</Conjecture>
+
+<ResearchHistory id="INV-0002" />

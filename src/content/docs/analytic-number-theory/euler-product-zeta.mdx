@@ -1,0 +1,46 @@
+---
+title: "10. Produto de Euler e Função Zeta de Riemann"
+description: Relação estrutural entre o monoide livre dos expoentes primos, o Produto de Euler e as funções ζ(s) e P(s) (DEF-0006, THM-0005).
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+<Definition id="DEF-0006">
+  Para $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 1$, definimos a **função zeta de Riemann** e a **função zeta dos primos** por:
+  $$
+  \zeta(s) := \sum_{n=1}^{\infty} \frac{1}{n^s}, \qquad P(s) := \sum_{p \in \mathbb{P}} \frac{1}{p^s}.
+  $$
+  Ambas convergem absolutamente no semiplano $\operatorname{Re}(s) > 1$. Enquanto $\zeta(s)$ estende-se meromorficamente a $\mathbb{C} \setminus \{1\}$ (com polo simples de resíduo $1$ em $s = 1$), $P(s)$ possui uma **fronteira natural** na reta $\operatorname{Re}(s) = 0$ devido ao acúmulo de singularidades logarítmicas provenientes dos zeros de $\zeta(ks)$.
+</Definition>
+
+<Theorem id="THM-0005">
+  Para todo $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 1$:
+  $$
+  \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \in \mathbb{P}} \left(1 - p^{-s}\right)^{-1}.
+  $$
+</Theorem>
+
+<Proof title="Interpretação via Monoide Livre de Expoentes (THM-0002)" status="Fato Clássico — Verificado Informalmente">
+  Para cada primo $p \in \mathbb{P}$ e $\operatorname{Re}(s) > 1$, temos $|p^{-s}| = p^{-\operatorname{Re}(s)} < 1$, donde a série geométrica ao longo do eixo $e_p$ converge absolutamente:
+  $$
+  (1 - p^{-s})^{-1} = \sum_{a_p = 0}^{\infty} \left(p^{a_p}\right)^{-s}.
+  $$
+  Tomando o produto finito sobre os primos $p \le X$, o isomorfismo $(\mathbb{Z}_{>0}, \cdot) \cong (\mathbb{N}^{(\mathbb{P})}, +)$ (`THM-0002`) assegura que cada inteiro $X$-suave $n$ aparece exatamente uma vez na expansão:
+  $$
+  \prod_{p \le X} (1 - p^{-s})^{-1} = \sum_{P^+(n) \le X} n^{-s}.
+  $$
+  A diferença para $\zeta(s)$ é majorada em módulo por $\sum_{n > X} n^{-\operatorname{Re}(s)} \to 0$ quando $X \to \infty$ para $\operatorname{Re}(s) > 1$.
+</Proof>
+
+## Ligação Logarítmica entre $\zeta(s)$ e $P(s)$
+
+Tomando o logaritmo principal do Produto de Euler para $\operatorname{Re}(s) > 1$:
+$$
+\log \zeta(s) = \sum_{p \in \mathbb{P}} \sum_{k=1}^{\infty} \frac{1}{k \, p^{ks}} = \sum_{k=1}^{\infty} \frac{P(ks)}{k},
+$$
+e por inversão de Möbius, $P(s) = \sum_{k=1}^{\infty} \frac{\mu(k)}{k} \log \zeta(ks)$ para $\operatorname{Re}(s) > 1$.
+
+<ResearchHistory id="THM-0005" />

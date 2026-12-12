@@ -1,0 +1,14 @@
+{
+  "experimentId": "EXP-0001",
+  "domainBound": "1 <= m <= n <= 120 (inteiros exatos)",
+  "epistemicNote": "Verificação finita exata; não constitui demonstração universal.",
+  "pairsChecked": 7260,
+  "homomorphismOk": true,
+  "ultrametricOk": true,
+  "coprimePairsChecked": 4266,
+  "coprimeWithEmergentPrime": 4266,
+  "emergentFraction": 1,
+  "maxEmergentPrime": 239,
+  "maxEmergentWitness": "119 + 120 = 239 (maior primo emergente: 239)",
+  "generatedAt": "2026-12-12T20:22:39.690Z"
+}

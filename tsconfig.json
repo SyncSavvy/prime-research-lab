@@ -1,0 +1,16 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@research/*": ["research/*"]
+    }
+  },
+  "include": [".astro/types.d.ts", "src/**/*", "agents/**/*", "experiments/typescript/**/*", "tests/**/*"],
+  "exclude": ["dist", "node_modules", "formal/.lake"]
+}

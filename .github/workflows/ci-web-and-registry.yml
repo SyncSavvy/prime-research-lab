@@ -1,0 +1,53 @@
+name: CI — Registry, Tests & Web Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    name: Registry, Lean Policy, Tests & Astro Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies (locked)
+        run: npm ci
+
+      - name: Validate canonical scientific registry (Schema + DAG + Gates)
+        run: npm run validate:registry
+
+      - name: Enforce Lean 4 zero-sorry certification policy
+        run: npm run check:lean-policy
+
+      - name: Run unit, math & orchestrator tests
+        run: npm test
+
+      - name: Run Astro & TypeScript checks
+        run: npm run check
+
+      - name: Build Starlight documentation site
+        run: npm run build
+
+      - name: Run reproducible TypeScript & Python experiments
+        run: |
+          npm run experiment:ts
+          python3 experiments/python/divisor_and_dirichlet_exp.py

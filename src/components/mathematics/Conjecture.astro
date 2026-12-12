@@ -1,0 +1,32 @@
+---
+import { getItemById, STATUS_LABELS } from '../../lib/registry';
+
+interface Props {
+  id?: string;
+  title?: string;
+}
+
+const { id, title } = Astro.props;
+const record = id ? getItemById(id) : undefined;
+const displayTitle = title ?? record?.title ?? 'Conjectura';
+---
+
+<section class="prl-box prl-box-con" id={id}>
+  <header class="prl-box-header">
+    <span class="prl-box-title">
+      <span>Conjectura (Não Demonstrada)</span>
+      {id && <span class="prl-id-badge">{id}</span>}
+      <span>— {displayTitle}</span>
+    </span>
+    {record && <span class="prl-pill prl-pill-warn">{STATUS_LABELS[record.status]}</span>}
+  </header>
+  <div class="prl-box-body">
+    <slot />
+  </div>
+  {record && (
+    <footer class="prl-meta-footer">
+      <span>Avaliação: <strong>{record.originalityAssessment}</strong></span>
+      <span>Origem: {record.origin.attribution}</span>
+    </footer>
+  )}
+</section>

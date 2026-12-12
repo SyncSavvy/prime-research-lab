@@ -1,0 +1,33 @@
+---
+title: "Artigos Científicos (LaTeX)"
+description: Produção, organização modular, bibliografia compartilhada e comandos reproduzíveis de compilação dos artigos em papers/.
+---
+
+## Estrutura de Publicações (`papers/`)
+
+Todos os artigos compartilham a bibliografia primária `papers/bibliography.bib` e referenciam explicitamente os IDs permanentes do registro canônico (`DEF-XXXX`, `THM-XXXX`, `LEM-XXXX`, `CON-XXXX`):
+
+| Diretório | Tema | IDs Vinculados | Estado Editorial |
+| :--- | :--- | :--- | :--- |
+| `papers/multiplicative-geometry/main.tex` | Geometria Multiplicativa dos Inteiros Positivos e Translações Primas | `DEF-0001`..`DEF-0004`, `THM-0001`..`THM-0002`, `LEM-0001`..`LEM-0002`, `CON-0001` | Rascunho científico inicial |
+| `papers/divisor-geometry/main.tex` | Geometria dos Divisores, Circunferências Concêntricas e $k^2 - h^2 = 4n$ | `DEF-0005`, `THM-0003`, `LEM-0003` | Rascunho estruturado |
+| `papers/riemann-zeta/main.tex` | Ponte Analítica de $c(n)$, Produto de Euler e Função Zeta de Riemann | `THM-0004`, `DEF-0006`, `THM-0005`, `OPN-0001` | Rascunho estruturado |
+
+## Comandos Reproduzíveis de Compilação
+
+### Com `latexmk` (Windows MiKTeX / TeX Live / Linux)
+```bash
+cd papers/multiplicative-geometry
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+### Com `pdflatex` + `bibtex`
+```bash
+cd papers/multiplicative-geometry
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+> **Regra de publicação:** O PDF só é declarado compilado após execução real de `latexmk`/`pdflatex` com saída registrada na sessão ou no workflow `.github/workflows/ci-latex.yml`.

@@ -1,0 +1,28 @@
+---
+title: "12. Problemas em Aberto da Teoria dos Números"
+description: Registro honesto de problemas abertos clássicos relacionados às investigações do laboratório (OPN-0001, OPN-0002).
+---
+
+import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+
+> **Princípio de honestidade científica:** Nenhum dos problemas clássicos abaixo está resolvido neste laboratório. Eles atuam como referências estruturais para delimitar subproblemas tratáveis e verificar a compatibilidade de novas hipóteses.
+
+<OpenProblem id="OPN-0001">
+  **Hipótese de Riemann (1859):** Todos os zeros não triviais $\rho$ da continuação analítica de $\zeta(s)$ satisfazem $\operatorname{Re}(\rho) = \frac{1}{2}$. Equivalente a $|\pi(x) - \operatorname{Li}(x)| = O(\sqrt{x}\ln x)$.
+</OpenProblem>
+
+<OpenProblem id="OPN-0002">
+  **Conjectura abc (Oesterlé–Masser, 1985):** Para todo $\varepsilon > 0$, existe $C(\varepsilon) > 0$ tal que para todos $a, b, c \in \mathbb{Z}_{>0}$ coprimos com $a + b = c$:
+  $$
+  c < C(\varepsilon)\,\operatorname{rad}(abc)^{1+\varepsilon}.
+  $$
+  Em termos da adição transportada (`DEF-0004`, `INV-0002`), controla a impossibilidade de $a$, $b$ e $a \oplus b$ terem simultaneamente suportes primos excessivamente pequenos face ao tamanho de $\Phi(a \oplus b)$.
+</OpenProblem>
+
+## Outros Problemas Clássicos Monitorados
+
+- **Conjectura dos Primos Gêmeos:** Infinitude de $p \in \mathbb{P}$ tais que $p + 2 \in \mathbb{P}$ (isto é, $v(p) \oplus v(2) = e_q$ com $\|v(p) \oplus e_2\|_1 = 1$).
+- **Conjectura de Goldbach:** Todo inteiro par $2n \ge 4$ é soma de dois primos (existência de $p, q \in \mathbb{P}$ tais que $e_p \oplus e_q = v(2n)$).
+
+<ResearchHistory id="OPN-0001" />

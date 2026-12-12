@@ -1,0 +1,25 @@
+---
+title: "11. Distribuição dos Números Primos"
+description: Função de contagem π(x), Teorema dos Números Primos, funções de Chebyshev e lacunas entre primos.
+---
+
+## Panorama da Linha de Pesquisa 11
+
+Esta linha conecta as estruturas algébricas e geométricas do laboratório (`INV-0001`..`INV-0004`) aos resultados assintóticos clássicos sobre a distribuição dos números primos:
+
+- **Função de contagem de primos:** $\pi(x) = |\{p \in \mathbb{P} : p \le x\}|$.
+- **Teorema dos Números Primos (Hadamard & de la Vallée Poussin, 1896):**
+  $$
+  \pi(x) \sim \frac{x}{\ln x} \quad (x \to \infty), \qquad \pi(x) \sim \operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}.
+  $$
+- **Função de Chebyshev:** $\psi(x) = \sum_{p^k \le x} \ln p$, que traduz a contagem de primos para a derivada logarítmica $-\zeta'(s)/\zeta(s)$ e para a fórmula explícita de Riemann–von Mangoldt.
+
+## Conexão com a Geometria Multiplicativa
+
+No espaço de expoentes $M = \mathbb{N}^{(\mathbb{P})}$ (`DEF-0002`), os primos correspondem precisamente aos **vetores canônicos da base** $\{e_p : p \in \mathbb{P}\}$ (norma $\ell^1$ igual a $1$), enquanto os inteiros $n \le x$ formam o subconjunto de pontos abaixo do hiperplano logarítmico:
+$$
+\sum_{p \in \mathbb{P}} a_p \ln p \le \ln x.
+$$
+O Teorema dos Números Primos governa a densidade assintótica dos eixos ortogonais cujos comprimentos logarítmicos $\ln p$ cabem nesse simplex crescente.
+
+> **Estado:** Linha de pesquisa de referência em expansão; futuras contribuições do ChatGPT ou experimentos computacionais sobre lacunas $p_{n+1} - p_n$ e projeções do simplex logarítmico serão registradas com IDs próprios em `research/registry.json`.

@@ -1,0 +1,19 @@
+---
+interface Props {
+  title?: string;
+  status?: string;
+}
+
+const { title = 'Demonstração', status = 'Informal / Textual' } = Astro.props;
+---
+
+<details class="prl-box prl-box-prf" open>
+  <summary class="prl-box-header" style="cursor: pointer; list-style: none;">
+    <span class="prl-box-title">{title}</span>
+    <span class="prl-pill">{status}</span>
+  </summary>
+  <div class="prl-box-body">
+    <slot />
+    <div style="text-align: right; font-weight: 700; margin-top: 0.5rem;">∎</div>
+  </div>
+</details>

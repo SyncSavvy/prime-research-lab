@@ -1,0 +1,56 @@
+name: Research Orchestrator (Manual Dry-Run)
+
+# Strictly manual dispatch (no autonomous paid schedule without explicit authorization).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo de execução do orquestrador (dry-run ou mock)'
+        required: true
+        default: 'dry-run'
+        type: choice
+        options:
+          - dry-run
+          - mock
+      max_tasks:
+        description: 'Número máximo de tarefas na fila'
+        required: true
+        default: '5'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  orchestrate:
+    name: Plan Scientific Queue (Safe Mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate canonical registry before planning
+        run: npm run validate:registry
+
+      - name: Execute orchestrator in safe mode
+        run: |
+          if [ "${{ inputs.mode }}" = "mock" ]; then
+            npm run orchestrate -- --mock --max-tasks "${{ inputs.max_tasks }}"
+          else
+            npm run orchestrate -- --dry-run --max-tasks "${{ inputs.max_tasks }}"
+          fi
