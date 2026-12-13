@@ -65,3 +65,8 @@
 - **Data:** 2026-12-12 (`SES-0004`)
 - **Decisão:** Evoluir a interface Starlight preservando integralmente a arquitetura de navegação, as visualizações interativas e os componentes matemáticos, adicionando painéis canônicos derivados ao vivo de `research/registry.json` + `STATE.json` (`LabStatePanel`, `RecentDiscoveries`, `HowToReadLab`), cards de investigação, diferenciação visual automática entre `Questão de Investigação` (`QST-XXXX`) e `Problema em Aberto` (`OPN-XXXX`), chips clicáveis de dependências e tipografia/contraste refinados para leitura matemática em tema claro e escuro.
 - **Justificativa:** Torna o laboratório imediatamente compreensível para visitantes humanos — distinguindo visualmente investigação ativa, revisão informal, formalização Lean em curso e problemas abertos — sem estética sci-fi artificial e sem fabricar estatísticas fora da fonte canônica.
+
+## DEC-0014 — Checks universais e evidência formal versionada
+- **Data:** 2026-12-12 (SES-0005)
+- **Decisão:** remover filtros de caminhos de CI Lean e LaTeX, preservando os comandos e exigindo execução real em cada PR. Custo adicional de CI aceito como proposta para revisão humana; sem skips artificiais. Vincular as duas primeiras certificações à evidência real do commit `219e565c3ba9482beec37252c90f24d006c398e9` e à revisão semântica REV-0003. Não alterar controles de orçamento ou permissões administrativas.
+- **Justificativa:** evitar checks obrigatórios ausentes e distinguir build auditado de mera aprovação editorial.

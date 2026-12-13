@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T21:10:00-03:00",
-  "lastSessionId": "SES-0004",
-  "activeBranch": "feat/observatory-interface-redesign",
-  "mainHeadCommit": "219e565e3343b9f5b158a66e0002d2f0e49b1d45",
+  "updatedAt": "2026-12-12T21:15:13-03:00",
+  "lastSessionId": "SES-0005",
+  "activeBranch": "research/lean-certification-and-ci-gates",
+  "mainHeadCommit": "544221fb94ad59a11c38f50e9e7fe8e8f658da29",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -21,13 +21,6 @@
       "role": "publisher",
       "task": "Aplicar configuração administrativa de Branch Protection / Rulesets na branch main (documentada em CONTRIBUTING.md e DEC-0011) para impedir merges com workflows obrigatórios reprovados.",
       "status": "WAITING_HUMAN_ADMIN"
-    },
-    {
-      "priority": "P0",
-      "id": "LEAN-PROMOTION",
-      "role": "reviewer",
-      "task": "Após confirmar execução verde de ci-lean.yml na main (PR #4), avaliar promoção formal (FORMALLY_VERIFIED) exclusivamente dos itens com correspondência semântica completa em REV-0003 (THM-0001, THM-0002).",
-      "status": "READY"
     },
     {
       "priority": "P1",
@@ -69,7 +62,7 @@
     {
       "id": "BLK-0001",
       "area": "github-admin",
-      "description": "Configuração de Branch Protection / Rulesets na branch main exige permissões administrativas humanas de Mateus Nunes no repositório GitHub (etapa manual documentada em CONTRIBUTING.md)."
+      "description": "Rulesets retornou lista vazia; leitura da proteção clássica retornou HTTP 403 para a integração. Ativação administrativa continua pendente, após CI dos três jobs sem filtros de paths."
     },
     {
       "id": "BLK-0002",
@@ -78,9 +71,9 @@
     }
   ],
   "nextSteps": [
-    "Confirmar aprovação real de `ci-lean.yml`, `ci-web-and-registry.yml` e `ci-latex.yml` no Pull Request da branch `research/inv-0002-lean-build-fixes`.",
-    "Ativar proteção da branch `main` no GitHub exigindo PR, revisão humana de Mateus Nunes e aprovação obrigatória dos workflows (sem bypass).",
-    "Após aprovação do CI Lean e revisão humana do PR, promover somente os itens com correspondência semântica completa confirmada em `REV-0003` (`THM-0001`, `THM-0002`) registrando `verifiedCommit` e `semanticMatchVerified: true`; completar primeiro as lacunas parciais de `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003`.",
-    "Avançar `INV-0002` com a nova frente `QST-0002` (previsibilidade modular e saltos de valoração quando `a_p = b_p`) em conjunto com `QST-0001` e `EXP-0001`."
+    "Revisar humanamente o PR SES-0005, confirmar CI web, Lean e LaTeX no novo head antes do merge.",
+    "Ativar proteção da main exigindo PR, revisão humana e os três checks; sem bypass.",
+    "Completar lacunas formais de LEM-0001, LEM-0002, THM-0003 e LEM-0003.",
+    "Executar e ampliar experimentos de QST-0001 e QST-0002; manter questões abertas."
   ]
 }

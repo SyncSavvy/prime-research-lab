@@ -19,9 +19,10 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Auditar correspondência semântica Lean ↔ Registro Científico (`research/reviews/2026-12-12-REV-0003.md`)
 - [x] Substituir tarifa fixa do orquestrador por configuração específica por modelo (`agents/orchestrator/pricing.ts`) e ampliar o contexto matemático fornecido aos agentes (`agents/orchestrator/context.ts`)
 - [x] Documentar configuração de Branch Protection / Rulesets na `main` para impedir merges com CI reprovado (`CONTRIBUTING.md`, `DEC-0011`)
-- [ ] Confirmar aprovação efetiva de `ci-lean.yml` no GitHub Actions no novo Pull Request
+- [x] Confirmar aprovação efetiva de `ci-lean.yml` na main após PR #4 (run 49038362059)
 - [ ] Ativar proteção da branch `main` no GitHub (etapa manual administrativa de Mateus Nunes)
-- [ ] Promover para `FORMALLY_VERIFIED` apenas após CI Lean verde os itens com correspondência semântica completa (`THM-0001`, `THM-0002`), e fechar lacunas parciais de `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003` antes de promovê-los
+- [x] Preparar promoção de `THM-0001` e `THM-0002` em PR com evidência CI e REV-0003 (revisão humana/merge pendentes).
+- [ ] Fechar lacunas parciais de `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003` antes de promovê-los.
 
 ## Fase 3 — Aprofundamento Científico (`INV-0002`, `INV-0004`)
 - [x] Registrar nova frente `QST-0002` vinculada a `INV-0002`: previsibilidade das coordenadas primas e condições necessárias e suficientes para saltos de valoração em $a \oplus b$ quando $a_p = b_p$ (com lemas auxiliares formais `expVec_add_jump_iff` e `expVec_add_two_strict_jump`)

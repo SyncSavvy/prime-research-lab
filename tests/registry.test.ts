@@ -51,7 +51,16 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
     expect(snap.total).toBe(getAllItems().length);
     expect(snap.investigating.length).toBe(4);
     expect(snap.reviewedInformally.length).toBeGreaterThanOrEqual(10);
-    expect(snap.formallyVerified.length).toBe(0);
+    expect(snap.formallyVerified.map((item) => item.id).sort()).toEqual(
+      getAllItems().filter((item) => item.status === 'FORMALLY_VERIFIED' && item.formalizationStatus === 'VERIFIED').map((item) => item.id).sort(),
+    );
+    for (const id of ['THM-0001', 'THM-0002']) {
+      const item = getItemById(id);
+      expect(item?.status).toBe('FORMALLY_VERIFIED');
+      expect(item?.formalization?.verifiedCommit).toBe('219e565c3ba9482beec37252c90f24d006c398e9');
+      expect(item?.formalization?.semanticMatchVerified).toBe(true);
+      expect(item?.formalization?.axioms.slice().sort()).toEqual(['Classical.choice', 'Quot.sound', 'propext']);
+    }
     expect(snap.leanInProgress.length).toBeGreaterThan(0);
     expect(snap.openAndQuestions.map((q) => q.id)).toEqual(
       expect.arrayContaining(['QST-0001', 'QST-0002', 'OPN-0001', 'OPN-0002'])
