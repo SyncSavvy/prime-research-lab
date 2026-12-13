@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T21:24:34-03:00",
+  "updatedAt": "2026-12-12T21:56:34-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -1687,6 +1687,418 @@
       "originalityAssessment": "derivado",
       "nextSteps": [
         "Reproduzir execução independentemente; aumentar faixas sem inferir limite universal."
+      ]
+    },
+    {
+      "id": "DEF-0008",
+      "type": "definition",
+      "title": "Momentos geométricos dos divisores",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "M_k(n)=Σ_{ab=n, a≤b}(a²+b²)^k. M_0=c(n), M_k(1)=2^k.",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "THM-0006",
+      "type": "theorem",
+      "title": "Identidade aritmética dos momentos geométricos",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "M_k(n)=(1/2)Σ_{j=0}^k binom(k,j)n^{2j}σ_{2k−4j}(n)+2^{k−1}n^k χ_square(n).",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "THM-0007",
+      "type": "theorem",
+      "title": "Representação de Dirichlet dos momentos",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Para Re(s)>2k+1, Σ M_k(n)n^(−s)=(1/2)Σ_{j=0}^k binom(k,j)ζ(s−2j)ζ(s−2k+2j)+2^{k−1}ζ(2s−2k). Domínio de convergência absoluta exato; continuação meromorfa. Para k≥1, resíduo em s=2k+1 é ζ(2k+1).",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0006",
+        "DEF-0006",
+        "THM-0004"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "THM-0008",
+      "type": "theorem",
+      "title": "Critério de primalidade por momentos não triviais",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "G_k(n)=M_k(n)−(1+n²)^k. Para n>1, G_k(n)=0 ⇔ n primo; para composto G_k(n)≥(2n)^k. G_k(1)=0.",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0003"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "THM-0009",
+      "type": "theorem",
+      "title": "Assintótica dos momentos geométricos",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Para k≥1 fixo, Σ_{n≤X} M_k(n)=ζ(2k+1)X^{2k+1}/(2k+1)+O_k(X^{2k}); para G_k substituir ζ(2k+1) por ζ(2k+1)−1.",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0006",
+        "THM-0008"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "THM-0010",
+      "type": "theorem",
+      "title": "Reconstrução da geometria por momentos",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "c=M_0(n) e M_1,...,M_c determinam o multiconjunto dos quadrados dos raios pelas identidades de Newton; dado n, cada q determina a²,b²=(q∓√(q²−4n²))/2.",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "THM-0011",
+      "type": "theorem",
+      "title": "Projeção logarítmica e função geradora multiplicativa",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "t=log(b/a)=Σ_p(α_p−2β_p)log p; q=2n cosh(t). H_z(n)=Σ_{ab=n}(b/a)^z é multiplicativa e tem série ζ(s−z)ζ(s+z) para Re(s)>1+|Re(z)|. M_k(n)=n^k/2 Σ_j binom(k,j)H_{k−2j}(n)+2^{k−1}n^kχ_square(n).",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0001",
+        "THM-0002",
+        "DEF-0006"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente; verificar literatura e formalizar quando viável."
+      ]
+    },
+    {
+      "id": "EXP-0004",
+      "type": "experiment",
+      "title": "Reprodução exata dos momentos geométricos em Python e Wolfram",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Python 3.13.5: 14000 comparações da identidade, 13993 comparações de primalidade com crivo independente e reconstrução direta para n=1..2000; k=0..6. Nenhuma discrepância. Wolfram: resultados reportados na issue 8.",
+      "assumptions": [
+        "n inteiro positivo; k inteiro não negativo, salvo restrições explícitas no enunciado"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0006",
+        "THM-0008",
+        "THM-0010"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0007",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "docSlug": "divisor-geometry/geometric-moments",
+      "proofPath": "src/content/docs/divisor-geometry/geometric-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments.py",
+        "experiments/results/exp-0004-divisor-moments.json"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:56:34-03:00",
+      "updatedAt": "2026-12-12T21:56:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Reexecutar script por revisor independente; comparar com código Wolfram em INB-0005."
       ]
     }
   ]
