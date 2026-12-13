@@ -1,124 +1,39 @@
 ---
-import { getAllItems, STATUS_LABELS, REVIEW_LABELS, FORMAL_LABELS, ORIGINALITY_LABELS } from '../../lib/registry';
-interface Props { compact?: boolean; id?: string; }
+import { buildScientificCatalog } from '../../lib/scientificCatalog';
+import { ScientificCatalog } from './ScientificCatalog';
+
+interface Props {
+  compact?: boolean;
+  id?: string;
+}
+
 const { compact = false, id = 'descobertas-recentes' } = Astro.props;
-// Publisher: resumos editoriais versionados pela revisão canônica.
-const summaries: Record<string, [number, string, string, string]> = {
-  "THM-0001": [
-    2,
-    "Todo inteiro positivo possui uma decomposição única em primos.",
-    "12 = 2² × 3. Os expoentes são coordenadas aritméticas.",
-    "Resultado clássico; inclui 1 como produto vazio."
-  ],
-  "THM-0002": [
-    2,
-    "Multiplicar inteiros equivale a somar seus vetores de expoentes primos.",
-    "12 × 18 = 216; os expoentes de 2 e 3 passam de (2,1) e (1,2) para (3,3).",
-    "É um monoide, não um espaço vetorial."
-  ],
-  "LEM-0001": [
-    1,
-    "Multiplicar por um primo é avançar uma unidade no eixo correspondente.",
-    "Multiplicar por 2 e depois por 3 produz o mesmo inteiro que a ordem inversa.",
-    "A unicidade da sequência vale a menos da ordem."
-  ],
-  "LEM-0002": [
-    2,
-    "Após retirar o máximo divisor comum de dois inteiros, a soma dos fatores restantes introduz primos que não dividem nenhum deles.",
-    "6 + 10 = 2(3 + 5) = 16; o primo 2 surge na soma reduzida 8.",
-    "O resultado vale após a redução pelo máximo divisor comum; não prevê quais primos surgem."
-  ],
-  "THM-0003": [
-    1,
-    "Contar pares de divisores permite distinguir primos de compostos.",
-    "7 tem apenas (1,7); 6 tem (1,6) e (2,3).",
-    "O inteiro 1 precisa ser excluído do teste de primalidade."
-  ],
-  "LEM-0003": [
-    1,
-    "Pares de divisores correspondem a soluções inteiras de uma diferença de quadrados.",
-    "Para n=6, o par (2,3) gera 5² − 1² = 24.",
-    "Exige positividade e as condições de paridade do enunciado."
-  ],
-  "THM-0004": [
-    1,
-    "A contagem de pares de divisores produz uma série que combina duas funções zeta.",
-    "Em n=4 existem dois pares, (1,4) e (2,2), contribuindo 2/4ˢ.",
-    "A identidade de séries converge absolutamente para Re(s)>1."
-  ],
-  "THM-0005": [
-    1,
-    "O produto de Euler expressa a zeta como contribuição independente dos eixos primos.",
-    "O fator do primo 2 soma 1 + 2⁻ˢ + 4⁻ˢ + …",
-    "Identidade clássica no domínio Re(s)>1."
-  ],
-  "THM-0006": [
-    1,
-    "Momentos dos raios associados aos pares de divisores podem ser calculados por somas aritméticas de potências.",
-    "Para n=6, os raios quadrados são 37 e 13; M₁=50 e M₂=1538.",
-    "Identidade exata; não implica um algoritmo mais rápido de fatoração."
-  ],
-  "THM-0007": [
-    2,
-    "Os momentos dos divisores geram séries de Dirichlet expressas por produtos de funções zeta deslocadas.",
-    "Para k=1, F₁(s)=ζ(s)ζ(s−2)+ζ(2s−2).",
-    "Convergência absoluta para Re(s)>2k+1; não resolve a hipótese de Riemann."
-  ],
-  "THM-0008": [
-    2,
-    "O excesso geométrico sobre o par trivial mede a presença de divisores não triviais.",
-    "Para k=1, G₁(7)=0 e G₁(6)=13.",
-    "Exclui n=1 do critério de primalidade; igualdade na cota exige tratamento especial para k=0."
-  ],
-  "THM-0009": [
-    2,
-    "O crescimento acumulado dos momentos admite uma lei assintótica de potência com coeficiente dado pela zeta.",
-    "Para k=1, a soma de M₁(n) até X tem termo principal ζ(3)X³/3.",
-    "Vale para k≥1 fixo; k=0 exige análise separada."
-  ],
-  "LEM-0007": [
-    1,
-    "Uma quantidade suficiente de momentos recupera os raios quadrados dos pares de divisores via identidades de Newton.",
-    "Para n=6, M₁=50 e M₂=1538 recuperam as raízes 13 e 37.",
-    "Não demonstra ganho de complexidade nem injetividade de um único momento."
-  ],
-  "LEM-0008": [
-    1,
-    "A razão entre os divisores transforma a geometria da hipérbole em coordenadas logarítmicas dos expoentes primos.",
-    "Para (2,3), q/(2n)=13/12=cosh(ln(3/2)).",
-    "A multiplicatividade pertence à soma ordenada H_z em coprimos, não aos momentos em geral."
-  ]
-};
-const published = getAllItems().filter(i => i.editorialStatus === 'PUBLISHED');
-const results = published.filter(i => (i.type === 'theorem' || i.type === 'lemma') && i.reviewStatus === 'APPROVED' && (i.status === 'VERIFIED_INFORMALLY' || i.status === 'FORMALLY_VERIFIED')).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id));
-const visible = compact ? results.slice(0,3) : results;
-const pending = published.filter(i => ['PROOF_PROPOSED','UNDER_REVIEW','CONJECTURED','OPEN'].includes(i.status) || i.type === 'experiment').filter(i => !results.includes(i));
-const formal = results.filter(i => i.status === 'FORMALLY_VERIFIED' && i.formalizationStatus === 'VERIFIED').length;
+const snapshot = buildScientificCatalog();
 ---
-<section class="prl-obs-panel not-content" id={id} aria-label="Descobertas e resultados científicos">
-  <div class="prl-obs-eyebrow">Caderno do Observatório · Publisher</div>
-  <h2 class="prl-obs-heading">Descobertas e Resultados Científicos</h2>
-  <p class="prl-obs-lead">Conhecimento produzido ou estudado pelo laboratório, em linguagem acessível. Resultados clássicos, derivados e potenciais novidades são identificados separadamente. Atualizado a cada build do registro canônico.</p>
-  <p>{results.length} resultados revisados · {formal} formalmente verificados em Lean</p>
-  <div class="prl-feed-list">
-    {visible.map(item => {
-      const summary = summaries[item.id];
-      const current = summary && summary[0] === item.revision;
-      return <article class="prl-feed-item">
-        <div class="prl-feed-head"><span class="prl-id-badge">{item.id}</span><span class="prl-pill">{STATUS_LABELS[item.status]}</span></div>
-        <h3 class="prl-feed-title">{item.docSlug ? <a href={`/${item.docSlug}/`}>{item.title}</a> : item.title}</h3>
-        <p class="prl-feed-body">{current ? summary[1] : 'Resumo editorial pendente ou desatualizado. Consulte o enunciado canônico.'}</p>
-        {current && <><p><strong>Exemplo:</strong> {summary[2]}</p><p><strong>Limites:</strong> {summary[3]}</p></>}
-        <details><summary>Enunciado e validação</summary><p>{item.statement}</p><p>Autoria: {item.origin.attribution}</p><p>Revisão: {REVIEW_LABELS[item.reviewStatus]} · Lean: {FORMAL_LABELS[item.formalizationStatus]}</p><p>Originalidade: {ORIGINALITY_LABELS[item.originalityAssessment]}</p>{item.proofPath && <a href={`https://github.com/SyncSavvy/prime-research-lab/blob/main/${item.proofPath}`}>Prova registrada</a>}</details>
-        <p class="catalog-meta">{item.domain} · revisão {item.revision} · {item.updatedAt.slice(0,10)}</p>
-      </article>;
-    })}
+
+<section
+  class="prl-obs-panel prl-obs-panel-grid not-content"
+  id={id}
+  aria-label="Descobertas e resultados científicos"
+>
+  <div class="prl-obs-top">
+    <div>
+      <div class="prl-obs-eyebrow">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        <span>Catálogo Vivo do Observatório · Publisher</span>
+      </div>
+      <h2 class="prl-obs-heading">Descobertas e Resultados Científicos</h2>
+      <p class="prl-obs-lead">
+        Catálogo gerado automaticamente a cada build a partir de <code>research/registry.json</code>,
+        apresentando apenas teoremas e lemas publicados e revisados — distinguindo explicitamente
+        revisão, formalização em Lean 4 e originalidade (fatos clássicos nunca são apresentados como
+        descobertas inéditas).
+      </p>
+    </div>
+    <div class="prl-obs-telemetry">
+      <a class="prl-chip" href="/investigations/">Explorar todas as investigações →</a>
+    </div>
   </div>
-  {!compact && <details><summary>Investigações, propostas e experimentos ({pending.length})</summary><p>Estes registros não integram o catálogo de resultados demonstrados.</p><ul>{pending.map(item => <li>{item.docSlug ? <a href={`/${item.docSlug}/`}>{item.id} · {item.title}</a> : `${item.id} · ${item.title}`} — {STATUS_LABELS[item.status]}</li>)}</ul></details>}
-  <p><a href="/investigations/">Explorar todas as investigações →</a></p>
+
+  <ScientificCatalog client:load snapshot={snapshot} compact={compact} />
 </section>
-<style>
-  .catalog-meta { color: var(--prl-text-muted); font-size: .8rem; }
-  details { overflow-wrap: anywhere; }
-  summary { cursor: pointer; }
-</style>
