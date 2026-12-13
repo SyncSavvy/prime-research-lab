@@ -36,6 +36,37 @@ Para todo $n \in \mathbb{Z}_{>0}$: $c(n) = (\tau(n) + \mathbf{1}_{n=m^2})/2$, $c
 Os pares $(d, n/d)$ com $1 \le d \le \sqrt{n}$ est\~ao em bije\c{c}\~ao com $(k, h) \in \mathbb{Z}^2$ satisfazendo $k^2 - h^2 = 4n$, $k > 0$, $h \ge 0$ e $k \equiv h \pmod{2}$, via $k = n/d + d$ e $h = n/d - d$, valendo $k^2 + h^2 = 2 R_d^2$.
 \end{lemma}
 
+\section{Momentos Geom\'etricos dos Divisores (\texttt{DEF-0008}, \texttt{THM-0006}--\texttt{THM-0012}, \texttt{QST-0005})}
+
+\begin{definition}[\texttt{DEF-0008}]
+Para $n \in \mathbb{Z}_{>0}$ e $k \in \mathbb{N}$, definimos o momento geom\'etrico de ordem $k$ das circunfer\^encias de divisores por
+\[
+M_k(n) := \sum_{\substack{d \mid n \\ d^2 \le n}} \left(d^2 + \frac{n^2}{d^2}\right)^k,
+\qquad
+G_k(n) := M_k(n) - (1 + n^2)^k,
+\]
+estendendo $M_0(n) = c(n)$. A fun\c{c}\~ao $M_k$ n\~ao \'e multiplicativa (por exemplo, $M_1(4)M_1(3) = 250 \neq 210 = M_1(12)$ e, mesmo em livres de quadrados para $k \ge 2$, $M_2(2)M_2(3) = 2500 \neq 1538 = M_2(6)$).
+\end{definition}
+
+\begin{theorem}[\texttt{THM-0006}, \texttt{THM-0008}]
+Para todos $n \in \mathbb{Z}_{>0}$ e $k \in \mathbb{N}$,
+\[
+2 M_k(n) = \sum_{j=0}^{k} \binom{k}{j} \sum_{d \mid n} d^{2(k-j)}\left(\frac{n}{d}\right)^{2j} + (2n)^k I_\square(n).
+\]
+Al\'em disso, $G_k(1) = 0$; para $n \ge 2$, tem-se $G_k(n) = 0 \iff n \in \mathbb{P}$, e para $n$ composto vale $G_k(n) \ge (2n)^k$. Quanto \`a nitidez, para $k \ge 1$ ocorre igualdade se e somente se $n = p^2$ ($p \in \mathbb{P}$), enquanto para $k = 0$ tem-se $G_0(n) = 1 \iff \tau(n) \in \{3, 4\} \iff n \in \{p^2, p^3, pq\}$ ($p \neq q$ primos, ex.: $n = 6, 8$).
+\end{theorem}
+
+\begin{theorem}[\texttt{THM-0007}, \texttt{THM-0009}]
+Para $\operatorname{Re}(s) > 2k + 1$ (pois $M_k(n) \ge (1+n^2)^k \ge n^{2k}$),
+\[
+F_k(s) = \sum_{n=1}^{\infty}\frac{M_k(n)}{n^s} = \frac{1}{2}\sum_{j=0}^{k}\binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k).
+\]
+Para $k \ge 1$ fixo e $X \ge 1$, $\sum_{n \le X} M_k(n) = \frac{\zeta(2k+1)}{2k+1} X^{2k+1} + O_k(X^{2k})$.
+\end{theorem}
+
+\subsection*{Extens\~oes Anal\'iticas Propostas e Quest\~ao Aberta (\texttt{Issue \#11})}
+Na consolida\c{c}\~ao \texttt{REV-0006}, registraram-se em estado \texttt{PROOF\_PROPOSED} (aguardando revis\~ao independente): a estrutura polar completa de $F_k(s)$ (\texttt{THM-0010}), a n\~ao-melhorabilidade $E_k(X) \neq o_k(X^{2k})$ via saltos em primos (\texttt{THM-0011}) e a expans\~ao suavizada de Mellin $\sum_{n \ge 1} M_1(n)e^{-n/X} = 2\zeta(3)X^3 + \frac{\Gamma(3/2)}{2}X^{3/2} - \frac{X}{12} + \frac{1}{1440X} + O(X^{-5/2})$ (\texttt{THM-0012}). A injetividade de $M_2(n)$ permanece estritamente em aberto (\texttt{QST-0005}): embora \texttt{EXP-0005} confirme $0$ colis\~oes em $1 \le n \le 2{,}000{,}000$ (contrastando com $M_1(6) = M_1(7) = 50$ e $M_1(215) = M_1(217) = 48100$), n\~ao h\'a demonstra\c{c}\~ao global.
+
 \bibliographystyle{plain}
 \bibliography{../bibliography}
 \end{document}

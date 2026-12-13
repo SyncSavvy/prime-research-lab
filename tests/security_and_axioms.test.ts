@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parsePrintAxiomsOutput } from '../scripts/audit-lean-axioms.mjs';
 import { buildInboxDocument, scanForSensitiveData } from '../scripts/ingest-chatgpt.mjs';
@@ -70,5 +72,39 @@ describe('Lean Axiom Auditor, Security Hardening & Reclassification Checks', () 
     expect(lem2?.formalization?.file).toBe('formal/PrimeLab/Primes/TransportedAddition.lean');
     expect(lem2?.status).toBe('VERIFIED_INFORMALLY');
     expect(lem2?.formalizationStatus).toBe('IN_PROGRESS');
+  });
+
+  it('audits 100% of public theorems and lemmas in formal/PrimeLab inside AuditAxioms.lean', () => {
+    const primeLabDir = path.resolve(process.cwd(), 'formal', 'PrimeLab');
+    const walk = (dir: string): string[] => {
+      const out: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walk(full));
+        else if (entry.name.endsWith('.lean') && entry.name !== 'AuditAxioms.lean') out.push(full);
+      }
+      return out;
+    };
+
+    const publicDecls: string[] = [];
+    for (const file of walk(primeLabDir)) {
+      const src = fs.readFileSync(file, 'utf8');
+      let ns = '';
+      for (const line of src.split(/\r?\n/)) {
+        const mNs = line.match(/^namespace\s+([A-Za-z0-9_.]+)/);
+        if (mNs) ns = mNs[1];
+        const mTh = line.match(/^(?:theorem|lemma)\s+([A-Za-z0-9_']+)/);
+        if (mTh) publicDecls.push(ns ? `${ns}.${mTh[1]}` : mTh[1]);
+      }
+    }
+
+    const auditSrc = fs.readFileSync(path.join(primeLabDir, 'AuditAxioms.lean'), 'utf8');
+    const audited = new Set(
+      Array.from(auditSrc.matchAll(/^#print axioms\s+([A-Za-z0-9_.']+)/gm), (m) => m[1])
+    );
+
+    const missing = publicDecls.filter((d) => !audited.has(d));
+    expect(missing).toEqual([]);
+    expect(audited.size).toBe(publicDecls.length);
   });
 });
