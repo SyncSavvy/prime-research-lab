@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T21:24:34-03:00",
-  "lastSessionId": "SES-0006",
-  "activeBranch": "research/prime-axis-accessibility",
-  "mainHeadCommit": "251e3f6331da6e45eb4cfb89cc012f6e049d8cd3",
+  "updatedAt": "2026-12-12T21:56:34-03:00",
+  "lastSessionId": "SES-0007",
+  "activeBranch": "research/geometric-moments",
+  "mainHeadCommit": "d18addae2da4dd1e02a69d796f9c75af92d7d867",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -14,7 +14,15 @@
     "QST-0001",
     "QST-0002",
     "QST-0003",
-    "EXP-0003"
+    "EXP-0003",
+    "DEF-0008",
+    "THM-0006",
+    "THM-0007",
+    "THM-0008",
+    "THM-0009",
+    "THM-0010",
+    "THM-0011",
+    "EXP-0004"
   ],
   "queue": [
     {
@@ -23,6 +31,20 @@
       "role": "publisher",
       "task": "Aplicar configuração administrativa de Branch Protection / Rulesets na branch main (documentada em CONTRIBUTING.md e DEC-0011) para impedir merges com workflows obrigatórios reprovados.",
       "status": "WAITING_HUMAN_ADMIN"
+    },
+    {
+      "priority": "P1",
+      "id": "EXP-0004",
+      "role": "reviewer",
+      "task": "Reproduzir experimento de momentos e revisar THM-0006 a THM-0011 (Issue #8), sem autoaprovação.",
+      "status": "READY"
+    },
+    {
+      "priority": "P2",
+      "id": "THM-0006",
+      "role": "formalizer",
+      "task": "Formalizar identidades finitas dos momentos após revisão; separar a parte analítica.",
+      "status": "PENDING"
     },
     {
       "priority": "P1",
@@ -80,7 +102,8 @@
     }
   ],
   "nextSteps": [
-    "Revisão independente de SES-0006; reproduzir EXP-0003 e CI antes de merge.",
+    "Revisão independente de INB-0005, reprodução EXP-0004, CI e revisão humana da proposta.",
+    "Revisão independente de SES-0006 e reprodução EXP-0003 após integração do PR #7.",
     "Formalizar critérios modulares em Lean sem promoções prematuras.",
     "Medir distribuição B_S(p) normalizada por |H_1|^{1/d}; pesquisar reticulados de relações.",
     "Ativar proteção administrativa da main; manter demais pendências."
