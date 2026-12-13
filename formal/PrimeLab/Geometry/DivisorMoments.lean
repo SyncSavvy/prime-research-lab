@@ -286,4 +286,40 @@ theorem excessMoment_eq_zero_iff_prime {k n : ℕ} (hn : 2 ≤ n) :
       · nlinarith
     rw [hempty, Finset.sum_empty]
 
+/-- Order-0 sharpness boundary (`REV-0006` / Issue #11): for `n ≥ 2`, `G_0(n) = 1 ↔ τ(n) ∈ {3, 4}`. -/
+theorem excessMoment_zero_eq_one_iff {n : ℕ} (hn : 2 ≤ n) :
+    excessMoment 0 n = 1 ↔ n.divisors.card = 3 ∨ n.divisors.card = 4 := by
+  unfold excessMoment
+  rw [divisorMoment_zero_eq_cFun (by omega), pow_zero]
+  unfold cFun
+  omega
+
+/-- Sharpness attainment at prime squares: for prime `p`, `G_k(p²) = (2 * p²)^k` (`THM-0008`). -/
+theorem excessMoment_prime_sq {k p : ℕ} (hp : Nat.Prime p) :
+    excessMoment k (p ^ 2) = (2 * p ^ 2) ^ k := by
+  have hp2 : 2 ≤ p := hp.two_le
+  have hn1 : 1 ≤ p ^ 2 := by nlinarith
+  rw [excessMoment_eq_sum_erase hn1]
+  have hset : (divisorPairsLe (p ^ 2)).erase 1 = {p} := by
+    ext d
+    simp only [Finset.mem_erase, divisorPairsLe, Finset.mem_filter, Nat.mem_divisors,
+      Finset.mem_singleton]
+    constructor
+    · rintro ⟨hd1, ⟨hd_dvd, _⟩, hd_sq⟩
+      rcases (Nat.dvd_prime_pow hp).mp hd_dvd with ⟨i, hi, rfl⟩
+      have hi' : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+      rcases hi' with rfl | rfl | rfl
+      · exact absurd rfl hd1
+      · simp
+      · simp only [pow_two] at hd_sq
+        nlinarith
+    · rintro rfl
+      refine ⟨hp.ne_one, ⟨⟨d, by ring⟩, by nlinarith⟩, by nlinarith⟩
+  rw [hset, Finset.sum_singleton]
+  have hdiv : p ^ 2 / p = p := by
+    rw [pow_two, Nat.mul_div_cancel_left p (by omega)]
+  rw [hdiv]
+  congr 1
+  ring
+
 end PrimeLab.Geometry

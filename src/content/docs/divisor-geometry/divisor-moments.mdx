@@ -13,7 +13,7 @@ import LeanProof from '../../../components/lean/LeanProof.astro';
 import ResearchHistory from '../../../components/research/ResearchHistory.astro';
 import { DivisorGeometry } from '../../../components/visualizations/DivisorGeometry';
 
-Esta página incorpora ao laboratório a **Teoria dos Momentos Geométricos dos Divisores** (submetida via [GitHub Issue #8](https://github.com/SyncSavvy/prime-research-lab/issues/8), arquivada em `research/inbox/2026-12-12-INB-0005.md` e revisada independentemente em `research/reviews/2026-12-12-REV-0005.md`), estendendo a contagem $c(n) = M_0(n)$ (`DEF-0005`, `THM-0003`, `THM-0004`) para momentos de ordem arbitrária $k \in \mathbb{N}$.
+Esta página incorpora ao laboratório a **Teoria dos Momentos Geométricos dos Divisores** (submetida via [GitHub Issue #8](https://github.com/SyncSavvy/prime-research-lab/issues/8), consolidada e complementada via [Issue #11](https://github.com/SyncSavvy/prime-research-lab/issues/11#issuecomment-7664319129), arquivada em `research/inbox/2026-12-12-INB-0005.md` e `2026-12-12-INB-0006.md`, e revisada em `research/reviews/2026-12-12-REV-0005.md` e `2026-12-12-REV-0006.md`), estendendo a contagem $c(n) = M_0(n)$ (`DEF-0005`, `THM-0003`, `THM-0004`) para momentos de ordem arbitrária $k \in \mathbb{N}$.
 
 ## 1. Definições Fundamentais
 
@@ -36,11 +36,11 @@ Esta página incorpora ao laboratório a **Teoria dos Momentos Geométricos dos 
 </Definition>
 
 <Counterexample
-  title="Não-Multiplicatividade de M_k(n)"
-  witness="mdc(4, 3) = 1, M_1(4) = 25, M_1(3) = 10, M_1(4)·M_1(3) = 250 ≠ 210 = M_1(12)"
-  recordPath="research/reviews/2026-12-12-REV-0005.md"
+  title="Não-Multiplicatividade de M_k(n) (Geral e em Livres de Quadrados para k ≥ 2)"
+  witness="mdc(4,3)=1: M_1(4)·M_1(3) = 250 ≠ 210 = M_1(12); mdc(2,3)=1 (livres de quadrados): M_2(2)·M_2(3) = 2500 ≠ 1538 = M_2(6)"
+  recordPath="research/reviews/2026-12-12-REV-0006.md"
 >
-  Não suponha $M_k$ multiplicativa: além de $M_k(1) = 2^k \neq 1$ para $k \ge 1$, o par coprimo $(4, 3)$ falha já em $k = 1$ ($25 \cdot 10 = 250 \neq 210$). Por contraste, a soma ordenada $H_z(n)$ **é** multiplicativa em coprimos (`LEM-0008`).
+  Não suponha $M_k$ multiplicativa: além de $M_k(1) = 2^k \neq 1$ para $k \ge 1$, o par coprimo $(4, 3)$ falha já em $k = 1$ ($25 \cdot 10 = 250 \neq 210$). Além disso, embora em $k = 1$ a igualdade $M_1(2)\cdot M_1(3) = 5 \cdot 10 = 50 = M_1(6)$ valha porque $M_1(n) = \sigma_2(n)$ em livres de quadrados, isso **não** se generaliza para $k \ge 2$: em $k = 2$, $M_2(2)\cdot M_2(3) = 25 \cdot 100 = 2500 \neq 1538 = M_2(6)$ (`REV-0006`). Por contraste, a soma ordenada $H_z(n)$ **é** multiplicativa em coprimos (`LEM-0008`).
 </Counterexample>
 
 ## 2. Explorador Interativo de Momentos Geométricos
@@ -80,14 +80,14 @@ Selecione $n$ ($1 \le n \le 200$) e a ordem $k$ ($0 \le k \le 6$) para inspecion
   Para todo $k \in \mathbb{N}$:
   1. **(Fronteira $n = 1$):** $G_k(1) = M_k(1) - 2^k = 0$ (embora $1 \notin \mathbb{P}$).
   2. **(Primalidade para $n \ge 2$):** $G_k(n) \ge 0$ e $G_k(n) = 0 \iff n \in \mathbb{P}$.
-  3. **(Cota inferior composta e nitidez):** Para todo $n \ge 2$ composto, $G_k(n) \ge (2n)^k$, ocorrendo igualdade (para $k \ge 1$) se, e somente se, $n = p^2$ com $p \in \mathbb{P}$.
+  3. **(Cota inferior composta e nitidez — separação $k \ge 1$ vs $k = 0$):** Para todo $n \ge 2$ composto, $G_k(n) \ge (2n)^k$. Para **$k \ge 1$**, ocorre igualdade $G_k(n) = (2n)^k$ se, e somente se, $n = p^2$ com $p \in \mathbb{P}$. Para **$k = 0$**, a cota reduz-se a $G_0(n) = c(n) - 1 \ge 1 = (2n)^0$, e a igualdade $G_0(n) = 1$ ocorre se, e somente se, $\tau(n) \in \{3, 4\}$, isto é, $n \in \{p^2, p^3, pq\}$ ($p \neq q$ primos — por exemplo, $n = 6$ e $n = 8$).
   4. **(Série de Dirichlet de $G_k$):** Para $\operatorname{Re}(s) > 2k + 1$, $\sum_{n \ge 1} G_k(n)n^{-s} = F_k(s) - \sum_{j=0}^k \binom{k}{j}\zeta(s - 2j)$.
 
   *Nota de honestidade:* Não se alega qualquer algoritmo de primalidade mais eficiente; computar $M_k(n)$ equivale a conhecer somas de divisores de $n$.
 </Theorem>
 
 <Proof title="Demonstração (Extração do Par Trivial e AM-GM)" status="Verificado Informalmente — Lean 4 compilado localmente (aguardando CI)">
-  Para $n \ge 1$, o par $(1, n)$ pertence sempre a $D_\le(n)$ e contribui exatamente $(1 + n^2)^k$, logo $G_k(n) = \sum_{(a, b) \in D_\le(n) \setminus \{(1, n)\}} (a^2 + b^2)^k \ge 0$. Se $n = 1$, o conjunto restante é vazio e $G_k(1) = 0$. Para $n \ge 2$, $n$ é primo se e somente se $D_\le(n) = \{(1, n)\}$. Se $n \ge 2$ é composto, existe $(a, b) \in D_\le(n)$ com $1 < a \le b$ (por exemplo $a = \operatorname{minFac}(n)$); como $(b - a)^2 \ge 0 \implies a^2 + b^2 \ge 2ab = 2n$, segue $G_k(n) \ge (a^2 + b^2)^k \ge (2n)^k \ge 1 > 0$. Para $k \ge 1$, a igualdade exige simultaneamente que exista um único par interno e que $a = b$, ou seja, $n = p^2$ com $p$ primo.
+  Para $n \ge 1$, o par $(1, n)$ pertence sempre a $D_\le(n)$ e contribui exatamente $(1 + n^2)^k$, logo $G_k(n) = \sum_{(a, b) \in D_\le(n) \setminus \{(1, n)\}} (a^2 + b^2)^k \ge 0$. Se $n = 1$, o conjunto restante é vazio e $G_k(1) = 0$. Para $n \ge 2$, $n$ é primo se e somente se $D_\le(n) = \{(1, n)\}$. Se $n \ge 2$ é composto, existe $(a, b) \in D_\le(n)$ com $1 < a \le b$ (por exemplo $a = \operatorname{minFac}(n)$); como $(b - a)^2 \ge 0 \implies a^2 + b^2 \ge 2ab = 2n$, segue $G_k(n) \ge (a^2 + b^2)^k \ge (2n)^k \ge 1 > 0$. Para $k \ge 1$, a igualdade exige simultaneamente que exista um único par interno e que $a = b$, ou seja, $n = p^2$ com $p$ primo (atingimento formalizado em `excessMoment_prime_sq`). Já para $k = 0$, cada par interno contribui exatamente $(a^2+b^2)^0 = 1$, logo $G_0(n) = 1 \iff c(n) = 2 \iff \tau(n) \in \{3, 4\}$ (formalizado em `excessMoment_zero_eq_one_iff`), englobando $p^2$, $p^3$ e semiprimos $pq$ ($p \neq q$).
 </Proof>
 
 ## 5. Série de Dirichlet $F_k(s)$ e Assintótica
@@ -106,7 +106,7 @@ Selecione $n$ ($1 \le n \le 200$) e a ordem $k$ ($0 \le k \le 6$) para inspecion
 </Theorem>
 
 <Proof title="Demonstração (Fubini/Tonelli sobre Pares (a, b))" status="Verificado Informalmente">
-  Para $\operatorname{Re}(s) > 2k + 1$, cada termo $\sum_{a, b \ge 1} a^{2(k-j)-s} b^{2j-s}$ converge absolutamente porque $\operatorname{Re}(s - 2(k-j)) > 1$ e $\operatorname{Re}(s - 2j) > 1$ para todo $0 \le j \le k$, fatorando-se em $\zeta(s - 2k + 2j)\zeta(s - 2j)$. A parcela diagonal soma $\frac{1}{2}\sum_{m \ge 1} (2m^2)^k m^{-2s} = 2^{k-1}\zeta(2s - 2k)$, absolutamente convergente para $\operatorname{Re}(s) > k + 1/2 < 2k + 1$. Como $M_k(n) \ge (1 + n^2)^k > n^{2k}$, a série diverge em $s = 2k + 1$. Para $k \ge 1$, somente os extremos $j = 0$ e $j = k$ possuem polo em $s = 2k + 1$, cada qual com resíduo $\frac{1}{2}\zeta(2k + 1)$, totalizando $\zeta(2k + 1)$.
+  Para $\operatorname{Re}(s) > 2k + 1$, cada termo $\sum_{a, b \ge 1} a^{2(k-j)-s} b^{2j-s}$ converge absolutamente porque $\operatorname{Re}(s - 2(k-j)) > 1$ e $\operatorname{Re}(s - 2j) > 1$ para todo $0 \le j \le k$, fatorando-se em $\zeta(s - 2k + 2j)\zeta(s - 2j)$. A parcela diagonal soma $\frac{1}{2}\sum_{m \ge 1} (2m^2)^k m^{-2s} = 2^{k-1}\zeta(2s - 2k)$, absolutamente convergente para $\operatorname{Re}(s) > k + 1/2 < 2k + 1$. Como $M_k(n) \ge (1 + n^2)^k \ge n^{2k}$ (com igualdade $M_0(p) = 1 = p^0$ em $k = 0$ para $p$ primo), a série diverge em $s = 2k + 1$. Para $k \ge 1$, somente os extremos $j = 0$ e $j = k$ possuem polo em $s = 2k + 1$, cada qual com resíduo $\frac{1}{2}\zeta(2k + 1)$, totalizando $\zeta(2k + 1)$.
 </Proof>
 
 <Theorem id="THM-0009">
@@ -127,6 +127,50 @@ Selecione $n$ ($1 \le n \le 200$) e a ordem $k$ ($0 \le k \le 6$) para inspecion
   = \frac{\zeta(2k+1)}{2k+1} X^{2k+1} + O_k(X^{2k}),
   $$
   pois $\sum_{a \ge 1} a^{-2k}$ converge e a cauda $\sum_{a > X} a^{-(2k+1)} = O_k(X^{-2k})$ para $k \ge 1$. Para $k \ge 2$ e cada $1 \le j \le k - 1$, tem-se $a^{2(k-j)} b^{2j} \le n^{2k-2}$, logo a contribuição interna de cada $n$ é $O_k(n^{2k-2}\tau(n))$, cuja soma até $X$ é $O_k(X^{2k-1}\ln X) = O_k(X^{2k})$. A diagonal soma $\sum_{m \le \sqrt{X}} 2^{k-1} m^{2k} = O_k(X^{k + 1/2}) = O_k(X^{2k})$. Por fim, subtrair $\sum_{n \le X}(1+n^2)^k = \frac{X^{2k+1}}{2k+1} + O_k(X^{2k})$ fornece a assintótica de $G_k(n)$.
+</Proof>
+
+## 5B. Novos Resultados Analíticos Propostos (Issue #11 — `PROOF_PROPOSED`)
+
+Os três resultados abaixo foram recuperados e refinados na consolidação da [Issue #11](https://github.com/SyncSavvy/prime-research-lab/issues/11#issuecomment-7664319129) (`INB-0006`, `REV-0006`) e encontram-se registrados em estado **`PROOF_PROPOSED`** (`reviewStatus: "PENDING"`), aguardando revisão independente completa antes de eventual promoção a `VERIFIED_INFORMALLY`.
+
+<Theorem id="THM-0010">
+  Para todo inteiro $k \ge 1$, a continuação meromorfa de $F_k(s) = \frac{1}{2}\sum_{j=0}^k \binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k)$ possui exatamente os seguintes polos em $\mathbb{C}$:
+  1. **Polos simples inteiros:** em $s = 2m + 1$ para cada $0 \le m \le k$ com $m \neq k/2$, com resíduo não nulo
+     $$
+     \operatorname{Res}_{s = 2m + 1} F_k(s) = \binom{k}{m}\,\zeta(4m - 2k + 1) \neq 0
+     $$
+     (pois $4m - 2k + 1$ é inteiro ímpar $\neq 1$, onde $\zeta$ não se anula).
+  2. **Polo duplo central ($k$ par):** quando $k$ é par, $F_k(s)$ tem polo duplo em $s = k + 1$ vindo de $j = k/2$, com coeficiente principal $\frac{1}{2}\binom{k}{k/2}$ em $(s - (k+1))^{-2}$.
+  3. **Polo simples semi-inteiro:** em $s = k + \tfrac{1}{2}$, proveniente de $2^{k-1}\zeta(2s - 2k)$, com resíduo $2^{k-2}$.
+</Theorem>
+
+<Proof title="Esboço Proposto (Análise Termo a Termo de F_k(s))" status="Prova Proposta — Aguardando Revisão Independente">
+  Cada termo $\zeta(s - 2j)\zeta(s - 2k + 2j)$ é singular apenas quando $s = 2j + 1$ ou $s = 2(k - j) + 1$. Se $m \neq k/2$, exatamente dois índices ($j = m$ e $j = k - m$) apresentam polo simples em $s = 2m + 1$, cada qual com resíduo $\frac{1}{2}\binom{k}{m}\zeta(4m - 2k + 1)$; como $4m - 2k + 1 \in 2\mathbb{Z} + 1 \setminus \{1\}$, $\zeta(4m - 2k + 1) \neq 0$ (zeros triviais de $\zeta$ estão em $-2, -4, \dots$). Quando $k$ é par e $j = k/2$, obtém-se $\frac{1}{2}\binom{k}{k/2}\zeta(s - k)^2$, gerando polo duplo em $s = k + 1$. Por fim, $2s - 2k = 1 \iff s = k + \tfrac{1}{2}$ gera polo simples de resíduo $2^{k-1}/2 = 2^{k-2}$.
+</Proof>
+
+<Theorem id="THM-0011">
+  Para todo inteiro fixo $k \ge 1$, definindo o termo de erro $E_k(X) := \sum_{n \le X} M_k(n) - \frac{\zeta(2k+1)}{2k+1} X^{2k+1}$, vale $E_k(X) \neq o_k(X^{2k})$ quando $X \to \infty$. Mais precisamente, ao longo dos números primos $p \to \infty$:
+  $$
+  \lim_{p \to \infty} \frac{E_k(p) - E_k(p - 1)}{p^{2k}} = 1 - \zeta(2k + 1) < 0,
+  \qquad
+  \limsup_{X \to \infty} \frac{|E_k(X)|}{X^{2k}} \ge \frac{\zeta(2k + 1) - 1}{2} > 0.
+  $$
+  *(Trata-se de um resultado $\Omega$ / não-melhorabilidade do erro $O_k(X^{2k})$, e não de uma cota inferior pontual uniforme para todo $X$.)*
+</Theorem>
+
+<Proof title="Esboço Proposto (Salto Discreto nos Números Primos)" status="Prova Proposta — Aguardando Revisão Independente">
+  Para qualquer primo $p$, tem-se $M_k(p) = (1 + p^2)^k = p^{2k} + O_k(p^{2k-2})$, enquanto a variação do termo principal é $\frac{\zeta(2k+1)}{2k+1}(p^{2k+1} - (p-1)^{2k+1}) = \zeta(2k+1) p^{2k} + O_k(p^{2k-1})$. Logo $E_k(p) - E_k(p-1) = (1 - \zeta(2k+1))p^{2k} + O_k(p^{2k-1})$. Se $E_k(X) = o_k(X^{2k})$, então $|E_k(p) - E_k(p-1)| \le |E_k(p)| + |E_k(p-1)| = o_k(p^{2k})$, contradição com $\zeta(2k+1) > 1$.
+</Proof>
+
+<Theorem id="THM-0012">
+  Quando $X \to \infty$, a soma exponencialmente suavizada de $M_1(n)$ admite a expansão assintótica:
+  $$
+  \sum_{n \ge 1} M_1(n)\, e^{-n/X} = 2\zeta(3) X^3 + \frac{\Gamma(3/2)}{2} X^{3/2} - \frac{X}{12} + \frac{1}{1440\, X} + O\!\left(X^{-5/2}\right).
+  $$
+</Theorem>
+
+<Proof title="Esboço Proposto (Inversão de Mellin sobre F_1(s) Γ(s))" status="Prova Proposta — Verificado Numericamente em EXP-0005, Aguardando Revisão Analítica">
+  Pela fórmula de Cahen–Mellin $e^{-u} = \frac{1}{2\pi i}\int_{(4)} \Gamma(s) u^{-s}\,ds$, vale $\sum_{n \ge 1} M_1(n)e^{-n/X} = \frac{1}{2\pi i}\int_{(4)} F_1(s)\Gamma(s) X^s\,ds$ com $F_1(s) = \zeta(s)\zeta(s - 2) + \zeta(2s - 2)$. Deslocando a linha de integração para $\operatorname{Re}(s) = -\tfrac{5}{2}$ (justificado pelo decaimento exponencial de $\Gamma(\sigma + it)$ e crescimento polinomial de $\zeta$), coletam-se os resíduos em $s = 3$ ($\Gamma(3)\zeta(3) = 2\zeta(3)$), $s = 3/2$ ($\tfrac{1}{2}\Gamma(3/2)$), $s = 1$ ($\Gamma(1)\zeta(-1) = -1/12$), $s = 0$ (resíduo $F_1(0) = \zeta(0)\zeta(-2) + \zeta(-2) = 0$), $s = -1$ ($-\zeta(-1)\zeta(-3) - \zeta(-4) = -(-\tfrac{1}{12})(\tfrac{1}{120}) = \tfrac{1}{1440}$) e $s = -2$ (nulo pois $\zeta(-2) = \zeta(-4) = \zeta(-6) = 0$). Em `EXP-0005`, o erro absoluto medido foi $9{,}31 \times 10^{-10}$ em $X = 50$ e $6{,}71 \times 10^{-8}$ em $X = 200$.
 </Proof>
 
 ## 6. Reconstrução via Identidades de Newton e Ponte Hiperbólica
@@ -152,14 +196,26 @@ Selecione $n$ ($1 \le n \le 200$) e a ordem $k$ ($0 \le k \le 6$) para inspecion
 
 ## 7. Formalização em Lean 4 das Identidades Finitas
 
-As identidades finitas (`DEF-0008`, `THM-0006`, `THM-0008`) foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/DivisorMoments.lean` e aguardam aprovação efetiva do workflow `ci-lean.yml` antes de qualquer promoção a `FORMALLY_VERIFIED`:
+As identidades finitas (`DEF-0008`, `THM-0006`, `THM-0008`, incluindo `excessMoment_zero_eq_one_iff` e `excessMoment_prime_sq`) foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/DivisorMoments.lean` e cobertas integralmente (**39 / 39 declarações públicas**) em `formal/PrimeLab/AuditAxioms.lean`. Elas aguardam aprovação efetiva do workflow `ci-lean.yml` no PR consolidado antes de qualquer promoção a `FORMALLY_VERIFIED`:
 
 <LeanProof id="THM-0006" />
 
-## 8. Questão de Investigação Derivada (`QST-0004`)
+## 8. Questões de Investigação Abertas (`QST-0004` e `QST-0005`)
 
 <OpenProblem id="QST-0004">
   Como se distribuem os parâmetros hiperbólicos $t(a, b) = \sum_p (\alpha_p - 2\beta_p)\ln p$ (em particular divisores próximos de $\sqrt{n}$, onde $t \approx 0$ e $\cosh t \approx 1$) ao longo de famílias estruturadas de inteiros no monoide $\mathbb{N}^{(\mathbb{P})}$, e qual é o condicionamento numérico/algébrico da recuperação de divisores a partir de momentos truncados ou aproximados?
 </OpenProblem>
+
+<OpenProblem id="QST-0005">
+  **Injetividade de $M_2(n)$ (estritamente em aberto):** o mapa $n \mapsto M_2(n) = \sigma_4(n) + n^2\tau(n) + 2n^2 I_\square(n)$ é injetivo sobre $\mathbb{Z}_{>0}$? A reprodução exata em `EXP-0005` (`experiments/python/m2_injectivity_exp.py`, resultado em `experiments/results/exp-0005-m2-injectivity.json`) verificou **0 colisões em $1 \le n \le 2.000.000$** (incluindo $n = 1$), mas evidência computacional finita **não** constitui demonstração: `QST-0005` permanece estritamente `OPEN`.
+</OpenProblem>
+
+<Counterexample
+  title="Não-Injetividade de M_1(n) — Colisões Explícitas (Mínima Global e Semiprimos)"
+  witness="M_1(6) = M_1(7) = 50; M_1(215) = M_1(217) = 48100 (M_2(215) = 2140354952 ≠ 2218488200 = M_2(217))"
+  recordPath="experiments/results/exp-0005-m2-injectivity.json"
+>
+  Para $k = 1$, $M_1(n)$ **não é injetivo**: já em $n \in \{6, 7\}$ ocorre a colisão mínima global $M_1(6) = (1^2+6^2)+(2^2+3^2) = 37 + 13 = 50 = 1^2 + 7^2 = M_1(7)$. Entre semiprimos, destaca-se a testemunha $M_1(215) = 46226 + 1874 = 48100 = 47090 + 1010 = M_1(217)$, imediatamente separada pelo segundo momento: $M_2(215) = 2.140.354.952 \neq 2.218.488.200 = M_2(217)$. Em `EXP-0005` foram contabilizados $330$ buckets de colisão para $M_1$ em $1 \le n \le 5000$.
+</Counterexample>
 
 <ResearchHistory id="THM-0006" />

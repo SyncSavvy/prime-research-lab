@@ -320,7 +320,7 @@ export const DivisorGeometry: React.FC<{
                       {row.isTrivial && <span style={{ marginLeft: '0.3rem', fontSize: '0.7rem', color: 'var(--prl-con)' }}>trivial</span>}
                       {row.isDiagonal && !row.isTrivial && <span style={{ marginLeft: '0.3rem', fontSize: '0.7rem', color: 'var(--prl-opn)' }}>diag</span>}
                     </td>
-                    <td><code>{row.radiusSq}</code></td>
+                    <td><code>{row.radiusSqBig.toString()}</code></td>
                     <td><code>{formatBigIntReadable(row.contribution)}</code></td>
                     <td><code>{row.sharePct.toFixed(2)}%</code></td>
                     <td><code>{row.hyperbolicT.toFixed(3)}</code></td>
