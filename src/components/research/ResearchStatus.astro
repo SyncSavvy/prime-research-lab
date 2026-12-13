@@ -1,5 +1,11 @@
 ---
-import { FORMAL_LABELS, getItemById, STATUS_LABELS } from '../../lib/registry';
+import {
+  FORMAL_LABELS,
+  getItemById,
+  ORIGINALITY_LABELS,
+  REVIEW_LABELS,
+  STATUS_LABELS,
+} from '../../lib/registry';
 
 interface Props {
   id: string;
@@ -7,32 +13,47 @@ interface Props {
 
 const { id } = Astro.props;
 const item = getItemById(id);
+const depItems = (item?.dependencies ?? []).map((depId) => ({
+  id: depId,
+  slug: getItemById(depId)?.docSlug ?? null,
+}));
 ---
 
 {item ? (
   <div class="prl-box" style="border-left-color: var(--sl-color-accent);">
-    <div class="prl-box-header" style="margin-bottom: 0.4rem;">
+    <div class="prl-box-header" style="margin-bottom: 0.55rem;">
       <span class="prl-box-title">
+        <span class="prl-box-kind">Dossiê Canônico</span>
         <span class="prl-id-badge">{item.id}</span>
-        <span>Estado Canônico</span>
+        <span>Estado Científico</span>
       </span>
       <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
-        <span class={`prl-pill ${item.status === 'FORMALLY_VERIFIED' ? 'prl-pill-ok' : 'prl-pill-info'}`}>
+        <span class={`prl-pill ${item.status === 'FORMALLY_VERIFIED' ? 'prl-pill-ok' : item.status === 'INVESTIGATING' ? 'prl-pill-inv' : 'prl-pill-info'}`}>
+          <span class="prl-pill-dot" aria-hidden="true" />
           Científico: {STATUS_LABELS[item.status]}
         </span>
         <span class="prl-pill">Editorial: {item.editorialStatus}</span>
-        <span class={`prl-pill ${item.formalizationStatus === 'VERIFIED' ? 'prl-pill-ok' : 'prl-pill-warn'}`}>
+        <span class={`prl-pill ${item.formalizationStatus === 'VERIFIED' ? 'prl-pill-ok' : item.formalizationStatus === 'IN_PROGRESS' ? 'prl-pill-warn' : ''}`}>
           Lean: {FORMAL_LABELS[item.formalizationStatus]}
         </span>
-        <span class="prl-pill">Revisão: {item.reviewStatus}</span>
+        <span class="prl-pill">Revisão: {REVIEW_LABELS[item.reviewStatus]}</span>
       </div>
     </div>
-    <div style="font-size: 0.82rem; color: var(--prl-text-muted); display: flex; flex-wrap: wrap; gap: 1rem;">
+    <div class="prl-meta-footer" style="margin-top: 0; padding-top: 0; border-top: none;">
       <span>Domínio: <code>{item.domain}</code></span>
-      <span>Originalidade: <strong>{item.originalityAssessment}</strong></span>
-      <span>Revisão nº: <code>{item.revision}</code></span>
-      {item.dependencies.length > 0 && (
-        <span>Depende de: <code>{item.dependencies.join(', ')}</code></span>
+      <span>Classificação: <strong>{ORIGINALITY_LABELS[item.originalityAssessment]}</strong></span>
+      <span>Versão: <code>rev {item.revision}</code></span>
+      {depItems.length > 0 && (
+        <span class="prl-chip-list">
+          <span>Depende de:</span>
+          {depItems.map((d) =>
+            d.slug ? (
+              <a class="prl-chip" href={`/${d.slug}/#${d.id}`}>{d.id}</a>
+            ) : (
+              <span class="prl-chip">{d.id}</span>
+            )
+          )}
+        </span>
       )}
     </div>
   </div>

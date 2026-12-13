@@ -60,3 +60,8 @@
 - **Data:** 2026-12-12 (`SES-0003`)
 - **Decisão:** Versionar `formal/lake-manifest.json` fixado em Mathlib `v4.14.0` (`4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`), adicionar `.gitattributes` impondo `eol=lf` para `*.mjs`, `*.lean`, `*.sh` e `*.toml` (prevenindo falhas de shebang CRLF no Vitest em Windows), e manter todos os itens em `formalizationStatus: "IN_PROGRESS"` até a aprovação efetiva de `ci-lean.yml` no Pull Request e conclusão das lacunas semânticas catalogadas em `REV-0003`.
 - **Justificativa:** Garante builds Lean determinísticos em Linux/CI e Windows/WSL, elimina divergência de fins de linha entre Windows e CI e preserva a integridade do gate `FORMALLY_VERIFIED`.
+
+## DEC-0013 — Linguagem Visual de Observatório Matemático Vivo & Camada de Explicação Humana
+- **Data:** 2026-12-12 (`SES-0004`)
+- **Decisão:** Evoluir a interface Starlight preservando integralmente a arquitetura de navegação, as visualizações interativas e os componentes matemáticos, adicionando painéis canônicos derivados ao vivo de `research/registry.json` + `STATE.json` (`LabStatePanel`, `RecentDiscoveries`, `HowToReadLab`), cards de investigação, diferenciação visual automática entre `Questão de Investigação` (`QST-XXXX`) e `Problema em Aberto` (`OPN-XXXX`), chips clicáveis de dependências e tipografia/contraste refinados para leitura matemática em tema claro e escuro.
+- **Justificativa:** Torna o laboratório imediatamente compreensível para visitantes humanos — distinguindo visualmente investigação ativa, revisão informal, formalização Lean em curso e problemas abertos — sem estética sci-fi artificial e sem fabricar estatísticas fora da fonte canônica.

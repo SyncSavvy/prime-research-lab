@@ -1,5 +1,5 @@
 ---
-import { getItemById, STATUS_LABELS } from '../../lib/registry';
+import { getItemById, REVIEW_LABELS, STATUS_LABELS } from '../../lib/registry';
 
 interface Props {
   id?: string;
@@ -9,25 +9,46 @@ interface Props {
 const { id, title } = Astro.props;
 const record = id ? getItemById(id) : undefined;
 const displayTitle = title ?? record?.title ?? 'Lema';
+const depItems = (record?.dependencies ?? []).map((depId) => ({
+  id: depId,
+  slug: getItemById(depId)?.docSlug ?? null,
+}));
 ---
 
 <section class="prl-box prl-box-lem" id={id}>
   <header class="prl-box-header">
     <span class="prl-box-title">
-      <span>Lema</span>
+      <span class="prl-box-kind">Lema</span>
       {id && <span class="prl-id-badge">{id}</span>}
-      <span>— {displayTitle}</span>
+      <span>{displayTitle}</span>
     </span>
-    {record && <span class="prl-pill prl-pill-info">{STATUS_LABELS[record.status]}</span>}
+    {record && (
+      <span class={`prl-pill ${record.status === 'FORMALLY_VERIFIED' ? 'prl-pill-ok' : 'prl-pill-info'}`}>
+        <span class="prl-pill-dot" aria-hidden="true" />
+        {STATUS_LABELS[record.status]}
+      </span>
+    )}
   </header>
   <div class="prl-box-body">
     <slot />
   </div>
   {record && (
     <footer class="prl-meta-footer">
-      <span>Revisão: <strong>{record.reviewStatus}</strong></span>
-      {record.dependencies.length > 0 && (
-        <span>Dependências: <code>{record.dependencies.join(', ')}</code></span>
+      <span>Revisão: <strong>{REVIEW_LABELS[record.reviewStatus]}</strong></span>
+      {depItems.length > 0 && (
+        <span class="prl-chip-list">
+          <span>Dependências:</span>
+          {depItems.map((d) =>
+            d.slug ? (
+              <a class="prl-chip" href={`/${d.slug}/#${d.id}`}>{d.id}</a>
+            ) : (
+              <span class="prl-chip">{d.id}</span>
+            )
+          )}
+        </span>
+      )}
+      {record.formalization && (
+        <span>Lean: <code>{record.formalization.declaration}</code> ({record.formalization.state})</span>
       )}
     </footer>
   )}

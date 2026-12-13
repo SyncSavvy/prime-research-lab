@@ -1,9 +1,9 @@
 ---
 title: Prime Research Lab
-description: Laboratório científico aberto de teoria dos números, geometria multiplicativa, experimentação computacional e formalização em Lean 4.
+description: Observatório matemático aberto dedicado aos números primos, geometria multiplicativa, experimentação computacional exata e formalização em Lean 4.
 template: splash
 hero:
-  tagline: Investigação rigorosa dos números primos combinando documentação matemática canônica, geometria multiplicativa interativa, experimentos exatos, formalização em Lean 4 e pesquisa assistida por IA.
+  tagline: Um observatório matemático vivo sobre os números primos — construído por agentes de IA auditáveis sob direção humana, integrando documentação canônica, geometria multiplicativa interativa, experimentos exatos e formalização em Lean 4.
   actions:
     - text: Abrir Painel de Investigações
       link: /investigations/
@@ -12,21 +12,37 @@ hero:
     - text: Explorar Espaço de Expoentes (A/B)
       link: /multiplicative-geometry/exponent-space/
       icon: open-book
+      variant: secondary
+    - text: Como Ler Este Laboratório
+      link: '#como-ler-este-laboratorio'
+      icon: information
+      variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import LabStatePanel from '../../components/research/LabStatePanel.astro';
+import RecentDiscoveries from '../../components/research/RecentDiscoveries.astro';
+import HowToReadLab from '../../components/research/HowToReadLab.astro';
+
+<LabStatePanel />
+
+<RecentDiscoveries />
+
+<HowToReadLab />
+
+## Arquitetura do Observatório
 
 <CardGrid>
   <Card title="Registro Científico Canônico" icon="document">
-    Todos os teoremas, definições, lemas, conjecturas e experimentos possuem IDs permanentes (`DEF`, `THM`, `LEM`, `CON`, `INV`, `EXP`), grafo acíclico de dependências e estados auditáveis em `research/registry.json`.
+    Todos os teoremas, definições, lemas, questões, investigações e experimentos possuem IDs permanentes (`DEF`, `THM`, `LEM`, `QST`, `OPN`, `INV`, `EXP`), grafo acíclico de dependências e estados auditáveis em `research/registry.json`. [Abrir painel de investigações →](/investigations/)
   </Card>
   <Card title="Geometria Multiplicativa Interativa" icon="puzzle">
-    Explore o monoide comutativo livre $\mathbb{N}^{(\mathbb{P})}$, translações elementares $T_p(a) = a + e_p$, adição transportada $a \oplus b$ e a geometria dos divisores sobre a hipérbole $xy = n$.
+    Explore o monoide comutativo livre $\mathbb{N}^{(\mathbb{P})}$, translações elementares $T_p(a) = a + e_p$, adição transportada $a \oplus b$ e a geometria dos divisores sobre a hipérbole $xy = n$. [Abrir laboratório visual A/B →](/multiplicative-geometry/exponent-space/)
   </Card>
   <Card title="Lean 4 + Mathlib & Artigos LaTeX" icon="approve-check">
-    Infraestrutura formal sem `sorry` na biblioteca certificada, política explícita de axiomas (`#print axioms`) e artigos reproduzíveis em `papers/`.
+    Biblioteca certificada sem `sorry`, auditoria automatizada de axiomas transitivos (`#print axioms`), revisão semântica independente (`REV-0003`) e manuscritos reproduzíveis em `papers/`. [Ver infraestrutura Lean 4 →](/formal-methods/lean4-mathlib/)
   </Card>
-  <Card title="Integração Crítica com ChatGPT" icon="comment-alt">
-    Contribuições externas são arquivadas em `research/inbox/`, decompostas em unidades atômicas, testadas contra contraexemplos e nunca aceitas como verdade sem demonstração.
+  <Card title="Pesquisa Assistida por IA & ChatGPT" icon="comment-alt">
+    Contribuições externas são arquivadas em `research/inbox/`, decompostas em unidades atômicas, testadas contra contraexemplos e nunca aceitas como verdade sem demonstração. [Ler protocolo de agentes →](/formal-methods/agents-and-protocol/)
   </Card>
 </CardGrid>

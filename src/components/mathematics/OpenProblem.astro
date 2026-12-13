@@ -8,17 +8,22 @@ interface Props {
 
 const { id, title } = Astro.props;
 const record = id ? getItemById(id) : undefined;
-const displayTitle = title ?? record?.title ?? 'Problema em Aberto';
+const isQuestion = record?.type === 'research_question';
+const kindLabel = isQuestion ? 'Questão de Investigação' : 'Problema em Aberto';
+const displayTitle = title ?? record?.title ?? kindLabel;
+const boxClass = isQuestion ? 'prl-box-qst' : 'prl-box-opn';
+const pillClass = isQuestion ? 'prl-pill-qst' : 'prl-pill-warn';
 ---
 
-<section class="prl-box prl-box-opn" id={id}>
+<section class={`prl-box ${boxClass}`} id={id}>
   <header class="prl-box-header">
     <span class="prl-box-title">
-      <span>Problema em Aberto</span>
+      <span class="prl-box-kind">{kindLabel}</span>
       {id && <span class="prl-id-badge">{id}</span>}
-      <span>— {displayTitle}</span>
+      <span>{displayTitle}</span>
     </span>
-    <span class="prl-pill prl-pill-warn">
+    <span class={`prl-pill ${pillClass}`}>
+      <span class="prl-pill-dot" aria-hidden="true" />
       {record ? STATUS_LABELS[record.status] : 'Aberto'}
     </span>
   </header>

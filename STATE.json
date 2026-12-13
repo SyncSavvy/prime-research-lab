@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T19:58:00-03:00",
-  "lastSessionId": "SES-0003",
-  "activeBranch": "research/inv-0002-lean-build-fixes",
-  "mainHeadCommit": "f3525638b8629792844292bbd29e28beac98d734",
+  "updatedAt": "2026-12-12T21:10:00-03:00",
+  "lastSessionId": "SES-0004",
+  "activeBranch": "feat/observatory-interface-redesign",
+  "mainHeadCommit": "219e565e3343b9f5b158a66e0002d2f0e49b1d45",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -17,17 +17,17 @@
   "queue": [
     {
       "priority": "P0",
-      "id": "CI-LEAN-PR",
-      "role": "formalizer",
-      "task": "Publicar branch research/inv-0002-lean-build-fixes, abrir Pull Request para main e confirmar aprovação real do workflow .github/workflows/ci-lean.yml (lake build + audit-lean-axioms) no GitHub Actions antes de qualquer promoção a FORMALLY_VERIFIED.",
-      "status": "READY"
-    },
-    {
-      "priority": "P0",
       "id": "MAIN-PROTECTION",
       "role": "publisher",
       "task": "Aplicar configuração administrativa de Branch Protection / Rulesets na branch main (documentada em CONTRIBUTING.md e DEC-0011) para impedir merges com workflows obrigatórios reprovados.",
       "status": "WAITING_HUMAN_ADMIN"
+    },
+    {
+      "priority": "P0",
+      "id": "LEAN-PROMOTION",
+      "role": "reviewer",
+      "task": "Após confirmar execução verde de ci-lean.yml na main (PR #4), avaliar promoção formal (FORMALLY_VERIFIED) exclusivamente dos itens com correspondência semântica completa em REV-0003 (THM-0001, THM-0002).",
+      "status": "READY"
     },
     {
       "priority": "P1",
