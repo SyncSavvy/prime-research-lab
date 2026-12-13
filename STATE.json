@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T10:10:00-03:00",
-  "lastSessionId": "SES-0010",
+  "updatedAt": "2026-12-13T16:22:00-03:00",
+  "lastSessionId": "SES-0011",
   "activeBranch": "feat/task-dispatcher-ops",
-  "mainHeadCommit": "a5231dc",
+  "mainHeadCommit": "0911a4f",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -17,6 +17,8 @@
     "THM-0010",
     "THM-0011",
     "THM-0012",
+    "LEM-0010",
+    "LEM-0011",
     "QST-0001",
     "QST-0002",
     "QST-0003",
@@ -24,7 +26,8 @@
     "QST-0005",
     "EXP-0003",
     "EXP-0004",
-    "EXP-0005"
+    "EXP-0005",
+    "EXP-0007"
   ],
   "queue": [
     {
@@ -45,35 +48,42 @@
       "priority": "P0",
       "id": "ISSUE-21",
       "role": "orchestrator",
-      "task": "Revisão humana do PR de governança feat/task-dispatcher-ops (DEC-0020): dispatcher determinístico de tarefas SCI/ENG/PUB/AUTO via GitHub Issues sem API paga, dry-run padrão e recuperação de checkpoint.",
-      "status": "WAITING_REVIEW"
-    },
-    {
-      "priority": "P1",
-      "id": "ISSUE-19",
-      "role": "publisher",
-      "task": "Revisão humana do PR independente feat/issue-19-dependency-graph-viewport (selecionado no ciclo AUTO DSP-20261213125717): viewport ampliado, zoom/pan/tela cheia e layout DAG dinâmico em DependencyGraph.",
+      "task": "Revisão humana do PR #23 reconciliado (feat/task-dispatcher-ops, DEC-0020): dispatcher determinístico SCI/ENG/PUB/ENG_PUB/AUTO via GitHub Issues sem API paga, dry-run padrão e recuperação de checkpoint.",
       "status": "WAITING_REVIEW"
     },
     {
       "priority": "P1",
       "id": "ISSUE-18",
       "role": "publisher",
-      "task": "Corrigir overflow horizontal dos cards em /investigations/index.mdx após merge do PR #13 (atualmente bloqueada por conflito de arquivo em src/content/docs/investigations/index.mdx).",
-      "status": "BLOCKED"
+      "task": "Revisão humana do PR dedicado feat/issue-18-card-overflow-fix (correção de overflow dos cards/badges .prl-inv-grid/.prl-inv-card; QA visual em Chrome pendente por ausência local de DevToolsActivePort).",
+      "status": "WAITING_REVIEW"
     },
     {
       "priority": "P1",
       "id": "ISSUE-20",
       "role": "publisher",
-      "task": "Implementar eixos A/B explícitos e legenda pedagógica na visualização da geometria dos divisores (próxima tarefa ENG livre).",
+      "task": "Revisão humana do PR dedicado feat/issue-20-prime-axes-explorer (viewport 2D/3D ampliado dos eixos primos com órbita livre, zoom/pan, tela cheia, tabela abaixo e regressão 30 -> (1,1,1)).",
+      "status": "WAITING_REVIEW"
+    },
+    {
+      "priority": "P1",
+      "id": "ISSUE-16",
+      "role": "publisher",
+      "task": "Revisão humana do PR #17 atualizado (feat/scientific-results-catalog): catálogo científico vivo com filtros interativos, 16 resumos versionados (incluindo LEM-0010/0011) e testes dedicados.",
+      "status": "WAITING_REVIEW"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0005",
+      "role": "researcher",
+      "task": "Etapa 1 integrada na main via PR #25 (SES-0011 / REV-0008, LEM-0010/0011, EXP-0007, Lean 51/51): prosseguir Etapa 2 (ChatGPT: módulos ímpares e equação diofantina M_2(n)=(p²+1)²), mantendo QST-0005 estritamente OPEN.",
       "status": "READY"
     },
     {
       "priority": "P1",
       "id": "THM-0006",
       "role": "reviewer",
-      "task": "Avaliar promoção formal de THM-0006 (identidade finita já compilada em DivisorMoments.lean na main a5231dc) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
+      "task": "Avaliar promoção formal de THM-0006 (DivisorMoments.lean) e LEM-0010/LEM-0011 (DivisorMomentCongruences.lean) após aprovação efetiva de ci-lean.yml, e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
       "status": "READY"
     },
     {
@@ -81,13 +91,6 @@
       "id": "THM-0010",
       "role": "reviewer",
       "task": "Executar revisão independente dos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
-      "status": "READY"
-    },
-    {
-      "priority": "P1",
-      "id": "QST-0005",
-      "role": "experimentalist",
-      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (Issue #22; estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
       "status": "READY"
     },
     {
@@ -153,9 +156,9 @@
     }
   ],
   "nextSteps": [
-    "Abrir e revisar os dois PRs independentes da SES-0010: governança do dispatcher (feat/task-dispatcher-ops, Issue #21) e engenharia do grafo ampliado (feat/issue-19-dependency-graph-viewport, Issue #19), sem merge automático na main.",
-    "No próximo ciclo AUTO após o merge/abertura dos PRs, alternância SCI ↔ ENG favorecerá uma tarefa SCI elegível em empate de prioridade (ex.: Issue #22 / QST-0005), enquanto ENG possui Issue #20 pronta e Issue #18 aguardando integração do PR #13.",
-    "Revisar e aprovar a proposta de evolução do protocolo v1.1 (research/pending/protocol-v1.1-proposal.md, DEC-0017) em PR dedicado.",
-    "Ativar proteção administrativa da main e concluir revisão dos PRs científicos/publicação já abertos (#13, #14, #17)."
+    "Revisar e aprovar os PRs do ciclo de estabilização ENG/PUB/OPS: Issue #18 (feat/issue-18-card-overflow-fix), Issue #20 (feat/issue-20-prime-axes-explorer), Issue #16 / PR #17 (feat/scientific-results-catalog) e Issue #21 / PR #23 reconciliado (feat/task-dispatcher-ops).",
+    "Executar QA visual final em navegador ao vivo para Issue #18 e Issue #19 (PR #24 já integrado) assim que o remote debugging do Chrome (DevToolsActivePort) estiver ativo no host.",
+    "Após estabilização ENG/PUB/OPS, prosseguir frentes científicas (Etapa 2 de QST-0005 mantendo-a OPEN, revisão independente de THM-0010..0012 e PR #13).",
+    "Revisar e aprovar protocol-v1.1-proposal.md (DEC-0017) e ativar proteção administrativa da main."
   ]
 }

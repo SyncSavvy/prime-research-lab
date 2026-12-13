@@ -18,6 +18,9 @@
 ### Modo somente Publicação (`PUB` — resumos humanos, diário científico, catálogo)
 > Execute 1 ciclo do Task Dispatcher no modo **PUB** (`npm run dispatch -- --mode=PUB`). Selecione apenas 1 tarefa `[PUB]` pronta sem alterar resultados científicos.
 
+### Modo exclusivo Engenharia + Publicação (`ENG_PUB` — estabilização sem tocar `SCI`)
+> Execute 1 ciclo do Task Dispatcher no modo **ENG_PUB** (`npm run dispatch -- --mode=ENG_PUB`). Seleciona exclusivamente 1 tarefa `[ENG]` ou `[PUB]` pronta (ignorando `[SCI]` e `[OPS]`), ideal para ciclos de estabilização de interface, visualização e catálogo.
+
 ---
 
 ## 2. Convenção de Metadados nas GitHub Issues

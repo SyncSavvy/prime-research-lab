@@ -25,9 +25,11 @@ function getFlagValue(args: string[], name: string): string | undefined {
 
 async function main() {
   const args = process.argv.slice(2);
-  const rawMode = (getFlagValue(args, 'mode') ?? 'AUTO').toUpperCase();
-  if (!['SCI', 'ENG', 'PUB', 'AUTO'].includes(rawMode)) {
-    console.error(`Modo inválido: '${rawMode}'. Use SCI, ENG, PUB ou AUTO.`);
+  const rawMode = (getFlagValue(args, 'mode') ?? 'AUTO')
+    .toUpperCase()
+    .replace(/^ENG[\/+,]PUB$/, 'ENG_PUB');
+  if (!['SCI', 'ENG', 'PUB', 'ENG_PUB', 'AUTO'].includes(rawMode)) {
+    console.error(`Modo inválido: '${rawMode}'. Use SCI, ENG, PUB, ENG_PUB ou AUTO.`);
     process.exit(1);
   }
   const mode = rawMode as DispatchMode;

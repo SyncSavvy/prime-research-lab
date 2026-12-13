@@ -6,7 +6,7 @@
  */
 
 export type TaskTrack = 'SCI' | 'ENG' | 'PUB' | 'OPS';
-export type DispatchMode = 'SCI' | 'ENG' | 'PUB' | 'AUTO';
+export type DispatchMode = 'SCI' | 'ENG' | 'PUB' | 'ENG_PUB' | 'AUTO';
 export type TaskPriority = 'P0' | 'P1' | 'P2' | 'P3';
 export type OperationalState = 'ready' | 'in-progress' | 'blocked' | 'review' | 'done';
 

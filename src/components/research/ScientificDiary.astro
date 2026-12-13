@@ -1,0 +1,60 @@
+---
+import { getAllItems, getLabState, STATUS_LABELS, REVIEW_LABELS, FORMAL_LABELS } from '../../lib/registry';
+
+const state = getLabState();
+const items = getAllItems().filter(item => item.editorialStatus === 'PUBLISHED');
+const recent = [...items].sort((a,b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt) || a.id.localeCompare(b.id)).slice(0,6);
+const files = import.meta.glob<string>('../../../research/sessions/*.md', { eager: true, query: '?raw', import: 'default' });
+const sessions = Object.entries(files).flatMap(([path, source]) => {
+  const name = path.split('/').pop() ?? '';
+  const m = /^(\d{4}-\d{2}-\d{2})-(SES-\d+)\.md$/.exec(name);
+  if (!m) return [];
+  const title = source.split(/\r?\n/).find(line => /^#\s+/.test(line))?.replace(/^#\s+/, '').replace(/\x60/g, '').trim() || m[2];
+  return [{ date: m[1], id: m[2], title }];
+}).sort((a,b) => b.date.localeCompare(a.date) || Number(b.id.slice(4)) - Number(a.id.slice(4))).slice(0,6);
+---
+<section id="diario-cientifico" class="prl-obs-panel prl-obs-panel-grid not-content diary" aria-labelledby="diary-heading">
+  <div class="prl-obs-eyebrow"><span class="prl-pill-dot" aria-hidden="true"></span> Observatório vivo · Memória científica</div>
+  <h2 id="diary-heading" class="prl-obs-heading">Diário Científico</h2>
+  <p class="prl-obs-lead">Acompanhe as sessões, os avanços e as perguntas ainda abertas. Este retrato é atualizado a cada build a partir dos arquivos canônicos, não da execução ao vivo dos agentes.</p>
+  <div class="telemetry">
+    <span class="prl-pill">Sessão {state.lastSessionId}</span>
+    <span class="prl-pill"><time datetime={state.updatedAt}>{state.updatedAt.slice(0,10)}</time></span>
+    <a class="prl-pill" href="https://github.com/SyncSavvy/prime-research-lab/pulls">Trabalhos em revisão ↗</a>
+  </div>
+  <div class="diary-grid">
+    <div>
+      <h3>Histórico de sessões</h3>
+      {sessions.length ? <ol class="timeline">{sessions.map(s => <li><div class="meta"><time datetime={s.date}>{s.date}</time> · {s.id}</div><strong>{s.title}</strong></li>)}</ol> : <p>Nenhuma sessão neste build.</p>}
+      <a href="https://github.com/SyncSavvy/prime-research-lab/tree/main/research/sessions">Histórico na main ↗</a>
+    </div>
+    <div>
+      <h3>Registros recentes</h3>
+      <ul class="records">{recent.map(item => <li>
+        <div class="meta">{item.id} · <time datetime={item.updatedAt}>{item.updatedAt.slice(0,10)}</time></div>
+        {item.docSlug ? <a href={`/${item.docSlug}/`}>{item.title}</a> : <strong>{item.title}</strong>}
+        <div class="labels"><span class="prl-chip">{STATUS_LABELS[item.status]}</span><span class="meta">Revisão: {REVIEW_LABELS[item.reviewStatus]} · Lean: {FORMAL_LABELS[item.formalizationStatus]}</span></div>
+      </li>)}</ul>
+      <a href="/investigations/">Explorar investigações →</a>
+    </div>
+  </div>
+  {state.nextSteps.length > 0 && <div class="next"><h3>Próximos passos registrados</h3><ul>{state.nextSteps.slice(0,3).map(step => <li>{step}</li>)}</ul></div>}
+  <p class="meta">Publicação, revisão e formalização são estados independentes. Alterações em branches ainda não integradas podem não aparecer neste retrato.</p>
+</section>
+<style>
+  .diary { overflow-wrap: anywhere; }
+  .telemetry, .labels { display: flex; flex-wrap: wrap; gap: .45rem; align-items: baseline; margin-block: .6rem; }
+  .diary-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); gap: 1.25rem; margin-block: 1rem; }
+  .diary-grid > div { min-width: 0; }
+  .diary h3 { font-size: 1rem; margin-block: .4rem .75rem; }
+  .meta { font-size: .8rem; color: var(--prl-text-muted); }
+  .timeline, .records { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .timeline { border-inline-start: 2px solid var(--prl-border); padding-inline-start: 1rem; }
+  .timeline li { position: relative; margin-block: 0 .85rem; }
+  .timeline li::before { content: ''; position: absolute; inset-inline-start: -1.3rem; top: .45rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--prl-inv); }
+  .records li { border: 1px solid var(--prl-border); border-radius: .5rem; background: var(--prl-surface-elevated); padding: .7rem; margin-bottom: .5rem; }
+  .next { border-top: 1px solid var(--prl-border); padding-top: .75rem; }
+  .next ul { padding-inline-start: 1.2rem; }
+  .next li { margin-bottom: .4rem; color: var(--prl-text-soft); }
+  @media(max-width:50rem) { .diary-grid { grid-template-columns: minmax(0,1fr); } }
+</style>

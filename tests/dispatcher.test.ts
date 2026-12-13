@@ -308,4 +308,34 @@ describe('Antigravity Task Dispatcher (Issue #21)', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('supports exclusive ENG_PUB stabilization mode without selecting SCI or OPS tasks', () => {
+    const tasks = SAMPLE_ISSUES.map((i) => classifyGitHubIssue(i, SAMPLE_OPEN_PRS));
+    // Even though ISSUE-21 is OPS/P0 and ISSUE-15 is SCI/P1, ENG_PUB must select ONLY ENG or PUB
+    const planEng = selectNextTask({
+      mode: 'ENG_PUB',
+      tasks,
+      state: createInitialDispatcherState(),
+      openPrs: SAMPLE_OPEN_PRS,
+    });
+    expect(planEng.selected?.issueNumber).toBe(18);
+    expect(['ENG', 'PUB']).toContain(planEng.selected?.track);
+    expect(planEng.skipped.some((s) => s.taskId === 'ISSUE-21' && s.reason.includes('ENG_PUB'))).toBe(true);
+    expect(planEng.skipped.some((s) => s.taskId === 'ISSUE-15' && s.reason.includes('ENG_PUB'))).toBe(true);
+
+    // When all ENG tasks are completed and a PUB issue is ready (no open PR), ENG_PUB selects PUB
+    const stateEngDone = {
+      ...createInitialDispatcherState(),
+      completedIssueNumbers: [18, 19, 20],
+    };
+    const tasksNoPr = SAMPLE_ISSUES.map((i) => classifyGitHubIssue(i, []));
+    const planPub = selectNextTask({
+      mode: 'ENG_PUB',
+      tasks: tasksNoPr,
+      state: stateEngDone,
+      openPrs: [],
+    });
+    expect(planPub.selected?.issueNumber).toBe(16);
+    expect(planPub.selected?.track).toBe('PUB');
+  });
 });

@@ -1,0 +1,262 @@
+{
+  "experimentId": "EXP-0007",
+  "sourceIssue": "https://github.com/SyncSavvy/prime-research-lab/issues/22",
+  "sourceComment": "https://github.com/SyncSavvy/prime-research-lab/issues/22#issuecomment-7672575555",
+  "pythonVersion": "3.13.14",
+  "exactArithmetic": true,
+  "pUnbounded": true,
+  "epistemicStatus": "Evidência computacional finita reproduzida em aritmética exata; NÃO demonstra ausência geral de colisões nem injetividade de M_2 (QST-0005 permanece estritamente OPEN).",
+  "canonicalReproduction100k": {
+    "nMax": 100000,
+    "primesCount": 9592,
+    "totalComposites": 90407,
+    "oddComposites": 40408,
+    "evenComposites": 49999,
+    "lemmaAViolationsAllOdd": 0,
+    "lemmaBMixedPairCountViolationsAllEven": 0,
+    "lemmaBCongruenceViolationsAllEven": 0,
+    "oddCandidatesPassingFilter": 265,
+    "evenCandidatesPassingFilter": 19083,
+    "totalCandidatesPassingFilters": 19348,
+    "eliminatedComposites": 71059,
+    "combinedEliminationPercent": 78.599002,
+    "firstTenOddCandidates": [
+      1575,
+      2205,
+      2475,
+      2925,
+      3675,
+      3825,
+      4275,
+      4851,
+      5175,
+      5445
+    ],
+    "firstTenEvenCandidates": [
+      30,
+      42,
+      54,
+      60,
+      66,
+      70,
+      78,
+      84,
+      102,
+      108
+    ],
+    "perfectSquareM2CompositesCount": 10,
+    "perfectSquareM2CompositesSample": [
+      {
+        "n": 30,
+        "r": 938,
+        "M2_n": 879844
+      },
+      {
+        "n": 105,
+        "r": 11108,
+        "M2_n": 123387664
+      },
+      {
+        "n": 595,
+        "r": 354388,
+        "M2_n": 125590854544
+      },
+      {
+        "n": 1463,
+        "r": 2140900,
+        "M2_n": 4583452810000
+      },
+      {
+        "n": 5797,
+        "r": 33606580,
+        "M2_n": 1129402219296400
+      },
+      {
+        "n": 10127,
+        "r": 102558340,
+        "M2_n": 10518213103555600
+      },
+      {
+        "n": 10153,
+        "r": 103088740,
+        "M2_n": 10627288314787600
+      },
+      {
+        "n": 20213,
+        "r": 408568180,
+        "M2_n": 166927957708512400
+      },
+      {
+        "n": 47633,
+        "r": 2268915460,
+        "M2_n": 5147977364627011600
+      },
+      {
+        "n": 63457,
+        "r": 4026800260,
+        "M2_n": 16215120333936067600
+      }
+    ],
+    "primeCompositeCollisionsCount": 0,
+    "primeCompositeCollisions": [],
+    "elapsedSeconds": 0.345
+  },
+  "extendedAudit500k": {
+    "nMax": 500000,
+    "primesCount": 41538,
+    "totalComposites": 458461,
+    "oddComposites": 208462,
+    "evenComposites": 249999,
+    "lemmaAViolationsAllOdd": 0,
+    "lemmaBMixedPairCountViolationsAllEven": 0,
+    "lemmaBCongruenceViolationsAllEven": 0,
+    "oddCandidatesPassingFilter": 1194,
+    "evenCandidatesPassingFilter": 91518,
+    "totalCandidatesPassingFilters": 92712,
+    "eliminatedComposites": 365749,
+    "combinedEliminationPercent": 79.77756,
+    "firstTenOddCandidates": [
+      1575,
+      2205,
+      2475,
+      2925,
+      3675,
+      3825,
+      4275,
+      4851,
+      5175,
+      5445
+    ],
+    "firstTenEvenCandidates": [
+      30,
+      42,
+      54,
+      60,
+      66,
+      70,
+      78,
+      84,
+      102,
+      108
+    ],
+    "perfectSquareM2CompositesCount": 18,
+    "perfectSquareM2CompositesSample": [
+      {
+        "n": 30,
+        "r": 938,
+        "M2_n": 879844
+      },
+      {
+        "n": 105,
+        "r": 11108,
+        "M2_n": 123387664
+      },
+      {
+        "n": 595,
+        "r": 354388,
+        "M2_n": 125590854544
+      },
+      {
+        "n": 1463,
+        "r": 2140900,
+        "M2_n": 4583452810000
+      },
+      {
+        "n": 5797,
+        "r": 33606580,
+        "M2_n": 1129402219296400
+      },
+      {
+        "n": 10127,
+        "r": 102558340,
+        "M2_n": 10518213103555600
+      },
+      {
+        "n": 10153,
+        "r": 103088740,
+        "M2_n": 10627288314787600
+      },
+      {
+        "n": 20213,
+        "r": 408568180,
+        "M2_n": 166927957708512400
+      },
+      {
+        "n": 47633,
+        "r": 2268915460,
+        "M2_n": 5147977364627011600
+      },
+      {
+        "n": 63457,
+        "r": 4026800260,
+        "M2_n": 16215120333936067600
+      }
+    ],
+    "primeCompositeCollisionsCount": 0,
+    "primeCompositeCollisions": [],
+    "elapsedSeconds": 2.464
+  },
+  "edgeCaseAndSharpnessChecks": {
+    "nEquals1": {
+      "n": 1,
+      "M2": 4,
+      "c": 1,
+      "tau": 1,
+      "satisfiesLemmaAMod32": true,
+      "note": "n = 1 é nem primo nem composto; M_2(1) = 4 < 25 = M_2(2)."
+    },
+    "nEquals2": {
+      "n": 2,
+      "M2": 25,
+      "c": 1,
+      "tau": 2,
+      "v": 1,
+      "m": 1,
+      "satisfiesLemmaBMod16": true,
+      "note": "p = 2 é o único primo par; M_2(2) = 25 ≡ 9 (mod 16), excluído de colisões com compostos n >= 4 pois M_2(n) > (1+n^2)^2 >= 289."
+    },
+    "lemmaASharpnessMod32Not64": {
+      "p": 3,
+      "M2_3": 100,
+      "M2_3_mod_32": 4,
+      "M2_3_mod_64": 36,
+      "four_c_3_mod_64": 4,
+      "nComposite": 15,
+      "M2_15": 52232,
+      "M2_15_mod_32": 8,
+      "M2_15_mod_64": 8,
+      "four_c_15_mod_64": 8
+    },
+    "lemmaBSharpnessMod16Not32": {
+      "n": 8,
+      "v": 3,
+      "m": 1,
+      "M2_8": 4625,
+      "M2_8_mod_16": 1,
+      "M2_8_mod_32": 17,
+      "tau_m_mod_32": 1,
+      "note": "O par ambos-pares (2, 4) contribui (4 + 16)^2 = 400 ≡ 16 (mod 32), logo mod 16 é agudo sem contar pares ambos-pares."
+    },
+    "primePowerHypothesisWitness": {
+      "q": 1155,
+      "e": 2,
+      "n": 1334025,
+      "tau_n": 81,
+      "c_n": 41,
+      "c_n_mod_8": 1,
+      "M2_n_mod_32": 4,
+      "e_mod_16": 2,
+      "note": "Contraexemplo à omissão da hipótese 'q primo': n = 1155^2 é ímpar composto com e = 2 ≢ 0,1 (mod 16), mas c(n) = 41 ≡ 1 (mod 8) e M_2(n) ≡ 4 (mod 32). O corolário e ≡ 0 ou 1 (mod 16) exige explicitamente que q seja PRIMO ímpar (e >= 2, logo e >= 16)."
+    },
+    "smallestPassingOddPrimePower": {
+      "q": 3,
+      "e": 16,
+      "n": 43046721,
+      "tau_n": 17,
+      "c_n": 9,
+      "c_n_mod_8": 1,
+      "M2_n_mod_32": 4,
+      "M2_is_perfect_square": false
+    }
+  }
+}

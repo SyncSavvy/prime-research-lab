@@ -112,6 +112,7 @@ export function createStepBudgetGuard(
 
 function matchesMode(task: OperationalTask, mode: DispatchMode): boolean {
   if (mode === 'AUTO') return true;
+  if (mode === 'ENG_PUB') return task.track === 'ENG' || task.track === 'PUB';
   return task.track === mode;
 }
 
@@ -210,6 +211,17 @@ export function selectNextTask(options: SelectTaskOptions): DispatchPlan {
         track: task.track,
         priority: task.priority,
         reason: `Fora do modo selecionado (${mode}); faixa da tarefa é ${task.track}.`,
+      });
+      continue;
+    }
+
+    if (task.issueNumber !== undefined && completedIssues.has(task.issueNumber)) {
+      skipped.push({
+        taskId: task.id,
+        title: task.title,
+        track: task.track,
+        priority: task.priority,
+        reason: `Já concluída/integrada (issue #${task.issueNumber} registrada em completedIssueNumbers).`,
       });
       continue;
     }
