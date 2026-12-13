@@ -9,7 +9,14 @@ export default defineConfig({
   vite: {
     server: {
       watch: {
-        ignored: ['**/formal/.lake/**'],
+        // Prevent Chokidar from watching tens of thousands of Mathlib cache/build files in formal/.lake
+        ignored: [
+          '**/formal/.lake/**',
+          '**/formal/build/**',
+          '**/dist/**',
+          '**/papers/**/build/**',
+          /[\\/]\.lake([\\/]|$)/,
+        ],
       },
     },
   },
@@ -66,6 +73,7 @@ export default defineConfig({
           items: [
             { label: '7. Divisores e Famílias de Circunferências', slug: 'divisor-geometry/divisor-circles' },
             { label: '8. Hipérboles, k²−h²=4n e Primalidade', slug: 'divisor-geometry/hyperbolas-primality' },
+            { label: '8B. Momentos Geométricos dos Divisores', slug: 'divisor-geometry/divisor-moments' },
           ],
         },
         {

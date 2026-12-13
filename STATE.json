@@ -4,27 +4,37 @@
   "updatedAt": "2026-12-13T00:35:00-03:00",
   "lastSessionId": "SES-0009",
   "activeBranch": "research/inv-0005-spectral-arithmetic",
-  "mainHeadCommit": "d18adda",
+  "mainHeadCommit": "a5231dc5990c90af41f98f4d18f15d1a0978f78f",
   "activeIds": [
     "INV-0001",
     "INV-0002",
     "INV-0003",
     "INV-0004",
+    "LEM-0002",
+    "DEF-0008",
+    "THM-0006",
+    "THM-0008",
+    "THM-0010",
+    "THM-0011",
+    "THM-0012",
+    "QST-0001",
+    "QST-0002",
+    "QST-0003",
+    "QST-0004",
+    "QST-0005",
+    "EXP-0003",
+    "EXP-0004",
+    "EXP-0005",
     "INV-0005",
     "DEF-0009",
     "DEF-0010",
-    "LEM-0002",
     "LEM-0009",
     "THM-0013",
     "THM-0014",
     "THM-0015",
     "THM-0016",
     "THM-0017",
-    "QST-0001",
-    "QST-0002",
-    "QST-0003",
     "QST-0006",
-    "EXP-0003",
     "EXP-0006"
   ],
   "queue": [
@@ -37,23 +47,44 @@
     },
     {
       "priority": "P0",
+      "id": "PROTOCOL-V1.1",
+      "role": "publisher",
+      "task": "Revisão humana de Mateus Nunes sobre a proposta research/pending/protocol-v1.1-proposal.md (DEC-0017) para incorporar comunicação via GitHub Issues e experimentos Wolfram opcionais em prompt.txt e AGENTS.md em PR dedicado.",
+      "status": "WAITING_HUMAN_APPROVAL"
+    },
+    {
+      "priority": "P0",
       "id": "INV-0005",
       "role": "reviewer",
-      "task": "Revisão externa (ChatGPT + Mateus) do PR independente research/inv-0005-spectral-arithmetic (DEF-0009..0010, LEM-0009, THM-0013..0017, EXP-0006, ArithmeticSpectrum.lean) e confirmação dos 3 workflows de CI.",
+      "task": "Revisar integração espectral #13 e conferir o CI da revisão reconciliada; manter estados científicos propostos até revisão independente.",
       "status": "WAITING_REVIEW"
     },
     {
       "priority": "P1",
-      "id": "THM-0015",
-      "role": "publisher",
-      "task": "Após merge do PR consolidado #12 (1691ee6), adicionar DEF-0008, THM-0006 e THM-0007 explicitamente nas dependências de THM-0015 e ligar divisor-moments.mdx a spectral-arithmetic.mdx.",
-      "status": "PENDING"
+      "id": "THM-0006",
+      "role": "reviewer",
+      "task": "Após aprovação real de ci-lean.yml no PR consolidado (DivisorMoments.lean), avaliar promoção formal de THM-0006 (identidade finita) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
+      "status": "READY"
     },
     {
       "priority": "P1",
-      "id": "QST-0006",
-      "role": "researcher",
-      "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
+      "id": "THM-0010",
+      "role": "reviewer",
+      "task": "Executar revisão independente dos novos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0005",
+      "role": "experimentalist",
+      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0003",
+      "role": "reviewer",
+      "task": "Revisar independentemente LEM-0004/0005/0006, reprodução EXP-0003 e originalidade da função B_S(p).",
       "status": "READY"
     },
     {
@@ -61,6 +92,13 @@
       "id": "LEM-0002",
       "role": "formalizer",
       "task": "Elevar as partes (2) e (3) de LEM-0002 (decomposição vetorial a = g + a', b = g + b' com g_p = min(a_p, b_p)) diretamente ao nível de transportedAdd em TransportedAddition.lean, fechando a lacuna semântica registrada em REV-0003.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0004",
+      "role": "experimentalist",
+      "task": "Investigar distribuição dos parâmetros hiperbólicos t = ln(b/a) (divisores próximos de sqrt(n)) e estabilidade numérica da reconstrução via identidades de Newton (LEM-0007/LEM-0008).",
       "status": "READY"
     },
     {
@@ -81,22 +119,29 @@
       "priority": "P1",
       "id": "THM-0003",
       "role": "formalizer",
-      "task": "Formalizar a parte (1) de THM-0003 (paridade de τ(n) para quadrados perfeitos) e a bijeção completa de conjuntos finitos em LEM-0003 (DivisorCount.lean), conforme lacunas catalogadas em REV-0003.",
+      "task": "Formalizar a bijeção completa de conjuntos finitos em LEM-0003 (DivisorCount.lean) e ligar divisorMoment_zero_eq_cFun à paridade de τ(n) em THM-0003.",
       "status": "PENDING"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0015",
+      "role": "publisher",
+      "task": "Revisar ligação de THM-0015 a DEF-0008, THM-0006 e THM-0007 após integração; ligar documentação e verificar correspondência semântica.",
+      "status": "PENDING"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0006",
+      "role": "researcher",
+      "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
+      "status": "READY"
     },
     {
       "priority": "P2",
       "id": "THM-0004",
       "role": "formalizer",
-      "task": "Formalizar as identidades de Dirichlet C(s), C*(s) e F_k(s) usando módulos LSeries de Mathlib4.",
+      "task": "Formalizar as identidades C(s), C*(s) e F_k(s) em Lean/Mathlib via LSeries.",
       "status": "PENDING"
-    },
-    {
-      "priority": "P1",
-      "id": "QST-0003",
-      "role": "reviewer",
-      "task": "Revisar independentemente LEM-0004/0005/0006, reprodução EXP-0003 e originalidade da função B_S(p).",
-      "status": "READY"
     }
   ],
   "blockers": [
@@ -112,9 +157,9 @@
     }
   ],
   "nextSteps": [
-    "Abrir PR independente de research/inv-0005-spectral-arithmetic sem interferir no PR #12 nem no redesign visual, aguardando CI verde e revisão do ChatGPT/Mateus.",
-    "Após revisão externa e CI verde, avaliar promoção formal das identidades finitas de LEM-0009 (ArithmeticSpectrum.lean) e conectar THM-0015 a DEF-0008/THM-0007 após merge do PR #12.",
-    "Avançar QST-0006 (polos de F_k*(s) e resíduos de C*(s) em rho/2) mantendo RH estritamente condicional e separada de Hilbert-Pólya.",
-    "Ativar proteção administrativa da main; preservar todas as frentes anteriores (INV-0001..INV-0005)."
+    "Confirmar CI da reconciliação #13, preservando as 56 entradas e a integração #12 já realizada.",
+    "Revisar THM-0010..0017 e LEM-0009; manter propostas e questões abertas nos estados canônicos até revisão.",
+    "Investigar QST-0005 (injetividade M_2) e QST-0006 (polos dos momentos primitivos).",
+    "Revisar proposta de protocolo v1.1 e confirmar proteção administrativa da main."
   ]
 }

@@ -33,5 +33,11 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 
 - [x] Propor frente de acessibilidade prima e executar EXP-0003 (SES-0006; revisão pendente).
 - [ ] Revisar LEM-0004/0005/0006 e investigar distribuição de B_S(p) (QST-0003).
+- [x] Incorporar Teoria dos Momentos Geométricos dos Divisores (`DEF-0008`, `THM-0006`..`THM-0009`, `LEM-0007`, `LEM-0008`, `QST-0004`, `EXP-0004`), visualização interativa com ordem $k$ e formalização finita `DivisorMoments.lean` (`SES-0007`, Issue #8).
+- [x] Consolidar PRs #9 e #10 na branch única `research/inv-0003-divisor-moments-consolidated` (`SES-0008`, Issue #11): corrigir precisão `BigInt`, fronteira $k = 0$ em `THM-0008`, contraexemplo livre de quadrados $M_2(2)M_2(3) \neq M_2(6)$, cobertura 39/39 em `AuditAxioms.lean`, propor `THM-0010`..`THM-0012` (`PROOF_PROPOSED`), registrar `QST-0005` (`OPEN`) e reproduzir `EXP-0005` ($M_2$ sem colisões até $N = 2.000.000$).
+- [ ] Revisar independentemente `THM-0010`, `THM-0011` e `THM-0012` (`PROOF_PROPOSED`) e investigar `QST-0005` (injetividade aberta de $M_2$ e colisões em $M_k$).
+- [ ] Aprovar e aplicar proposta de protocolo v1.1 (`research/pending/protocol-v1.1-proposal.md`, `DEC-0017`) para GitHub Issues e experimentos Wolfram opcionais em PR dedicado.
+- [ ] Investigar distribuição hiperbólica $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade da reconstrução via Newton (`QST-0004`).
+
 - [x] Abrir Investigação G (`INV-0005`): Geometria Espectral da Aritmética ($\mathcal{H}$, $H$, $T_p$, $K_{\mathrm{sim}}$, $R$, $\mathcal{H}_{\mathrm{sim}}^*$, $C^*(s)$), experimento `EXP-0006`, módulo visual `SpectralExplorer`, manuscrito `papers/spectral-arithmetic/main.tex` e formalização finita `ArithmeticSpectrum.lean` (`SES-0009`, PR independente sem colisões com PR #12).
 - [ ] Revisar independentemente `THM-0013`–`THM-0017`, `LEM-0009` e `EXP-0006`; conectar `THM-0015` a `DEF-0008`/`THM-0007` após merge do PR #12; investigar `QST-0006` (polos de $F_k^*(s)$ e resíduos em $\rho/2$).

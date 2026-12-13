@@ -31,11 +31,15 @@
 - Nunca delete investigações refutadas — arquive contraexemplos em `research/refuted/` e atualize o status para `REFUTED`.
 - Nenhum agente ou autor pode enfraquecer scripts de validação (`scripts/`, `.github/workflows/`) para aprovar seu próprio resultado.
 
-## Submetendo Contribuições do ChatGPT
+## Submetendo Contribuições do ChatGPT (Arquivo Local ou GitHub Issue)
+
+Contribuições científicas podem ser encaminhadas via **GitHub Issue** (usando `.github/ISSUE_TEMPLATE/chatgpt-ingestion.md`, como a Issue #8) ou arquivadas diretamente via CLI:
 
 ```bash
 npm run ingest:chatgpt -- --title "Resumo da contribuição" --source "ChatGPT via Mateus" --file ./nota.md
 ```
+
+Experimentos opcionais em Wolfram Language podem ser versionados em `experiments/wolfram/*.wl`, desde que acompanhados de reprodução independente aberta em Python ou TypeScript com aritmética exata (`experiments/python/` ou `experiments/typescript/`) — o CI nunca depende de licença comercial. Veja a proposta formal de atualização do protocolo em `research/pending/protocol-v1.1-proposal.md` (`DEC-0017`).
 
 Após arquivar em `research/inbox/`, extraia unidades atômicas para `research/registry.json`, verifique casos de fronteira e valide tudo com:
 

@@ -1,0 +1,134 @@
+{
+  "experimentId": "EXP-0004",
+  "sourceIssue": "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+  "pythonVersion": "3.13.14",
+  "nMax": 2000,
+  "kMax": 6,
+  "exactArithmetic": true,
+  "note": "Verifica\u00e7\u00e3o computacional finita com inteiros/fra\u00e7\u00f5es exatas; n\u00e3o constitui demonstra\u00e7\u00e3o universal.",
+  "exactComparisons": 14000,
+  "discrepanciesCount": 0,
+  "closedFormFailuresCount": 0,
+  "hyperbolicBridgeFailuresCount": 0,
+  "n1BoundaryOk": true,
+  "primalityFailuresCount": 0,
+  "compositeBoundFailuresCount": 0,
+  "primeSquareSharpnessMismatchesCount": 0,
+  "newtonReconstructionRange": [
+    1,
+    500
+  ],
+  "newtonFailuresCount": 0,
+  "hyperbolicMultiplicativityChecks": 3306,
+  "hyperbolicMultiplicativityFailures": 0,
+  "nonMultiplicativityWitness": {
+    "pair": [
+      4,
+      3
+    ],
+    "gcd": 1,
+    "M1_4": 25,
+    "M1_3": 10,
+    "M1_4_times_M1_3": 250,
+    "M1_12": 210,
+    "isMultiplicative": false
+  },
+  "samples": {
+    "1": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "2": [
+      1,
+      5,
+      25,
+      125
+    ],
+    "4": [
+      2,
+      25,
+      353,
+      5425
+    ],
+    "6": [
+      2,
+      50,
+      1538,
+      52850
+    ],
+    "7": [
+      1,
+      50,
+      2500,
+      125000
+    ],
+    "12": [
+      3,
+      210,
+      23250,
+      3128250
+    ],
+    "25": [
+      2,
+      676,
+      394376,
+      245439376
+    ],
+    "36": [
+      5,
+      1947,
+      1827795,
+      2221980123
+    ],
+    "100": [
+      5,
+      13771,
+      106921523,
+      1016348290411
+    ]
+  },
+  "dirichletNumericalChecks": [
+    {
+      "k": 0,
+      "s": 3.0,
+      "truncationN": 2000,
+      "lhsPartial": 1.2311413516,
+      "rhsPartial": 1.23114178,
+      "absError": 4.284073025218049e-07
+    },
+    {
+      "k": 1,
+      "s": 5.0,
+      "truncationN": 2000,
+      "lhsPartial": 2.2505233722,
+      "rhsPartial": 2.2505233928,
+      "absError": 2.062239934375043e-08
+    },
+    {
+      "k": 2,
+      "s": 7.0,
+      "truncationN": 2000,
+      "lhsPartial": 4.2893013998,
+      "rhsPartial": 4.2893014033,
+      "absError": 3.5689220467816085e-09
+    }
+  ],
+  "asymptoticNumericalChecks": [
+    {
+      "k": 1,
+      "X": 2000,
+      "ratioM": 1.000848,
+      "ratioG": 1.001326,
+      "normalizedErrM": 0.6792
+    },
+    {
+      "k": 2,
+      "X": 2000,
+      "ratioM": 1.001287,
+      "ratioG": 1.002252,
+      "normalizedErrM": 0.5338
+    }
+  ]
+}

@@ -23,9 +23,29 @@ const entries: DiscoveryEntry[] = [
     pillClass: 'prl-pill-inv',
     title: 'Geometria Espectral da Aritmética: ℋ = ℓ²(ℕ^{(ℙ)}), Sym²(ℋ), R e Subespaço Primitivo',
     summary:
-      'Conecta INV-0001, INV-0003 e INV-0004: Hamiltoniano H (autovalores ln n), [H, T_p] = (ln p)T_p, traços ζ(s), C(s), F_k(s) e C*(s) = (ζ(s)²/ζ(2s)+1)/2 com classificação completa de polos e fronteira frente a Hilbert–Pólya. Reproduzida em EXP-0006 (N ≤ 10.000) e formalizada em parte finita em ArithmeticSpectrum.lean.',
+      'Conecta INV-0001, INV-0003 e INV-0004: Hamiltoniano H (autovalores ln n), [H, T_p] = (ln p)T_p, traços ζ(s), C(s), F_k(s) e C*(s) = (ζ(s)²/ζ(2s)+1)/2 com estudo proposto dos polos e fronteira frente a Hilbert–Pólya. Reproduzida em EXP-0006 (N ≤ 10.000) e formalizada em parte finita em ArithmeticSpectrum.lean.',
     href: '/investigations/inv-0005-spectral-arithmetic/',
     date: '2026-12-13',
+  },
+  {
+    idBadge: 'QST-0005 / EXP-0005',
+    tag: 'Issue #11 · Em Aberto',
+    pillClass: 'prl-pill-qst',
+    title: 'Consolidação dos Momentos Geométricos, 3 novos teoremas propostos e injetividade aberta de M_2',
+    summary:
+      'Issue #11 consolidada (REV-0006): correções de fronteira (k=0 em THM-0008, M_2(2)·M_2(3)≠M_2(6)), precisão BigInt corrigida, 39/39 declarações Lean auditadas, THM-0010..0012 registrados como PROOF_PROPOSED e EXP-0005 reproduzido sem colisões de M_2 até N = 2.000.000 (mantendo QST-0005 estritamente OPEN).',
+    href: '/divisor-geometry/divisor-moments/',
+    date: '2026-12-12',
+  },
+  {
+    idBadge: 'THM-0006',
+    tag: 'Issue #8 · INV-0003/0004',
+    pillClass: 'prl-pill-info',
+    title: 'Teoria dos Momentos Geométricos dos Divisores incorporada (M_k, G_k, F_k, H_z)',
+    summary:
+      'Ingerida e revisada independentemente (REV-0005): identidade aritmética exata de M_k(n), critério de primalidade G_k(n)=0 ⇔ n primo com cota (2n)^k, série de Dirichlet F_k(s), reconstrução de Newton e ponte hiperbólica H_z(n). Reproduzida com 14.000 comparações exatas em Python (EXP-0004) e formalizada em DivisorMoments.lean.',
+    href: '/divisor-geometry/divisor-moments/',
+    date: '2026-12-12',
   },
   {
     idBadge: 'THM-0001 / 0002',
