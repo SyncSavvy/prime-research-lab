@@ -22,11 +22,14 @@ hero:
 import { Card, CardGrid } from '@astrojs/starlight/components';
 import LabStatePanel from '../../components/research/LabStatePanel.astro';
 import RecentDiscoveries from '../../components/research/RecentDiscoveries.astro';
+import ScientificDiary from '../../components/research/ScientificDiary.astro';
 import HowToReadLab from '../../components/research/HowToReadLab.astro';
 
 <LabStatePanel />
 
 <RecentDiscoveries />
+
+<ScientificDiary />
 
 <HowToReadLab />
 
@@ -40,7 +43,7 @@ import HowToReadLab from '../../components/research/HowToReadLab.astro';
     Explore o monoide comutativo livre $\mathbb{N}^{(\mathbb{P})}$, translações elementares $T_p(a) = a + e_p$, adição transportada $a \oplus b$ e a geometria dos divisores sobre a hipérbole $xy = n$. [Abrir laboratório visual A/B →](/multiplicative-geometry/exponent-space/)
   </Card>
   <Card title="Lean 4 + Mathlib & Artigos LaTeX" icon="approve-check">
-    Biblioteca certificada sem `sorry`, auditoria automatizada de axiomas transitivos (`#print axioms`), revisão semântica independente (`REV-0003`) e manuscritos reproduzíveis em `papers/`. [Ver infraestrutura Lean 4 →](/formal-methods/lean4-mathlib/)
+    Biblioteca Lean com estados de verificação auditáveis e política sem `sorry`, auditoria automatizada de axiomas transitivos (`#print axioms`), revisão semântica independente (`REV-0003`) e manuscritos reproduzíveis em `papers/`. [Ver infraestrutura Lean 4 →](/formal-methods/lean4-mathlib/)
   </Card>
   <Card title="Pesquisa Assistida por IA & ChatGPT" icon="comment-alt">
     Contribuições externas são arquivadas em `research/inbox/`, decompostas em unidades atômicas, testadas contra contraexemplos e nunca aceitas como verdade sem demonstração. [Ler protocolo de agentes →](/formal-methods/agents-and-protocol/)
