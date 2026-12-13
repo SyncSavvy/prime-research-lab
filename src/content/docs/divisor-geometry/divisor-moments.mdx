@@ -207,8 +207,34 @@ As identidades finitas (`DEF-0008`, `THM-0006`, `THM-0008`, incluindo `excessMom
 </OpenProblem>
 
 <OpenProblem id="QST-0005">
-  **Injetividade de $M_2(n)$ (estritamente em aberto):** o mapa $n \mapsto M_2(n) = \sigma_4(n) + n^2\tau(n) + 2n^2 I_\square(n)$ é injetivo sobre $\mathbb{Z}_{>0}$? A reprodução exata em `EXP-0005` (`experiments/python/m2_injectivity_exp.py`, resultado em `experiments/results/exp-0005-m2-injectivity.json`) verificou **0 colisões em $1 \le n \le 2.000.000$** (incluindo $n = 1$), mas evidência computacional finita **não** constitui demonstração: `QST-0005` permanece estritamente `OPEN`.
+  **Injetividade de $M_2(n)$ (estritamente em aberto):** o mapa $n \mapsto M_2(n) = \sigma_4(n) + n^2\tau(n) + 2n^2 I_\square(n)$ é injetivo sobre $\mathbb{Z}_{>0}$? A reprodução exata em `EXP-0005` (`experiments/python/m2_injectivity_exp.py`, resultado em `experiments/results/exp-0005-m2-injectivity.json`) verificou **0 colisões em $1 \le n \le 2.000.000$** (incluindo $n = 1$), e `EXP-0007` verificou **0 colisões primo–composto** para $4 \le n \le 500.000$ sem limitar $p$, mas evidência computacional finita **não** constitui demonstração: `QST-0005` permanece estritamente `OPEN`.
 </OpenProblem>
+
+### 8.1 Obstruções Congruenciais para Colisões Primo–Composto de $M_2$ (Issue #22 / `REV-0008`)
+
+Para $n \ge 4$ composto e $p$ primo, $M_2(n) = M_2(p) = (1 + p^2)^2$ implica $M_2(n) > (1 + n^2)^2$, logo $n < p$ e em particular $p \ge 5$ é primo ímpar. A análise 2-ádica revisada em `REV-0008` e formalizada sem `sorry` em `formal/PrimeLab/Geometry/DivisorMomentCongruences.lean` estabelece:
+
+<Lemma id="LEM-0010">
+  Para todo inteiro positivo ímpar $n \ge 1$, vale $M_2(n) \equiv 4c(n) \pmod{32}$ (agudo, pois $M_2(3) = 100 \equiv 36 \not\equiv 4 \pmod{64}$). Consequentemente, se $n \ge 4$ é composto ímpar e $M_2(n) = M_2(p)$ para algum primo $p$, então necessariamente $c(n) \equiv 1 \pmod 8$, excluindo todo composto ímpar com $2 \le c(n) \le 8$. Em particular, para $n = q^e$ com **$q$ primo ímpar** e $e \ge 2$, exige-se $e \equiv 0 \text{ ou } 1 \pmod{16}$ (logo $e \ge 16$).
+</Lemma>
+
+<Lemma id="LEM-0011">
+  Para todo inteiro par $n = 2^v m$ ($v \ge 1$, $m \ge 1$ ímpar), há exatamente $\tau(m)$ pares não ordenados de divisores de $n$ de paridades distintas, pares ambos-pares contribuem $0 \pmod{16}$, e vale:
+  $$
+  M_2(2m) \equiv 9\tau(m) \pmod{16} \quad (v = 1), \qquad M_2(2^v m) \equiv \tau(m) \pmod{16} \quad (v \ge 2).
+  $$
+  Se $n = 2^v m$ é composto e $M_2(n) = M_2(p)$ para algum primo $p$, então necessariamente $\tau(m) \equiv 4 \pmod{16}$. Em particular, nenhuma potência de $2$ ($2^v$, $v \ge 2$) colide com um primo sob $M_2$.
+</Lemma>
+
+<LeanProof id="LEM-0010" />
+
+<Counterexample
+  title="Necessidade da Hipótese 'q primo' no Corolário de Potências do Lema A (REV-0008)"
+  witness="q = 3·5·7·11 = 1155 (composto ímpar), e = 2, n = 1155² = 1.334.025 ⇒ τ(n) = 81, c(n) = 41 ≡ 1 (mod 8), M_2(n) ≡ 4 (mod 32)"
+  recordPath="experiments/results/exp-0007-m2-prime-composite-congruences.json"
+>
+  O corolário $n = q^e \implies e \equiv 0 \text{ ou } 1 \pmod{16}$ do Lema A (`LEM-0010`) **exige que $q$ seja primo ímpar**. Para $q = 1155$ (composto ímpar) e $e = 2$, tem-se $e \not\equiv 0, 1 \pmod{16}$, mas $c(1155^2) = 41 \equiv 1 \pmod 8$. Na reprodução exata `EXP-0007` ($N = 100.000$), os Lemas A e B eliminam $71.059$ dentre $90.407$ compostos ($78{,}599\%$), deixando $265$ ímpares e $19.083$ pares sobreviventes (nenhuma colisão primo–composto encontrada até $N = 500.000$, embora $M_2(n) = r^2$ ocorra em $10$ compostos até $10^5$, começando em $M_2(30) = 938^2$).
+</Counterexample>
 
 <Counterexample
   title="Não-Injetividade de M_1(n) — Colisões Explícitas (Mínima Global e Semiprimos)"

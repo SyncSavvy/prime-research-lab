@@ -3,4 +3,5 @@ import PrimeLab.Primes.ExponentMonoid
 import PrimeLab.Primes.TransportedAddition
 import PrimeLab.Geometry.DivisorCount
 import PrimeLab.Geometry.DivisorMoments
+import PrimeLab.Geometry.DivisorMomentCongruences
 import PrimeLab.Analysis.DirichletBridge
