@@ -33,3 +33,8 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 
 - [x] Propor frente de acessibilidade prima e executar EXP-0003 (SES-0006; revisão pendente).
 - [ ] Revisar LEM-0004/0005/0006 e investigar distribuição de B_S(p) (QST-0003).
+
+## Extensão das frentes D/E — momentos geométricos (SES-0007, proposta)
+- [x] Ingerir Issue #8, registrar definições, provas propostas e reprodução Python EXP-0004.
+- [ ] Revisar THM-0006–0011 e literatura; executar CI e verificar interface interativa.
+- [ ] Formalizar identidades finitas em Lean e investigar a distribuição logarítmica dos divisores.
