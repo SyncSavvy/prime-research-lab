@@ -1,0 +1,53 @@
+---
+title: "INV-0005: Geometria Espectral da Aritmética"
+description: Dossiê da Investigação G conectando INV-0001 (monoide livre), INV-0003 (geometria e momentos dos divisores) e INV-0004 (séries de Dirichlet e ζ(s)) via espaço de Hilbert ℋ, Sym²(ℋ), operador geométrico R e subespaço primitivo coprimo.
+---
+
+import ResearchStatus from '../../../components/research/ResearchStatus.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import Counterexample from '../../../components/mathematics/Counterexample.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import { SpectralExplorer } from '../../../components/visualizations/SpectralExplorer';
+
+<ResearchStatus id="INV-0005" />
+
+## Problema e Motivação
+
+Unificar três linhas centrais do Prime Research Lab sob uma formulação espectral rigorosa em espaços de Hilbert:
+
+- **`INV-0001` (Monoide Livre & Translações):** quantizar o monoide $\mathbb{N}^{(\mathbb{P})}$ no espaço $\mathcal{H} = \ell^2(\mathbb{N}^{(\mathbb{P})}; \mathbb{C})$ com Hamiltoniano diagonal $H|a\rangle = (\ln \Phi(a))|a\rangle$ e isometrias $T_p|a\rangle = |a + e_p\rangle$ satisfazendo $[H, T_p] = (\ln p) T_p$ (`DEF-0009`, `THM-0013`).
+- **`INV-0003` (Geometria dos Divisores & Momentos):** realizar as multiplicidades $\tau(n)$ e $c(n) = \lceil \tau(n)/2 \rceil$ nos autoespaços de $K = H \otimes I + I \otimes H$ e de sua restrição simétrica $K_{\mathrm{sim}}$ em $\operatorname{Sym}^2(\mathcal{H})$, e os momentos geométricos $M_k(n)$ via operador diagonal $R(|a\rangle \otimes |b\rangle) = (a^2 + b^2)(|a\rangle \otimes |b\rangle)$ (`DEF-0010`, `THM-0014`, `THM-0015`).
+- **`INV-0004` (Ponte Analítica & Subespaço Primitivo):** derivar $\operatorname{Tr}(e^{-sH}) = \zeta(s)$, $C(s) = \operatorname{Tr}(e^{-sK_{\mathrm{sim}}}) = (\zeta(s)^2 + \zeta(2s))/2$, $F_k(s) = \operatorname{Tr}(R^k e^{-sK_{\mathrm{sim}}})$ e, no setor coprimo $\mathcal{H}_{\mathrm{sim}}^*$, a fatoração unitária $\mathcal{H}_{\mathrm{sim}} \cong \mathcal{H} \widehat{\otimes} \mathcal{H}_{\mathrm{sim}}^*$ que produz $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s) + 1)$ (`LEM-0009`, `THM-0016`, `THM-0017`).
+
+## Visualização Interativa do Espectro Aritmético
+
+<SpectralExplorer client:load initialN={12} initialMaxN={24} initialK={1} />
+
+## Limites Conceituais e Casos de Fronteira Preservados
+
+<Counterexample
+  title="Distinção frente a Hilbert–Pólya e Cancelamento em s = −2j"
+  witness="σ(K_sim*) = {ln n} (n ≥ 1), não os zeros de ζ; em C*(s), s = -2, -4, ... são singularidades removíveis (C*(-2j) = 1/2) e c*(p^a) = 1 para toda potência de primo"
+  recordPath="research/reviews/2026-12-13-REV-0007.md"
+>
+  1. Os operadores autoadjuntos desta investigação pertencem à família do **gás de Riemann / primons** (Julia 1990; Spector 1990; Bost–Connes 1995), cujo espectro é $\{\ln n\}$ — distinto do programa de Hilbert–Pólya.
+  2. As implicações envolvendo a Hipótese de Riemann em `THM-0017` são **estritamente condicionais** (nenhuma suposta prova recente da RH é considerada validada).
+  3. No subespaço primitivo, $c^*(n) = 1$ ocorre para $n = 1$ e para toda potência de primo $p^\alpha$, e os inteiros negativos pares $s = -2j$ **não** são polos de $C^*(s)$.
+</Counterexample>
+
+## Evidência Computacional (`EXP-0006`) e Formalização Lean 4
+
+- **Experimento exato `EXP-0006` (`experiments/python/spectral_arithmetic_exp.py`):** 0 discrepâncias em $1 \le n \le 10.000$ para $\tau(n), c(n), c^*(n) = (2^{\omega(n)}+\delta_{n,1})/2$ e $c(n) = \sum_{g^2 \mid n} c^*(n/g^2)$; 0 discrepâncias em $10.000$ pares $(n, k)$ ($n \le 2000, k \le 4$) para $M_k(n) = \sum_{g^2 \mid n} g^{2k} M_k^*(n/g^2)$; checagem numérica independente de traços truncados, resíduos em $s = -1, -3$, singularidades removíveis em $s = -2, -4$ e polos em $s = \rho_1/2, \rho_2/2$ (`experiments/results/exp-0006-spectral-arithmetic.json`).
+- **Lean 4 (`formal/PrimeLab/Spectral/ArithmeticSpectrum.lean`):** identidades finitas de multiplicidades, $\tau^*(n) = 2^{\omega(n)}$, $c^*(p^\alpha) = 1$ e decomposição canônica `specMoment_decomp` / `sym_card_decomp` formalizadas sem `sorry` (mantidas em `IN_PROGRESS` até aprovação do CI no PR).
+
+<LeanProof id="THM-0014" />
+
+## Páginas e Manuscritos Relacionados
+
+- [Capítulo Completo: Geometria Espectral da Aritmética](/analytic-number-theory/spectral-arithmetic/)
+- [INV-0001: Monoide Livre de Expoentes](/investigations/inv-0001-exponent-monoid/)
+- [INV-0003: Geometria dos Divisores e $c(n)$](/investigations/inv-0003-divisor-geometry/)
+- [INV-0004: Ponte Analítica e Séries de Dirichlet](/investigations/inv-0004-analytic-bridge/)
+- [Manuscrito LaTeX: `papers/spectral-arithmetic/main.tex`](/publications/latex-papers/)
+
+<ResearchHistory id="INV-0005" />

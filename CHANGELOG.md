@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [0.1.8] — 2026-12-13 (`research/inv-0005-spectral-arithmetic` / `SES-0009` — Geometria Espectral da Aritmética, PR independente)
+- **Nova Investigação (`INV-0005`, `INB-0007`, `REV-0007`, `DEC-0019`):** Conecta `INV-0001`, `INV-0003` e `INV-0004` em PR independente sem colisões com o PR #12 (31 → 42 registros: `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006`, `EXP-0006`).
+- **Revisão Matemática & Fronteiras:** Enquadramento na literatura do gás de Riemann (Julia 1990, Spector 1990, Bakas–Bowick 1991, Bost–Connes 1995), isometrias $T_p$, prova functorial de $C(s)$ e $F_k(s)$, fatoração unitária $W$ dando $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s)+1)$, cancelamento em $s = -2j$ pares, polos em $s = -(2j-1)$, equivalência estritamente condicional com a RH (sem validar provas recentes) e distinção frente a Hilbert–Pólya.
+- **Experimento Reproduzível (`EXP-0006`):** `experiments/python/spectral_arithmetic_exp.py` → `experiments/results/exp-0006-spectral-arithmetic.json` (0 discrepâncias exatas em $N \le 10.000$ e 10.000 pares de momentos, mais checagem numérica de traços e polos).
+- **Lean 4 (`formal/PrimeLab/Spectral/ArithmeticSpectrum.lean`):** 13 teoremas finitos sem `sorry` auditados em `AuditAxioms.lean` (mantidos em `IN_PROGRESS` até aprovação do CI no PR).
+- **Visualização, MDX & LaTeX:** `src/lib/spectral.ts`, `SpectralExplorer.tsx`, `spectral-arithmetic.mdx`, `inv-0005-spectral-arithmetic.mdx`, `papers/spectral-arithmetic/main.tex` (incluído em `ci-latex.yml`) e `tests/spectral.test.ts`.
+
 ## [0.1.5] — 2026-12-12 (SES-0006, proposta)
 - Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
 - EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.

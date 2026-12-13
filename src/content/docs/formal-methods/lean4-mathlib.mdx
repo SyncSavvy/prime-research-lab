@@ -14,6 +14,7 @@ O projeto Lean 4 vive em `formal/` com toolchain e revisão de Mathlib fixadas:
 - `formal/PrimeLab/Primes/TransportedAddition.lean` — `PrimeSupported`, `phi`, `transportedAdd`, `expVec_phi`, `expVec_min_le_add`, `expVec_add_eq_min_of_ne`, `transportedAdd_min_le`, `transportedAdd_eq_min_of_ne`, `expVec_mul_add_mul`, `coprime_add_disjoint_support`, `add_support_nonempty`, `expVec_add_jump_iff`, `expVec_add_two_strict_jump` (`DEF-0004`, `LEM-0002`, `QST-0002`)
 - `formal/PrimeLab/Geometry/DivisorCount.lean` — `cFun`, `cFun_one`, `cFun_eq_one_iff_prime` e identidades `k² − h² = 4n` (`DEF-0005`, `THM-0003`, `LEM-0003`)
 - `formal/PrimeLab/Analysis/DirichletBridge.lean` — preparação da ponte analítica (`THM-0004`, lemas pendentes isolados)
+- `formal/PrimeLab/Spectral/ArithmeticSpectrum.lean` — deslocamentos de energia `energy_shift_mul`, multiplicidades `ord_pair_card_eq_tau`, `sym_add_anti_eq_tau`, `two_mul_sym_eq_tau_add_sq`, `sym_card_eq_cFun`, setor primitivo `tauStar_eq_two_pow_omega`, `cStar_prime_pow` e fatoração coprima `specMoment_decomp`, `sym_card_decomp` (`INV-0005`, `DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0016`)
 - `formal/PrimeLab/AuditAxioms.lean` — script formal de auditoria `#print axioms` executado automaticamente por `npm run audit:lean-axioms` e pelo CI `ci-lean.yml`
 - `formal/lake-manifest.json` — manifesto determinístico fixando Mathlib `v4.14.0` (`4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`)
 
