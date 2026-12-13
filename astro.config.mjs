@@ -57,6 +57,7 @@ export default defineConfig({
           label: '7–8. Geometria dos Divisores',
           items: [
             { label: '7. Divisores e Famílias de Circunferências', slug: 'divisor-geometry/divisor-circles' },
+            { label: 'Momentos geométricos dos divisores', slug: 'divisor-geometry/geometric-moments' },
             { label: '8. Hipérboles, k²−h²=4n e Primalidade', slug: 'divisor-geometry/hyperbolas-primality' },
           ],
         },
