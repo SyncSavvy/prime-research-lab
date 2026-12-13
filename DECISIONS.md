@@ -70,3 +70,8 @@
 - **Data:** 2026-12-12 (SES-0005)
 - **Decisão:** remover filtros de caminhos de CI Lean e LaTeX, preservando os comandos e exigindo execução real em cada PR. Custo adicional de CI aceito como proposta para revisão humana; sem skips artificiais. Vincular as duas primeiras certificações à evidência real do commit `219e565c3ba9482beec37252c90f24d006c398e9` e à revisão semântica REV-0003. Não alterar controles de orçamento ou permissões administrativas.
 - **Justificativa:** evitar checks obrigatórios ausentes e distinguir build auditado de mera aprovação editorial.
+
+## DEC-0015 — Frente quantitativa de acessibilidade prima
+- Data: 2026-12-12 (SES-0006).
+- Decisão: priorizar custo mínimo de emergência e classes laterais de reticulados, como subfrente de INV-0002, sem anunciar originalidade nem substituir QST-0001/0002.
+- Justificativa: problemas quantitativos precisos, teste reproduzível e conexão com literatura de ordens multiplicativas.

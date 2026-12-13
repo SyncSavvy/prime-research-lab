@@ -1,0 +1,55 @@
+---
+title: "Acessibilidade e complexidade de emergência prima"
+description: Propostas sobre reticulados de expoentes, densidades locais e custo mínimo de emergência.
+---
+
+## Estado científico
+
+Contribuição em revisão de INV-0002 (QST-0003). As demonstrações propostas abaixo não foram certificadas em Lean nem aprovadas independentemente.
+
+## Reticulado de emergência
+
+Para $S$ finito não vazio, primo ímpar $p\notin S$ e $r\geq1$, definimos
+$$
+\chi_r(z)=\prod_{q\in S}q^{z_q}\pmod{p^r},\qquad L_r=\ker\chi_r,\qquad H_r=\operatorname{im}\chi_r.
+$$
+
+A condição $p^r\mid\Phi(z^+)+\Phi(z^-)$ equivale a $\chi_r(z)=-1$. Quando não vazio, o conjunto de soluções é uma classe lateral de $L_r$. O índice do reticulado é $|H_r|$.
+
+## Complexidade de emergência
+
+$$
+B_{S,r}(p)=\min_{\chi_r(z)=-1}\|z\|_\infty,
+$$
+com valor infinito quando não há solução. O critério de acessibilidade é $|H_1|$ par; é independente de $r$ para $p$ ímpar.
+
+## Densidade local proposta
+
+Se $z$ é uniforme na caixa inteira $[-B,B]^S$ e $B\to\infty$ com $p,r,S$ fixos, a densidade de $\nu_p(\Phi(z^+)+\Phi(z^-))\geq r$ é zero para um primo inacessível e $1/|H_r|$ caso contrário.
+
+Para $h=|H_1|$ e $t=\min_{q\in S}\nu_p(q^{\operatorname{ord}_p(q)}-1)$,
+$$
+|H_r|=h p^{\max(0,r-t)}.
+$$
+A prova usa uniformidade assintótica em resíduos de expoentes, fibras de igual tamanho e levantamento de ordens. A massa condicional a um salto positivo é geométrica a partir de $t$.
+
+## EXP-0003: resultado finito
+
+Para $S=\{2,3,5,7\}$, dentre 1061 primos no intervalo de 1000 a 10000, 1026 são acessíveis e todos atingidos com $B\leq11$; 35 são inacessíveis. O maior custo observado é 11, para 7757. Nenhum limite universal é reivindicado.
+
+| B máximo | Primos alcançados |
+| ---: | ---: |
+| 2 | 16 |
+| 3 | 190 |
+| 4 | 520 |
+| 5 | 801 |
+| 6 | 954 |
+| 8 | 1019 |
+| 10 | 1025 |
+| 11 | 1026 |
+
+Demonstrações completas e referências: [INB-0004](https://github.com/SyncSavvy/prime-research-lab/blob/research/prime-axis-accessibility/research/inbox/2026-12-12-INB-0004.md). Código e resultados: EXP-0003, diretório experiments.
+
+## Questão quantitativa
+
+Estudar a distribuição de $B_S(p)$ condicionada à acessibilidade, em função de $|H_1|$, da geometria do reticulado e do número de geradores. Não confundir a densidade local em expoentes com a densidade de primos variáveis.

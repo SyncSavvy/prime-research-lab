@@ -50,6 +50,7 @@ export default defineConfig({
             { label: '3–4. Espaço de Expoentes Primos (A/B)', slug: 'multiplicative-geometry/exponent-space' },
             { label: '5. Operadores de Translação (T_p, S_p)', slug: 'multiplicative-geometry/translation-operators' },
             { label: '6. Adição Transportada & Multiplicação', slug: 'multiplicative-geometry/addition-vs-multiplication' },
+            { label: 'Acessibilidade e emergência prima', slug: 'multiplicative-geometry/prime-axis-accessibility' },
           ],
         },
         {

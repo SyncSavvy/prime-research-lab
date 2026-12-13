@@ -30,3 +30,6 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [ ] Estudar métricas ($\ell^1$, $\ell^2$, Hamming, peso logarítmico $\sum a_p \ln p$) no monoide livre $\mathbb{N}^{(\mathbb{P})}$
 - [ ] Formalizar `THM-0004` em Lean 4 usando módulos `LSeries` de Mathlib4
 - [ ] Preparar primeira revisão completa do artigo `papers/multiplicative-geometry/main.tex`
+
+- [x] Propor frente de acessibilidade prima e executar EXP-0003 (SES-0006; revisão pendente).
+- [ ] Revisar LEM-0004/0005/0006 e investigar distribuição de B_S(p) (QST-0003).

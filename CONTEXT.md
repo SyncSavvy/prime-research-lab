@@ -1,5 +1,12 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0006 — Acessibilidade prima (proposta)
+- PR #6 integrado em 251e3f6331da6e45eb4cfb89cc012f6e049d8cd3; três checks aprovados.
+- INB-0004 introduz DEF-0007, LEM-0004/0005/0006 (provas propostas), QST-0003 e EXP-0003 (executado localmente, revisão pendente).
+- Reticulado L_r e classe χ_r⁻¹(−1); densidade local de saltos via ordem de H_r; custo mínimo B_S(p). S={2,3,5,7}, 1026 acessíveis dentre 1061 primos entre 1000 e 10000, todos alcançados com B≤11.
+- Nenhuma alegação de originalidade ou certificação nova; próxima etapa revisão independente e literatura.
+
+
 ## SES-0005 — Evidência formal e governança (proposta em PR)
 - Base main observada: `544221fb94ad59a11c38f50e9e7fe8e8f658da29` (PR #5 integrado); seu CI web 49044615674 foi aprovado.
 - CI Lean na main do PR #4, commit `219e565c3ba9482beec37252c90f24d006c398e9`, passou: build e auditoria de 26 declarações, somente axiomas permitidos. Evidência: https://github.com/SyncSavvy/prime-research-lab/actions/runs/49038362059 e `research/reviews/2026-12-12-REV-0004.md`.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T21:15:13-03:00",
+  "updatedAt": "2026-12-12T21:24:34-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -1143,7 +1143,9 @@
       "thematicLinks": [
         "INV-0001",
         "CON-0001",
-        "OPN-0002"
+        "OPN-0002",
+        "QST-0003",
+        "EXP-0003"
       ],
       "sourceRefs": [
         "Protocolo Prime Research Lab (Seção 9C)",
@@ -1164,15 +1166,16 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-12T16:30:00-03:00",
-      "updatedAt": "2026-12-12T19:20:00-03:00",
-      "revision": 2,
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 3,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [],
       "relatedPRs": [],
       "nextSteps": [
         "Validar aprovação do workflow ci-lean.yml para DEF-0004 e LEM-0002 antes de qualquer promoção formal.",
         "Estudar QST-0002: condições necessárias e suficientes para saltos Δ_p = (a ⊕ b)_p − a_p ≥ r quando a_p = b_p e previsibilidade modular das coordenadas primas.",
-        "Coletar estatísticas exatas em EXP-0001 sobre surgimento de novos primos e saltos de valoração em pares {2,3,5,7}-suaves."
+        "Coletar estatísticas exatas em EXP-0001 sobre surgimento de novos primos e saltos de valoração em pares {2,3,5,7}-suaves.",
+        "Revisar SES-0006: reticulados, densidades locais e complexidade de emergência."
       ]
     },
     {
@@ -1380,6 +1383,310 @@
       "relatedPRs": [],
       "nextSteps": [
         "Testar séries de Dirichlet com argumentos complexos s = σ + it (σ > 1)."
+      ]
+    },
+    {
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "assumptions": [
+        "S finito não vazio de primos; p ímpar fora de S; r≥1; unidade 1 permitida"
+      ],
+      "editorialStatus": "PUBLISHED",
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0004.md",
+        "https://iris.uniroma3.it/handle/11590/114580",
+        "https://www.sciencedirect.com/science/article/pii/S0022314X19300927"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0006",
+        "inboxPath": "research/inbox/2026-12-12-INB-0004.md"
+      },
+      "docPath": "src/content/docs/multiplicative-geometry/prime-axis-accessibility.mdx",
+      "docSlug": "multiplicative-geometry/prime-axis-accessibility",
+      "proofPath": "research/inbox/2026-12-12-INB-0004.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_axis_accessibility.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:24:34-03:00",
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "id": "DEF-0007",
+      "type": "definition",
+      "title": "Reticulado e complexidade de emergência prima",
+      "statement": "χ_r(z)=∏q^{z_q} mod p^r; L_r=ker χ_r; H_r=im χ_r; B_{S,r}(p)=min{||z||∞:χ_r(z)=−1}, infinito se não há solução.",
+      "status": "UNDER_REVIEW",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0002",
+        "DEF-0004"
+      ],
+      "thematicLinks": [
+        "INV-0002",
+        "QST-0002",
+        "QST-0003"
+      ],
+      "originalityAssessment": "reformulacao",
+      "nextSteps": [
+        "Revisar domínio e formalizar definição em Lean."
+      ]
+    },
+    {
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "assumptions": [
+        "S finito não vazio de primos; p ímpar fora de S; r≥1; unidade 1 permitida"
+      ],
+      "editorialStatus": "PUBLISHED",
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0004.md",
+        "https://iris.uniroma3.it/handle/11590/114580",
+        "https://www.sciencedirect.com/science/article/pii/S0022314X19300927"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0006",
+        "inboxPath": "research/inbox/2026-12-12-INB-0004.md"
+      },
+      "docPath": "src/content/docs/multiplicative-geometry/prime-axis-accessibility.mdx",
+      "docSlug": "multiplicative-geometry/prime-axis-accessibility",
+      "proofPath": "research/inbox/2026-12-12-INB-0004.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_axis_accessibility.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:24:34-03:00",
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "id": "LEM-0004",
+      "type": "lemma",
+      "title": "Acessibilidade prima e classes laterais",
+      "statement": "E_r=χ_r⁻¹(−1) é vazio ou uma classe lateral de L_r; é não vazio se e somente se |H_1| é par, equivalentemente algum q∈S tem ordem par módulo p. Índice de L_r é |H_r|. Para p acessível, B_{S,1}(p)≤B_{S,r}(p)≤p^{r−1}B_{S,1}(p).",
+      "status": "PROOF_PROPOSED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0007"
+      ],
+      "thematicLinks": [
+        "INV-0002",
+        "QST-0002",
+        "QST-0003"
+      ],
+      "originalityAssessment": "derivado",
+      "nextSteps": [
+        "Revisão independente da prova e formalização."
+      ]
+    },
+    {
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "assumptions": [
+        "S finito não vazio de primos; p ímpar fora de S; r≥1; unidade 1 permitida"
+      ],
+      "editorialStatus": "PUBLISHED",
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0004.md",
+        "https://iris.uniroma3.it/handle/11590/114580",
+        "https://www.sciencedirect.com/science/article/pii/S0022314X19300927"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0006",
+        "inboxPath": "research/inbox/2026-12-12-INB-0004.md"
+      },
+      "docPath": "src/content/docs/multiplicative-geometry/prime-axis-accessibility.mdx",
+      "docSlug": "multiplicative-geometry/prime-axis-accessibility",
+      "proofPath": "research/inbox/2026-12-12-INB-0004.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_axis_accessibility.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:24:34-03:00",
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "id": "LEM-0005",
+      "type": "lemma",
+      "title": "Densidade local de saltos e levantamento de ordens",
+      "statement": "Com p,r,S fixos e z uniforme na caixa inteira [-B,B]^S, a densidade limite de ν_p(Φ(z⁺)+Φ(z⁻))≥r é 0 se p inacessível, e 1/(h p^{max(0,r−t)}) caso contrário, onde h=|H_1| e t=min_q ν_p(q^{ord_p(q)}−1).",
+      "status": "PROOF_PROPOSED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "LEM-0004"
+      ],
+      "thematicLinks": [
+        "INV-0002",
+        "QST-0002",
+        "QST-0003"
+      ],
+      "originalityAssessment": "derivado",
+      "nextSteps": [
+        "Revisar limite, erro finito e levantamento; verificar literatura."
+      ]
+    },
+    {
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "assumptions": [
+        "S finito não vazio de primos; p ímpar fora de S; r≥1; unidade 1 permitida"
+      ],
+      "editorialStatus": "PUBLISHED",
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0004.md",
+        "https://iris.uniroma3.it/handle/11590/114580",
+        "https://www.sciencedirect.com/science/article/pii/S0022314X19300927"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0006",
+        "inboxPath": "research/inbox/2026-12-12-INB-0004.md"
+      },
+      "docPath": "src/content/docs/multiplicative-geometry/prime-axis-accessibility.mdx",
+      "docSlug": "multiplicative-geometry/prime-axis-accessibility",
+      "proofPath": "research/inbox/2026-12-12-INB-0004.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_axis_accessibility.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:24:34-03:00",
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "id": "LEM-0006",
+      "type": "lemma",
+      "title": "Limite superior de contagem de primos alcançados",
+      "statement": "Para X>1 e B inteiro não negativo, A_S(X,B)≤(2B+1)^d(log 2+B∑_{q∈S}log q)/log X. Portanto se B=o(X^{1/(d+1)}), a proporção atingida entre os primos de [X,2X] tende a zero.",
+      "status": "PROOF_PROPOSED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0007"
+      ],
+      "thematicLinks": [
+        "INV-0002",
+        "QST-0003"
+      ],
+      "originalityAssessment": "derivado",
+      "nextSteps": [
+        "Revisão independente; investigar estimativas melhores."
+      ]
+    },
+    {
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "assumptions": [
+        "S finito não vazio de primos; p ímpar fora de S; r≥1; unidade 1 permitida"
+      ],
+      "editorialStatus": "PUBLISHED",
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0004.md",
+        "https://iris.uniroma3.it/handle/11590/114580",
+        "https://www.sciencedirect.com/science/article/pii/S0022314X19300927"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0006",
+        "inboxPath": "research/inbox/2026-12-12-INB-0004.md"
+      },
+      "docPath": "src/content/docs/multiplicative-geometry/prime-axis-accessibility.mdx",
+      "docSlug": "multiplicative-geometry/prime-axis-accessibility",
+      "proofPath": "research/inbox/2026-12-12-INB-0004.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_axis_accessibility.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:24:34-03:00",
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "id": "QST-0003",
+      "type": "research_question",
+      "title": "Distribuição do custo mínimo de emergência prima",
+      "statement": "Como se distribui B_S(p)=B_{S,1}(p) entre primos acessíveis, em função de |H_1|, dimensão d e geometria de L_1? Investigar escala heurística |H_1|^{1/d} e possíveis falhas; não assumir aleatoriedade.",
+      "status": "OPEN",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0007"
+      ],
+      "thematicLinks": [
+        "INV-0002",
+        "QST-0001",
+        "QST-0002",
+        "LEM-0004",
+        "LEM-0005",
+        "LEM-0006",
+        "EXP-0003"
+      ],
+      "originalityAssessment": "nao_avaliado",
+      "nextSteps": [
+        "Revisar literatura sobre reticulados de relações e ordens; medir distribuição normalizada B_S(p)/|H_1|^{1/d} por S e faixas disjuntas de p."
+      ]
+    },
+    {
+      "domain": "multiplicative-geometry",
+      "researchLine": 6,
+      "assumptions": [
+        "S finito não vazio de primos; p ímpar fora de S; r≥1; unidade 1 permitida"
+      ],
+      "editorialStatus": "PUBLISHED",
+      "sourceRefs": [
+        "research/inbox/2026-12-12-INB-0004.md",
+        "https://iris.uniroma3.it/handle/11590/114580",
+        "https://www.sciencedirect.com/science/article/pii/S0022314X19300927"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus; SES-0006",
+        "inboxPath": "research/inbox/2026-12-12-INB-0004.md"
+      },
+      "docPath": "src/content/docs/multiplicative-geometry/prime-axis-accessibility.mdx",
+      "docSlug": "multiplicative-geometry/prime-axis-accessibility",
+      "proofPath": "research/inbox/2026-12-12-INB-0004.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_axis_accessibility.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T21:24:34-03:00",
+      "updatedAt": "2026-12-12T21:24:34-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "id": "EXP-0003",
+      "type": "experiment",
+      "title": "Experimento exato de acessibilidade prima por meet-in-the-middle",
+      "statement": "Para S={2,3,5,7} e 1000≤p≤10000 primo, 1026 de 1061 são acessíveis; todos os acessíveis têm B_S(p)≤11. Histograma e resultados reproduzíveis em experiments/results.",
+      "status": "UNDER_REVIEW",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0007",
+        "LEM-0004"
+      ],
+      "thematicLinks": [
+        "INV-0002",
+        "QST-0003"
+      ],
+      "originalityAssessment": "derivado",
+      "nextSteps": [
+        "Reproduzir execução independentemente; aumentar faixas sem inferir limite universal."
       ]
     }
   ]
