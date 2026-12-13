@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T23:40:00-03:00",
-  "lastSessionId": "SES-0008",
-  "activeBranch": "research/inv-0003-divisor-moments-consolidated",
-  "mainHeadCommit": "d18adda",
+  "updatedAt": "2026-12-13T10:50:00-03:00",
+  "lastSessionId": "SES-0011",
+  "activeBranch": "research/qst-0005-m2-congruence-obstructions",
+  "mainHeadCommit": "c703055",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -17,6 +17,8 @@
     "THM-0010",
     "THM-0011",
     "THM-0012",
+    "LEM-0010",
+    "LEM-0011",
     "QST-0001",
     "QST-0002",
     "QST-0003",
@@ -24,7 +26,8 @@
     "QST-0005",
     "EXP-0003",
     "EXP-0004",
-    "EXP-0005"
+    "EXP-0005",
+    "EXP-0007"
   ],
   "queue": [
     {
@@ -42,31 +45,24 @@
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
-      "priority": "P0",
-      "id": "PR-CONSOLIDATION",
-      "role": "reviewer",
-      "task": "Abrir PR único consolidado a partir de research/inv-0003-divisor-moments-consolidated (suplantando PRs #9 e #10), confirmar aprovação dos 3 workflows (web/registry, Lean 39/39 declarações, LaTeX), revisão do ChatGPT e autorização humana de Mateus Nunes.",
+      "priority": "P1",
+      "id": "QST-0005",
+      "role": "researcher",
+      "task": "Issue #22 (Etapa 1 concluída em SES-0011 / REV-0008 com parecer APROVADO + ajuste 'q primo' em LEM-0010, EXP-0007 e Lean 51/51): aguardar revisão humana do PR research/qst-0005-m2-congruence-obstructions e prosseguir Etapa 2 (ChatGPT: módulos ímpares e equação diofantina M_2(n)=(p²+1)²), mantendo QST-0005 estritamente OPEN.",
       "status": "WAITING_REVIEW"
     },
     {
       "priority": "P1",
       "id": "THM-0006",
       "role": "reviewer",
-      "task": "Após aprovação real de ci-lean.yml no PR consolidado (DivisorMoments.lean), avaliar promoção formal de THM-0006 (identidade finita) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
+      "task": "Avaliar promoção formal de THM-0006 (DivisorMoments.lean) e LEM-0010/LEM-0011 (DivisorMomentCongruences.lean) após aprovação efetiva de ci-lean.yml, e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
       "status": "READY"
     },
     {
       "priority": "P1",
       "id": "THM-0010",
       "role": "reviewer",
-      "task": "Executar revisão independente dos novos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
-      "status": "READY"
-    },
-    {
-      "priority": "P1",
-      "id": "QST-0005",
-      "role": "experimentalist",
-      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
+      "task": "Executar revisão independente dos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
       "status": "READY"
     },
     {
@@ -132,9 +128,9 @@
     }
   ],
   "nextSteps": [
-    "Abrir o PR único consolidado de research/inv-0003-divisor-moments-consolidated (suplantando PRs #9 e #10) e aguardar CI verde (web/registry, Lean 39/39 declarações, LaTeX) + revisão do ChatGPT antes de qualquer merge humano na main.",
-    "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e prosseguir investigação sobre QST-0005 (injetividade aberta de M_2).",
-    "Revisar e aprovar a proposta de evolução do protocolo v1.1 (research/pending/protocol-v1.1-proposal.md, DEC-0017) em PR dedicado.",
-    "Ativar proteção administrativa da main; preservar todas as frentes anteriores (INV-0001..INV-0004)."
+    "Publicar o parecer científico REV-0008 na Issue #22 e abrir o PR científico independente de research/qst-0005-m2-congruence-obstructions para revisão humana e validação do ci-lean.yml (51/51 declarações).",
+    "Liberar Etapa 2 de QST-0005 ao ChatGPT (restrições modulares ímpares e equação diofantina M_2(n) = (p²+1)² sobre candidatos sobreviventes, mantendo QST-0005 OPEN).",
+    "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e revisar/aprovar protocol-v1.1-proposal.md (DEC-0017).",
+    "Preservar as branches independentes de engenharia e governança (#18–#21) sem interferência."
   ]
 }
