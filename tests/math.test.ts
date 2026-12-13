@@ -3,10 +3,14 @@ import {
   addExponentVectors,
   applyPrimeTranslation,
   cFunction,
+  divisorMomentBigInt,
+  divisorMomentFormulaBigInt,
+  excessMomentBigInt,
   factorize,
   floorInvC,
   getDivisorPairs,
   isPrime,
+  newtonElementarySymmetricBigInt,
   partialDirichletC,
   partialZeta,
   reconstructPhiBigInt,
@@ -85,5 +89,40 @@ describe('Prime Research Lab — Exact Number Theory & Multiplicative Geometry',
     const z6 = partialZeta(6, N);
     const rhs = 0.5 * (z3 * z3 + z6);
     expect(Math.abs(lhs - rhs)).toBeLessThan(1e-4);
+  });
+
+  it('verifies geometric divisor moments M_k(n), G_k(n) primality criterion, and Newton identities (THM-0006, THM-0008, LEM-0007)', () => {
+    // Reference Wolfram & Python samples: {1,[1,2,4,8]}, {6,[2,50,1538,52850]}, {12,[3,210,23250,3128250]}, {25,[2,676,394376,245439376]}
+    expect([0, 1, 2, 3].map((k) => divisorMomentBigInt(1, k))).toEqual([1n, 2n, 4n, 8n]);
+    expect([0, 1, 2, 3].map((k) => divisorMomentBigInt(6, k))).toEqual([2n, 50n, 1538n, 52850n]);
+    expect([0, 1, 2, 3].map((k) => divisorMomentBigInt(12, k))).toEqual([3n, 210n, 23250n, 3128250n]);
+    expect([0, 1, 2, 3].map((k) => divisorMomentBigInt(25, k))).toEqual([2n, 676n, 394376n, 245439376n]);
+
+    // Exact arithmetic identity for 1 <= n <= 60, 0 <= k <= 4
+    for (let n = 1; n <= 60; n++) {
+      expect(divisorMomentBigInt(n, 0)).toBe(BigInt(cFunction(n)));
+      for (let k = 0; k <= 4; k++) {
+        expect(divisorMomentBigInt(n, k)).toBe(divisorMomentFormulaBigInt(n, k));
+      }
+      if (n >= 2) {
+        const g2 = excessMomentBigInt(n, 2);
+        expect(g2 === 0n).toBe(isPrime(n));
+        if (!isPrime(n)) {
+          expect(g2 >= BigInt(2 * n) ** 2n).toBe(true);
+        }
+      }
+    }
+
+    // Boundary n = 1: G_k(1) = 0 although 1 is not prime
+    expect(excessMomentBigInt(1, 2)).toBe(0n);
+
+    // Non-multiplicativity witness: M_1(4) * M_1(3) = 25 * 10 = 250 != 210 = M_1(12)
+    expect(divisorMomentBigInt(4, 1) * divisorMomentBigInt(3, 1)).toBe(250n);
+    expect(divisorMomentBigInt(12, 1)).toBe(210n);
+
+    // Newton identities reconstruct elementary symmetric polynomials of {145, 40, 25} for n = 12
+    const m12 = [1, 2, 3].map((k) => divisorMomentBigInt(12, k));
+    const e12 = newtonElementarySymmetricBigInt(m12);
+    expect(e12).toEqual([1n, 210n, 10425n, 145000n]);
   });
 });

@@ -218,3 +218,143 @@ export function partialZeta(s: number, N: number): number {
   }
   return sum;
 }
+
+export function isPerfectSquare(n: number): boolean {
+  if (!Number.isInteger(n) || n < 0) return false;
+  const r = Math.floor(Math.sqrt(n));
+  return r * r === n;
+}
+
+export function binomialBigInt(n: number, k: number): bigint {
+  if (k < 0 || k > n) return 0n;
+  const m = Math.min(k, n - k);
+  let res = 1n;
+  for (let i = 1; i <= m; i++) {
+    res = (res * BigInt(n - m + i)) / BigInt(i);
+  }
+  return res;
+}
+
+export interface DivisorMomentContribution extends DivisorPairGeometry {
+  /** Exact q^k = (d^2 + (n/d)^2)^k as BigInt. */
+  contribution: bigint;
+  /** Hyperbolic log-ratio t = ln((n/d)/d) >= 0. */
+  hyperbolicT: number;
+  /** Normalized share of M_k(n) in [0, 100] percent. */
+  sharePct: number;
+  /** Whether this pair is the trivial pair (1, n). */
+  isTrivial: boolean;
+  /** Whether this pair lies on the diagonal d = n/d (perfect square). */
+  isDiagonal: boolean;
+}
+
+/**
+ * Exact k-th geometric divisor moment M_k(n) = sum_{d | n, d^2 <= n} (d^2 + (n/d)^2)^k.
+ */
+export function divisorMomentBigInt(n: number, k: number): bigint {
+  if (!Number.isInteger(k) || k < 0) {
+    throw new RangeError(`Ordem k deve ser inteiro não negativo (recebido: ${k}).`);
+  }
+  const pairs = getDivisorPairs(n);
+  let total = 0n;
+  const bk = BigInt(k);
+  for (const p of pairs) {
+    total += BigInt(p.radiusSq) ** bk;
+  }
+  return total;
+}
+
+/**
+ * Exact arithmetic identity for M_k(n) in pure BigInt arithmetic (THM-0006):
+ *   2 M_k(n) = sum_{j=0}^k C(k, j) sum_{d|n} d^{2(k-j)} (n/d)^{2j} + (2n)^k I_square(n).
+ */
+export function divisorMomentFormulaBigInt(n: number, k: number): bigint {
+  if (!Number.isInteger(n) || n < 1) {
+    throw new RangeError(`n deve ser inteiro positivo (recebido: ${n}).`);
+  }
+  if (!Number.isInteger(k) || k < 0) {
+    throw new RangeError(`Ordem k deve ser inteiro não negativo (recebido: ${k}).`);
+  }
+  const divs: number[] = [];
+  for (let d = 1; d * d <= n; d++) {
+    if (n % d === 0) {
+      divs.push(d);
+      const q = Math.floor(n / d);
+      if (q !== d) divs.push(q);
+    }
+  }
+  let ordered = 0n;
+  for (let j = 0; j <= k; j++) {
+    const c = binomialBigInt(k, j);
+    let inner = 0n;
+    const e1 = BigInt(2 * (k - j));
+    const e2 = BigInt(2 * j);
+    for (const d of divs) {
+      const q = Math.floor(n / d);
+      inner += (BigInt(d) ** e1) * (BigInt(q) ** e2);
+    }
+    ordered += c * inner;
+  }
+  const diag = isPerfectSquare(n) ? BigInt(2 * n) ** BigInt(k) : 0n;
+  return (ordered + diag) / 2n;
+}
+
+/**
+ * Excess geometric moment G_k(n) = M_k(n) - (1 + n^2)^k (THM-0008).
+ * For n >= 2: G_k(n) = 0 iff n is prime; for composites, G_k(n) >= (2n)^k.
+ * Boundary case: G_k(1) = 0 even though 1 is not prime.
+ */
+export function excessMomentBigInt(n: number, k: number): bigint {
+  const m = divisorMomentBigInt(n, k);
+  const trivial = BigInt(1 + n * n) ** BigInt(k);
+  return m - trivial;
+}
+
+/**
+ * Computes per-circle contributions to M_k(n) with exact BigInt values and shares.
+ */
+export function divisorMomentContributions(n: number, k: number): {
+  total: bigint;
+  trivialTerm: bigint;
+  excess: bigint;
+  compositeLowerBound: bigint;
+  rows: DivisorMomentContribution[];
+} {
+  const pairs = getDivisorPairs(n);
+  const bk = BigInt(k);
+  const raw = pairs.map((p) => ({
+    ...p,
+    contribution: BigInt(p.radiusSq) ** bk,
+    hyperbolicT: Math.log(p.q / p.d),
+    isTrivial: p.d === 1,
+    isDiagonal: p.d === p.q,
+  }));
+  const total = raw.reduce((acc, r) => acc + r.contribution, 0n);
+  const rows: DivisorMomentContribution[] = raw.map((r) => {
+    const sharePct = total > 0n ? Number((r.contribution * 10000n) / total) / 100 : 0;
+    return { ...r, sharePct };
+  });
+  const trivialTerm = BigInt(1 + n * n) ** bk;
+  const excess = total - trivialTerm;
+  const compositeLowerBound = BigInt(2 * n) ** bk;
+  return { total, trivialTerm, excess, compositeLowerBound, rows };
+}
+
+/**
+ * Exact Newton identities: given [M_1(n), ..., M_c(n)], returns elementary
+ * symmetric polynomials [e_0, e_1, ..., e_c] of the squared radii {q_1, ..., q_c} (LEM-0007).
+ */
+export function newtonElementarySymmetricBigInt(moments1ToC: bigint[]): bigint[] {
+  const c = moments1ToC.length;
+  const e: bigint[] = new Array<bigint>(c + 1).fill(0n);
+  e[0] = 1n;
+  for (let j = 1; j <= c; j++) {
+    let acc = 0n;
+    for (let i = 1; i <= j; i++) {
+      const sign = (i - 1) % 2 === 0 ? 1n : -1n;
+      acc += sign * e[j - i] * moments1ToC[i - 1];
+    }
+    e[j] = acc / BigInt(j);
+  }
+  return e;
+}

@@ -36,6 +36,34 @@ Para todo $n \in \mathbb{Z}_{>0}$: $c(n) = (\tau(n) + \mathbf{1}_{n=m^2})/2$, $c
 Os pares $(d, n/d)$ com $1 \le d \le \sqrt{n}$ est\~ao em bije\c{c}\~ao com $(k, h) \in \mathbb{Z}^2$ satisfazendo $k^2 - h^2 = 4n$, $k > 0$, $h \ge 0$ e $k \equiv h \pmod{2}$, via $k = n/d + d$ e $h = n/d - d$, valendo $k^2 + h^2 = 2 R_d^2$.
 \end{lemma}
 
+\section{Momentos Geom\'etricos dos Divisores (\texttt{DEF-0008}, \texttt{THM-0006}--\texttt{THM-0009})}
+
+\begin{definition}[\texttt{DEF-0008}]
+Para $n \in \mathbb{Z}_{>0}$ e $k \in \mathbb{N}$, definimos o momento geom\'etrico de ordem $k$ das circunfer\^encias de divisores por
+\[
+M_k(n) := \sum_{\substack{d \mid n \\ d^2 \le n}} \left(d^2 + \frac{n^2}{d^2}\right)^k,
+\qquad
+G_k(n) := M_k(n) - (1 + n^2)^k,
+\]
+estendendo $M_0(n) = c(n)$. A fun\c{c}\~ao $M_k$ n\~ao \'e multiplicativa (por exemplo, $M_1(4)M_1(3) = 250 \neq 210 = M_1(12)$).
+\end{definition}
+
+\begin{theorem}[\texttt{THM-0006}, \texttt{THM-0008}]
+Para todos $n \in \mathbb{Z}_{>0}$ e $k \in \mathbb{N}$,
+\[
+2 M_k(n) = \sum_{j=0}^{k} \binom{k}{j} \sum_{d \mid n} d^{2(k-j)}\left(\frac{n}{d}\right)^{2j} + (2n)^k I_\square(n).
+\]
+Al\'em disso, $G_k(1) = 0$; para $n \ge 2$, tem-se $G_k(n) = 0 \iff n \in \mathbb{P}$, e para $n$ composto vale $G_k(n) \ge (2n)^k$ com igualdade (para $k \ge 1$) se e somente se $n = p^2$ com $p \in \mathbb{P}$.
+\end{theorem}
+
+\begin{theorem}[\texttt{THM-0007}, \texttt{THM-0009}]
+Para $\operatorname{Re}(s) > 2k + 1$,
+\[
+F_k(s) = \sum_{n=1}^{\infty}\frac{M_k(n)}{n^s} = \frac{1}{2}\sum_{j=0}^{k}\binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k).
+\]
+Para $k \ge 1$ fixo e $X \ge 1$, $\sum_{n \le X} M_k(n) = \frac{\zeta(2k+1)}{2k+1} X^{2k+1} + O_k(X^{2k})$.
+\end{theorem}
+
 \bibliographystyle{plain}
 \bibliography{../bibliography}
 \end{document}

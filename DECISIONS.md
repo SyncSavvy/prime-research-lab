@@ -75,3 +75,13 @@
 - Data: 2026-12-12 (SES-0006).
 - Decisão: priorizar custo mínimo de emergência e classes laterais de reticulados, como subfrente de INV-0002, sem anunciar originalidade nem substituir QST-0001/0002.
 - Justificativa: problemas quantitativos precisos, teste reproduzível e conexão com literatura de ordens multiplicativas.
+
+## DEC-0016 — Incorporação da Teoria dos Momentos Geométricos dos Divisores (`INV-0003` / `INV-0004`, Issue #8)
+- **Data:** 2026-12-12 (`SES-0007`, após ingestão `INB-0005` e revisão independente `REV-0005`)
+- **Decisão:** Incorporar a família $M_k(n) = \sum_{d \mid n,\, d^2 \le n} (d^2 + (n/d)^2)^k$, $G_k(n) = M_k(n) - (1+n^2)^k$, $F_k(s)$ e $H_z(n)$ em `research/registry.json` (`DEF-0008`, `THM-0006`..`THM-0009`, `LEM-0007`, `LEM-0008`, `QST-0004`, `EXP-0004`), formalizar as identidades finitas em `formal/PrimeLab/Geometry/DivisorMoments.lean` (mantidas em `IN_PROGRESS` até aprovação de `ci-lean.yml` no PR), reproduzir o experimento Wolfram integralmente em Python exato (`experiments/python/divisor_moments_exp.py`) e expandir `DivisorGeometry.tsx` com seletor de ordem $k$ e tabela de contribuições.
+- **Justificativa:** Estende organicamente `DEF-0005`, `THM-0003` e `THM-0004` mantendo rigor de fronteira ($n = 1$, não-multiplicatividade de $M_k$, sem alegações de eficiência algorítmica ou relação nova com RH).
+
+## DEC-0017 — Proposta de Evolução do Protocolo Permanente v1.1 (GitHub Issues + Experimentos Wolfram Opcionais)
+- **Data:** 2026-12-12 (`SES-0007`)
+- **Decisão:** Registrar formalmente em `research/pending/protocol-v1.1-proposal.md` a proposta de emenda a `prompt.txt` e `AGENTS.md` para padronizar (a) comunicação científica direta via GitHub Issues sob fronteira de conteúdo não confiável e (b) versionamento opcional de scripts Wolfram Language em `experiments/wolfram/` com exigência de reprodução aberta exata em Python/TypeScript e zero dependência de licença comercial no CI.
+- **Justificativa:** Cumpre a Seção 12 de `prompt.txt`, que exige proposta explícita registrada em `DECISIONS.md` e revisão dedicada de Mateus Nunes antes de alterar o protocolo permanente.

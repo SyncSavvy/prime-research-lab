@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T21:24:34-03:00",
+  "updatedAt": "2026-12-12T22:25:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -1184,7 +1184,7 @@
       "title": "Investigação D: Geometria dos Divisores, Circunferências e k² − h² = 4n",
       "domain": "divisor-geometry",
       "researchLine": 7,
-      "statement": "Estudar a correspondência geométrica entre pares de divisores (d, n/d) sobre a hipérbole xy = n, as circunferências x² + y² = d² + (n/d)², a contagem c(n) = ⌈τ(n)/2⌉, o critério de primalidade com exclusão de n = 1 e a equação diofantina k² − h² = 4n.",
+      "statement": "Estudar a correspondência geométrica entre pares de divisores (d, n/d) sobre a hipérbole xy = n, as circunferências x² + y² = d² + (n/d)², a contagem c(n) = ⌈τ(n)/2⌉, o critério de primalidade com exclusão de n = 1, a equação diofantina k² − h² = 4n e a Teoria dos Momentos Geométricos M_k(n) (DEF-0008, THM-0006..0009, LEM-0007..0008, QST-0004).",
       "assumptions": [
         "n ∈ ℤ_{>0}"
       ],
@@ -1194,18 +1194,28 @@
       "dependencies": [
         "DEF-0005",
         "THM-0003",
-        "LEM-0003"
+        "LEM-0003",
+        "DEF-0008",
+        "THM-0006",
+        "THM-0008"
       ],
       "thematicLinks": [
-        "INV-0004"
+        "INV-0004",
+        "THM-0007",
+        "THM-0009",
+        "LEM-0007",
+        "LEM-0008",
+        "QST-0004",
+        "EXP-0004"
       ],
       "sourceRefs": [
         "Protocolo Prime Research Lab (Seção 9D)",
-        "papers/divisor-geometry/main.tex"
+        "papers/divisor-geometry/main.tex",
+        "research/inbox/2026-12-12-INB-0005.md"
       ],
       "origin": {
         "kind": "hybrid",
-        "attribution": "Linha D definida por Mateus Nunes",
+        "attribution": "Linha D definida por Mateus Nunes; momentos geométricos incorporados via ChatGPT (Issue #8 / INB-0005)",
         "inboxPath": "research/inbox/2026-12-12-INB-0001.md"
       },
       "originalityAssessment": "reformulacao",
@@ -1213,26 +1223,31 @@
       "docSlug": "investigations/inv-0003-divisor-geometry",
       "proofPath": "papers/divisor-geometry/main.tex",
       "formalization": {
-        "file": "formal/PrimeLab/Geometry/DivisorCount.lean",
-        "declaration": "PrimeLab.Geometry.cFun_eq_one_iff_prime",
+        "file": "formal/PrimeLab/Geometry/DivisorMoments.lean",
+        "declaration": "PrimeLab.Geometry.two_mul_divisorMoment_eq_binom",
         "state": "IN_PROGRESS",
         "axioms": [],
         "lastCheckedAt": null,
         "verifiedCommit": null,
-        "notes": "Teoremas elementares escritos em Lean 4; pendente de `lake build`."
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-12-REV-0005.md",
+        "notes": "Identidades finitas de c(n) (DivisorCount.lean) e M_k(n)/G_k(n) (DivisorMoments.lean) compiladas localmente sem sorry; aguardando CI Lean no PR."
       },
       "experiments": [
-        "experiments/python/divisor_and_dirichlet_exp.py"
+        "experiments/python/divisor_and_dirichlet_exp.py",
+        "experiments/python/divisor_moments_exp.py"
       ],
       "counterexamples": [],
       "createdAt": "2026-12-12T16:30:00-03:00",
-      "updatedAt": "2026-12-12T16:30:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 2,
       "reviewStatus": "IN_REVIEW",
-      "relatedIssues": [],
+      "relatedIssues": ["#8"],
       "relatedPRs": [],
       "nextSteps": [
-        "Verificar em Lean o critério de primalidade por c(n) e o número de circunferências distintas."
+        "Confirmar aprovação real de ci-lean.yml para DivisorMoments.lean (DEF-0008, THM-0006, THM-0008) antes de qualquer promoção formal.",
+        "Completar em DivisorCount.lean a bijeção finita de LEM-0003.",
+        "Avançar QST-0004: distribuição dos ângulos hiperbólicos t = ln(b/a) e estabilidade da reconstrução via Newton."
       ]
     },
     {
@@ -1251,12 +1266,16 @@
       "dependencies": [
         "THM-0004",
         "DEF-0006",
-        "THM-0005"
+        "THM-0005",
+        "THM-0007"
       ],
       "thematicLinks": [
         "INV-0001",
         "INV-0003",
-        "OPN-0001"
+        "OPN-0001",
+        "THM-0009",
+        "LEM-0008",
+        "EXP-0004"
       ],
       "sourceRefs": [
         "Protocolo Prime Research Lab (Seções 9E–9F)",
@@ -1687,6 +1706,540 @@
       "originalityAssessment": "derivado",
       "nextSteps": [
         "Reproduzir execução independentemente; aumentar faixas sem inferir limite universal."
+      ]
+    },
+    {
+      "id": "DEF-0008",
+      "type": "definition",
+      "title": "Momentos Geométricos dos Divisores M_k(n), Excesso G_k(n) e Transformada Hiperbólica H_z(n)",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Para n ∈ ℤ_{>0}, seja D_≤(n) := {(a, b) ∈ ℤ_{>0}² : ab = n, a ≤ b} e q(a, b) := a² + b² = R_a². Para k ∈ ℕ, definimos o momento geométrico de ordem k por M_k(n) := ∑_{(a,b) ∈ D_≤(n)} (a² + b²)^k (com M_0(n) = c(n)), o excesso geométrico por G_k(n) := M_k(n) − (1 + n²)^k e, para z ∈ ℂ, a soma hiperbólica ordenada H_z(n) := ∑_{ab=n} (b/a)^z. Atenção: M_k NÃO é multiplicativa (ex.: M_1(4)·M_1(3) = 250 ≠ 210 = M_1(12)).",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "k ∈ ℕ",
+        "z ∈ ℂ para H_z(n)"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "THM-0006",
+        "THM-0008",
+        "LEM-0008"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "research/inbox/2026-12-12-INB-0005.md",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), revisada em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/DivisorMoments.lean",
+        "declaration": "PrimeLab.Geometry.divisorMoment",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-12-REV-0005.md",
+        "notes": "Definidas divisorPairsLe, divisorMoment, orderedDivisorMoment e excessMoment em DivisorMoments.lean (compilado localmente sem sorry; aguardando CI Lean no PR)."
+      },
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py",
+        "experiments/wolfram/divisor_moments.wl"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Não-multiplicatividade de M_k(n) em coprimos.",
+          "witness": "mdc(4, 3) = 1: M_1(4) = 25, M_1(3) = 10, M_1(4)·M_1(3) = 250 ≠ 210 = M_1(12).",
+          "recordPath": "research/reviews/2026-12-12-REV-0005.md"
+        }
+      ],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Validar compilação formal de DivisorMoments.lean via ci-lean.yml no Pull Request."
+      ]
+    },
+    {
+      "id": "THM-0006",
+      "type": "theorem",
+      "title": "Identidade Aritmética Exata dos Momentos Geométricos M_k(n)",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Para todos n ∈ ℤ_{>0} e k ∈ ℕ, vale M_k(n) = (1/2) ∑_{j=0}^k C(k, j) n^{2j} σ_{2k−4j}(n) + (1/2)(2n)^k I_□(n) = (1/2) ∑_{j=0}^k C(k, j) ∑_{d|n} d^{2(k−j)}(n/d)^{2j} + (1/2)(2n)^k I_□(n). Em particular: M_k(1) = 2^k, M_0(n) = c(n), M_1(n) = σ_2(n) + n I_□(n) e M_2(n) = σ_4(n) + n² τ(n) + 2n² I_□(n).",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "k ∈ ℕ",
+        "σ_α(n) = ∑_{d|n} d^α (α ∈ ℤ)"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0003"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "THM-0007",
+        "THM-0009",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "NIST DLMF §27.2, §27.4",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), revisada independentemente em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/DivisorMoments.lean",
+        "declaration": "PrimeLab.Geometry.two_mul_divisorMoment_eq_binom",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-12-REV-0005.md",
+        "notes": "Provados sem sorry em DivisorMoments.lean: divisorMoment_at_one, two_mul_divisorMoment_eq, orderedDivisorMoment_eq_binom_sum, two_mul_divisorMoment_eq_binom e divisorMoment_zero_eq_cFun; aguardando CI Lean no PR."
+      },
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py",
+        "experiments/wolfram/divisor_moments.wl"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Após aprovação de ci-lean.yml no PR, avaliar promoção formal com verifiedCommit e semanticMatchVerified=true."
+      ]
+    },
+    {
+      "id": "THM-0007",
+      "type": "theorem",
+      "title": "Série de Dirichlet F_k(s) dos Momentos Geométricos dos Divisores",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Para todo k ∈ ℕ e s ∈ ℂ com Re(s) > 2k + 1 (abscissa exata de convergência absoluta), F_k(s) = ∑_{n≥1} M_k(n) n^{−s} = (1/2) ∑_{j=0}^k C(k, j) ζ(s − 2j) ζ(s − 2k + 2j) + 2^{k−1} ζ(2s − 2k), estendendo-se meromorficamente a ℂ. Para k = 0 recupera THM-0004; para k = 1 dá ζ(s)ζ(s−2) + ζ(2s−2); para k ≥ 1 o polo mais à direita é simples em s = 2k + 1 com resíduo ζ(2k + 1). Sem inferência nova sobre a Hipótese de Riemann.",
+      "assumptions": [
+        "k ∈ ℕ",
+        "s ∈ ℂ com Re(s) > 2k + 1 para convergência absoluta"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0006",
+        "THM-0004",
+        "DEF-0006"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "THM-0009",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "NIST DLMF §27.4, §27.11",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), revisada em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Avaliar formalização analítica em Lean 4 usando Mathlib LSeries junto com THM-0004."
+      ]
+    },
+    {
+      "id": "THM-0008",
+      "type": "theorem",
+      "title": "Critério de Primalidade pelo Excesso Geométrico G_k(n) e Cota Inferior Composta (2n)^k",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Para todo k ∈ ℕ: (1) G_k(1) = 0 (caso de fronteira, pois 1 ∉ ℙ); (2) para todo n ≥ 2, G_k(n) = M_k(n) − (1 + n²)^k ≥ 0 e G_k(n) = 0 ⇔ n ∈ ℙ; (3) para todo n ≥ 2 composto, G_k(n) ≥ (2n)^k por AM-GM, com igualdade (para k ≥ 1) se e somente se n = p² com p primo; (4) para Re(s) > 2k + 1, ∑_{n≥1} G_k(n)n^{−s} = F_k(s) − ∑_{j=0}^k C(k,j)ζ(s−2j). Sem alegação de eficiência algorítmica.",
+      "assumptions": [
+        "k ∈ ℕ",
+        "n ≥ 2 para o critério de primalidade (exclusão obrigatória de n = 1)"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0003"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "THM-0007",
+        "THM-0009",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), revisada com caracterização de nitidez n=p² em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/DivisorMoments.lean",
+        "declaration": "PrimeLab.Geometry.excessMoment_eq_zero_iff_prime",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-12-REV-0005.md",
+        "notes": "Provados sem sorry: excessMoment_at_one, excessMoment_eq_sum_erase, composite_excessMoment_ge e excessMoment_eq_zero_iff_prime; aguardando CI Lean no PR (item 4 analítico permanece informal)."
+      },
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py",
+        "experiments/wolfram/divisor_moments.wl"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Caso de fronteira em n = 1: G_k(1) = 0 embora 1 não seja primo.",
+          "witness": "n = 1: M_k(1) = 2^k = (1 + 1²)^k ⇒ G_k(1) = 0 para todo k ≥ 0.",
+          "recordPath": "research/reviews/2026-12-12-REV-0005.md"
+        }
+      ],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Formalizar em Lean a caracterização de igualdade G_k(n) = (2n)^k ⇔ n = p² (k ≥ 1) e validar via ci-lean.yml."
+      ]
+    },
+    {
+      "id": "THM-0009",
+      "type": "theorem",
+      "title": "Assintótica das Somas Acumuladas de M_k(n) e G_k(n) para k ≥ 1 Fixo",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Para todo inteiro fixo k ≥ 1 e X ≥ 1, ∑_{n≤X} M_k(n) = (ζ(2k+1)/(2k+1)) X^{2k+1} + O_k(X^{2k}) e ∑_{n≤X} G_k(n) = ((ζ(2k+1)−1)/(2k+1)) X^{2k+1} + O_k(X^{2k}). O caso k = 0 exige tratamento separado pelo problema clássico dos divisores.",
+      "assumptions": [
+        "k ∈ ℤ_{≥1} fixo",
+        "X ≥ 1"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0006",
+        "THM-0008"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "THM-0007",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "NIST DLMF §27.11",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), revisada com verificação de O_k(X^{2k}) para k=1 e k≥2 em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Refinar o segundo termo assintótico de ∑ M_k(n) quando k = 1 e k = 2."
+      ]
+    },
+    {
+      "id": "LEM-0007",
+      "type": "lemma",
+      "title": "Reconstrução dos Raios Quadrados R_d² e Divisores via Identidades de Newton",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Para c = M_0(n), os momentos M_1(n), ..., M_c(n) determinam unicamente os polinômios simétricos elementares e_0 = 1, j e_j = ∑_{i=1}^j (−1)^{i−1} e_{j−i} M_i(n) e o polinômio mônico P_n(T) = ∑_{j=0}^c (−1)^j e_j T^{c−j} ∈ ℤ[T], cujas raízes inteiras simples são exatamente os raios quadrados q = a² + b²; ademais n = √(q_max − 1) e a², b² = (q ∓ √(q² − 4n²))/2. Sem alegação de ganho de complexidade.",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "c = M_0(n) = c(n)"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "Identidades de Newton (EPFL GraphSearch / teoria de polinômios simétricos)",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), refinada com determinação de n = √(q_max − 1) em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Avaliar condicionamento numérico da reconstrução de raízes sob momentos aproximados (QST-0004)."
+      ]
+    },
+    {
+      "id": "LEM-0008",
+      "type": "lemma",
+      "title": "Ponte Hiperbólica H_z(n) entre Momentos dos Divisores e o Monoide de Expoentes",
+      "domain": "multiplicative-geometry",
+      "researchLine": 8,
+      "statement": "Para ab = n = ∏ p^{α_p} com a = ∏ p^{β_p} (0 ≤ β_p ≤ α_p), pondo t(a, b) := ln(b/a) = ∑_p (α_p − 2β_p) ln p, vale q(a, b)/(2n) = cosh(t). A soma ordenada H_z(n) = ∑_{ab=n}(b/a)^z é multiplicativa em coprimos com H_z(p^α) = ∑_{β=0}^α p^{z(α−2β)}, satisfaz H_{−z} = H_z, tem série de Dirichlet ζ(s−z)ζ(s+z) para Re(s) > 1 + |Re(z)| e satisfaz M_k(n) = (n^k / 2) ∑_{j=0}^k C(k, j) H_{k−2j}(n) + ((2n)^k / 2) I_□(n).",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "z ∈ ℂ",
+        "Re(s) > 1 + |Re(z)| para a série de Dirichlet"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "DEF-0002",
+        "THM-0002"
+      ],
+      "thematicLinks": [
+        "INV-0001",
+        "INV-0003",
+        "INV-0004",
+        "QST-0004",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "NIST DLMF §27.4",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005), refinada com fórmula explícita via H_{k−2j} em REV-0005",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Estudar a distribuição dos parâmetros t = ∑ (α_p − 2β_p) ln p em famílias estruturadas do monoide (QST-0004)."
+      ]
+    },
+    {
+      "id": "QST-0004",
+      "type": "research_question",
+      "title": "Distribuição dos Ângulos Hiperbólicos t = ln(b/a), Divisores Próximos de √n e Estabilidade dos Momentos",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Como se distribuem os parâmetros hiperbólicos t(a, b) = ∑_p (α_p − 2β_p) ln p (em particular divisores próximos de √n, onde t ≈ 0 e R_d ≈ √(2n)) ao longo de famílias estruturadas no monoide ℕ^{(ℙ)}, e qual é a estabilidade/condicionamento da recuperação dos divisores a partir dos momentos M_k(n) (LEM-0007) sob truncamento ou ruído?",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "0 ≤ β_p ≤ α_p para cada primo p ∈ supp(v(n))"
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0008",
+        "LEM-0007",
+        "LEM-0008"
+      ],
+      "thematicLinks": [
+        "INV-0001",
+        "INV-0003",
+        "INV-0004",
+        "EXP-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "research/inbox/2026-12-12-INB-0005.md",
+        "research/reviews/2026-12-12-REV-0005.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (GitHub Issue #8 / INB-0005)",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py"
+      ],
+      "counterexamples": [],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Projetar experimento sobre a concentração de divisores perto de √n (conexão com a função Δ(n) de Hooley) e estabilidade do polinômio de Newton P_n(T)."
+      ]
+    },
+    {
+      "id": "EXP-0004",
+      "type": "experiment",
+      "title": "Reprodução Exata (Python + Wolfram) da Teoria dos Momentos Geométricos dos Divisores (n ≤ 2000, k ≤ 6)",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Reprodução independente em Python 3.13 com aritmética exata (int/Fraction) do experimento Wolfram da Issue #8: 14.000 comparações exatas (1 ≤ n ≤ 2000, 0 ≤ k ≤ 6) entre soma direta e identidade aritmética THM-0006 com 0 discrepâncias; critério G_k(n) = 0 ⇔ n primo validado em 2 ≤ n ≤ 2000 (k ≤ 3) com fronteira n = 1, cota (2n)^k e nitidez em n = p² sem falhas; reconstrução exata de Newton em 1 ≤ n ≤ 500; multiplicatividade de H_z em 3.306 pares coprimos e contraexemplo de não-multiplicatividade de M_1 em (4, 3). Script Wolfram opcional versionado sem dependência de licença no CI.",
+      "assumptions": [
+        "Verificação finita exata (n ≤ 2000, k ≤ 6; Newton n ≤ 500); somas parciais truncadas (N = 2000) apenas como checagem numérica auxiliar para F_k(s) e assintótica"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0006",
+        "THM-0008",
+        "LEM-0007",
+        "LEM-0008"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "THM-0007",
+        "THM-0009",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/8",
+        "experiments/python/divisor_moments_exp.py",
+        "experiments/wolfram/divisor_moments.wl",
+        "experiments/results/exp-0004-divisor-moments.json"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Experimento Wolfram original por ChatGPT via Mateus (Issue #8); reprodução exata aberta em Python por Experimentalist / Antigravity",
+        "inboxPath": "research/inbox/2026-12-12-INB-0005.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/divisor_moments_exp.py",
+        "experiments/wolfram/divisor_moments.wl"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-12T22:25:00-03:00",
+      "updatedAt": "2026-12-12T22:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": ["#8"],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Estender medições empíricas da distribuição de t = ln(b/a) e da sensibilidade numérica dos coeficientes de Newton para QST-0004."
       ]
     }
   ]

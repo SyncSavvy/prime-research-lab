@@ -29,9 +29,11 @@ import { DivisorGeometry } from '../../../components/visualizations/DivisorGeome
 
 A função $g(t) = t^2 + n^2/t^2$ satisfaz $g'(t) = 2t - 2n^2/t^3 < 0$ para todo $t \in (0, \sqrt{n})$. Portanto, divisores distintos $1 \le d_1 < d_2 \le \sqrt{n}$ determinam **circunferências estritamente concêntricas de raios distintos** $R_{d_1} > R_{d_2} \ge \sqrt{2n}$, com igualdade $R_d = \sqrt{2n}$ se, e somente se, $n$ é um quadrado perfeito e $d = \sqrt{n}$.
 
-## Visualização Interativa
+## Visualização Interativa (Circunferências e Momentos $M_k(n)$)
 
-<DivisorGeometry client:load initialN={12} />
+<DivisorGeometry client:load initialN={12} initialK={2} />
+
+> **Extensão para momentos de ordem arbitrária $k \in \mathbb{N}$:** consulte a página dedicada [8B. Teoria dos Momentos Geométricos dos Divisores](/divisor-geometry/divisor-moments/) (`DEF-0008`, `THM-0006`–`THM-0009`, `LEM-0007`, `LEM-0008`, `QST-0004`).
 
 ## Formalização em Lean 4
 

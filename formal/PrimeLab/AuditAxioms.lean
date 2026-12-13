@@ -37,4 +37,14 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.fermat_diff_squares
 #print axioms PrimeLab.Geometry.fermat_sum_squares
 
+#print axioms PrimeLab.Geometry.divisorMoment_at_one
+#print axioms PrimeLab.Geometry.excessMoment_at_one
+#print axioms PrimeLab.Geometry.two_mul_divisorMoment_eq
+#print axioms PrimeLab.Geometry.orderedDivisorMoment_eq_binom_sum
+#print axioms PrimeLab.Geometry.two_mul_divisorMoment_eq_binom
+#print axioms PrimeLab.Geometry.divisorMoment_zero_eq_cFun
+#print axioms PrimeLab.Geometry.excessMoment_eq_sum_erase
+#print axioms PrimeLab.Geometry.composite_excessMoment_ge
+#print axioms PrimeLab.Geometry.excessMoment_eq_zero_iff_prime
+
 #print axioms PrimeLab.Analysis.isSquareIndicator_one

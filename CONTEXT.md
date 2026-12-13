@@ -1,5 +1,14 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0007 — Teoria dos Momentos Geométricos dos Divisores (Issue #8 / `research/inv-0003-divisor-moments`)
+- Base `main` sincronizada em `d18adda` (PRs #5, #6 e #7 integrados; `THM-0001` e `THM-0002` em `FORMALLY_VERIFIED`).
+- Ingerida a [GitHub Issue #8](https://github.com/SyncSavvy/prime-research-lab/issues/8) em `research/inbox/2026-12-12-INB-0005.md` e revisada independentemente em `research/reviews/2026-12-12-REV-0005.md` (incluindo notação $D_\le(n)$, contraexemplo de não-multiplicatividade $M_1(4)M_1(3) = 250 \neq 210 = M_1(12)$, nitidez $G_k(n) = (2n)^k \iff n = p^2$, recuperação $n = \sqrt{q_{\max}-1}$ via Newton e fórmula exata $M_k(n) = \frac{n^k}{2}\sum_j \binom{k}{j} H_{k-2j}(n) + \frac{(2n)^k}{2} I_\square(n)$).
+- Registro canônico ampliado de 31 para **40 itens** (`DEF-0008`, `THM-0006`..`THM-0009`, `LEM-0007`, `LEM-0008`, `QST-0004`, `EXP-0004`), vinculados a `INV-0003` e `INV-0004`.
+- Experimento Wolfram reproduzido em Python 3.13 com aritmética exata (`experiments/python/divisor_moments_exp.py` → `experiments/results/exp-0004-divisor-moments.json`): 14.000 comparações exatas ($1 \le n \le 2000$, $0 \le k \le 6$), 0 discrepâncias; script Wolfram opcional versionado em `experiments/wolfram/divisor_moments.wl` sem dependência no CI.
+- Identidades finitas formalizadas sem `sorry` em `formal/PrimeLab/Geometry/DivisorMoments.lean` (9 teoremas novos); `lake build` + `audit-lean-axioms.mjs` aprovados localmente com **35 / 35 declarações** usando apenas `propext`, `Classical.choice`, `Quot.sound`. Todos os novos itens formais permanecem em `IN_PROGRESS` até aprovação efetiva do CI no PR.
+- Visualização interativa `DivisorGeometry.tsx` ampliada com seletor $n$ e ordem $k$, circunferências diferenciadas, tabela de contribuições exatas em `BigInt`, sequência de momentos e coeficientes de Newton; nova página MDX `src/content/docs/divisor-geometry/divisor-moments.mdx` + seção LaTeX em `papers/divisor-geometry/main.tex` + correção do watcher Vite em `astro.config.mjs`.
+- Proposta explícita de evolução do protocolo permanente v1.1 (GitHub Issues + experimentos Wolfram opcionais) registrada em `research/pending/protocol-v1.1-proposal.md` e `DEC-0017` (conforme Seção 12 de `prompt.txt`, aguardando aprovação de Mateus Nunes em PR dedicado).
+
 ## SES-0006 — Acessibilidade prima (proposta)
 - PR #6 integrado em 251e3f6331da6e45eb4cfb89cc012f6e049d8cd3; três checks aprovados.
 - INB-0004 introduz DEF-0007, LEM-0004/0005/0006 (provas propostas), QST-0003 e EXP-0003 (executado localmente, revisão pendente).

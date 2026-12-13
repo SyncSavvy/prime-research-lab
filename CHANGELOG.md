@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## [0.1.6] — 2026-12-12 (`research/inv-0003-divisor-moments` / `SES-0007` — Teoria dos Momentos Geométricos dos Divisores, Issue #8)
+- **Ingestão e Revisão Independente (Issue #8):** Arquivada em `research/inbox/2026-12-12-INB-0005.md` e revisada criticamente em `research/reviews/2026-12-12-REV-0005.md` (notação $D_\le(n)$, contraexemplo de não-multiplicatividade de $M_1$, nitidez $G_k(n) = (2n)^k \iff n = p^2$, recuperação $n = \sqrt{q_{\max}-1}$ via Newton e fórmula exata via $H_{k-2j}(n)$).
+- **Registro Canônico (31 → 40 itens):** Adicionados `DEF-0008`, `THM-0006`..`THM-0009`, `LEM-0007`, `LEM-0008`, `QST-0004` e `EXP-0004` vinculados a `INV-0003` e `INV-0004`.
+- **Experimentos (`EXP-0004`):** Reprodução aberta exata em `experiments/python/divisor_moments_exp.py` (14.000 comparações em $n \le 2000, k \le 6$, 0 discrepâncias) → `experiments/results/exp-0004-divisor-moments.json` + script Wolfram opcional `experiments/wolfram/divisor_moments.wl`.
+- **Formalização Lean 4 (`DivisorMoments.lean`):** 9 declarações finitas sem `sorry` (`lake build` + `#print axioms` aprovados localmente: **35/35 declarações**, somente `propext`, `Classical.choice`, `Quot.sound`), mantidas em `IN_PROGRESS` até aprovação do CI no PR.
+- **Visualização Interativa, MDX & LaTeX:** Ampliado `DivisorGeometry.tsx` com seletor $n$ e ordem $k$, tabela de contribuições `BigInt` e momentos resultantes; nova página `src/content/docs/divisor-geometry/divisor-moments.mdx`, atualização de `papers/divisor-geometry/main.tex` e `vite.server.watch.ignored` em `astro.config.mjs`.
+- **Proposta de Protocolo v1.1 (`DEC-0017`):** Registrada em `research/pending/protocol-v1.1-proposal.md` para GitHub Issues diretas e experimentos Wolfram opcionais com reprodução aberta obrigatória.
+
 ## [0.1.5] — 2026-12-12 (SES-0006, proposta)
 - Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
 - EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.

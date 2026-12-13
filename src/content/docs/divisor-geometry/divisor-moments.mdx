@@ -1,0 +1,165 @@
+---
+title: "8B. Teoria dos Momentos Geométricos dos Divisores"
+description: Momentos geométricos M_k(n) das circunferências de divisores, identidade aritmética exata, série de Dirichlet F_k(s), critério de primalidade G_k(n), assintótica, reconstrução de Newton e ponte hiperbólica H_z(n).
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import Counterexample from '../../../components/mathematics/Counterexample.astro';
+import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import { DivisorGeometry } from '../../../components/visualizations/DivisorGeometry';
+
+Esta página incorpora ao laboratório a **Teoria dos Momentos Geométricos dos Divisores** (submetida via [GitHub Issue #8](https://github.com/SyncSavvy/prime-research-lab/issues/8), arquivada em `research/inbox/2026-12-12-INB-0005.md` e revisada independentemente em `research/reviews/2026-12-12-REV-0005.md`), estendendo a contagem $c(n) = M_0(n)$ (`DEF-0005`, `THM-0003`, `THM-0004`) para momentos de ordem arbitrária $k \in \mathbb{N}$.
+
+## 1. Definições Fundamentais
+
+<Definition id="DEF-0008">
+  Para todo $n \in \mathbb{Z}_{>0}$, denotamos por $D_\le(n) := \{(a, b) \in \mathbb{Z}_{>0}^2 : ab = n,\; a \le b\}$ o conjunto dos pares positivos não ordenados de divisores, e por $q(a, b) := a^2 + b^2 = R_a^2$ o raio ao quadrado da circunferência $x^2 + y^2 = R_a^2$ (`DEF-0005`). Para todo inteiro $k \ge 0$, definimos:
+  1. **Momento geométrico de ordem $k$:**
+     $$
+     M_k(n) := \sum_{(a, b) \in D_\le(n)} (a^2 + b^2)^k = \sum_{\substack{d \mid n \\ d^2 \le n}} \left(d^2 + \frac{n^2}{d^2}\right)^k.
+     $$
+     Em particular, $M_0(n) = c(n)$.
+  2. **Excesso geométrico de ordem $k$:**
+     $$
+     G_k(n) := M_k(n) - (1 + n^2)^k.
+     $$
+  3. **Transformada hiperbólica ordenada (para $z \in \mathbb{C}$):**
+     $$
+     H_z(n) := \sum_{ab = n} \left(\frac{b}{a}\right)^z = \sum_{ab = n} e^{z \ln(b/a)}.
+     $$
+  Denotamos ainda por $I_\square(n) := \mathbf{1}_{\{\exists m \in \mathbb{Z}_{>0},\; n = m^2\}}$ o indicador de quadrado perfeito e por $\sigma_\alpha(n) := \sum_{d \mid n} d^\alpha$ ($\alpha \in \mathbb{Z}$) a soma de potências de divisores.
+</Definition>
+
+<Counterexample
+  title="Não-Multiplicatividade de M_k(n)"
+  witness="mdc(4, 3) = 1, M_1(4) = 25, M_1(3) = 10, M_1(4)·M_1(3) = 250 ≠ 210 = M_1(12)"
+  recordPath="research/reviews/2026-12-12-REV-0005.md"
+>
+  Não suponha $M_k$ multiplicativa: além de $M_k(1) = 2^k \neq 1$ para $k \ge 1$, o par coprimo $(4, 3)$ falha já em $k = 1$ ($25 \cdot 10 = 250 \neq 210$). Por contraste, a soma ordenada $H_z(n)$ **é** multiplicativa em coprimos (`LEM-0008`).
+</Counterexample>
+
+## 2. Explorador Interativo de Momentos Geométricos
+
+Selecione $n$ ($1 \le n \le 200$) e a ordem $k$ ($0 \le k \le 6$) para inspecionar as circunferências concêntricas, o peso de cada par $(d, n/d)$ em $M_k(n)$, o excesso $G_k(n)$, a verificação exata em `BigInt` da identidade aritmética e os coeficientes de Newton:
+
+<DivisorGeometry client:load initialN={12} initialK={2} />
+
+## 3. Identidade Aritmética Exata
+
+<Theorem id="THM-0006">
+  Para todos $n \in \mathbb{Z}_{>0}$ e $k \in \mathbb{N}$,
+  $$
+  M_k(n) = \frac{1}{2}\sum_{j=0}^{k} \binom{k}{j} n^{2j} \sigma_{2k - 4j}(n) + \frac{1}{2}(2n)^k I_\square(n)
+  = \frac{1}{2}\sum_{j=0}^{k}\binom{k}{j}\sum_{d \mid n} d^{2(k-j)}\left(\frac{n}{d}\right)^{2j} + \frac{1}{2}(2n)^k I_\square(n).
+  $$
+  Em particular:
+  - $M_k(1) = 2^k$;
+  - $M_0(n) = c(n) = (\tau(n) + I_\square(n))/2$;
+  - $M_1(n) = \sigma_2(n) + n\, I_\square(n)$;
+  - $M_2(n) = \sigma_4(n) + n^2 \tau(n) + 2n^2 I_\square(n)$.
+</Theorem>
+
+<Proof title="Demonstração (Involução d ↦ n/d e Expansão Binomial)" status="Verificado Informalmente — Lean 4 compilado localmente (aguardando CI)">
+  Particione $D(n) = \{d \in \mathbb{Z}_{>0} : d \mid n\}$ em três conjuntos disjuntos: $A = \{d \mid n : d^2 < n\}$, $E = \{d \mid n : d^2 = n\}$ e $B = \{d \mid n : d^2 > n\}$. A involução $d \mapsto n/d$ estabelece uma bijeção $A \leftrightarrow B$ preservando $d^2 + (n/d)^2$, logo $\sum_{d \in A} (d^2 + (n/d)^2)^k = \sum_{d \in B} (d^2 + (n/d)^2)^k$. O conjunto diagonal $E$ é vazio se $n$ não é quadrado perfeito e igual a $\{\sqrt{n}\}$ com contribuição $(n + n)^k = (2n)^k$ se $n$ é quadrado perfeito.
+
+  Como $M_k(n) = \sum_{d \in A} + \sum_{d \in E}$ e a soma ordenada é $S_k(n) = \sum_{d \in D(n)} (d^2 + (n/d)^2)^k = 2\sum_{d \in A} + \sum_{d \in E}$, segue exatamente:
+  $$
+  2 M_k(n) = S_k(n) + (2n)^k I_\square(n).
+  $$
+  Expandindo $(d^2 + (n/d)^2)^k = \sum_{j=0}^k \binom{k}{j} d^{2(k-j)}(n/d)^{2j} = \sum_{j=0}^k \binom{k}{j} n^{2j} d^{2k-4j}$ e trocando a ordem das somas finitas, obtém-se a identidade. Para $k = 1$, $n^2 \sigma_{-2}(n) = \sigma_2(n)$ dá $M_1(n) = \sigma_2(n) + n I_\square(n)$; para $k = 2$, $n^4 \sigma_{-4}(n) = \sigma_4(n)$ dá $M_2(n) = \sigma_4(n) + n^2\tau(n) + 2n^2 I_\square(n)$.
+</Proof>
+
+## 4. Critério de Primalidade e Cota Inferior Composta
+
+<Theorem id="THM-0008">
+  Para todo $k \in \mathbb{N}$:
+  1. **(Fronteira $n = 1$):** $G_k(1) = M_k(1) - 2^k = 0$ (embora $1 \notin \mathbb{P}$).
+  2. **(Primalidade para $n \ge 2$):** $G_k(n) \ge 0$ e $G_k(n) = 0 \iff n \in \mathbb{P}$.
+  3. **(Cota inferior composta e nitidez):** Para todo $n \ge 2$ composto, $G_k(n) \ge (2n)^k$, ocorrendo igualdade (para $k \ge 1$) se, e somente se, $n = p^2$ com $p \in \mathbb{P}$.
+  4. **(Série de Dirichlet de $G_k$):** Para $\operatorname{Re}(s) > 2k + 1$, $\sum_{n \ge 1} G_k(n)n^{-s} = F_k(s) - \sum_{j=0}^k \binom{k}{j}\zeta(s - 2j)$.
+
+  *Nota de honestidade:* Não se alega qualquer algoritmo de primalidade mais eficiente; computar $M_k(n)$ equivale a conhecer somas de divisores de $n$.
+</Theorem>
+
+<Proof title="Demonstração (Extração do Par Trivial e AM-GM)" status="Verificado Informalmente — Lean 4 compilado localmente (aguardando CI)">
+  Para $n \ge 1$, o par $(1, n)$ pertence sempre a $D_\le(n)$ e contribui exatamente $(1 + n^2)^k$, logo $G_k(n) = \sum_{(a, b) \in D_\le(n) \setminus \{(1, n)\}} (a^2 + b^2)^k \ge 0$. Se $n = 1$, o conjunto restante é vazio e $G_k(1) = 0$. Para $n \ge 2$, $n$ é primo se e somente se $D_\le(n) = \{(1, n)\}$. Se $n \ge 2$ é composto, existe $(a, b) \in D_\le(n)$ com $1 < a \le b$ (por exemplo $a = \operatorname{minFac}(n)$); como $(b - a)^2 \ge 0 \implies a^2 + b^2 \ge 2ab = 2n$, segue $G_k(n) \ge (a^2 + b^2)^k \ge (2n)^k \ge 1 > 0$. Para $k \ge 1$, a igualdade exige simultaneamente que exista um único par interno e que $a = b$, ou seja, $n = p^2$ com $p$ primo.
+</Proof>
+
+## 5. Série de Dirichlet $F_k(s)$ e Assintótica
+
+<Theorem id="THM-0007">
+  Para todo $k \in \mathbb{N}$ e todo $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 2k + 1$, a série de Dirichlet $F_k(s) := \sum_{n=1}^\infty M_k(n) n^{-s}$ converge absolutamente (sendo $2k+1$ a abscissa exata de convergência absoluta) e satisfaz:
+  $$
+  F_k(s) = \frac{1}{2}\sum_{j=0}^{k} \binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k).
+  $$
+  A expressão fornece continuação meromorfa de $F_k(s)$ a todo $\mathbb{C}$. Em particular:
+  - $k = 0$ recupera `THM-0004`: $F_0(s) = (\zeta(s)^2 + \zeta(2s))/2$ (polo duplo em $s = 1$);
+  - $k = 1$ dá $F_1(s) = \zeta(s)\zeta(s - 2) + \zeta(2s - 2)$;
+  - para todo $k \ge 1$, o polo mais à direita é simples em $s = 2k + 1$ com resíduo $\zeta(2k + 1)$.
+
+  *Delimitação rigorosa:* Não se infere nenhuma relação nova com a Hipótese de Riemann (`OPN-0001`).
+</Theorem>
+
+<Proof title="Demonstração (Fubini/Tonelli sobre Pares (a, b))" status="Verificado Informalmente">
+  Para $\operatorname{Re}(s) > 2k + 1$, cada termo $\sum_{a, b \ge 1} a^{2(k-j)-s} b^{2j-s}$ converge absolutamente porque $\operatorname{Re}(s - 2(k-j)) > 1$ e $\operatorname{Re}(s - 2j) > 1$ para todo $0 \le j \le k$, fatorando-se em $\zeta(s - 2k + 2j)\zeta(s - 2j)$. A parcela diagonal soma $\frac{1}{2}\sum_{m \ge 1} (2m^2)^k m^{-2s} = 2^{k-1}\zeta(2s - 2k)$, absolutamente convergente para $\operatorname{Re}(s) > k + 1/2 < 2k + 1$. Como $M_k(n) \ge (1 + n^2)^k > n^{2k}$, a série diverge em $s = 2k + 1$. Para $k \ge 1$, somente os extremos $j = 0$ e $j = k$ possuem polo em $s = 2k + 1$, cada qual com resíduo $\frac{1}{2}\zeta(2k + 1)$, totalizando $\zeta(2k + 1)$.
+</Proof>
+
+<Theorem id="THM-0009">
+  Para todo inteiro fixo $k \ge 1$ e todo $X \ge 1$:
+  $$
+  \sum_{n \le X} M_k(n) = \frac{\zeta(2k + 1)}{2k + 1} X^{2k + 1} + O_k(X^{2k}),
+  \qquad
+  \sum_{n \le X} G_k(n) = \frac{\zeta(2k + 1) - 1}{2k + 1} X^{2k + 1} + O_k(X^{2k}).
+  $$
+  *(O caso $k = 0$ requer tratamento separado pelo problema clássico dos divisores de Dirichlet: $\sum_{n \le X} c(n) = \frac{1}{2} X \ln X + (\gamma - \frac{1}{2}) X + O(X^{1/2})$.)*
+</Theorem>
+
+<Proof title="Demonstração (Decomposição por Termos Extremos, Internos e Diagonal)" status="Verificado Informalmente">
+  Os termos extremos $j \in \{0, k\}$ em `THM-0006` somam exatamente $\sigma_{2k}(n)$. Pela troca de somas sobre $ab \le X$,
+  $$
+  \sum_{n \le X} \sigma_{2k}(n) = \sum_{a \le X} \sum_{b \le X/a} b^{2k}
+  = \sum_{a \le X}\left(\frac{(X/a)^{2k+1}}{2k+1} + O_k\left(\frac{X^{2k}}{a^{2k}}\right)\right)
+  = \frac{\zeta(2k+1)}{2k+1} X^{2k+1} + O_k(X^{2k}),
+  $$
+  pois $\sum_{a \ge 1} a^{-2k}$ converge e a cauda $\sum_{a > X} a^{-(2k+1)} = O_k(X^{-2k})$ para $k \ge 1$. Para $k \ge 2$ e cada $1 \le j \le k - 1$, tem-se $a^{2(k-j)} b^{2j} \le n^{2k-2}$, logo a contribuição interna de cada $n$ é $O_k(n^{2k-2}\tau(n))$, cuja soma até $X$ é $O_k(X^{2k-1}\ln X) = O_k(X^{2k})$. A diagonal soma $\sum_{m \le \sqrt{X}} 2^{k-1} m^{2k} = O_k(X^{k + 1/2}) = O_k(X^{2k})$. Por fim, subtrair $\sum_{n \le X}(1+n^2)^k = \frac{X^{2k+1}}{2k+1} + O_k(X^{2k})$ fornece a assintótica de $G_k(n)$.
+</Proof>
+
+## 6. Reconstrução via Identidades de Newton e Ponte Hiperbólica
+
+<Lemma id="LEM-0007">
+  Seja $c = M_0(n)$ e sejam $q_1 > q_2 > \dots > q_c$ os raios quadrados distintos $q(a, b) = a^2 + b^2$ dos pares $(a, b) \in D_\le(n)$. Os momentos $M_1(n), \dots, M_c(n)$ determinam unicamente os polinômios simétricos elementares $e_0 = 1$, $j e_j = \sum_{i=1}^j (-1)^{i-1} e_{j-i} M_i(n)$, e portanto o polinômio mônico $P_n(T) = \sum_{j=0}^c (-1)^j e_j T^{c-j} \in \mathbb{Z}[T]$ cujas raízes simples são exatamente $\{q_1, \dots, q_c\}$. Em particular, $n = \sqrt{q_{\max} - 1}$ e cada par $(a, b)$ é recuperado por:
+  $$
+  a^2 = \frac{q - \sqrt{q^2 - 4n^2}}{2}, \qquad b^2 = \frac{q + \sqrt{q^2 - 4n^2}}{2}.
+  $$
+  *(Sem alegação de ganho de complexidade computacional na fatoração.)*
+</Lemma>
+
+<Lemma id="LEM-0008">
+  Para cada par $ab = n$ com $n = \prod_p p^{\alpha_p}$ e $a = \prod_p p^{\beta_p}$ ($0 \le \beta_p \le \alpha_p$), definindo o ângulo hiperbólico $t(a, b) := \ln(b/a) = \sum_p (\alpha_p - 2\beta_p)\ln p$, vale $q(a, b)/(2n) = \cosh(t(a, b))$. A transformada ordenada $H_z(n) = \sum_{ab=n} (b/a)^z$ é multiplicativa em inteiros coprimos com fator local
+  $$
+  H_z(p^\alpha) = \sum_{\beta=0}^{\alpha} p^{z(\alpha - 2\beta)},
+  $$
+  satisfaz $H_{-z}(n) = H_z(n)$, possui série de Dirichlet $\sum_{n \ge 1} H_z(n) n^{-s} = \zeta(s - z)\zeta(s + z)$ para $\operatorname{Re}(s) > 1 + |\operatorname{Re}(z)|$ e recupera os momentos geométricos via:
+  $$
+  M_k(n) = \frac{n^k}{2}\sum_{j=0}^{k}\binom{k}{j} H_{k - 2j}(n) + \frac{(2n)^k}{2} I_\square(n).
+  $$
+</Lemma>
+
+## 7. Formalização em Lean 4 das Identidades Finitas
+
+As identidades finitas (`DEF-0008`, `THM-0006`, `THM-0008`) foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/DivisorMoments.lean` e aguardam aprovação efetiva do workflow `ci-lean.yml` antes de qualquer promoção a `FORMALLY_VERIFIED`:
+
+<LeanProof id="THM-0006" />
+
+## 8. Questão de Investigação Derivada (`QST-0004`)
+
+<OpenProblem id="QST-0004">
+  Como se distribuem os parâmetros hiperbólicos $t(a, b) = \sum_p (\alpha_p - 2\beta_p)\ln p$ (em particular divisores próximos de $\sqrt{n}$, onde $t \approx 0$ e $\cosh t \approx 1$) ao longo de famílias estruturadas de inteiros no monoide $\mathbb{N}^{(\mathbb{P})}$, e qual é o condicionamento numérico/algébrico da recuperação de divisores a partir de momentos truncados ou aproximados?
+</OpenProblem>
+
+<ResearchHistory id="THM-0006" />
