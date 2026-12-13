@@ -1,0 +1,96 @@
+{
+  "experimentId": "EXP-0005",
+  "sourceIssue": "https://github.com/SyncSavvy/prime-research-lab/issues/11#issuecomment-7664319129",
+  "pythonVersion": "3.13.14",
+  "exactArithmetic": true,
+  "domain": [
+    1,
+    2000000
+  ],
+  "includesOne": true,
+  "nMax": 2000000,
+  "collisionsAdjacentM2": 0,
+  "elapsedSeconds": 6.071,
+  "epistemicStatus": "Evid\u00eancia computacional finita; N\u00c3O demonstra injetividade universal de M_2 (QST-0005 permanece OPEN).",
+  "witnessM1CollisionSeparatedByM2": {
+    "n1": 215,
+    "n2": 217,
+    "M1_215": 48100,
+    "M1_217": 48100,
+    "M2_215": 2140354952,
+    "M2_217": 2218488200,
+    "M2_equal": false
+  },
+  "m1CollisionsSummary": {
+    "nMax": 5000,
+    "collisionBucketsCount": 330,
+    "firstFiveCollisions": [
+      {
+        "value": 50,
+        "ns": [
+          6,
+          7
+        ]
+      },
+      {
+        "value": 850,
+        "ns": [
+          24,
+          26
+        ]
+      },
+      {
+        "value": 1300,
+        "ns": [
+          30,
+          35
+        ]
+      },
+      {
+        "value": 2210,
+        "ns": [
+          40,
+          47
+        ]
+      },
+      {
+        "value": 2500,
+        "ns": [
+          42,
+          49
+        ]
+      }
+    ],
+    "witness_215_217": {
+      "M1_215": 48100,
+      "M1_217": 48100,
+      "equal": true
+    }
+  },
+  "mellinK1NumericalChecks": [
+    {
+      "X": 50,
+      "truncationN": 2000,
+      "lhs": 300666.7234042842,
+      "rhs": 300666.72340428515,
+      "absError": 9.313225746154785e-10,
+      "scaledErrTimesX25": 1.6463612699567983e-05
+    },
+    {
+      "X": 100,
+      "truncationN": 4000,
+      "lhs": 2404548.5864555174,
+      "rhs": 2404548.586455526,
+      "absError": 8.381903171539307e-09,
+      "scaledErrTimesX25": 0.0008381903171539307
+    },
+    {
+      "X": 200,
+      "truncationN": 8000,
+      "lhs": 19234147.09802756,
+      "rhs": 19234147.098027628,
+      "absError": 6.705522537231445e-08,
+      "scaledErrTimesX25": 0.03793216365980463
+    }
+  ]
+}

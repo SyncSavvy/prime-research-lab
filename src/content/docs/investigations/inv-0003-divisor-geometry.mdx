@@ -15,9 +15,13 @@ import { DivisorGeometry } from '../../../components/visualizations/DivisorGeome
 
 Representar os divisores positivos de $n \in \mathbb{Z}_{>0}$ como pontos inteiros $(d, n/d)$ sobre a hipérbole $xy = n$ e associar a cada par não ordenado $\{d, n/d\}$ uma circunferência centrada na origem $x^2 + y^2 = d^2 + (n/d)^2$. A quantidade de tais circunferências distintas é $c(n) = \lceil \tau(n)/2 \rceil$.
 
-## Visualização Interativa
+## Visualização Interativa (Circunferências e Momentos $M_k(n)$)
 
-<DivisorGeometry client:load initialN={24} />
+<DivisorGeometry client:load initialN={24} initialK={2} />
+
+## Teoria dos Momentos Geométricos dos Divisores (Issues #8 & #11 / `INB-0005`, `INB-0006`)
+
+Estendendo a contagem $c(n) = M_0(n)$ (`DEF-0005`), definimos $M_k(n) = \sum_{d \mid n,\, d^2 \le n} (d^2 + (n/d)^2)^k$ (`DEF-0008`), com identidade aritmética exata (`THM-0006`), critério de primalidade via excesso $G_k(n) = M_k(n) - (1+n^2)^k$ com separação de nitidez entre $k \ge 1$ ($n = p^2$) e $k = 0$ ($\tau(n) \in \{3, 4\}$) (`THM-0008`), série de Dirichlet $F_k(s)$ (`THM-0007`), assintótica (`THM-0009`), reconstrução via identidades de Newton (`LEM-0007`) e ponte hiperbólica $H_z(n)$ com o monoide de expoentes (`LEM-0008`). Na consolidação da Issue #11 (`REV-0006`) foram ainda incorporados três novos resultados analíticos propostos (`THM-0010`–`THM-0012`, estado `PROOF_PROPOSED`) e a questão estritamente aberta `QST-0005` sobre a injetividade de $M_2(n)$ (reproduzida sem colisões em $1 \le n \le 2.000.000$ em `EXP-0005`, contrastando com $M_1(6)=M_1(7)=50$ e $M_1(215)=M_1(217)=48100$). As identidades finitas foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/DivisorMoments.lean` (39/39 declarações cobertas em `AuditAxioms.lean`) e aguardam CI Lean.
 
 ## Caso de Fronteira Preservado ($n = 1$)
 
@@ -37,5 +41,6 @@ Representar os divisores positivos de $n \in \mathbb{Z}_{>0}$ como pontos inteir
 
 - [Divisores e Famílias de Circunferências](/divisor-geometry/divisor-circles/)
 - [Hipérboles, $k^2 - h^2 = 4n$ e Primalidade](/divisor-geometry/hyperbolas-primality/)
+- [Teoria dos Momentos Geométricos dos Divisores ($M_k$, $G_k$, $F_k$, $H_z$)](/divisor-geometry/divisor-moments/)
 
 <ResearchHistory id="INV-0003" />

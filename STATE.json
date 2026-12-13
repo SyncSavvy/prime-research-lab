@@ -1,20 +1,30 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T21:24:34-03:00",
-  "lastSessionId": "SES-0006",
-  "activeBranch": "research/prime-axis-accessibility",
-  "mainHeadCommit": "251e3f6331da6e45eb4cfb89cc012f6e049d8cd3",
+  "updatedAt": "2026-12-12T23:40:00-03:00",
+  "lastSessionId": "SES-0008",
+  "activeBranch": "research/inv-0003-divisor-moments-consolidated",
+  "mainHeadCommit": "d18adda",
   "activeIds": [
     "INV-0001",
     "INV-0002",
     "INV-0003",
     "INV-0004",
     "LEM-0002",
+    "DEF-0008",
+    "THM-0006",
+    "THM-0008",
+    "THM-0010",
+    "THM-0011",
+    "THM-0012",
     "QST-0001",
     "QST-0002",
     "QST-0003",
-    "EXP-0003"
+    "QST-0004",
+    "QST-0005",
+    "EXP-0003",
+    "EXP-0004",
+    "EXP-0005"
   ],
   "queue": [
     {
@@ -25,10 +35,59 @@
       "status": "WAITING_HUMAN_ADMIN"
     },
     {
+      "priority": "P0",
+      "id": "PROTOCOL-V1.1",
+      "role": "publisher",
+      "task": "Revisão humana de Mateus Nunes sobre a proposta research/pending/protocol-v1.1-proposal.md (DEC-0017) para incorporar comunicação via GitHub Issues e experimentos Wolfram opcionais em prompt.txt e AGENTS.md em PR dedicado.",
+      "status": "WAITING_HUMAN_APPROVAL"
+    },
+    {
+      "priority": "P0",
+      "id": "PR-CONSOLIDATION",
+      "role": "reviewer",
+      "task": "Abrir PR único consolidado a partir de research/inv-0003-divisor-moments-consolidated (suplantando PRs #9 e #10), confirmar aprovação dos 3 workflows (web/registry, Lean 39/39 declarações, LaTeX), revisão do ChatGPT e autorização humana de Mateus Nunes.",
+      "status": "WAITING_REVIEW"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0006",
+      "role": "reviewer",
+      "task": "Após aprovação real de ci-lean.yml no PR consolidado (DivisorMoments.lean), avaliar promoção formal de THM-0006 (identidade finita) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0010",
+      "role": "reviewer",
+      "task": "Executar revisão independente dos novos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0005",
+      "role": "experimentalist",
+      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0003",
+      "role": "reviewer",
+      "task": "Revisar independentemente LEM-0004/0005/0006, reprodução EXP-0003 e originalidade da função B_S(p).",
+      "status": "READY"
+    },
+    {
       "priority": "P1",
       "id": "LEM-0002",
       "role": "formalizer",
       "task": "Elevar as partes (2) e (3) de LEM-0002 (decomposição vetorial a = g + a', b = g + b' com g_p = min(a_p, b_p)) diretamente ao nível de transportedAdd em TransportedAddition.lean, fechando a lacuna semântica registrada em REV-0003.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0004",
+      "role": "experimentalist",
+      "task": "Investigar distribuição dos parâmetros hiperbólicos t = ln(b/a) (divisores próximos de sqrt(n)) e estabilidade numérica da reconstrução via identidades de Newton (LEM-0007/LEM-0008).",
       "status": "READY"
     },
     {
@@ -49,22 +108,15 @@
       "priority": "P1",
       "id": "THM-0003",
       "role": "formalizer",
-      "task": "Formalizar a parte (1) de THM-0003 (paridade de τ(n) para quadrados perfeitos) e a bijeção completa de conjuntos finitos em LEM-0003 (DivisorCount.lean), conforme lacunas catalogadas em REV-0003.",
+      "task": "Formalizar a bijeção completa de conjuntos finitos em LEM-0003 (DivisorCount.lean) e ligar divisorMoment_zero_eq_cFun à paridade de τ(n) em THM-0003.",
       "status": "PENDING"
     },
     {
       "priority": "P2",
       "id": "THM-0004",
       "role": "formalizer",
-      "task": "Formalizar a identidade de Dirichlet sum c(n)/n^s = (zeta(s)^2 + zeta(2s))/2 usando módulos LSeries de Mathlib4.",
+      "task": "Formalizar as séries de Dirichlet THM-0004 (k=0) e THM-0007 (k geral) usando módulos LSeries de Mathlib4.",
       "status": "PENDING"
-    },
-    {
-      "priority": "P1",
-      "id": "QST-0003",
-      "role": "reviewer",
-      "task": "Revisar independentemente LEM-0004/0005/0006, reprodução EXP-0003 e originalidade da função B_S(p).",
-      "status": "READY"
     }
   ],
   "blockers": [
@@ -80,9 +132,9 @@
     }
   ],
   "nextSteps": [
-    "Revisão independente de SES-0006; reproduzir EXP-0003 e CI antes de merge.",
-    "Formalizar critérios modulares em Lean sem promoções prematuras.",
-    "Medir distribuição B_S(p) normalizada por |H_1|^{1/d}; pesquisar reticulados de relações.",
-    "Ativar proteção administrativa da main; manter demais pendências."
+    "Abrir o PR único consolidado de research/inv-0003-divisor-moments-consolidated (suplantando PRs #9 e #10) e aguardar CI verde (web/registry, Lean 39/39 declarações, LaTeX) + revisão do ChatGPT antes de qualquer merge humano na main.",
+    "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e prosseguir investigação sobre QST-0005 (injetividade aberta de M_2).",
+    "Revisar e aprovar a proposta de evolução do protocolo v1.1 (research/pending/protocol-v1.1-proposal.md, DEC-0017) em PR dedicado.",
+    "Ativar proteção administrativa da main; preservar todas as frentes anteriores (INV-0001..INV-0004)."
   ]
 }

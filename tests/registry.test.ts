@@ -63,8 +63,16 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
     }
     expect(snap.leanInProgress.length).toBeGreaterThan(0);
     expect(snap.openAndQuestions.map((q) => q.id)).toEqual(
-      expect.arrayContaining(['QST-0001', 'QST-0002', 'OPN-0001', 'OPN-0002'])
+      expect.arrayContaining(['QST-0001', 'QST-0002', 'QST-0004', 'QST-0005', 'OPN-0001', 'OPN-0002'])
     );
+    const qst5 = getItemById('QST-0005');
+    expect(qst5?.type).toBe('research_question');
+    expect(qst5?.status).toBe('OPEN');
+    for (const id of ['THM-0010', 'THM-0011', 'THM-0012']) {
+      const thm = getItemById(id);
+      expect(thm?.status).toBe('PROOF_PROPOSED');
+      expect(thm?.reviewStatus).toBe('PENDING');
+    }
     expect(state.repository).toBe('SyncSavvy/prime-research-lab');
   });
 });

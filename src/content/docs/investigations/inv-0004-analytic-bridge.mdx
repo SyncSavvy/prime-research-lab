@@ -29,9 +29,18 @@ Conectar a contagem geométrica de circunferências de divisores $c(n) = \lceil 
   $$
 - **Alerta analítico:** $\zeta(s)$ possui continuação meromorfa a todo $\mathbb{C} \setminus \{1\}$, ao passo que $P(s)$ possui **fronteira natural** em $\operatorname{Re}(s) = 0$. As duas séries não devem ser confundidas nem prolongadas além de seus domínios sem justificativa rigorosa.
 
+## Extensão para Momentos Geométricos de Ordem $k$ (`THM-0007`, `THM-0009` e Propostas `THM-0010`–`THM-0012`)
+
+A identidade de `THM-0004` corresponde exatamente ao caso $k = 0$ da família de séries de Dirichlet dos momentos geométricos dos divisores (`THM-0007`, Issue #8):
+$$
+F_k(s) = \sum_{n=1}^{\infty}\frac{M_k(n)}{n^s} = \frac{1}{2}\sum_{j=0}^{k}\binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k) \qquad (\operatorname{Re}(s) > 2k + 1),
+$$
+com polo simples mais à direita em $s = 2k + 1$ (resíduo $\zeta(2k + 1)$) para $k \ge 1$ e assintótica $\sum_{n \le X} M_k(n) = \frac{\zeta(2k+1)}{2k+1} X^{2k+1} + O_k(X^{2k})$ (`THM-0009`). Na consolidação da Issue #11 (`INB-0006`, `REV-0006`), foram registrados em estado **`PROOF_PROPOSED`** (`reviewStatus: "PENDING"`): a estrutura polar completa de $F_k(s)$ (`THM-0010`), a otimalidade do termo de erro $E_k(X) \neq o_k(X^{2k})$ via saltos em primos (`THM-0011`) e a expansão assintótica suavizada de Mellin para $k = 1$ (`THM-0012`, checada numericamente em `EXP-0005`).
+
 ## Páginas Detalhadas
 
 - [Séries de Dirichlet e $c(n)$](/analytic-number-theory/dirichlet-series/)
+- [Teoria dos Momentos Geométricos dos Divisores ($M_k$, $F_k$, $H_z$)](/divisor-geometry/divisor-moments/)
 - [Produto de Euler e Função Zeta](/analytic-number-theory/euler-product-zeta/)
 - [Problemas em Aberto](/analytic-number-theory/open-problems/)
 
