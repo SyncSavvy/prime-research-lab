@@ -8,12 +8,16 @@ const { title = 'Demonstração', status = 'Informal / Textual' } = Astro.props;
 ---
 
 <details class="prl-box prl-box-prf" open>
-  <summary class="prl-box-header" style="cursor: pointer; list-style: none;">
-    <span class="prl-box-title">{title}</span>
+  <summary class="prl-box-header">
+    <span class="prl-box-title">
+      <span class="prl-proof-chevron" aria-hidden="true">▸</span>
+      <span class="prl-box-kind">Prova</span>
+      <span>{title}</span>
+    </span>
     <span class="prl-pill">{status}</span>
   </summary>
   <div class="prl-box-body">
     <slot />
-    <div style="text-align: right; font-weight: 700; margin-top: 0.5rem;">∎</div>
+    <div class="prl-qed" aria-label="Fim da demonstração">∎</div>
   </div>
 </details>

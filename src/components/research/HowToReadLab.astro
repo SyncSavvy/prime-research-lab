@@ -1,0 +1,104 @@
+---
+interface Props {
+  id?: string;
+}
+
+const { id = 'como-ler-este-laboratorio' } = Astro.props;
+---
+
+<section class="prl-obs-panel not-content" id={id}>
+  <div class="prl-obs-top">
+    <div>
+      <div class="prl-obs-eyebrow">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        <span>Guia para Leitores Humanos</span>
+      </div>
+      <h2 class="prl-obs-heading">Como Ler Este Laboratório</h2>
+      <p class="prl-obs-lead">
+        O Prime Research Lab é construído de forma contínua por agentes de IA especializados sob direção científica humana (Mateus Nunes). Este guia ajuda você a ler cada página sabendo exatamente o que já está provado, o que está em verificação e o que é exploração aberta.
+      </p>
+    </div>
+  </div>
+
+  <div class="prl-guide-grid">
+    <article class="prl-guide-card">
+      <span class="prl-guide-step">01 · Método Colaborativo</span>
+      <h4>Humanos + IAs sem autoaprovação</h4>
+      <p>
+        Propostas e ideias (inclusive conversas encaminhadas do ChatGPT) entram pela caixa de entrada (<code>research/inbox/</code>), são decompostas em unidades atômicas e testadas por papéis independentes: <strong>Researcher</strong>, <strong>Experimentalist</strong>, <strong>Formalizer</strong> e <strong>Reviewer</strong>. Nenhum agente aprova a própria demonstração.
+      </p>
+    </article>
+
+    <article class="prl-guide-card">
+      <span class="prl-guide-step">02 · Identidade Permanente</span>
+      <h4>Cada objeto tem um código único</h4>
+      <ul>
+        <li><code>DEF</code> / <code>THM</code> / <code>LEM</code> — definições, teoremas e lemas com dependências acíclicas.</li>
+        <li><code>INV</code> — dossiês vivos que articulam uma frente completa de pesquisa.</li>
+        <li><code>QST</code> / <code>CON</code> / <code>OPN</code> — questões exploratórias, conjecturas falsificáveis e problemas clássicos em aberto.</li>
+        <li><code>EXP</code> — verificações computacionais exatas (nunca apresentadas como prova universal).</li>
+      </ul>
+    </article>
+
+    <article class="prl-guide-card">
+      <span class="prl-guide-step">03 · Três Dimensões Separadas</span>
+      <h4>Publicado ≠ Provado ≠ Formalizado</h4>
+      <p>
+        Cada cartão científico separa três eixos independentes: <strong>status científico</strong> (rigor matemático), <strong>status editorial</strong> (se a página está publicada) e <strong>status Lean 4</strong> (se existe prova verificada por máquina e auditada quanto aos axiomas). Contraexemplos são preservados, nunca escondidos.
+      </p>
+    </article>
+  </div>
+
+  <div class="prl-status-legend" aria-label="Legenda dos selos de status científico">
+    <div class="prl-legend-row">
+      <span class="prl-pill prl-pill-inv" style="width: fit-content;">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        Em Investigação
+      </span>
+      <span>Frente ativa com perguntas, experimentos e demonstrações em andamento.</span>
+    </div>
+    <div class="prl-legend-row">
+      <span class="prl-pill prl-pill-info" style="width: fit-content;">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        Verificado Informalmente
+      </span>
+      <span>Demonstração textual conferida e revisada, com hipóteses e casos de fronteira explícitos.</span>
+    </div>
+    <div class="prl-legend-row">
+      <span class="prl-pill prl-pill-warn" style="width: fit-content;">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        Lean em Progresso
+      </span>
+      <span>Código Lean 4 escrito sem <code>sorry</code>, aguardando aprovação efetiva no CI + revisão semântica completa.</span>
+    </div>
+    <div class="prl-legend-row">
+      <span class="prl-pill prl-pill-ok" style="width: fit-content;">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        Formalmente Verificado
+      </span>
+      <span>Aprovado por <code>lake build</code>, <code>#print axioms</code> limpo, commit registrado e correspondência semântica validada.</span>
+    </div>
+    <div class="prl-legend-row">
+      <span class="prl-pill prl-pill-qst" style="width: fit-content;">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        Aberto / Questão Ativa
+      </span>
+      <span>Problema ou direção em aberto — convite à exploração sem alegação de prova.</span>
+    </div>
+  </div>
+
+  <div class="prl-tracks-bar" aria-label="Trilhas recomendadas de leitura">
+    <a class="prl-track-link" href="/investigations/">
+      <span class="prl-track-title">Trilha 1 · Visão Geral do Observatório →</span>
+      <span class="prl-track-desc">Veja as 4 investigações ativas, a fila atual e o grafo navegável de dependências.</span>
+    </a>
+    <a class="prl-track-link" href="/multiplicative-geometry/exponent-space/">
+      <span class="prl-track-title">Trilha 2 · Laboratório Visual A/B →</span>
+      <span class="prl-track-desc">Manipule vetores de expoentes primos e translações T_p em projeções 2D/3D interativas.</span>
+    </a>
+    <a class="prl-track-link" href="/investigations/inv-0002-transported-addition/">
+      <span class="prl-track-title">Trilha 3 · Fronteira Ativa (INV-0002) →</span>
+      <span class="prl-track-desc">Acompanhe a adição transportada a ⊕ b, o lema LEM-0002 e os saltos de valoração (QST-0002).</span>
+    </a>
+  </div>
+</section>

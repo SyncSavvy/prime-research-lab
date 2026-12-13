@@ -10,13 +10,19 @@ const { title = 'Contraexemplo / Caso de Fronteira', witness, recordPath } = Ast
 
 <section class="prl-box prl-box-ce">
   <header class="prl-box-header">
-    <span class="prl-box-title">{title}</span>
-    <span class="prl-pill prl-pill-err">Contraexemplo Verificado</span>
+    <span class="prl-box-title">
+      <span class="prl-box-kind">Contraexemplo</span>
+      <span>{title}</span>
+    </span>
+    <span class="prl-pill prl-pill-err">
+      <span class="prl-pill-dot" aria-hidden="true" />
+      Caso de Fronteira Verificado
+    </span>
   </header>
   <div class="prl-box-body">
     <slot />
     {witness && (
-      <p style="margin-top: 0.5rem;">
+      <p style="margin-top: 0.6rem;">
         <strong>Testemunha exata:</strong> <code>{witness}</code>
       </p>
     )}

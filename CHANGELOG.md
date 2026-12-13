@@ -2,6 +2,17 @@
 
 Todas as alterações relevantes do **Prime Research Lab** são registradas em ordem cronológica preservando integralmente o histórico científico e técnico.
 
+## [0.1.3] — 2026-12-12 (`feat/observatory-interface-redesign` / `SES-0004` — Interface de Observatório Matemático Vivo)
+
+### Adicionado e Aprimorado
+- **Camada de Explicação Humana e Observatório Vivo (`src/components/research/`):**
+  - Criados `LabStatePanel.astro` (*Estado do Laboratório* com 4 pilares científicos e barras de progresso derivados ao vivo de `research/registry.json` + `STATE.json`), `RecentDiscoveries.astro` (*Descobertas e Avanços Recentes*) e `HowToReadLab.astro` (*Como Ler Este Laboratório*, legenda visual de status e 3 trilhas de leitura).
+  - Adicionados `getLabState()`, `getObservatorySnapshot()`, `REVIEW_LABELS`, `ORIGINALITY_LABELS` e `TYPE_LABELS` em `src/lib/registry.ts` (com teste unitário em `tests/registry.test.ts`).
+- **Hero, Painel de Investigações e Leitura Matemática (`src/styles/custom.css`, `src/content/docs/`, `src/components/`):**
+  - Refinada a atmosfera visual de laboratório/observatório em temas escuro e claro (sem exagero sci-fi), preservando integralmente navegação, visualizações interativas e rigor matemático.
+  - Aprimorados `index.mdx` e `investigations/index.mdx` com cards ricos de investigação, panorama *Revisados vs. Em Formalização vs. Em Aberto*, mapa em grid das 12 linhas permanentes (sincronizado com `QST-0001`/`QST-0002`) e proteção `not-content` para alinhamento limpo de grids no Starlight.
+  - Polidos todos os componentes matemáticos e formais (`Definition`, `Theorem`, `Lemma`, `Proof`, `Conjecture`, `OpenProblem` diferenciando `QST` de `OPN`, `Counterexample`, `LeanProof`, `ResearchStatus`, `ResearchHistory`) com chips clicáveis de dependências e conforto visual em KaTeX.
+
 ## [0.1.2] — 2026-12-12 (`research/inv-0002-lean-build-fixes` / `SES-0003` — Correção Lean 4, Custos por Modelo, Contexto Rico & `QST-0002`)
 
 ### Corrigido e Adicionado

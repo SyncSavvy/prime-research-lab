@@ -10,16 +10,20 @@ const item = getItemById(id);
 ---
 
 {item && (
-  <section class="prl-box">
+  <section class="prl-box" style="border-left-color: #64748b;">
     <header class="prl-box-header">
-      <span class="prl-box-title">Histórico, Fontes e Próximos Passos ({item.id})</span>
+      <span class="prl-box-title">
+        <span class="prl-box-kind">Rastreabilidade</span>
+        <span class="prl-id-badge">{item.id}</span>
+        <span>Histórico, Fontes e Próximos Passos</span>
+      </span>
       <span class="prl-pill">Atualizado em {item.updatedAt.slice(0, 10)}</span>
     </header>
-    <div style="font-size: 0.86rem; display: grid; gap: 0.6rem;">
+    <div style="font-size: 0.86rem; display: grid; gap: 0.65rem; line-height: 1.6;">
       <div>
         <strong>Origem:</strong> {item.origin.attribution} (<code>{item.origin.kind}</code>)
         {item.origin.inboxPath && (
-          <> · Entrada: <code>{item.origin.inboxPath}</code></>
+          <> · Entrada arquivada: <code>{item.origin.inboxPath}</code></>
         )}
       </div>
       {item.sourceRefs.length > 0 && (
@@ -29,13 +33,16 @@ const item = getItemById(id);
       )}
       {item.experiments && item.experiments.length > 0 && (
         <div>
-          <strong>Experimentos vinculados:</strong> <code>{item.experiments.join(', ')}</code>
+          <strong>Experimentos vinculados:</strong>{' '}
+          <span class="prl-chip-list">
+            {item.experiments.map((exp) => <code class="prl-chip">{exp}</code>)}
+          </span>
         </div>
       )}
       {item.nextSteps.length > 0 && (
         <div>
           <strong>Próximos passos registrados:</strong>
-          <ul style="margin: 0.35rem 0 0 1.2rem;">
+          <ul style="margin: 0.35rem 0 0 1.2rem; display: grid; gap: 0.25rem;">
             {item.nextSteps.map((step) => (
               <li>{step}</li>
             ))}

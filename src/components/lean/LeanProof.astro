@@ -26,30 +26,34 @@ const isVerified = formal?.state === 'VERIFIED' && Boolean(formal?.verifiedCommi
 <section class="prl-box prl-box-lean">
   <header class="prl-box-header">
     <span class="prl-box-title">
-      <span>Formalização Lean 4</span>
+      <span class="prl-box-kind">Lean 4 · Mathlib</span>
       <span class="prl-id-badge">{id}</span>
       {formal?.declaration && <code>{formal.declaration}</code>}
     </span>
     <span class={`prl-pill ${isVerified ? 'prl-pill-ok' : 'prl-pill-warn'}`}>
+      <span class="prl-pill-dot" aria-hidden="true" />
       {formal ? FORMAL_LABELS[formal.state] : 'Não iniciada'}
     </span>
   </header>
 
   {!isVerified && (
-    <p style="font-size: 0.84rem; margin: 0 0 0.7rem 0; color: var(--prl-con);">
-      <strong>Aviso de integridade:</strong> Este módulo Lean 4 foi escrito sem <code>sorry</code>, mas ainda não foi marcado como <code>FORMALLY_VERIFIED</code> porque aguarda execução real de <code>lake build</code> e inspeção de <code>#print axioms</code>.
+    <p style="font-size: 0.84rem; margin: 0 0 0.75rem 0; color: var(--prl-text-soft); background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); padding: 0.55rem 0.75rem; border-radius: 0.5rem;">
+      <strong>Transparência formal:</strong> Este módulo Lean 4 está livre de <code>sorry</code>, mas permanece como <code>IN_PROGRESS</code> até que o workflow <code>ci-lean.yml</code> confirme <code>lake build</code> + auditoria de axiomas e a revisão semântica independente conclua a promoção.
     </p>
   )}
 
   {formal && (
-    <div style="font-size: 0.82rem; margin-bottom: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.8rem;">
+    <div class="prl-meta-footer" style="margin-top: 0; margin-bottom: 0.75rem; padding-top: 0; border-top: none;">
       <span>Arquivo: <code>{formal.file}</code></span>
       <span>Commit verificado: <code>{formal.verifiedCommit ?? 'pendente'}</code></span>
-      <span>Axiomas inspecionados: <code>{formal.axioms.length ? formal.axioms.join(', ') : 'pendente'}</code></span>
+      <span>Axiomas: <code>{formal.axioms.length ? formal.axioms.join(', ') : 'aguardando promoção'}</code></span>
+      {formal.semanticReviewRef && (
+        <span>Revisão semântica: <code>{formal.semanticReviewRef}</code></span>
+      )}
     </div>
   )}
 
   {codeContent && (
-    <pre style="max-height: 360px; overflow: auto; font-size: 0.8rem; padding: 0.8rem; border-radius: 0.5rem; background: var(--prl-surface-alt); border: 1px solid var(--prl-border);"><code>{codeContent}</code></pre>
+    <pre class="prl-code-viewer"><code>{codeContent}</code></pre>
   )}
 </section>

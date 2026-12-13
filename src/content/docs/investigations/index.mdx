@@ -1,79 +1,151 @@
 ---
 title: Investigations
-description: Painel central de investigações científicas, estatísticas canônicas e grafo navegável de dependências matemáticas do Prime Research Lab.
+description: Painel central de investigações científicas, estado vivo do laboratório, descobertas recentes e grafo navegável de dependências matemáticas do Prime Research Lab.
 ---
 
 import { DependencyGraph } from '../../../components/research/DependencyGraph';
-import { getItemsByType, getRegistryStats, STATUS_LABELS, FORMAL_LABELS } from '../../../lib/registry';
+import LabStatePanel from '../../../components/research/LabStatePanel.astro';
+import RecentDiscoveries from '../../../components/research/RecentDiscoveries.astro';
+import HowToReadLab from '../../../components/research/HowToReadLab.astro';
+import {
+  FORMAL_LABELS,
+  getItemsByType,
+  getObservatorySnapshot,
+  REVIEW_LABELS,
+  STATUS_LABELS,
+} from '../../../lib/registry';
 
-export const stats = getRegistryStats();
 export const investigations = getItemsByType('investigation');
+export const snap = getObservatorySnapshot();
 
-O **Prime Research Lab** organiza todo o conhecimento matemático a partir de uma fonte canônica única (`research/registry.json`), separando rigorosamente **estado científico**, **estado editorial** e **estado de formalização em Lean 4**.
+export const researchLines = [
+  { num: '01', title: 'Fundamentos dos Números Naturais e Inteiros Positivos', href: '/fundamentals/natural-numbers/', ids: 'DEF-0001' },
+  { num: '02', title: 'Teorema Fundamental da Aritmética', href: '/fundamentals/fundamental-theorem/', ids: 'THM-0001' },
+  { num: '03', title: 'Geometria Multiplicativa dos Inteiros Positivos', href: '/multiplicative-geometry/exponent-space/', ids: 'DEF-0002 · INV-0001' },
+  { num: '04', title: 'Representação Multidimensional por Expoentes Primos', href: '/multiplicative-geometry/exponent-space/', ids: 'THM-0002' },
+  { num: '05', title: 'Operadores de Translação Elementar (T_p e S_p)', href: '/multiplicative-geometry/translation-operators/', ids: 'DEF-0003 · LEM-0001' },
+  { num: '06', title: 'Interação entre Adição Aritmética e Multiplicação (⊕)', href: '/multiplicative-geometry/addition-vs-multiplication/', ids: 'DEF-0004 · LEM-0002 · QST-0001 · QST-0002' },
+  { num: '07', title: 'Geometria dos Divisores e Famílias de Circunferências', href: '/divisor-geometry/divisor-circles/', ids: 'DEF-0005 · INV-0003' },
+  { num: '08', title: 'Hipérboles, k² − h² = 4n e Critérios de Primalidade', href: '/divisor-geometry/hyperbolas-primality/', ids: 'THM-0003 · LEM-0003' },
+  { num: '09', title: 'Séries de Dirichlet e Identidade de c(n)', href: '/analytic-number-theory/dirichlet-series/', ids: 'THM-0004 · INV-0004' },
+  { num: '10', title: 'Produto de Euler e Função Zeta de Riemann', href: '/analytic-number-theory/euler-product-zeta/', ids: 'DEF-0006 · THM-0005' },
+  { num: '11', title: 'Distribuição dos Números Primos', href: '/analytic-number-theory/prime-distribution/', ids: 'Linha 11' },
+  { num: '12', title: 'Problemas em Aberto da Teoria dos Números', href: '/analytic-number-theory/open-problems/', ids: 'OPN-0001 · OPN-0002' },
+];
 
-<div class="prl-grid-cards">
-  <div class="prl-stat-card">
-    <div class="prl-stat-value">{stats.total}</div>
-    <div class="prl-stat-label">Registros Canônicos</div>
-  </div>
-  <div class="prl-stat-card">
-    <div class="prl-stat-value">{stats.byType.investigation ?? 0}</div>
-    <div class="prl-stat-label">Investigações Ativas</div>
-  </div>
-  <div class="prl-stat-card">
-    <div class="prl-stat-value">{(stats.byType.theorem ?? 0) + (stats.byType.lemma ?? 0)}</div>
-    <div class="prl-stat-label">Teoremas & Lemas</div>
-  </div>
-  <div class="prl-stat-card">
-    <div class="prl-stat-value">{stats.byFormal.VERIFIED ?? 0}</div>
-    <div class="prl-stat-label">Provas Lean Verificadas (CI)</div>
-  </div>
-</div>
+O **Prime Research Lab** funciona como um observatório matemático aberto: todo teorema, definição, lema, questão aberta, experimento e prova formal nasce de uma fonte canônica única (`research/registry.json`), permitindo acompanhar em segundos o que está em investigação, o que já foi revisado, o que está em formalização Lean 4 e o que permanece em aberto.
 
-> **Regra de integridade:** Publicar documentação não equivale a provar um resultado, e escrever código Lean sem executar `lake build` mantém o estado honestamente em `IN_PROGRESS` até verificação real.
+<LabStatePanel showQueue={true} />
 
 ## Investigações Ativas
 
-<table class="prl-table">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Investigação</th>
-      <th>Status Científico</th>
-      <th>Formalização Lean</th>
-      <th>Revisão</th>
-    </tr>
-  </thead>
-  <tbody>
-    {investigations.map((inv) => (
-      <tr>
-        <td><code>{inv.id}</code></td>
-        <td><a href={`/${inv.docSlug}/`}>{inv.title}</a></td>
-        <td>{STATUS_LABELS[inv.status]}</td>
-        <td>{FORMAL_LABELS[inv.formalizationStatus]}</td>
-        <td><code>{inv.reviewStatus}</code></td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+Cada investigação reúne motivação, definições, provas revisadas, experimentos reproduzíveis, código Lean 4 (quando disponível) e próximos passos em aberto.
+
+<div class="prl-inv-grid not-content">
+  {investigations.map((inv) => (
+    <article class="prl-inv-card">
+      <div>
+        <div class="prl-inv-card-top">
+          <span class="prl-id-badge">{inv.id}</span>
+          <span class="prl-pill prl-pill-inv">
+            <span class="prl-pill-dot" aria-hidden="true" />
+            {STATUS_LABELS[inv.status]}
+          </span>
+        </div>
+        <h3 class="prl-inv-card-title">
+          <a href={`/${inv.docSlug}/`}>{inv.title}</a>
+        </h3>
+        <p class="prl-inv-card-summary">{inv.statement}</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+        <span class={`prl-pill ${inv.formalizationStatus === 'VERIFIED' ? 'prl-pill-ok' : inv.formalizationStatus === 'IN_PROGRESS' ? 'prl-pill-warn' : ''}`}>
+          Lean: {FORMAL_LABELS[inv.formalizationStatus]}
+        </span>
+        <span class="prl-pill">Revisão: {REVIEW_LABELS[inv.reviewStatus]}</span>
+      </div>
+
+      <div class="prl-inv-card-foot">
+        <span class="prl-chip-list">
+          {inv.dependencies.map((dep) => (
+            <span class="prl-chip">{dep}</span>
+          ))}
+        </span>
+        <a href={`/${inv.docSlug}/`} style="font-weight: 700; text-decoration: none;">Abrir dossiê →</a>
+      </div>
+    </article>
+  ))}
+</div>
+
+## Panorama Científico: Revisados vs. Em Aberto
+
+<div class="prl-guide-grid not-content">
+  <section class="prl-guide-card">
+    <span class="prl-guide-step">Base Revisada Informalmente ({snap.reviewedInformally.length})</span>
+    <h4>Resultados com demonstração textual e casos de fronteira conferidos</h4>
+    <p>
+      Itens com <code>reviewStatus: APPROVED</code> e <code>status: VERIFIED_INFORMALLY</code>. Clique em qualquer código para inspecionar enunciado, demonstração e estado em Lean 4:
+    </p>
+    <div class="prl-chip-list" style="margin-top: 0.35rem;">
+      {snap.reviewedInformally.map((item) => (
+        <a class="prl-chip" href={`/${item.docSlug}/#${item.id}`} title={item.title}>
+          {item.id}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="prl-guide-card">
+    <span class="prl-guide-step">Em Formalização Lean 4 ({snap.leanInProgress.length} em progresso · {snap.formallyVerified.length} certificados)</span>
+    <h4>Módulos sem <code>sorry</code> sob auditoria formal</h4>
+    <p>
+      Compilados localmente em Lean 4.14.0 + Mathlib sem <code>sorry</code> e auditados em <code>REV-0003</code>; mantidos em <code>IN_PROGRESS</code> até aprovação efetiva de <code>ci-lean.yml</code> e fechamento das lacunas parciais documentadas.
+    </p>
+    <div class="prl-chip-list" style="margin-top: 0.35rem;">
+      {snap.leanInProgress.map((item) => (
+        <a class="prl-chip" href={`/${item.docSlug}/#${item.id}`} title={item.title}>
+          {item.id}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="prl-guide-card">
+    <span class="prl-guide-step">Fronteiras em Aberto ({snap.openAndQuestions.length})</span>
+    <h4>Questões ativas e problemas clássicos sem alegação de prova</h4>
+    <p>
+      Direções exploratórias atuais do laboratório (<code>QST-0001</code>, <code>QST-0002</code>) e problemas abertos clássicos (<code>OPN-0001</code>, <code>OPN-0002</code>):
+    </p>
+    <div class="prl-chip-list" style="margin-top: 0.35rem;">
+      {snap.openAndQuestions.map((item) => (
+        <a class="prl-chip" href={`/${item.docSlug}/#${item.id}`} title={item.title}>
+          {item.id}
+        </a>
+      ))}
+    </div>
+  </section>
+</div>
 
 ## Grafo Navegável de Dependências Matemáticas
 
-As setas sólidas representam **dependências lógicas de demonstração** (validadas automaticamente como DAG acíclico por `npm run validate:registry`). Ligações temáticas podem ser exibidas opcionalmente como linhas tracejadas.
+Clique em qualquer nó para inspecionar suas hipóteses, status científico/formal e link direto para a página. Setas sólidas representam **dependências lógicas de demonstração** (validadas automaticamente como DAG acíclico por `npm run validate:registry`); linhas tracejadas opcionais exibem ligações temáticas.
 
 <DependencyGraph client:load />
 
+<RecentDiscoveries compact={true} />
+
 ## Mapa das 12 Linhas Permanentes de Pesquisa
 
-1. [Fundamentos dos Números Naturais e Inteiros Positivos](/fundamentals/natural-numbers/) (`DEF-0001`)
-2. [Teorema Fundamental da Aritmética](/fundamentals/fundamental-theorem/) (`THM-0001`)
-3. [Geometria Multiplicativa dos Inteiros Positivos](/multiplicative-geometry/exponent-space/) (`DEF-0002`, `INV-0001`)
-4. [Representação Multidimensional por Expoentes Primos](/multiplicative-geometry/exponent-space/) (`THM-0002`)
-5. [Operadores de Translação Elementar ($T_p$ e $S_p$)](/multiplicative-geometry/translation-operators/) (`DEF-0003`, `LEM-0001`)
-6. [Interação entre Adição Aritmética e Multiplicação ($\oplus$)](/multiplicative-geometry/addition-vs-multiplication/) (`DEF-0004`, `LEM-0002`, `CON-0001`)
-7. [Geometria dos Divisores e Famílias de Circunferências](/divisor-geometry/divisor-circles/) (`DEF-0005`, `INV-0003`)
-8. [Hipérboles, $k^2 - h^2 = 4n$ e Critérios de Primalidade](/divisor-geometry/hyperbolas-primality/) (`THM-0003`, `LEM-0003`)
-9. [Séries de Dirichlet e Identidade de $c(n)$](/analytic-number-theory/dirichlet-series/) (`THM-0004`, `INV-0004`)
-10. [Produto de Euler e Função Zeta de Riemann](/analytic-number-theory/euler-product-zeta/) (`DEF-0006`, `THM-0005`)
-11. [Distribuição dos Números Primos](/analytic-number-theory/prime-distribution/)
-12. [Problemas em Aberto da Teoria dos Números](/analytic-number-theory/open-problems/) (`OPN-0001`, `OPN-0002`)
+<div class="prl-lines-grid not-content">
+  {researchLines.map((line) => (
+    <a class="prl-line-card" href={line.href}>
+      <span class="prl-line-num">{line.num}</span>
+      <div>
+        <div class="prl-line-title">{line.title}</div>
+        <div class="prl-line-ids">{line.ids}</div>
+      </div>
+    </a>
+  ))}
+</div>
+
+<HowToReadLab />

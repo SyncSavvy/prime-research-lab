@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { validateRegistry } from '../scripts/validate-registry.mjs';
 import { checkLeanPolicy } from '../scripts/check-lean-policy.mjs';
-import { computeTopologicalDepths, getAllItems, getItemById } from '../src/lib/registry';
+import {
+  computeTopologicalDepths,
+  getAllItems,
+  getItemById,
+  getLabState,
+  getObservatorySnapshot,
+} from '../src/lib/registry';
 import { auditRegistryItem } from '../agents/reviewer/index';
 
 describe('Canonical Scientific Registry & Governance Gates', () => {
@@ -37,5 +43,19 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
       expect(audit.issues).toEqual([]);
     }
     expect(getItemById('THM-0003')?.counterexamples?.length).toBeGreaterThan(0);
+  });
+
+  it('computes truthful live observatory snapshot from canonical registry and STATE.json', () => {
+    const snap = getObservatorySnapshot();
+    const state = getLabState();
+    expect(snap.total).toBe(getAllItems().length);
+    expect(snap.investigating.length).toBe(4);
+    expect(snap.reviewedInformally.length).toBeGreaterThanOrEqual(10);
+    expect(snap.formallyVerified.length).toBe(0);
+    expect(snap.leanInProgress.length).toBeGreaterThan(0);
+    expect(snap.openAndQuestions.map((q) => q.id)).toEqual(
+      expect.arrayContaining(['QST-0001', 'QST-0002', 'OPN-0001', 'OPN-0002'])
+    );
+    expect(state.repository).toBe('SyncSavvy/prime-research-lab');
   });
 });

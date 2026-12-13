@@ -1,0 +1,158 @@
+---
+import { getLabState, getObservatorySnapshot } from '../../lib/registry';
+
+interface Props {
+  showQueue?: boolean;
+  id?: string;
+}
+
+const { showQueue = false, id = 'estado-do-laboratorio' } = Astro.props;
+const snap = getObservatorySnapshot();
+const labState = getLabState();
+
+const pct = (part: number, whole: number) =>
+  whole > 0 ? Math.min(100, Math.round((part / whole) * 100)) : 0;
+
+const reviewedRatio = pct(snap.reviewedInformally.length, snap.total);
+const leanInProgressRatio = pct(snap.leanInProgress.length, snap.formalizableTotal);
+const leanVerifiedRatio = pct(snap.formallyVerified.length, snap.formalizableTotal);
+const openRatio = pct(snap.openAndQuestions.length, snap.total);
+const topQueue = labState.queue.slice(0, 4);
+---
+
+<section class="prl-obs-panel prl-obs-panel-grid not-content" id={id}>
+  <div class="prl-obs-top">
+    <div>
+      <div class="prl-obs-eyebrow">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        <span>Observatório Vivo · Fonte Canônica</span>
+      </div>
+      <h2 class="prl-obs-heading">Estado do Laboratório</h2>
+      <p class="prl-obs-lead">
+        Panorama em tempo real gerado diretamente de <code>research/registry.json</code> e <code>STATE.json</code>, separando com transparência o que está em investigação, o que já foi revisado, o que está em formalização Lean 4 e o que permanece em aberto.
+      </p>
+    </div>
+    <div class="prl-obs-telemetry">
+      <span class="prl-pill prl-pill-info">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        Sessão {snap.lastSessionId}
+      </span>
+      <span class="prl-pill">{snap.total} registros canônicos</span>
+      <span class="prl-pill">Atualizado em {snap.updatedAt.slice(0, 10)}</span>
+    </div>
+  </div>
+
+  <div class="prl-pillars-grid">
+    <article class="prl-pillar-card">
+      <div class="prl-pillar-head">
+        <span class="prl-pillar-title">Em Investigação</span>
+        <span class="prl-pillar-count" style="color: var(--prl-inv);">{snap.investigating.length}</span>
+      </div>
+      <p class="prl-pillar-desc">
+        Frentes científicas ativas conectando geometria multiplicativa, divisores e análise.
+      </p>
+      <div class="prl-progress-track" aria-hidden="true">
+        <div class="prl-progress-fill prl-progress-inv" style="width: 100%;" />
+      </div>
+      <div class="prl-chip-list" style="margin-top: 0.25rem;">
+        {snap.investigating.map((inv) => (
+          <a class="prl-chip" href={`/${inv.docSlug}/`}>{inv.id}</a>
+        ))}
+      </div>
+    </article>
+
+    <article class="prl-pillar-card">
+      <div class="prl-pillar-head">
+        <span class="prl-pillar-title">Revisados (Informal)</span>
+        <span class="prl-pillar-count" style="color: var(--prl-def);">{snap.reviewedInformally.length}</span>
+      </div>
+      <p class="prl-pillar-desc">
+        Definições, teoremas e lemas com prova textual e casos de fronteira revisados e aprovados.
+      </p>
+      <div class="prl-progress-track" aria-hidden="true">
+        <div class="prl-progress-fill prl-progress-info" style={`width: ${reviewedRatio}%;`} />
+      </div>
+      <div class="prl-chip-list" style="margin-top: 0.25rem;">
+        <span class="prl-chip">{snap.experiments.length} experimentos exatos</span>
+        <span class="prl-chip">1 caso de fronteira (n=1)</span>
+      </div>
+    </article>
+
+    <article class="prl-pillar-card">
+      <div class="prl-pillar-head">
+        <span class="prl-pillar-title">Formalização Lean 4</span>
+        <span class="prl-pillar-count" style="color: var(--prl-con);">
+          {snap.formallyVerified.length}
+          <span style="font-size: 0.85rem; font-weight: 600; color: var(--prl-text-muted);">
+            /{snap.leanInProgress.length} em curso
+          </span>
+        </span>
+      </div>
+      <p class="prl-pillar-desc">
+        <strong>{snap.formallyVerified.length}</strong> promovidos a <code>FORMALLY_VERIFIED</code>; <strong>{snap.leanInProgress.length}</strong> itens em <code>IN_PROGRESS</code> sem <code>sorry</code> aguardando certificação CI + revisão semântica.
+      </p>
+      <div class="prl-progress-track" aria-hidden="true">
+        <div
+          class={`prl-progress-fill ${snap.formallyVerified.length > 0 ? 'prl-progress-ok' : 'prl-progress-warn'}`}
+          style={`width: ${snap.formallyVerified.length > 0 ? leanVerifiedRatio : leanInProgressRatio}%;`}
+        />
+      </div>
+      <div class="prl-chip-list" style="margin-top: 0.25rem;">
+        <a class="prl-chip" href="/formal-methods/lean4-mathlib/">Ver política Lean 4 →</a>
+      </div>
+    </article>
+
+    <article class="prl-pillar-card">
+      <div class="prl-pillar-head">
+        <span class="prl-pillar-title">Em Aberto & Questões</span>
+        <span class="prl-pillar-count" style="color: var(--prl-qst);">{snap.openAndQuestions.length}</span>
+      </div>
+      <p class="prl-pillar-desc">
+        Questões exploratórias abertas e problemas clássicos (RH, abc) claramente separados de resultados provados.
+      </p>
+      <div class="prl-progress-track" aria-hidden="true">
+        <div class="prl-progress-fill prl-progress-qst" style={`width: ${Math.max(18, openRatio)}%;`} />
+      </div>
+      <div class="prl-chip-list" style="margin-top: 0.25rem;">
+        {snap.openAndQuestions.map((q) => (
+          <a class="prl-chip" href={`/${q.docSlug}/#${q.id}`}>{q.id}</a>
+        ))}
+        {snap.supersededOrRefuted.length > 0 && (
+          <span class="prl-chip">{snap.supersededOrRefuted.length} histórico substituído</span>
+        )}
+      </div>
+    </article>
+  </div>
+
+  {showQueue && topQueue.length > 0 && (
+    <div style="margin: 1rem 0;">
+      <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--prl-text-muted); margin-bottom: 0.5rem;">
+        Foco Imediato da Fila do Laboratório (STATE.json)
+      </div>
+      <div class="prl-guide-grid" style="margin-top: 0.4rem;">
+        {topQueue.map((q) => (
+          <div class="prl-legend-row">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;">
+              <span>
+                <span class="prl-id-badge">{q.id}</span>{' '}
+                <strong style="font-size: 0.78rem;">{q.priority}</strong>
+              </span>
+              <span class="prl-chip">{q.role}</span>
+            </div>
+            <span>{q.task}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="prl-obs-integrity">
+    <span>
+      <strong>Compromisso de integridade:</strong> Publicar documentação não equivale a demonstrar, e código Lean sem aprovação efetiva do CI + auditoria semântica permanece honestamente em <code>IN_PROGRESS</code>.
+    </span>
+    <span class="prl-chip-list">
+      <a class="prl-chip" href="/investigations/">Painel de Investigações</a>
+      <a class="prl-chip" href="/formal-methods/agents-and-protocol/">Protocolo & Agentes</a>
+    </span>
+  </div>
+</section>
