@@ -51,6 +51,7 @@ A interface Starlight abrirá localmente em `http://localhost:4321` (página pri
 | `npm run experiment:ts` | Executa `EXP-0001` (verificação exata do monoide e adição transportada $\oplus$) |
 | `python experiments/python/divisor_and_dirichlet_exp.py` | Executa `EXP-0002` ($c(n)$, $k^2-h^2=4n$ e série de Dirichlet) |
 | `npm run orchestrate -- --dry-run` | Executa o orquestrador de agentes em modo seguro (sem custo ou API externa) |
+| `npm run dispatch -- --mode=AUTO` | Despacha 1 única tarefa pronta (modos `SCI`, `ENG`, `PUB`, `AUTO`; `--dry-run` por padrão) |
 | `npm run ingest:chatgpt -- --title "..." --file nota.md` | Arquiva uma nova contribuição do ChatGPT em `research/inbox/` |
 
 ---

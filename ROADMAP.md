@@ -38,3 +38,5 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [ ] Revisar independentemente `THM-0010`, `THM-0011` e `THM-0012` (`PROOF_PROPOSED`) e investigar `QST-0005` (injetividade aberta de $M_2$ e colisões em $M_k$).
 - [ ] Aprovar e aplicar proposta de protocolo v1.1 (`research/pending/protocol-v1.1-proposal.md`, `DEC-0017`) para GitHub Issues e experimentos Wolfram opcionais em PR dedicado.
 - [ ] Investigar distribuição hiperbólica $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade da reconstrução via Newton (`QST-0004`).
+- [x] Implementar Dispatcher de Tarefas (`SCI`, `ENG`, `PUB`, `AUTO` — `Issue #21`, `DEC-0020`, `SES-0010`) e executar 1 ciclo `AUTO` priorizando engenharia → selecionada e entregue **Issue #19** (`DependencyGraph` ampliado e navegável em PR independente).
+- [ ] Executar em próximos ciclos dedicados as Issues `#18` (após coordenação/merge do PR #13 em `investigations/index.mdx`) e `#20` (exploração A/B ampliada).

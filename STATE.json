@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T23:40:00-03:00",
-  "lastSessionId": "SES-0008",
-  "activeBranch": "research/inv-0003-divisor-moments-consolidated",
-  "mainHeadCommit": "d18adda",
+  "updatedAt": "2026-12-13T10:10:00-03:00",
+  "lastSessionId": "SES-0010",
+  "activeBranch": "feat/task-dispatcher-ops",
+  "mainHeadCommit": "a5231dc",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -43,30 +43,51 @@
     },
     {
       "priority": "P0",
-      "id": "PR-CONSOLIDATION",
-      "role": "reviewer",
-      "task": "Abrir PR único consolidado a partir de research/inv-0003-divisor-moments-consolidated (suplantando PRs #9 e #10), confirmar aprovação dos 3 workflows (web/registry, Lean 39/39 declarações, LaTeX), revisão do ChatGPT e autorização humana de Mateus Nunes.",
+      "id": "ISSUE-21",
+      "role": "orchestrator",
+      "task": "Revisão humana do PR de governança feat/task-dispatcher-ops (DEC-0020): dispatcher determinístico de tarefas SCI/ENG/PUB/AUTO via GitHub Issues sem API paga, dry-run padrão e recuperação de checkpoint.",
       "status": "WAITING_REVIEW"
+    },
+    {
+      "priority": "P1",
+      "id": "ISSUE-19",
+      "role": "publisher",
+      "task": "Revisão humana do PR independente feat/issue-19-dependency-graph-viewport (selecionado no ciclo AUTO DSP-20261213125717): viewport ampliado, zoom/pan/tela cheia e layout DAG dinâmico em DependencyGraph.",
+      "status": "WAITING_REVIEW"
+    },
+    {
+      "priority": "P1",
+      "id": "ISSUE-18",
+      "role": "publisher",
+      "task": "Corrigir overflow horizontal dos cards em /investigations/index.mdx após merge do PR #13 (atualmente bloqueada por conflito de arquivo em src/content/docs/investigations/index.mdx).",
+      "status": "BLOCKED"
+    },
+    {
+      "priority": "P1",
+      "id": "ISSUE-20",
+      "role": "publisher",
+      "task": "Implementar eixos A/B explícitos e legenda pedagógica na visualização da geometria dos divisores (próxima tarefa ENG livre).",
+      "status": "READY"
     },
     {
       "priority": "P1",
       "id": "THM-0006",
       "role": "reviewer",
-      "task": "Após aprovação real de ci-lean.yml no PR consolidado (DivisorMoments.lean), avaliar promoção formal de THM-0006 (identidade finita) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
+      "task": "Avaliar promoção formal de THM-0006 (identidade finita já compilada em DivisorMoments.lean na main a5231dc) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
       "status": "READY"
     },
     {
       "priority": "P1",
       "id": "THM-0010",
       "role": "reviewer",
-      "task": "Executar revisão independente dos novos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
+      "task": "Executar revisão independente dos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
       "status": "READY"
     },
     {
       "priority": "P1",
       "id": "QST-0005",
       "role": "experimentalist",
-      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
+      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (Issue #22; estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
       "status": "READY"
     },
     {
@@ -132,9 +153,9 @@
     }
   ],
   "nextSteps": [
-    "Abrir o PR único consolidado de research/inv-0003-divisor-moments-consolidated (suplantando PRs #9 e #10) e aguardar CI verde (web/registry, Lean 39/39 declarações, LaTeX) + revisão do ChatGPT antes de qualquer merge humano na main.",
-    "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e prosseguir investigação sobre QST-0005 (injetividade aberta de M_2).",
+    "Abrir e revisar os dois PRs independentes da SES-0010: governança do dispatcher (feat/task-dispatcher-ops, Issue #21) e engenharia do grafo ampliado (feat/issue-19-dependency-graph-viewport, Issue #19), sem merge automático na main.",
+    "No próximo ciclo AUTO após o merge/abertura dos PRs, alternância SCI ↔ ENG favorecerá uma tarefa SCI elegível em empate de prioridade (ex.: Issue #22 / QST-0005), enquanto ENG possui Issue #20 pronta e Issue #18 aguardando integração do PR #13.",
     "Revisar e aprovar a proposta de evolução do protocolo v1.1 (research/pending/protocol-v1.1-proposal.md, DEC-0017) em PR dedicado.",
-    "Ativar proteção administrativa da main; preservar todas as frentes anteriores (INV-0001..INV-0004)."
+    "Ativar proteção administrativa da main e concluir revisão dos PRs científicos/publicação já abertos (#13, #14, #17)."
   ]
 }

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## [0.1.9] — 2026-12-13 (`feat/task-dispatcher-ops` / `SES-0010` — Dispatcher de Tarefas Issue #21 + Ciclo `AUTO` Issue #19)
+- **Dispatcher de Tarefas (`agents/dispatcher/`, `npm run dispatch`, `agents/prompts/dispatcher.md`, `DEC-0020`):** Suporte completo aos modos `SCI`, `ENG`, `PUB` e `AUTO` com 1 tarefa/ciclo, classificação de issues (`[SCI]`/`[ENG]`/`[PUB]`/`[OPS]`, `P0`–`P3`, `ready`/`in-progress`/`blocked`/`review`/`done`), alternância `SCI`↔`ENG` em empate, deduplicação contra PRs abertos, detecção de conflito de arquivos (`CONCURRENT_PR_FILE_CONFLICT`), orçamento de passos/tempo, checkpoint e recuperação após interrupção, `--dry-run` por padrão e 8 testes em `tests/dispatcher.test.ts`.
+- **Ciclo Único `AUTO` (`DSP-20261213125717`):** Priorizando Issues `#18`, `#19`, `#20`, detectou conflito de arquivo da `#18` com PR aberto `#13` e despachou a **Issue `#19`** em PR independente (`feat/issue-19-dependency-graph-viewport`).
+
 ## [0.1.7] — 2026-12-12 (`research/inv-0003-divisor-moments-consolidated` / `SES-0008` — Consolidação dos PRs #9 e #10, Issue #11)
 - **Ingestão e Auditoria de Consolidação (`INB-0006`, `REV-0006`, `DEC-0018`):** Consolidados os PRs #9 (`ad8e933`) e #10 (`5b57581`) em uma única branch candidata a partir da base do PR #10, preservando `SES-0007` e documentando o mapeamento canônico de IDs.
 - **Correções Matemáticas:** Separada nitidez de `THM-0008` entre $k \ge 1$ ($n = p^2$) e $k = 0$ ($\tau(n) \in \{3, 4\}$, testemunhas $n = 6, 8$); corrigida desigualdade de abscissa em `THM-0007` para $M_k(n) \ge n^{2k}$; registrado contraexemplo livre de quadrados em `DEF-0008` ($M_2(2)\cdot M_2(3) = 2500 \neq 1538 = M_2(6)$).
