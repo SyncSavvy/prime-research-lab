@@ -75,3 +75,8 @@
 - Data: 2026-12-12 (SES-0006).
 - Decisão: priorizar custo mínimo de emergência e classes laterais de reticulados, como subfrente de INV-0002, sem anunciar originalidade nem substituir QST-0001/0002.
 - Justificativa: problemas quantitativos precisos, teste reproduzível e conexão com literatura de ordens multiplicativas.
+
+## DEC-0016 — Reprodução independente dos momentos (proposta)
+- **Data:** 2026-12-12 (SES-0007).
+- **Decisão:** versionar a contribuição pública via Issue #8 em INB-0005 e reproduzir o cálculo Wolfram com Python stdlib e frações exatas, mantendo a experiência Wolfram como referência e sem exigir licença no CI.
+- **Justificativa:** resultados auditáveis e portáveis; experimentos não substituem revisão ou prova Lean. Não altera permissões, critérios científicos nem automação permanente.
