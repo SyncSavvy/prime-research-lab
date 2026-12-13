@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## [0.1.5] — 2026-12-12 (SES-0006, proposta)
+- Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
+- EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.
+
+
 ## [0.1.4] — 2026-12-12 (SES-0005, proposta)
 - Evidência real do CI Lean no commit `219e565c3ba9482beec37252c90f24d006c398e9` (run 49038362059); promoção proposta de THM-0001 e THM-0002 com REV-0003, SHA e axiomas auditados.
 - Sincronização de STATE, contexto, fila, roadmap, painel e teste de contagem; preservadas todas as lacunas formais.
