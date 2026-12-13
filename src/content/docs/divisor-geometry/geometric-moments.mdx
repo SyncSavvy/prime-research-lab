@@ -1,0 +1,99 @@
+---
+title: Momentos geométricos dos divisores
+description: Invariantes da Família-C, séries de Dirichlet, reconstrução e experimentação exata.
+---
+
+import { GeometricMoments } from '../../../components/visualizations/GeometricMoments';
+
+> Proposta em revisão independente. Não há certificação Lean nem reivindicação de originalidade. Fonte: [Issue #8](https://github.com/SyncSavvy/prime-research-lab/issues/8).
+
+Esta investigação amplia [a geometria dos divisores](/divisor-geometry/divisor-circles/) e [a ponte analítica](/analytic-number-theory/dirichlet-series/).
+
+<div id="DEF-0008"></div>
+
+## DEF-0008 — Momentos
+
+Para $n\ge 1$ inteiro, sejam $D(n)=\{(a,b): ab=n,\ 1\le a\le b\}$ e $q(a,b)=a^2+b^2$. Para $k\in\mathbb N$,
+
+$$M_k(n)=\sum_{(a,b)\in D(n)}q(a,b)^k.$$
+
+O raio é $\sqrt q$. Em particular, $M_0=c(n)$ e $M_k(1)=2^k$.
+
+<GeometricMoments client:load />
+
+<div id="THM-0006"></div>
+
+## THM-0006 — Identidade aritmética
+
+Escreva $\sigma_\alpha(n)=\sum_{d\mid n}d^\alpha$ e $\chi_\square(n)$ para o indicador dos quadrados.
+
+$$M_k(n)=\frac12\sum_{j=0}^k\binom{k}{j}n^{2j}\sigma_{2k-4j}(n)+2^{k-1}n^k\chi_\square(n).$$
+
+Prova proposta: a soma ordenada conta os pares distintos duas vezes e a diagonal uma vez. Somar novamente a diagonal e dividir por dois. Expandir cada $(d^2+n^2/d^2)^k$ pelo binômio.
+
+<div id="THM-0007"></div>
+
+## THM-0007 — Série de Dirichlet
+
+Para $\operatorname{Re}(s)>2k+1$,
+
+$$\mathcal Z_k(s)=\sum_{n\ge1}\frac{M_k(n)}{n^s}
+=\frac12\sum_{j=0}^k\binom{k}{j}\zeta(s-2j)\zeta(s-2k+2j)+2^{k-1}\zeta(2s-2k).$$
+
+A soma dupla ordenada é absolutamente convergente nesse domínio; expandir o binômio e separar as somas sobre $a,b$, adicionando metade da contribuição diagonal. O limite é exato para convergência absoluta por $M_k(n)\ge(1+n^2)^k$. A expressão fornece continuação meromorfa. Para $k\ge1$, o polo mais à direita é simples em $2k+1$, de resíduo $\zeta(2k+1)$. Para $k=0$, recupera-se THM-0004.
+
+<div id="THM-0008"></div>
+
+## THM-0008 — Primalidade
+
+$$G_k(n)=M_k(n)-(1+n^2)^k.$$
+
+Para $n>1$, $G_k(n)=0$ se e somente se $n$ é primo, pois cada par não trivial contribui positivamente; para compostos $G_k(n)\ge(2n)^k$. Também $G_k(1)=0$, portanto a unidade deve ser excluída. Não se afirma ganho algorítmico.
+
+<div id="THM-0009"></div>
+
+## THM-0009 — Assintótica
+
+Para $k\ge1$ fixo,
+
+$$\sum_{n\le X}M_k(n)=\frac{\zeta(2k+1)}{2k+1}X^{2k+1}+O_k(X^{2k}).$$
+
+Na expansão finita os extremos dão $\sigma_{2k}(n)$. Sua soma até $X$ é $\sum_{a\le X}\sum_{b\le X/a}b^{2k}$; somas de potências dão o termo principal e erro $O_k(X^{2k})$. Os termos internos são limitados por $O_k(n^{2k-2}\tau(n))$; sua soma é $O_k(X^{2k-1}\log X)$, usando $\sum_{n\le X}\tau(n)=O(X\log X)$. A diagonal contribui $O_k(X^{k+1/2})$. Para $G_k$, subtrair a soma de $(1+n^2)^k$, trocando $\zeta(2k+1)$ por $\zeta(2k+1)-1$. Caso $k=0$ separado.
+
+<div id="THM-0010"></div>
+
+## THM-0010 — Reconstrução
+
+Se $c=M_0(n)$, os momentos $M_1,\ldots,M_c$ determinam o multiconjunto dos $q_i$ pelas identidades de Newton: $e_0=1$ e $j e_j=\sum_{i=1}^j(-1)^{i-1}e_{j-i}M_i$. O polinômio mônico de raízes $q_i$ tem coeficientes $(-1)^je_j$.
+
+Conhecendo $n$, recuperar $a^2,b^2=(q\mp\sqrt{q^2-4n^2})/2$. Os raios quadrados são distintos para pares não ordenados, pois determinam o par. Para $n=6$, $M_1=50$, $M_2=1538$ e o polinômio $T^2-50T+481$ tem raízes $13,37$.
+
+<div id="THM-0011"></div>
+
+## THM-0011 — Projeção logarítmica e função geradora
+
+Para $ab=n$, $t=\log(b/a)$ e $q=2n\cosh t$. Se $n=\prod_p p^{\alpha_p}$ e $a=\prod_p p^{\beta_p}$, então $t=\sum_p(\alpha_p-2\beta_p)\log p$.
+
+$$H_z(n)=\sum_{ab=n}(b/a)^z=\prod_{p^\alpha\parallel n}\sum_{\beta=0}^\alpha p^{z(\alpha-2\beta)}.$$
+
+A soma é ordenada. A fatoração única implica multiplicatividade em coprimos; não supor isso de $M_k$. Para $\operatorname{Re}(s)>1+|\operatorname{Re}(z)|$,
+
+$$\sum_{n\ge1}H_z(n)n^{-s}=\zeta(s-z)\zeta(s+z).$$
+
+Pelo binômio aplicado a $q=n(b/a+a/b)$,
+
+$$M_k(n)=\frac{n^k}{2}\sum_{j=0}^k\binom{k}{j}H_{k-2j}(n)+2^{k-1}n^k\chi_\square(n).$$
+
+<div id="EXP-0004"></div>
+
+## EXP-0004 — Experimento reproduzível
+
+Wolfram: 14.000 comparações exatas, sem discrepância (Issue #8). Reprodução em Python 3.13.5: 14.000 comparações dos momentos, 13.993 comparações do critério de primalidade com crivo independente e reconstrução direta dos pares para todos os inteiros de 1 a 2000; nenhum erro observado. Isso não substitui a prova geral nem verifica experimentalmente a assintótica.
+
+Código: [divisor_moments.py](https://github.com/SyncSavvy/prime-research-lab/blob/research/geometric-moments/experiments/python/divisor_moments.py). Execute na raiz:
+
+```bash
+python experiments/python/divisor_moments.py
+```
+
+Próximos passos: revisão independente dos argumentos, formalização finita em Lean, avaliação bibliográfica e investigação da distribuição de divisores próximos de sqrt(n). Nenhuma implicação nova para a Hipótese de Riemann foi estabelecida.
