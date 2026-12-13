@@ -29,7 +29,7 @@ const topQueue = labState.queue.slice(0, 4);
       </div>
       <h2 class="prl-obs-heading">Estado do Laboratório</h2>
       <p class="prl-obs-lead">
-        Panorama em tempo real gerado diretamente de <code>research/registry.json</code> e <code>STATE.json</code>, separando com transparência o que está em investigação, o que já foi revisado, o que está em formalização Lean 4 e o que permanece em aberto.
+        Panorama atualizado a cada build, gerado diretamente de <code>research/registry.json</code> e <code>STATE.json</code>, separando com transparência o que está em investigação, o que já foi revisado, o que está em formalização Lean 4 e o que permanece em aberto.
       </p>
     </div>
     <div class="prl-obs-telemetry">
@@ -73,7 +73,7 @@ const topQueue = labState.queue.slice(0, 4);
         <div class="prl-progress-fill prl-progress-info" style={`width: ${reviewedRatio}%;`} />
       </div>
       <div class="prl-chip-list" style="margin-top: 0.25rem;">
-        <span class="prl-chip">{snap.experiments.length} experimentos exatos</span>
+        <span class="prl-chip">{snap.experiments.length} experimentos registrados</span>
         <span class="prl-chip">1 caso de fronteira (n=1)</span>
       </div>
     </article>
@@ -89,7 +89,7 @@ const topQueue = labState.queue.slice(0, 4);
         </span>
       </div>
       <p class="prl-pillar-desc">
-        <strong>{snap.formallyVerified.length}</strong> promovidos a <code>FORMALLY_VERIFIED</code>; <strong>{snap.leanInProgress.length}</strong> itens em <code>IN_PROGRESS</code> sem <code>sorry</code> aguardando certificação CI + revisão semântica.
+        <strong>{snap.formallyVerified.length}</strong> promovidos a <code>FORMALLY_VERIFIED</code>; <strong>{snap.leanInProgress.length}</strong> itens em <code>IN_PROGRESS</code> aguardando verificação e/ou revisão semântica.
       </p>
       <div class="prl-progress-track" aria-hidden="true">
         <div
@@ -111,7 +111,7 @@ const topQueue = labState.queue.slice(0, 4);
         Questões exploratórias abertas e problemas clássicos (RH, abc) claramente separados de resultados provados.
       </p>
       <div class="prl-progress-track" aria-hidden="true">
-        <div class="prl-progress-fill prl-progress-qst" style={`width: ${Math.max(18, openRatio)}%;`} />
+        <div class="prl-progress-fill prl-progress-qst" style={`width: ${openRatio}%;`} />
       </div>
       <div class="prl-chip-list" style="margin-top: 0.25rem;">
         {snap.openAndQuestions.map((q) => (
