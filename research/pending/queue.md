@@ -1,10 +1,11 @@
 # Fila de Pendências Científicas e Técnicas (`research/pending`)
 
-Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0003` (`INB-0003`).
+Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0005` (proposta em PR).
 
 | Prioridade | ID | Tarefa | Estado / Pré-requisito |
 | :--- | :--- | :--- | :--- |
-| P0 | `CI-LEAN-PR` | Abrir PR de `research/inv-0002-lean-build-fixes` → `main` e confirmar aprovação real de `ci-lean.yml` (`lake build` + `audit-lean-axioms`) no GitHub Actions | `READY` (nenhum item promovido a `FORMALLY_VERIFIED` antes do CI verde) |
+| P0 | `CI-LEAN-PR` | CI Lean na main do PR #4: run 49038362059, 26 declarações auditadas | `CONCLUÍDO` |
+| P0 | `LEAN-PROMOTION` | THM-0001 e THM-0002: promoção registrada nesta branch, evidência REV-0004 | `REVISÃO HUMANA / MERGE PENDENTES` |
 | P0 | `MAIN-PROTECTION` | Ativar proteção de branch (`Rulesets` / `Branch protection rules`) em `main` no GitHub exigindo PR, revisão humana e workflows obrigatórios sem bypass | `WAITING_HUMAN_ADMIN` (documentado em `CONTRIBUTING.md`) |
 | P1 | `LEM-0002` | Elevar partes (2)–(3) diretamente ao nível `transportedAdd` ($a = g + a'$, $b = g + b'$) em `TransportedAddition.lean` (`REV-0003`) | `READY` |
 | P1 | `QST-0002` | Estudar previsibilidade das coordenadas primas sob $a \oplus b$ e distribuição de saltos $\Delta_p = (a \oplus b)_p - a_p$ quando $a_p = b_p$ (`INV-0002`) | `READY` (critério base formalizado em `expVec_add_jump_iff` e `expVec_add_two_strict_jump`) |

@@ -171,7 +171,7 @@ export const STATUS_LABELS: Record<ScientificStatus, string> = {
 
 export const FORMAL_LABELS: Record<FormalizationStatus, string> = {
   NOT_STARTED: 'Não iniciada',
-  IN_PROGRESS: 'Em progresso (aguardando CI Lean)',
+  IN_PROGRESS: 'Em progresso (verificação ou correspondência pendente)',
   VERIFIED: 'Verificada (Lean 4)',
   FAILED: 'Falhou na compilação',
   NOT_APPLICABLE: 'Não aplicável',

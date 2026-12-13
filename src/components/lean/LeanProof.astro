@@ -38,7 +38,7 @@ const isVerified = formal?.state === 'VERIFIED' && Boolean(formal?.verifiedCommi
 
   {!isVerified && (
     <p style="font-size: 0.84rem; margin: 0 0 0.75rem 0; color: var(--prl-text-soft); background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); padding: 0.55rem 0.75rem; border-radius: 0.5rem;">
-      <strong>Transparência formal:</strong> Este módulo Lean 4 está livre de <code>sorry</code>, mas permanece como <code>IN_PROGRESS</code> até que o workflow <code>ci-lean.yml</code> confirme <code>lake build</code> + auditoria de axiomas e a revisão semântica independente conclua a promoção.
+      <strong>Transparência formal:</strong> A certificação exige <code>lake build</code>, auditoria de axiomas e correspondência semântica completa. Uma compilação aprovada não elimina automaticamente as lacunas do enunciado.
     </p>
   )}
 

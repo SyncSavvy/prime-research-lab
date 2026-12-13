@@ -22,9 +22,7 @@
    - **Bloqueio de contorno (bypass):**
      - Desative *Allow specified actors to bypass required pull requests* / **ative** *Do not allow bypassing the above settings* (*Include administrators*), garantindo que nem administradores façam merge com checks falhos.
      - **Ative** *Block force pushes* e *Restrict deletions*.
-   - **Atenção ao filtro `paths:` nos workflows `ci-lean.yml` e `ci-latex.yml`:**
-     - Como `ci-lean.yml` e `ci-latex.yml` atualmente usam filtros `paths:` (`formal/**` e `papers/**`), um PR que não altere esses diretórios pode deixar o check em estado `Expected — Waiting for status to be reported` se exigido globalmente.
-     - Para evitar bloqueio espúrio em PRs puramente web sem abrir mão da obrigatoriedade: utilize *Rulesets* com escopo por caminho ou adicione um job agregador sem filtro `paths:` que execute `lake build` / `latexmk` quando houver alteração relevante e reporte sucesso explícito de *skip* controlado nos demais PRs (somente mediante PR revisado por Mateus).
+   - **Execução universal dos checks:** os workflows Lean e LaTeX executam em todo PR para main e push na main, sem filtros de caminhos. Aguarde os três checks reais; nunca use skips ou bypass para satisfazer a proteção. A alteração deve ser revisada antes de ativar as regras.
 
 ## Regras de Rigor Científico
 

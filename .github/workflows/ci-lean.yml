@@ -4,17 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'formal/**'
-      - 'scripts/check-lean-policy.mjs'
-      - 'scripts/audit-lean-axioms.mjs'
-      - '.github/workflows/ci-lean.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'formal/**'
-      - 'scripts/check-lean-policy.mjs'
-      - 'scripts/audit-lean-axioms.mjs'
 
 permissions:
   contents: read

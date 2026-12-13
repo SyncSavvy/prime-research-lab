@@ -1,5 +1,15 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0005 — Evidência formal e governança (proposta em PR)
+- Base main observada: `544221fb94ad59a11c38f50e9e7fe8e8f658da29` (PR #5 integrado); seu CI web 49044615674 foi aprovado.
+- CI Lean na main do PR #4, commit `219e565c3ba9482beec37252c90f24d006c398e9`, passou: build e auditoria de 26 declarações, somente axiomas permitidos. Evidência: https://github.com/SyncSavvy/prime-research-lab/actions/runs/49038362059 e `research/reviews/2026-12-12-REV-0004.md`.
+- Registro desta branch promove exclusivamente THM-0001 e THM-0002, com revisão semântica REV-0003 preexistente; a integração na main exige revisão humana. Outros itens parciais não foram promovidos.
+- Removidos filtros de caminhos dos workflows Lean e LaTeX para que os três checks possam ser exigidos em todo PR. Não se alteraram comandos de verificação.
+- A configuração administrativa de proteção permanece bloqueada para esta integração (HTTP 403 na leitura clássica; lista de rulesets vazia). Execução paga continua desautorizada.
+- A próxima frente científica é LEM-0002 e QST-0001/0002; ver STATE.json e a fila.
+
+## Histórico da SES-0004 (estado anterior à presente proposta)
+
 > Última atualização: 2026-12-12 | Sessão: `SES-0004` | Branch: `feat/observatory-interface-redesign` | Base `main`: `219e565` (PR #4 integrado)
 
 ## Estado Atual do Laboratório

@@ -4,13 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'papers/**'
-      - '.github/workflows/ci-latex.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'papers/**'
 
 permissions:
   contents: read

@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## [0.1.4] — 2026-12-12 (SES-0005, proposta)
+- Evidência real do CI Lean no commit `219e565c3ba9482beec37252c90f24d006c398e9` (run 49038362059); promoção proposta de THM-0001 e THM-0002 com REV-0003, SHA e axiomas auditados.
+- Sincronização de STATE, contexto, fila, roadmap, painel e teste de contagem; preservadas todas as lacunas formais.
+- CI Lean e LaTeX passam a executar em todo PR/push na main, sem alterar gates; proteção administrativa e revisão humana ainda necessárias.
+
+
 Todas as alterações relevantes do **Prime Research Lab** são registradas em ordem cronológica preservando integralmente o histórico científico e técnico.
 
 ## [0.1.3] — 2026-12-12 (`feat/observatory-interface-redesign` / `SES-0004` — Interface de Observatório Matemático Vivo)
