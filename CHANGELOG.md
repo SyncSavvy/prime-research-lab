@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## [0.1.6] — 2026-12-12 (SES-0007, proposta)
+- Ingestão da Issue #8, momentos geométricos, seis enunciados com provas propostas e experimento Python reproduzível.
+- Página matemática e visualização interativa; sincronização da base main observada, fila e memória.
+- Sem certificação formal nova; CI e revisão independente pendentes.
+
 ## [0.1.5] — 2026-12-12 (SES-0006, proposta)
 - Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
 - EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.
