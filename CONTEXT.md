@@ -1,5 +1,11 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0007 — Momentos geométricos dos divisores (proposta)
+- Base main observada: `d18addae2da4dd1e02a69d796f9c75af92d7d867` (PR #7 integrado). Corrigido o ponteiro desatualizado do STATE; não presumir revisão científica de SES-0006.
+- Issue #8 arquivada em INB-0005, DEF-0008, THM-0006–0011 e EXP-0004 registrados com revisão pendente, vinculados a INV-0003/0004.
+- Python 3.13.5: 14.000 comparações da identidade e 13.993 do critério de primalidade, zero discrepâncias; reconstrução direta dos pares sem erro. Código e saída versionados.
+- Página MDX e componente React interativo propostos. Clone bloqueado por DNS, Lean indisponível; CI web/Lean/LaTeX e revisão independente ainda necessários. Nenhum merge nem certificação nova.
+
 ## SES-0006 — Acessibilidade prima (proposta)
 - PR #6 integrado em 251e3f6331da6e45eb4cfb89cc012f6e049d8cd3; três checks aprovados.
 - INB-0004 introduz DEF-0007, LEM-0004/0005/0006 (provas propostas), QST-0003 e EXP-0003 (executado localmente, revisão pendente).
