@@ -1,6 +1,6 @@
 # Fila de Pendências Científicas e Técnicas (`research/pending`)
 
-Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0006` (proposta em PR).
+Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0007` (proposta em PR).
 
 | Prioridade | ID | Tarefa | Estado / Pré-requisito |
 | :--- | :--- | :--- | :--- |
@@ -12,5 +12,6 @@ Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0
 | P1 | `QST-0001` (ex-`CON-0001`) | Expandir `EXP-0001` em pares $S$-suaves até formular desigualdade quantitativa falsificável | `READY` |
 | P1 | `THM-0003` / `LEM-0003` | Formalizar paridade de $\tau(n)$ para quadrados (`THM-0003` parte 1) e bijeção completa de conjuntos finitos em `k² − h² = 4n` (`LEM-0003`) (`REV-0003`) | `PENDING` |
 | P2 | `THM-0004` | Formalizar identidade de Dirichlet $\sum c(n)n^{-s} = (\zeta(s)^2 + \zeta(2s))/2$ em Lean/Mathlib | `PENDING` (depende de módulos `LSeries` do Mathlib4) |
-
 | P1 | `QST-0003` | Revisar LEM-0004/0005/0006 e reproduzir EXP-0003; estudar distribuição de custo mínimo | `READY` |
+| P1 | `EXP-0004` / `THM-0006`–`THM-0011` | Reproduzir momentos geométricos, revisar provas e referências da Issue #8 | `READY` |
+| P2 | `THM-0006` | Formalização finita após revisão independente | `PENDING` |
