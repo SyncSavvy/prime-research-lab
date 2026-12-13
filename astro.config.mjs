@@ -6,6 +6,20 @@ import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://syncsavvy.github.io',
+  vite: {
+    server: {
+      watch: {
+        // Prevent Chokidar from watching tens of thousands of Mathlib cache/build files in formal/.lake
+        ignored: [
+          '**/formal/.lake/**',
+          '**/formal/build/**',
+          '**/dist/**',
+          '**/papers/**/build/**',
+          /[\\/]\.lake([\\/]|$)/,
+        ],
+      },
+    },
+  },
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],

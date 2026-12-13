@@ -12,6 +12,7 @@ Todas as alterações relevantes do **Prime Research Lab** são registradas em o
   - Refinada a atmosfera visual de laboratório/observatório em temas escuro e claro (sem exagero sci-fi), preservando integralmente navegação, visualizações interativas e rigor matemático.
   - Aprimorados `index.mdx` e `investigations/index.mdx` com cards ricos de investigação, panorama *Revisados vs. Em Formalização vs. Em Aberto*, mapa em grid das 12 linhas permanentes (sincronizado com `QST-0001`/`QST-0002`) e proteção `not-content` para alinhamento limpo de grids no Starlight.
   - Polidos todos os componentes matemáticos e formais (`Definition`, `Theorem`, `Lemma`, `Proof`, `Conjecture`, `OpenProblem` diferenciando `QST` de `OPN`, `Counterexample`, `LeanProof`, `ResearchStatus`, `ResearchHistory`) com chips clicáveis de dependências e conforto visual em KaTeX.
+  - Corrigido travamento do `npm run dev` quando `formal/.lake/` está populado (46k+ arquivos de cache Mathlib) adicionando `vite.server.watch.ignored` em `astro.config.mjs` (startup reduzido para ~3s).
 
 ## [0.1.2] — 2026-12-12 (`research/inv-0002-lean-build-fixes` / `SES-0003` — Correção Lean 4, Custos por Modelo, Contexto Rico & `QST-0002`)
 
