@@ -1,6 +1,6 @@
 # Fila de Pendências Científicas e Técnicas (`research/pending`)
 
-Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0008` (Consolidação dos PRs #9 e #10 / Issue #11).
+Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0011` (Revisão Independente da Issue #22 / `QST-0005`).
 
 | Prioridade | ID | Tarefa | Estado / Pré-requisito |
 | :--- | :--- | :--- | :--- |
@@ -8,10 +8,9 @@ Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0
 | P0 | `LEAN-PROMOTION` | THM-0001 e THM-0002: promoção integrada (PR #6, evidência REV-0004) | `INTEGRADO` |
 | P0 | `MAIN-PROTECTION` | Ativar proteção de branch (`Rulesets` / `Branch protection rules`) em `main` no GitHub exigindo PR, revisão humana e workflows obrigatórios sem bypass | `WAITING_HUMAN_ADMIN` (documentado em `CONTRIBUTING.md`) |
 | P0 | `PROTOCOL-V1.1` | Revisar e aprovar `research/pending/protocol-v1.1-proposal.md` (`DEC-0017`) para comunicação via GitHub Issues e experimentos Wolfram opcionais | `WAITING_HUMAN_APPROVAL` |
-| P0 | `PR-CONSOLIDATION` | Abrir PR único consolidado (`research/inv-0003-divisor-moments-consolidated`, suplantando PRs #9 e #10), confirmar os 3 workflows de CI (web/registry, Lean 39/39 declarações, LaTeX), revisão do ChatGPT e decisão humana de Mateus Nunes | `WAITING_REVIEW` |
-| P1 | `THM-0006` / `THM-0008` | Após aprovação de `ci-lean.yml` no PR consolidado, avaliar promoção formal de `THM-0006` e formalizar direção reversa $G_k(n) = (2n)^k \Rightarrow n = p^2$ ($k \ge 1$) em `THM-0008` | `READY` (após CI do PR consolidado) |
+| P1 | `QST-0005` (Issue #22) | Revisão independente (`REV-0008`: `APROVADO` + ajuste `$q$ primo` em `LEM-0010`), reprodução exata `EXP-0007` e formalização Lean 4 (`DivisorMomentCongruences.lean`, 51/51 declarações); liberar Etapa 2 (ChatGPT) mantendo `QST-0005` estritamente `OPEN` | `WAITING_REVIEW` (`PR científico independente`) |
+| P1 | `THM-0006` / `LEM-0010` / `LEM-0011` | Após aprovação de `ci-lean.yml`, avaliar promoção formal de `THM-0006`, `LEM-0010` e `LEM-0011`, e formalizar direção reversa $G_k(n) = (2n)^k \Rightarrow n = p^2$ ($k \ge 1$) em `THM-0008` | `READY` (após CI do PR) |
 | P1 | `THM-0010`..`THM-0012` | Revisão independente (`Reviewer`) dos 3 novos teoremas analíticos propostos (estrutura polar completa de $F_k$, otimalidade $\Omega$ de $E_k(X)$ e expansão suavizada de Mellin para $k = 1$) | `READY` (`PROOF_PROPOSED` / `PENDING`) |
-| P1 | `QST-0005` | Investigar obstáculos diofantinos para colisões de $M_2(n)$ e estender busca exata além de $N = 2.000.000$ (mantendo injetividade estritamente `OPEN`) | `READY` (`OPEN`) |
 | P1 | `QST-0004` | Estudar distribuição dos ângulos hiperbólicos $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade numérica de Newton (`LEM-0007`/`LEM-0008`) | `READY` |
 | P1 | `QST-0003` | Revisar `LEM-0004`/`0005`/`0006` e reproduzir `EXP-0003`; estudar distribuição de custo mínimo $B_S(p)$ | `READY` |
 | P1 | `LEM-0002` | Elevar partes (2)–(3) diretamente ao nível `transportedAdd` ($a = g + a'$, $b = g + b'$) em `TransportedAddition.lean` (`REV-0003`) | `READY` |

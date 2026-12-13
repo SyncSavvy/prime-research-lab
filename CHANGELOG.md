@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## [0.1.8] — 2026-12-13 (`research/qst-0005-m2-congruence-obstructions` / `SES-0011` — Revisão Issue #22 / `QST-0005`)
+- **Ingestão e Revisão Independente (`INB-0008`, `REV-0008`, `DEC-0021`):** Parecer `APROVADO` para os Lemas A e B da Issue #22 com ajuste explícito da hipótese `$q$ primo ímpar` no corolário de potências do Lema A (contraexemplo composto: $q = 1155, e = 2, c(1155^2) = 41 \equiv 1 \pmod 8$).
+- **Registro Canônico (45 → 48 itens, sem colisão com PR #13):** Adicionados `LEM-0010` (Lema A, mod 32), `LEM-0011` (Lema B, mod 16) e `EXP-0007`; atualizado `QST-0005` preservando status estritamente `OPEN`.
+- **Reprodução Exata (`EXP-0007`):** Versionados `experiments/python/m2_prime_composite_congruence_exp.py` e `experiments/results/exp-0007-m2-prime-composite-congruences.json` reproduzindo exatamente $N = 100.000$ (90.407 compostos, 265 ímpares / 19.083 pares sobreviventes, 78,599002% eliminação, 0 colisões com $p$ ilimitado), estendendo a $N = 500.000$ (0 colisões) e catalogando 10 compostos até $10^5$ com $M_2(n) = r^2$ quadrado perfeito (menor: $n = 30, M_2(30) = 938^2$).
+- **Formalização Lean 4 (`DivisorMomentCongruences.lean`, `AuditAxioms.lean`):** Formalizados 12 novos teoremas sem `sorry` cobrindo integralmente Lema A, Lema B, bijeção dos pares mistos e corolários de potências; **51 / 51 (100%)** declarações públicas auditadas com apenas `propext`, `Classical.choice`, `Quot.sound` (mantidos em `IN_PROGRESS` até CI + revisão humana).
+
 ## [0.1.7] — 2026-12-12 (`research/inv-0003-divisor-moments-consolidated` / `SES-0008` — Consolidação dos PRs #9 e #10, Issue #11)
 - **Ingestão e Auditoria de Consolidação (`INB-0006`, `REV-0006`, `DEC-0018`):** Consolidados os PRs #9 (`ad8e933`) e #10 (`5b57581`) em uma única branch candidata a partir da base do PR #10, preservando `SES-0007` e documentando o mapeamento canônico de IDs.
 - **Correções Matemáticas:** Separada nitidez de `THM-0008` entre $k \ge 1$ ($n = p^2$) e $k = 0$ ($\tau(n) \in \{3, 4\}$, testemunhas $n = 6, 8$); corrigida desigualdade de abscissa em `THM-0007` para $M_k(n) \ge n^{2k}$; registrado contraexemplo livre de quadrados em `DEF-0008` ($M_2(2)\cdot M_2(3) = 2500 \neq 1538 = M_2(6)$).
