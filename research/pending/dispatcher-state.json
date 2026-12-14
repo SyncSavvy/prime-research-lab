@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-14T02:45:00.000Z",
+  "updatedAt": "2026-12-14T02:52:00.000Z",
   "lastExecutedTrack": "ENG",
   "completedIssueNumbers": [
     11,
@@ -16,6 +16,17 @@
   "blockedReasons": {},
   "activeCheckpoint": null,
   "history": [
+    {
+      "runId": "DSP-20261214024708",
+      "timestamp": "2026-12-14T02:52:00.000Z",
+      "mode": "ENG",
+      "selectedTaskId": "ISSUE-31",
+      "selectedTrack": "ENG",
+      "outcome": "EXECUTED_LOCAL",
+      "branchName": "feat/issue-31-multiplicative-simulator",
+      "prUrl": "https://github.com/SyncSavvy/prime-research-lab/pull/35",
+      "reason": "Ciclo 2 ENG (SES-0015): acesso direto ao simulador de geometria multiplicativa pela home, controles laterais desktop/adaptáveis mobile, teoria recolhível e preservação integral do botão Zeta Lab (PR #32)."
+    },
     {
       "runId": "DSP-20261214024111",
       "timestamp": "2026-12-14T02:45:00.000Z",
