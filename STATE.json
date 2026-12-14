@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T00:35:00-03:00",
-  "lastSessionId": "SES-0009",
+  "updatedAt": "2026-12-13T10:50:00-03:00",
+  "lastSessionId": "SES-0011",
   "activeBranch": "research/inv-0005-spectral-arithmetic",
-  "mainHeadCommit": "a5231dc5990c90af41f98f4d18f15d1a0978f78f",
+  "mainHeadCommit": "59372c1674bcb98b41fa169b66fb89a0837d04cd",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -17,6 +17,8 @@
     "THM-0010",
     "THM-0011",
     "THM-0012",
+    "LEM-0010",
+    "LEM-0011",
     "QST-0001",
     "QST-0002",
     "QST-0003",
@@ -25,6 +27,7 @@
     "EXP-0003",
     "EXP-0004",
     "EXP-0005",
+    "EXP-0007",
     "INV-0005",
     "DEF-0009",
     "DEF-0010",
@@ -53,31 +56,24 @@
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
-      "priority": "P0",
-      "id": "INV-0005",
-      "role": "reviewer",
-      "task": "Revisar integração espectral #13 e conferir o CI da revisão reconciliada; manter estados científicos propostos até revisão independente.",
+      "priority": "P1",
+      "id": "QST-0005",
+      "role": "researcher",
+      "task": "Issue #22 (Etapa 1 concluída em SES-0011 / REV-0008 com parecer APROVADO + ajuste 'q primo' em LEM-0010, EXP-0007 e Lean 51/51): aguardar revisão humana do PR research/qst-0005-m2-congruence-obstructions e prosseguir Etapa 2 (ChatGPT: módulos ímpares e equação diofantina M_2(n)=(p²+1)²), mantendo QST-0005 estritamente OPEN.",
       "status": "WAITING_REVIEW"
     },
     {
       "priority": "P1",
       "id": "THM-0006",
       "role": "reviewer",
-      "task": "Após aprovação real de ci-lean.yml no PR consolidado (DivisorMoments.lean), avaliar promoção formal de THM-0006 (identidade finita) e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
+      "task": "Avaliar promoção formal de THM-0006 (DivisorMoments.lean) e LEM-0010/LEM-0011 (DivisorMomentCongruences.lean) após aprovação efetiva de ci-lean.yml, e formalizar direção reversa G_k(n) = (2n)^k ⇒ n = p² (k ≥ 1) em THM-0008.",
       "status": "READY"
     },
     {
       "priority": "P1",
       "id": "THM-0010",
       "role": "reviewer",
-      "task": "Executar revisão independente dos novos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
-      "status": "READY"
-    },
-    {
-      "priority": "P1",
-      "id": "QST-0005",
-      "role": "experimentalist",
-      "task": "Investigar obstáculos diofantinos para injetividade de M_2(n) (estritamente OPEN; 0 colisões em 1 ≤ n ≤ 2.000.000 via EXP-0005) e escalar busca exata com binário C++ (__uint128_t) sem declarar teorema.",
+      "task": "Executar revisão independente dos teoremas analíticos propostos THM-0010 (estrutura polar completa de F_k), THM-0011 (otimalidade Ω do termo de erro E_k(X)) e THM-0012 (expansão suavizada Mellin k=1), atualmente em PROOF_PROPOSED / PENDING.",
       "status": "READY"
     },
     {
@@ -123,6 +119,20 @@
       "status": "PENDING"
     },
     {
+      "priority": "P2",
+      "id": "THM-0004",
+      "role": "formalizer",
+      "task": "Formalizar as séries de Dirichlet THM-0004 (k=0) e THM-0007 (k geral) usando módulos LSeries de Mathlib4.",
+      "status": "PENDING"
+    },
+    {
+      "priority": "P0",
+      "id": "INV-0005",
+      "role": "reviewer",
+      "task": "Revisar integração espectral #13 e conferir o CI da revisão reconciliada; manter estados científicos propostos até revisão independente.",
+      "status": "WAITING_REVIEW"
+    },
+    {
       "priority": "P1",
       "id": "THM-0015",
       "role": "publisher",
@@ -135,13 +145,6 @@
       "role": "researcher",
       "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
       "status": "READY"
-    },
-    {
-      "priority": "P2",
-      "id": "THM-0004",
-      "role": "formalizer",
-      "task": "Formalizar as identidades C(s), C*(s) e F_k(s) em Lean/Mathlib via LSeries.",
-      "status": "PENDING"
     }
   ],
   "blockers": [
@@ -157,9 +160,10 @@
     }
   ],
   "nextSteps": [
-    "Confirmar CI da reconciliação #13, preservando as 56 entradas e a integração #12 já realizada.",
-    "Revisar THM-0010..0017 e LEM-0009; manter propostas e questões abertas nos estados canônicos até revisão.",
-    "Investigar QST-0005 (injetividade M_2) e QST-0006 (polos dos momentos primitivos).",
-    "Revisar proposta de protocolo v1.1 e confirmar proteção administrativa da main."
+    "Publicar o parecer científico REV-0008 na Issue #22 e abrir o PR científico independente de research/qst-0005-m2-congruence-obstructions para revisão humana e validação do ci-lean.yml (51/51 declarações).",
+    "Liberar Etapa 2 de QST-0005 ao ChatGPT (restrições modulares ímpares e equação diofantina M_2(n) = (p²+1)² sobre candidatos sobreviventes, mantendo QST-0005 OPEN).",
+    "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e revisar/aprovar protocol-v1.1-proposal.md (DEC-0017).",
+    "Preservar as branches independentes de engenharia e governança (#18–#21) sem interferência.",
+    "Revisar INV-0005 e executar CI combinado do PR #13 sem promover estados científicos."
   ]
 }

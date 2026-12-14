@@ -51,6 +51,19 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.excessMoment_zero_eq_one_iff
 #print axioms PrimeLab.Geometry.excessMoment_prime_sq
 
+#print axioms PrimeLab.Geometry.divisorMoment_prime
+#print axioms PrimeLab.Geometry.composite_lt_prime_of_divisorMoment_eq
+#print axioms PrimeLab.Geometry.sq_add_sq_sq_mod_32_of_odd
+#print axioms PrimeLab.Geometry.divisorMoment_two_odd_mod_32
+#print axioms PrimeLab.Geometry.odd_prime_composite_collision_cFun_mod_8
+#print axioms PrimeLab.Geometry.odd_prime_pow_cFun_mod_8_iff
+#print axioms PrimeLab.Geometry.odd_prime_pow_collision_mod_16
+#print axioms PrimeLab.Geometry.mixedParityDivisorPairs_card_eq_tau
+#print axioms PrimeLab.Geometry.divisorMoment_two_even_v1_mod_16
+#print axioms PrimeLab.Geometry.divisorMoment_two_even_vge2_mod_16
+#print axioms PrimeLab.Geometry.even_prime_composite_collision_tau_mod_16
+#print axioms PrimeLab.Geometry.no_prime_collision_pow_two
+
 #print axioms PrimeLab.Analysis.isSquareIndicator_one
 
 #print axioms PrimeLab.Spectral.energy_shift_mul
