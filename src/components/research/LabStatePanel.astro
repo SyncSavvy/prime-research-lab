@@ -37,7 +37,14 @@ const topQueue = labState.queue.slice(0, 4);
         <span class="prl-pill-dot" aria-hidden="true" />
         Sessão {snap.lastSessionId}
       </span>
-      <span class="prl-pill">{snap.total} registros canônicos</span>
+      <a
+        class="prl-pill prl-pill-action"
+        href="/library/"
+        title="Abrir biblioteca científica interativa com todos os registros canônicos"
+      >
+        <span>{snap.total} registros canônicos</span>
+        <span aria-hidden="true">↗</span>
+      </a>
       <span class="prl-pill">Atualizado em {snap.updatedAt.slice(0, 10)}</span>
     </div>
   </div>

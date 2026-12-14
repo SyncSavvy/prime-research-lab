@@ -1,0 +1,38 @@
+---
+title: Biblioteca Científica Canônica
+description: Consulta interativa de todos os registros científicos canônicos do Prime Research Lab — definições, teoremas, lemas, questões abertas, experimentos, investigações e histórico substituído.
+tableOfContents: false
+---
+
+import { buildCanonicalLibrary } from '../../lib/canonicalLibrary';
+import { CanonicalLibrary } from '../../components/research/CanonicalLibrary';
+
+export const snapshot = buildCanonicalLibrary();
+
+<div class="prl-obs-panel prl-obs-panel-grid not-content" style="margin-top: 0.5rem;">
+  <div class="prl-obs-top" style="margin-bottom: 0.65rem;">
+    <div>
+      <div class="prl-obs-eyebrow">
+        <span class="prl-pill-dot" aria-hidden="true" />
+        <span>Fonte Oficial · research/registry.json</span>
+      </div>
+      <h2 class="prl-obs-heading">O que significa “registro canônico”?</h2>
+      <p class="prl-obs-lead" style="max-width: 82ch;">
+        No <strong>Prime Research Lab</strong>, o termo <strong>canônico</strong> identifica a
+        referência oficial e versionada do laboratório (<code>{snapshot.total} registros</code> no
+        build atual), abrangendo todas as categorias e estados — inclusive propostas em revisão,
+        experimentos, questões abertas e histórico substituído. <strong>Canônico não significa
+        automaticamente provado</strong>: cada ficha apresenta separadamente o estado científico, a
+        revisão independente e a formalização em Lean 4.
+      </p>
+    </div>
+    <div class="prl-obs-telemetry">
+      <a class="prl-chip" href="/#descobertas-recentes">Ver catálogo de resultados revisados →</a>
+      <a class="prl-chip" href="/investigations/#grafo-navegavel-de-dependencias-matematicas">Abrir grafo de dependências →</a>
+    </div>
+  </div>
+</div>
+
+<div class="not-content">
+  <CanonicalLibrary client:load snapshot={snapshot} />
+</div>

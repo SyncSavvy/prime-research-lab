@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-14T01:49:00.000Z",
+  "updatedAt": "2026-12-14T02:45:00.000Z",
   "lastExecutedTrack": "ENG",
   "completedIssueNumbers": [
     11,
@@ -16,6 +16,17 @@
   "blockedReasons": {},
   "activeCheckpoint": null,
   "history": [
+    {
+      "runId": "DSP-20261214024111",
+      "timestamp": "2026-12-14T02:45:00.000Z",
+      "mode": "ENG",
+      "selectedTaskId": "ISSUE-30",
+      "selectedTrack": "ENG",
+      "outcome": "EXECUTED_LOCAL",
+      "branchName": "feat/issue-30-canonical-library",
+      "prUrl": "https://github.com/SyncSavvy/prime-research-lab/pull/new/feat/issue-30-canonical-library",
+      "reason": "Ciclo 1 ENG (SES-0014): biblioteca científica canônica interativa implementada em /library/ a partir de research/registry.json (sem fixar 59 registros)."
+    },
     {
       "runId": "DSP-20261213125717",
       "timestamp": "2026-12-13T13:10:00.000Z",
