@@ -1,3 +1,4 @@
+import '../../styles/multiplicative-space.css';
 import {
   type CSSProperties,
   type FC,
@@ -526,13 +527,14 @@ export const MultiplicativeSpace: FC = () => {
             />
             <text
               x={axisXPt.sx + 8}
+              textAnchor={axisXPt.sx > viewport.width - 88 ? 'end' : 'start'}
               y={axisXPt.sy + 4}
               fontSize={12}
               fontWeight={700}
               fontFamily="monospace"
               fill="#38bdf8"
             >
-              e_{axes[0]} (p={axes[0]})
+              {viewport.width < 500 ? 'p=' + axes[0] : 'e_' + axes[0] + ' (p=' + axes[0] + ')'}
             </text>
 
             <line
@@ -545,7 +547,7 @@ export const MultiplicativeSpace: FC = () => {
               strokeOpacity={0.9}
             />
             <text
-              x={axisYPt.sx - 18}
+              x={axisYPt.sx < 20 ? axisYPt.sx : axisYPt.sx - 18}
               y={axisYPt.sy - 8}
               fontSize={12}
               fontWeight={700}
@@ -699,7 +701,7 @@ export const MultiplicativeSpace: FC = () => {
                   fontFamily="monospace"
                   fill="currentColor"
                 >
-                  {step.n.toString()} {coordLabel}
+                  {step.n.toString()} {viewport.width >= 500 && coordLabel}
                 </text>
               </g>
             );
@@ -756,6 +758,7 @@ export const MultiplicativeSpace: FC = () => {
               <button
                 type="button"
                 className={`prl-btn ${mode === '3d' ? 'prl-btn-primary' : ''}`}
+                aria-pressed={mode === '3d'}
                 onClick={() => handleSwitchMode('3d')}
               >
                 3D
@@ -763,6 +766,7 @@ export const MultiplicativeSpace: FC = () => {
               <button
                 type="button"
                 className={`prl-btn ${mode === '2d' ? 'prl-btn-primary' : ''}`}
+                aria-pressed={mode === '2d'}
                 onClick={() => handleSwitchMode('2d')}
               >
                 2D

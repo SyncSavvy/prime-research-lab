@@ -1,0 +1,163 @@
+/* ---------- Direct Multiplicative Simulator Workbench & Theory Drawers (Issue #31) ---------- */
+
+.prl-ms-root {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.prl-ms-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 305px;
+  gap: 0.95rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.prl-ms-stage {
+  height: clamp(500px, 66vh, 700px);
+  min-height: 440px;
+}
+
+.prl-ms-stage:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.prl-ms-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border-radius: 0.78rem;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface-alt);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.prl-ms-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--prl-border-subtle);
+}
+
+.prl-ms-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.prl-ms-group-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sl-color-accent);
+}
+
+.prl-ms-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.prl-ms-axes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.prl-ms-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.prl-ms-sliders label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--prl-text-muted);
+}
+
+.prl-ms-sliders input[type='range'] {
+  width: 100%;
+}
+
+.prl-ms-note {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--prl-border-subtle);
+  background: var(--prl-surface-alt);
+  font-size: 0.81rem;
+  color: var(--prl-text-muted);
+  line-height: 1.5;
+}
+
+.prl-theory-drawer {
+  margin: 1rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid var(--prl-border);
+  background: var(--prl-surface);
+  overflow: hidden;
+}
+
+.prl-theory-drawer > summary {
+  padding: 0.9rem 1.15rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--prl-surface-alt);
+  list-style-position: inside;
+}
+
+.prl-theory-drawer > summary:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: -2px;
+}
+
+.prl-theory-drawer-body {
+  padding: 0.85rem 1.15rem 1.15rem 1.15rem;
+}
+
+@media (max-width: 1023px) {
+  .prl-ms-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prl-ms-stage {
+    height: clamp(340px, 50vh, 460px);
+    min-height: 320px;
+  }
+}
+
+main:has(.prl-geometry-lab) .sl-container { max-width: 100rem; }
+.prl-geometry-lab > h2:first-of-type {
+  font-size: clamp(1.12rem, 2vw, 1.6rem);
+  margin-block: .75rem;
+}
+.prl-geometry-lab .prl-ms-root {
+  margin-block: .75rem;
+  padding: clamp(.5rem, 1.25vw, 1rem);
+}
+.prl-ms-workbench .prl-ms-dock,
+.prl-ms-dock :is(.prl-ms-group, .prl-ms-btn-row) > * { margin-block: 0; }
+.prl-ms-stage > svg { position: absolute; inset: 0; }
+.prl-ms-stage > div { max-width: calc(100% - 1.5rem); }
+@media (min-width: 1024px) {
+  .prl-ms-workbench .prl-ms-stage { align-self: stretch; height: auto; min-height: clamp(500px,66vh,700px); }
+}
+@media (max-width: 600px) {
+  .prl-geometry-lab .prl-ms-stage { height: clamp(340px, 52svh, 460px); }
+  .prl-ms-dock .prl-btn { min-height: 2.5rem; }
+}
+.prl-geometry-lab { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.prl-ms-axes-grid label { flex-direction: column; min-width: 0; }
+.prl-ms-axes-grid select { padding-inline: .35rem; min-width: 0; }
+.prl-theory-drawer-body { overflow-x: auto; }

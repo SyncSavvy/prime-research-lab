@@ -1,6 +1,7 @@
 ---
 title: "3–4. Geometria Multiplicativa e Espaço de Expoentes Primos (A/B)"
 description: Simulador interativo 2D/3D do monoide comutativo livre de expoentes primos N^(P) com acesso direto, controles laterais e teoria completa em seções recolhíveis.
+template: splash
 tableOfContents: false
 ---
 
@@ -12,11 +13,11 @@ import LeanProof from '../../../components/lean/LeanProof.astro';
 import ResearchHistory from '../../../components/research/ResearchHistory.astro';
 import { MultiplicativeSpace } from '../../../components/visualizations/MultiplicativeSpace';
 
+<div class="prl-geometry-lab" id="simulador">
+
 <LinkButton href="https://github.com/SyncSavvy/zeta-lab" variant="secondary" icon="github" iconPlacement="start">Abrir Zeta Lab no GitHub</LinkButton>
 
 ## Laboratório Interativo A/B: Projeções 2D/3D, Translações e Coordenadas
-
-Explore diretamente os exemplos de referência ($2 \times 2 = 4$, $6 \times 5 = 30$, $20 = 2^2 \cdot 5$, $100 = 2^2 \cdot 5^2$), selecione eixos primos arbitrários, aplique translações elementares $T_p(a) = a + e_p$ e inspecione a tabela completa de coordenadas de suporte finito. A fundamentação teórica, demonstrações e código Lean 4 estão disponíveis logo abaixo em seções recolhíveis.
 
 <MultiplicativeSpace client:load />
 
@@ -83,3 +84,5 @@ Explore diretamente os exemplos de referência ($2 \times 2 = 4$, $6 \times 5 = 
 
   </div>
 </details>
+
+</div>
