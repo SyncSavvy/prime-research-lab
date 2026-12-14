@@ -1,0 +1,219 @@
+---
+title: "9B. Geometria Espectral da Aritmética"
+description: Espaço de Hilbert ℋ = ℓ²(ℕ^(ℙ)), Hamiltoniano H do gás de Riemann, isometrias T_p, espaço tensorial simétrico Sym²(ℋ), operador geométrico R, subespaço primitivo coprimo e polos meromorfos de C*(s).
+---
+
+import Definition from '../../../components/mathematics/Definition.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Proof from '../../../components/mathematics/Proof.astro';
+import Counterexample from '../../../components/mathematics/Counterexample.astro';
+import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import { SpectralExplorer } from '../../../components/visualizations/SpectralExplorer';
+
+Esta página apresenta a investigação **Geometria Espectral da Aritmética** (`INV-0005`, arquivada em `research/inbox/2026-12-13-INB-0007.md` e revisada independentemente em `research/reviews/2026-12-13-REV-0007.md`), articulando em um quadro espectral unificado o monoide livre de expoentes (`INV-0001`), a geometria dos divisores e seus momentos (`INV-0003`) e a ponte analítica com $\zeta(s)$ (`INV-0004`).
+
+> **Fronteira conceitual obrigatória (Hilbert–Pólya e Hipótese de Riemann):** Esta construção segue a tradição do **gás de Riemann / gás de primons** (Julia 1990; Spector 1990; Bakas–Bowick 1991; Bost–Connes 1995), cujos operadores autoadjuntos têm espectro puramente aritmético $\{\ln n : n \in \mathbb{Z}_{>0}\}$ — **não** os zeros não triviais de $\zeta(s)$. Ela é estruturalmente distinta do **programa de Hilbert–Pólya**. Nenhuma demonstração recente da Hipótese de Riemann é tratada como validada; toda relação envolvendo a RH permanece estritamente **condicional**.
+
+---
+
+## 1. Espaço de Hilbert $\mathcal{H}$, Hamiltoniano $H$ e Isometrias Primas $T_p$
+
+<Definition id="DEF-0009">
+  Seja $M = \mathbb{N}^{(\mathbb{P})}$ o monoide comutativo livre dos vetores de expoentes primos de suporte finito (`DEF-0002`), com isomorfismo $\Phi : M \xrightarrow{\sim} \mathbb{Z}_{>0}$ e inversa $v$ (`THM-0001`, `THM-0002`). Definimos:
+  1. **Espaço de Hilbert aritmético:**
+     $$
+     \mathcal{H} := \ell^2\!\left(\mathbb{N}^{(\mathbb{P})}; \mathbb{C}\right)
+     = \left\{ \psi : M \to \mathbb{C} \;\middle|\; \sum_{a \in M} |\psi(a)|^2 < \infty \right\},
+     \qquad
+     \langle \psi, \phi \rangle = \sum_{a \in M} \overline{\psi(a)}\,\phi(a),
+     $$
+     com base ortonormal canônica $\{|a\rangle : a \in M\}$ e isomorfismo unitário $U : \ell^2(\mathbb{Z}_{>0}; \mathbb{C}) \xrightarrow{\sim} \mathcal{H}$, $U(|n\rangle) = |v(n)\rangle$, identificando $\mathcal{H}$ com o espaço de Fock bosônico sobre $\ell^2(\mathbb{P}; \mathbb{C})$ (vácuo $|0\rangle = |v(1)\rangle$).
+  2. **Hamiltoniano diagonal $H$ (domínio maximal):**
+     $$
+     \mathcal{D}(H) := \left\{ \psi \in \mathcal{H} \;\middle|\; \sum_{a \in M} (\ln \Phi(a))^2 |\psi(a)|^2 < \infty \right\},
+     \qquad
+     (H\psi)(a) := (\ln \Phi(a))\,\psi(a) = \left(\sum_{p \in \mathbb{P}} a_p \ln p\right)\psi(a).
+     $$
+  3. **Operadores lineares de translação prima $T_p$ ($p \in \mathbb{P}$):** elevando a translação de monoide (`DEF-0003`), definimos $T_p \in \mathcal{B}(\mathcal{H})$ por $T_p |a\rangle := |a + e_p\rangle$, isto é, $(T_p \psi)(a) = \psi(a - e_p)$ se $a_p \ge 1$ e $0$ se $a_p = 0$.
+</Definition>
+
+<Theorem id="THM-0013">
+  Para o espaço $\mathcal{H}$, o operador $H$ e as translações $T_p$ ($p \in \mathbb{P}$):
+  1. **(Autoadjunticidade, positividade e espectro):** $H$ no domínio maximal $\mathcal{D}(H)$ é densamente definido, fechado, **autoadjunto** ($H^* = H$), essencialmente autoadjunto em $c_{00}(M)$, **positivo semidefinido** ($H \ge 0$ com $\ker(H) = \mathbb{C}|0\rangle$) e possui resolvente compacto $(H + I)^{-1}$ com espectro puramente discreto e simples $\sigma(H) = \sigma_p(H) = \{\ln n : n \in \mathbb{Z}_{>0}\}$.
+  2. **(Isometrias de Bost–Connes e relação de comutação):** Cada $T_p$ é uma **isometria limitada** ($\|T_p\| = 1$, $T_p^* T_p = I$, **não** unitária e **não** autoadjunta pois $T_p T_p^* = P_{\{a_p \ge 1\}} \neq I$), preserva $\mathcal{D}(H)$ ($T_p(\mathcal{D}(H)) \subseteq \mathcal{D}(H)$), comuta entre primos ($T_p T_q = T_q T_p$) e satisfaz em todo $\mathcal{D}(H)$:
+     $$
+     [H, T_p]\,\psi = (H T_p - T_p H)\,\psi = (\ln p)\, T_p \psi,
+     \qquad
+     [H, T_p^*]\,\psi = -(\ln p)\, T_p^* \psi.
+     $$
+  3. **(Traço térmico / função de partição):** Para $s \in \mathbb{C}$ com $\operatorname{Re}(s) \ge 0$, $e^{-sH}|a\rangle = \Phi(a)^{-s}|a\rangle$ é limitado ($\|e^{-sH}\| = 1$) e pertence à **classe de traço** $\mathcal{S}_1(\mathcal{H})$ se, e somente se, $\operatorname{Re}(s) > 1$, valendo:
+     $$
+     \operatorname{Tr}_{\mathcal{H}}\!\left(e^{-sH}\right) = \sum_{n=1}^{\infty} n^{-s} = \zeta(s) \qquad (\operatorname{Re}(s) > 1).
+     $$
+</Theorem>
+
+<Proof title="Demonstração Proposta (Multiplicação Diagonal, Invariância de Domínio e Classe de Traço)" status="Prova Proposta — Revisada em REV-0007 (Aguardando Auditoria Externa)">
+  1. Sendo $H$ multiplicação pela função real $E(a) = \ln \Phi(a) \ge 0$ no espaço de medida discreto $(M, \text{contagem})$, se $\phi \in \mathcal{D}(H^*)$ com $\langle H\psi, \phi \rangle = \langle \psi, \eta \rangle$ para todo $\psi \in \mathcal{D}(H)$, testar $\psi = |a\rangle$ impõe $\eta(a) = E(a)\phi(a)$, logo $\sum_a E(a)^2|\phi(a)|^2 = \|\eta\|^2 < \infty$, ou seja, $\phi \in \mathcal{D}(H)$ e $H^*\phi = H\phi$. Como $E(a) = \ln n \to +\infty$ estritamente, $(1 + E(a))^{-1} \to 0$, logo $(H+I)^{-1}$ é compacto e $\sigma(H) = \sigma_p(H) = \{\ln n : n \ge 1\}$. Para $\psi \in \mathcal{D}(H)$, $\langle \psi, H\psi \rangle = \sum_{a} E(a)|\psi(a)|^2 \ge 0$, anulando-se exatamente quando $\psi(a) = 0$ para todo $a \neq 0$.
+  2. Como $a \mapsto a + e_p$ é injetiva em $M$, $\|T_p \psi\|^2 = \|\psi\|^2$, logo $T_p^* T_p = I$; sua imagem é o subespaço fechado $\{a_p \ge 1\} \subsetneq \mathcal{H}$, logo $T_p T_p^* = P_{\{a_p \ge 1\}} \neq I$. Para $\psi \in \mathcal{D}(H)$, $\sum_a (\ln \Phi(a))^2 |(T_p\psi)(a)|^2 = \sum_b (\ln p + \ln \Phi(b))^2 |\psi(b)|^2 \le 2(\ln p)^2\|\psi\|^2 + 2\|H\psi\|^2 < \infty$, provando $T_p(\mathcal{D}(H)) \subseteq \mathcal{D}(H)$. Em cada coordenada $a$ com $a_p \ge 1$, $(H T_p \psi - T_p H \psi)(a) = (\ln(p\Phi(a - e_p)) - \ln \Phi(a - e_p))\psi(a - e_p) = (\ln p)(T_p\psi)(a)$; em $a_p = 0$, ambos os lados são $0$. (Observe que $T_p$ coincide com a isometria de Bost–Connes $\mu_p$, distinta do operador de criação bosônico ilimitado $a_p^\dagger |a\rangle = \sqrt{a_p+1}|a+e_p\rangle$.)
+  3. Um operador diagonal com autovalores $\lambda_n = n^{-s}$ é de classe de traço se e somente se $\sum_{n \ge 1} |n^{-s}| = \sum_{n \ge 1} n^{-\operatorname{Re}(s)} < \infty$, o que ocorre exatamente para $\operatorname{Re}(s) > 1$, onde o traço soma $\sum_{n \ge 1} n^{-s} = \zeta(s)$. Em $\operatorname{Re}(s) \le 1$, $e^{-sH} \notin \mathcal{S}_1(\mathcal{H})$.
+</Proof>
+
+---
+
+## 2. Espaço Tensorial, Restrição Simétrica $\operatorname{Sym}^2(\mathcal{H})$ e Operador Geométrico $R$
+
+<Definition id="DEF-0010">
+  No produto tensorial de Hilbert $\mathcal{H}^{\otimes 2} := \mathcal{H} \widehat{\otimes} \mathcal{H} \cong \ell^2(\mathbb{Z}_{>0}^2; \mathbb{C})$ com base ortonormal $\{|a\rangle \otimes |b\rangle : a, b \in \mathbb{Z}_{>0}\}$ e involução unitária de troca $\Sigma(|a\rangle \otimes |b\rangle) := |b\rangle \otimes |a\rangle$, definimos:
+  1. **Hamiltoniano de duas partículas:** $K := \overline{H \otimes I + I \otimes H}$ no domínio maximal, com ação diagonal $K(|a\rangle \otimes |b\rangle) = (\ln a + \ln b)(|a\rangle \otimes |b\rangle) = \ln(ab)(|a\rangle \otimes |b\rangle)$.
+  2. **Subespaço simétrico e restrição $K_{\mathrm{sim}}$:** $\mathcal{H}_{\mathrm{sim}} := \operatorname{Sym}^2(\mathcal{H}) = \operatorname{Im}\!\left(\frac{I + \Sigma}{2}\right)$ com base ortonormal
+     $$
+     e_{\{a, b\}} := \begin{cases} |a\rangle \otimes |a\rangle & (a = b), \\ \frac{1}{\sqrt{2}}\bigl(|a\rangle \otimes |b\rangle + |b\rangle \otimes |a\rangle\bigr) & (1 \le a < b), \end{cases}
+     \qquad
+     K_{\mathrm{sim}} := K|_{\mathcal{D}(K) \cap \mathcal{H}_{\mathrm{sim}}}.
+     $$
+  3. **Operador geométrico diagonal $R$:** $R := e^{2H}\otimes I + I\otimes e^{2H}$ no domínio maximal, atuando por $R(|a\rangle \otimes |b\rangle) = (a^2 + b^2)(|a\rangle \otimes |b\rangle)$ (raio ao quadrado $R_a^2$ da circunferência de divisores de `DEF-0005`).
+  4. **Subespaço primitivo coprimo:** $\mathcal{H}^* := \overline{\operatorname{span}}\{|a\rangle \otimes |b\rangle : \gcd(a, b) = 1\}$ e $\mathcal{H}_{\mathrm{sim}}^* := \mathcal{H}^* \cap \mathcal{H}_{\mathrm{sim}} = \overline{\operatorname{span}}\{e_{\{a,b\}} : 1 \le a \le b,\; \gcd(a, b) = 1\}$, com restrições $K_{\mathrm{sim}}^*$ e $R^*$.
+</Definition>
+
+<Theorem id="THM-0014">
+  1. Para todo $n \in \mathbb{Z}_{>0}$, o autoespaço $V_n := \ker(K - (\ln n)I) \subset \mathcal{H}^{\otimes 2}$ tem dimensão exata $\dim_{\mathbb{C}} V_n = \tau(n)$, e para $\operatorname{Re}(s) > 1$ vale $\operatorname{Tr}_{\mathcal{H}^{\otimes 2}}(e^{-sK}) = \zeta(s)^2$.
+  2. A restrição $K_{\mathrm{sim}}$ é autoadjunta e positiva semidefinida em $\mathcal{H}_{\mathrm{sim}}$; o autoespaço simétrico $V_n^{\mathrm{sim}} := V_n \cap \mathcal{H}_{\mathrm{sim}}$ tem multiplicidade exata
+     $$
+     \dim_{\mathbb{C}} V_n^{\mathrm{sim}} = c(n) = \left\lceil \frac{\tau(n)}{2} \right\rceil = \frac{\tau(n) + I_\square(n)}{2},
+     $$
+     enquanto o complemento antissimétrico $\bigwedge^2 \mathcal{H}$ satisfaz $\dim_{\mathbb{C}} V_n^{\mathrm{ant}} = \lfloor \tau(n)/2 \rfloor$ e $\dim V_n^{\mathrm{sim}} + \dim V_n^{\mathrm{ant}} = \tau(n)$.
+  3. Para todo $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 1$, $e^{-s K_{\mathrm{sim}}}$ é de classe de traço e recupera exatamente `THM-0004`:
+     $$
+     C(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}}\!\left(e^{-s K_{\mathrm{sim}}}\right) = \frac{\zeta(s)^2 + \zeta(2s)}{2}.
+     $$
+</Theorem>
+
+<Proof title="Demonstração Proposta (Identidade Functorial Tr(Σ(A ⊗ A)) = Tr(A²))" status="Prova Proposta — Identidades Finitas Formalizadas em ArithmeticSpectrum.lean">
+  Como $\ln(ab) = \ln n \iff ab = n$ sobre $\mathbb{Z}_{>0}$, os vetores $|a\rangle \otimes |b\rangle$ com $ab = n$ formam base ortonormal de $V_n$, de cardinalidade $\tau(n)$. A troca $\Sigma$ comuta fortemente com $K$, fixa $|m\rangle \otimes |m\rangle$ quando $n = m^2$ e troca $|a\rangle \otimes |b\rangle \leftrightarrow |b\rangle \otimes |a\rangle$ para $a < b$, donde a base ortonormal $\{e_{\{a,b\}} : ab = n,\; a \le b\}$ tem tamanho $c(n) = (\tau(n) + I_\square(n))/2$ (formalizado sem `sorry` em `two_mul_sym_eq_tau_add_sq` e `sym_card_eq_cFun`). Para qualquer $A \in \mathcal{S}_1(\mathcal{H})$, $\operatorname{Tr}_{\mathcal{H}^{\otimes 2}}(\Sigma(A \otimes A)) = \sum_{a, b}\langle a, Ab\rangle\langle b, Aa\rangle = \operatorname{Tr}(A^2)$. Aplicando $P_{\mathrm{sim}} = \frac{1}{2}(I + \Sigma)$ a $A = e^{-sH}$ ($\operatorname{Re}(s) > 1$), segue imediatamente $C(s) = \frac{1}{2}(\operatorname{Tr}(e^{-sH})^2 + \operatorname{Tr}(e^{-2sH})) = \frac{1}{2}(\zeta(s)^2 + \zeta(2s))$.
+</Proof>
+
+<Theorem id="THM-0015">
+  O operador geométrico $R = e^{2H} \otimes I + I \otimes e^{2H}$ é autoadjunto, estritamente positivo ($R \ge 2I$) e comuta fortemente com $K$ e $\Sigma$. Sobre cada autoespaço finito $V_n^{\mathrm{sim}}$, seu $k$-ésimo momento espectral é exatamente o momento geométrico dos divisores:
+  $$
+  \operatorname{Tr}_{V_n^{\mathrm{sim}}}\!\left(R^k\right) = \sum_{\substack{ab = n \\ 1 \le a \le b}} (a^2 + b^2)^k = M_k(n).
+  $$
+  Para todo $k \in \mathbb{N}$ e $s \in \mathbb{C}$, o operador $R^k e^{-s K_{\mathrm{sim}}}$ pertence à classe de traço $\mathcal{S}_1(\mathcal{H}_{\mathrm{sim}})$ **se e somente se $\operatorname{Re}(s) > 2k + 1$**, satisfazendo:
+  $$
+  F_k(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}}\!\left(R^k e^{-s K_{\mathrm{sim}}}\right)
+  = \frac{1}{2}\sum_{j=0}^{k}\binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k).
+  $$
+  *(Conecta diretamente `DEF-0008`, `THM-0006` e `THM-0007` do PR consolidado #12 ao formalismo de traços em $\operatorname{Sym}^2(\mathcal{H})$.)*
+</Theorem>
+
+<Proof title="Demonstração Proposta (Expansão Binomial de Operadores e Tr(Σ(A ⊗ B)) = Tr(AB))" status="Prova Proposta — Revisada em REV-0007">
+  Como $M_k(n) \ge (1 + n^2)^k \ge n^{2k}$ (igualdade em $k = 0$ para primos) e $M_k(n) \le \tau(n)(1+n^2)^k = O_{k,\varepsilon}(n^{2k+\varepsilon})$, a soma $\sum_{n \ge 1} M_k(n) n^{-\operatorname{Re}(s)}$ converge absolutamente se e somente se $\operatorname{Re}(s) > 2k + 1$. Nessa região, cada fator $A_j := e^{-(s - 2k + 2j)H}$ e $B_j := e^{-(s - 2j)H}$ ($0 \le j \le k$) tem abscissa $> 1$ e é de classe de traço, com $A_j B_j = e^{-(2s - 2k)H}$ independente de $j$. Expandindo $R^k e^{-sK} = \sum_{j=0}^k \binom{k}{j}(A_j \otimes B_j)$ e tomando $\operatorname{Tr}_{\mathcal{H}^{\otimes 2}}\!\bigl(\frac{I+\Sigma}{2} R^k e^{-sK}\bigr)$ via $\operatorname{Tr}(\Sigma(A_j \otimes B_j)) = \operatorname{Tr}(A_j B_j) = \zeta(2s - 2k)$ obtém-se exatamente a fórmula de $F_k(s)$.
+</Proof>
+
+---
+
+## 3. Explorador Interativo do Espectro Aritmético
+
+Selecione o corte $N$, clique em qualquer linha de energia $E_n = \ln n$, alterne entre os setores $K_{\mathrm{sim}}$, $K_{\mathrm{sim}}^*$ e $K$, e inspecione a hipérbole $xy = n$, as circunferências de autovalores de $R$ ($a^2 + b^2$) e a decomposição canônica coprima em `BigInt`:
+
+<SpectralExplorer client:load initialN={12} initialMaxN={24} initialK={1} />
+
+---
+
+## 4. Subespaço Primitivo Coprimo $\mathcal{H}_{\mathrm{sim}}^*$ e Traço $C^*(s)$
+
+<Lemma id="LEM-0009">
+  Para todo $n \in \mathbb{Z}_{>0}$, sejam $\tau^*(n) := |\{(a, b) : ab = n,\; \gcd(a, b) = 1\}|$ e $c^*(n) := |\{(a, b) : ab = n,\; 1 \le a \le b,\; \gcd(a, b) = 1\}|$. Então:
+  1. $\tau^*(n) = 2^{\omega(n)}$ para todo $n \ge 1$ (onde $\omega(n)$ é o número de fatores primos distintos de $n$);
+  2. **(Fronteira em $n = 1$):** $c^*(1) = 1$ (único par diagonal coprimo $(1, 1)$), enquanto para todo $n \ge 2$ não há pares diagonais coprimos e vale $2 c^*(n) = \tau^*(n) = 2^{\omega(n)}$, isto é, $c^*(n) = \frac{2^{\omega(n)} + \delta_{n,1}}{2}$;
+  3. Em particular, $c^*(n) = 1 \iff n = 1$ ou $n = p^\alpha$ (potência de primo com $\alpha \ge 1$);
+  4. **(Decomposição canônica coprima):** A bijeção $(g, (a', b')) \mapsto (ga', gb')$ com $g = \gcd(a, b)$ induz, para todo $n \ge 1$ e todo $k \in \mathbb{N}$:
+     $$
+     c(n) = \sum_{g^2 \mid n} c^*\!\left(\frac{n}{g^2}\right),
+     \qquad
+     M_k(n) = \sum_{g^2 \mid n} g^{2k} M_k^*\!\left(\frac{n}{g^2}\right).
+     $$
+</Lemma>
+
+<Counterexample
+  title="Alerta de Fronteira em c*(n): Potências de Primos e n = 1"
+  witness="c*(1) = 1, c*(4) = c*(8) = c*(9) = 1, embora 1, 4, 8, 9 não sejam primos"
+  recordPath="research/reviews/2026-12-13-REV-0007.md"
+>
+  Diferentemente da multiplicidade simétrica total $c(n)$ (onde $c(n) = 1 \iff n \in \{1\} \cup \mathbb{P}$), a multiplicidade primitiva $c^*(n)$ assume valor $1$ em **todas as potências de primos** $p^\alpha$ ($\alpha \ge 1$) além de $n = 1$ (pois $\omega(p^\alpha) = 1 \implies 2^{\omega(p^\alpha)-1} = 1$). Além disso, $n = 1$ é o único inteiro com par coprimo diagonal $(1, 1)$, originando o termo constante $+1$ em $C^*(s)$.
+</Counterexample>
+
+<Theorem id="THM-0016">
+  O mapa $W : \mathcal{H} \widehat{\otimes} \mathcal{H}_{\mathrm{sim}}^* \to \mathcal{H}_{\mathrm{sim}}$ definido na base ortonormal por $W(|g\rangle \otimes e_{\{a', b'\}}) := e_{\{g a', g b'\}}$ é um **isomorfismo unitário** de espaços de Hilbert satisfazendo:
+  $$
+  W^* K_{\mathrm{sim}} W = 2 H \otimes I + I \otimes K_{\mathrm{sim}}^*,
+  \qquad
+  W^* R W = e^{2H} \otimes R^*.
+  $$
+  Consequentemente, para todo $s \in \mathbb{C}$ com $\operatorname{Re}(s) > 1$, $e^{-s K_{\mathrm{sim}}^*}$ é de classe de traço em $\mathcal{H}_{\mathrm{sim}}^*$ e satisfaz $C(s) = \zeta(2s) C^*(s)$, donde:
+  $$
+  C^*(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}^*}\!\left(e^{-s K_{\mathrm{sim}}^*}\right)
+  = \sum_{n=1}^{\infty} \frac{c^*(n)}{n^s}
+  = \frac{1}{2}\left(\frac{\zeta(s)^2}{\zeta(2s)} + 1\right).
+  $$
+  Analogamente, para todo $k \in \mathbb{N}$ e $\operatorname{Re}(s) > 2k + 1$, vale a fatoração dos momentos primitivos $F_k^*(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}^*}\!\bigl((R^*)^k e^{-s K_{\mathrm{sim}}^*}\bigr) = F_k(s)/\zeta(2s - 2k)$.
+</Theorem>
+
+<Proof title="Demonstração Proposta (Fatoração Unitária W e Produto de Euler)" status="Prova Proposta — Decomposição Finita Formalizada em specMoment_decomp e sym_card_decomp">
+  Pela unicidade de $(g, a', b')$ em `LEM-0009`, $W$ aplica a base ortonormal de $\mathcal{H} \widehat{\otimes} \mathcal{H}_{\mathrm{sim}}^*$ bijetivamente sobre a base ortonormal de $\mathcal{H}_{\mathrm{sim}}$ (preservando a condição diagonal $a' = b' \iff g a' = g b'$), logo estende-se a um operador unitário. Como $\ln((ga')(gb')) = 2\ln g + \ln(a'b')$ e $(ga')^2 + (gb')^2 = g^2((a')^2 + (b')^2)$, seguem as conjugações $W^* K_{\mathrm{sim}} W = 2H \otimes I + I \otimes K_{\mathrm{sim}}^*$ e $W^* R W = e^{2H} \otimes R^*$. Tomando o traço de $e^{-s K_{\mathrm{sim}}}$ para $\operatorname{Re}(s) > 1$, obtém-se $C(s) = \operatorname{Tr}(e^{-2sH})\operatorname{Tr}(e^{-s K_{\mathrm{sim}}^*}) = \zeta(2s) C^*(s)$, dividindo por $\zeta(2s) \neq 0$ em $\operatorname{Re}(s) > 1$. Independentemente, o produto de Euler de $\tau^*(n) = 2^{\omega(n)}$ fornece $\prod_p (1 + 2p^{-s}/(1 - p^{-s})) = \zeta(s)^2/\zeta(2s)$, confirmando $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s) + 1)$.
+</Proof>
+
+---
+
+## 5. Continuação Meromorfa de $C^*(s)$, Polos e Relação Condicional com a RH
+
+<Theorem id="THM-0017">
+  A função $C^*(s) = \frac{1}{2}\!\left(\frac{\zeta(s)^2}{\zeta(2s)} + 1\right)$ estende-se meromorficamente a todo $\mathbb{C}$ com a seguinte estrutura polar completa:
+  1. **(Incondicional — polo em $s = 1$):** polo **duplo** em $s = 1$ com parte principal $\frac{3}{\pi^2 (s - 1)^2}$ e resíduo $\frac{6}{\pi^2}\!\left(\gamma - \frac{\zeta'(2)}{\zeta(2)}\right)$.
+  2. **(Incondicional — pontos regulares e cancelamentos):** $C^*(s)$ é holomorfa em $s = 1/2$ ($C^*(1/2) = 1/2$), em $s = 0$ ($C^*(0) = 1/4$) e em todos os **inteiros negativos pares** $s = -2j$ ($j \ge 1$), onde o zero duplo de $\zeta(s)^2$ cancela o zero simples de $\zeta(2s)$ gerando singularidade removível ($C^*(-2j) = 1/2$).
+  3. **(Incondicional — polos reais negativos ímpares):** polos **simples** em todo inteiro negativo ímpar $s = -(2j - 1)$ ($j \ge 1$), com resíduo não nulo $\frac{\zeta(-(2j-1))^2}{4\,\zeta'(-2(2j-1))}$.
+  4. **(Equivalência estritamente condicional com a Hipótese de Riemann):** Todas as demais candidatas a polos situam-se em $\{ \rho/2 : \zeta(\rho) = 0,\; 0 < \operatorname{Re}(\rho) < 1 \} \subset \{0 < \operatorname{Re}(s) < 1/2\}$. A **Hipótese de Riemann (`OPN-0001`) é verdadeira se, e somente se, $C^*(s)$ é holomorfa em $\{\operatorname{Re}(s) > 1/4\} \setminus \{1\}$** (equivalentemente, todos os polos de $C^*(s)$ na faixa $0 < \operatorname{Re}(s) < 1/2$ jazem na reta $\operatorname{Re}(s) = 1/4$). Sob a RH, não ocorre cancelamento $\zeta(\rho/2) = 0$, e cada zero não trivial $\rho$ de multiplicidade $m(\rho)$ gera um polo genuíno de ordem $m(\rho)$ em $s = \rho/2$.
+
+  *Aviso de honestidade:* Este teorema estabelece uma **reformulação analítica condicional** da RH — **não** a demonstra e **não** trata nenhuma suposta prova recente da RH como validada.
+</Theorem>
+
+<Counterexample
+  title="Cancelamento nos Inteiros Negativos Pares s = −2j (NÃO são Polos de C*(s))"
+  witness="s = -2: ζ(-2)^2 tem zero duplo, ζ(-4) tem zero simples ⇒ C*(-2) = 1/2 (EXP-0006: erro 2.90e-8 em -2 + 10^-6)"
+  recordPath="experiments/results/exp-0006-spectral-arithmetic.json"
+>
+  É falso afirmar que todo zero trivial de $\zeta(2s)$ ($s = -1, -2, -3, \dots$) produz um polo de $C^*(s)$: para $s = -2j$ par, o zero duplo do numerador $\zeta(s)^2$ anula o zero simples do denominador $\zeta(2s)$, tornando a singularidade removível ($C^*(-2j) = 1/2$). Apenas os inteiros negativos ímpares $s = -(2j-1)$ são polos simples.
+</Counterexample>
+
+<Proof title="Demonstração Proposta (Descida pela Parte Imaginária Mínima γ₀)" status="Prova Proposta — Aguardando Revisão Independente">
+  Os itens (1)–(3) seguem das propriedades clássicas de $\zeta(s)$ (polo simples em $s = 1$, $\zeta(2) = \pi^2/6$, zeros simples triviais em $-2m$, não-anulamento em inteiros ímpares negativos $\zeta(-(2j-1)) = -B_{2j}/(2j) \neq 0$). Para (4): se a RH vale, todo zero não trivial $\rho$ tem $\operatorname{Re}(\rho) = 1/2$, logo $\operatorname{Re}(\rho/2) = 1/4$; como $\zeta$ não tem zeros em $\operatorname{Re}(s) = 1/4$ sob a RH, $\zeta(\rho/2) \neq 0$, donde cada $s = \rho/2$ é polo de ordem $m(\rho)$ na reta $\operatorname{Re}(s) = 1/4$ e não há polos em $\{\operatorname{Re}(s) > 1/4\} \setminus \{1\}$. Reciprocamente, suponha por contradição que a RH falhe, de modo que $Z_+ := \{\rho : \zeta(\rho) = 0,\; \frac{1}{2} < \operatorname{Re}(\rho) < 1,\; \operatorname{Im}(\rho) > 0\} \neq \emptyset$. Como $(s-1)\zeta(s)$ é inteira e não identicamente nula, sua interseção com qualquer retângulo compacto $[0, 1] \times [0, \gamma]$ é finita; logo existe $\rho_0 \in Z_+$ com parte imaginária mínima $\gamma_0 = \operatorname{Im}(\rho_0) > 0$. Se $\zeta(\rho_0/2) = 0$, então pela equação funcional e conjugação $\rho_1 := 1 - \overline{\rho_0/2}$ satisfaria $\zeta(\rho_1) = 0$, $\operatorname{Re}(\rho_1) = 1 - \operatorname{Re}(\rho_0)/2 \in (1/2, 3/4)$ e $\operatorname{Im}(\rho_1) = \gamma_0/2 \in (0, \gamma_0)$, contradizendo a minimalidade de $\gamma_0$. Portanto $\zeta(\rho_0/2) \neq 0$, e $s_0 = \rho_0/2$ é obrigatoriamente um polo de $C^*(s)$ com $\operatorname{Re}(s_0) > 1/4$.
+</Proof>
+
+---
+
+## 6. Distinção frente ao Programa de Hilbert–Pólya e Literatura
+
+1. **Literatura primária:** O espaço $\mathcal{H} = \ell^2(\mathbb{N}^{(\mathbb{P})})$ com Hamiltoniano $H|n\rangle = (\ln n)|n\rangle$ e traço $\zeta(s)$ é o **gás de primons / gás de Riemann** introduzido por **B. Julia (1990)** e **D. Spector (1990)**, ampliado por **I. Bakas & M. J. Bowick (1991)** e estruturado pelas isometrias $\mu_p$ em **J.-B. Bost & A. Connes (1995)**.
+2. **Por que esta construção NÃO é um operador de Hilbert–Pólya:**
+   - No programa de Hilbert–Pólya, procura-se um operador autoadjunto cujos **próprios autovalores reais** sejam as partes imaginárias $\gamma$ dos zeros $\rho = \tfrac{1}{2} + i\gamma$ de $\zeta(s)$ (de modo que a autoadjunticidade forçaria $\gamma \in \mathbb{R}$, i.e., a RH).
+   - Em `INV-0005`, os operadores autoadjuntos $H, K, K_{\mathrm{sim}}, K_{\mathrm{sim}}^*$ têm autovalores $\{\ln n : n \ge 1\}$ (e $R$ tem autovalores $\{a^2+b^2\}$). Os zeros $\rho$ só aparecem **fora da região de classe de traço** ($\operatorname{Re}(s) > 1$), como polos $s = \rho/2$ da continuação meromorfa de $C^*(s)$. Assim, a autoadjunticidade de $K_{\mathrm{sim}}^*$ não impõe nenhuma restrição sobre $\operatorname{Re}(\rho)$.
+
+---
+
+## 7. Formalização em Lean 4 das Identidades Finitas
+
+O módulo certificado `formal/PrimeLab/Spectral/ArithmeticSpectrum.lean` (zero `sorry`, zero axiomas artificiais) formaliza os deslocamentos de energia (`energy_shift_mul`), as multiplicidades $\tau(n)$ e $c(n)$ (`ord_pair_card_eq_tau`, `sym_add_anti_eq_tau`, `two_mul_sym_eq_tau_add_sq`, `sym_card_eq_cFun`), a contagem primitiva $\tau^*(n) = 2^{\omega(n)}$ e $c^*(n)$ (`tauStar_one`, `cStar_one`, `two_mul_cStar_eq_tauStar`, `tauStar_eq_two_pow_omega`, `cStar_prime_pow`) e a decomposição canônica coprima dos momentos e multiplicidades (`specMoment_decomp`, `sym_card_decomp`). Todos os itens permanecem em `IN_PROGRESS` até aprovação efetiva de `ci-lean.yml` no PR:
+
+<LeanProof id="LEM-0009" />
+
+---
+
+## 8. Questão de Investigação Derivada (`QST-0006`)
+
+<OpenProblem id="QST-0006">
+  Sob a hipótese de simplicidade dos zeros de $\zeta$, como se comportam os resíduos $\operatorname{Res}_{s=\rho/2} C^*(s) = \frac{\zeta(\rho/2)^2}{4\zeta'(\rho)}$ e os momentos espectrais primitivos $F_k^*(s) = F_k(s)/\zeta(2s - 2k)$ na faixa crítica $0 < \operatorname{Re}(s) < 2k + 1$, e quais invariantes finitos da decomposição $\mathcal{H}_{\mathrm{sim}} \cong \mathcal{H} \widehat{\otimes} \mathcal{H}_{\mathrm{sim}}^*$ admitem formalização analítica em Lean 4 via `LSeries`?
+</OpenProblem>
+
+<ResearchHistory id="INV-0005" />

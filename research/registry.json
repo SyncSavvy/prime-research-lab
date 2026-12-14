@@ -1250,8 +1250,14 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 3,
       "reviewStatus": "IN_REVIEW",
-      "relatedIssues": ["#8", "#11"],
-      "relatedPRs": ["#9", "#10"],
+      "relatedIssues": [
+        "#8",
+        "#11"
+      ],
+      "relatedPRs": [
+        "#9",
+        "#10"
+      ],
       "nextSteps": [
         "Confirmar aprovação real de ci-lean.yml para DivisorMoments.lean (DEF-0008, THM-0006, THM-0008) no PR consolidado antes de qualquer promoção formal.",
         "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED).",
@@ -1317,8 +1323,14 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 2,
       "reviewStatus": "PENDING",
-      "relatedIssues": ["#8", "#11"],
-      "relatedPRs": ["#9", "#10"],
+      "relatedIssues": [
+        "#8",
+        "#11"
+      ],
+      "relatedPRs": [
+        "#9",
+        "#10"
+      ],
       "nextSteps": [
         "Aprofundar identidade de Möbius relacionando log ζ(s) e P(s) = ∑_{n≥2} ⌊1/c(n)⌋ n⁻ˢ.",
         "Executar revisão independente completa dos novos resultados analíticos propostos THM-0010, THM-0011 e THM-0012."
@@ -1802,8 +1814,14 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 2,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8", "#11"],
-      "relatedPRs": ["#9", "#10"],
+      "relatedIssues": [
+        "#8",
+        "#11"
+      ],
+      "relatedPRs": [
+        "#9",
+        "#10"
+      ],
       "nextSteps": [
         "Validar compilação formal de DivisorMoments.lean via ci-lean.yml no Pull Request."
       ]
@@ -1867,7 +1885,9 @@
       "updatedAt": "2026-12-12T22:25:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8"],
+      "relatedIssues": [
+        "#8"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Após aprovação de ci-lean.yml no PR, avaliar promoção formal com verifiedCommit e semanticMatchVerified=true."
@@ -1925,8 +1945,14 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 2,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8", "#11"],
-      "relatedPRs": ["#9", "#10"],
+      "relatedIssues": [
+        "#8",
+        "#11"
+      ],
+      "relatedPRs": [
+        "#9",
+        "#10"
+      ],
       "nextSteps": [
         "Avaliar formalização analítica em Lean 4 usando Mathlib LSeries junto com THM-0004."
       ]
@@ -2002,8 +2028,14 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 2,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8", "#11"],
-      "relatedPRs": ["#9", "#10"],
+      "relatedIssues": [
+        "#8",
+        "#11"
+      ],
+      "relatedPRs": [
+        "#9",
+        "#10"
+      ],
       "nextSteps": [
         "Validar ci-lean.yml no PR consolidado e formalizar em seguida a direção reversa G_k(n) = (2n)^k ⇒ n = p² para k ≥ 1."
       ]
@@ -2060,8 +2092,14 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 2,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8", "#11"],
-      "relatedPRs": ["#9", "#10"],
+      "relatedIssues": [
+        "#8",
+        "#11"
+      ],
+      "relatedPRs": [
+        "#9",
+        "#10"
+      ],
       "nextSteps": [
         "Revisar independentemente THM-0011 (otimalidade E_k(X) ≠ o_k(X^{2k})) e THM-0012 (expansão suavizada Mellin para k = 1)."
       ]
@@ -2112,7 +2150,9 @@
       "updatedAt": "2026-12-12T22:25:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8"],
+      "relatedIssues": [
+        "#8"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Avaliar condicionamento numérico da reconstrução de raízes sob momentos aproximados (QST-0004)."
@@ -2168,7 +2208,9 @@
       "updatedAt": "2026-12-12T22:25:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8"],
+      "relatedIssues": [
+        "#8"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Estudar a distribuição dos parâmetros t = ∑ (α_p − 2β_p) ln p em famílias estruturadas do monoide (QST-0004)."
@@ -2224,7 +2266,9 @@
       "updatedAt": "2026-12-12T22:25:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8"],
+      "relatedIssues": [
+        "#8"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Projetar experimento sobre a concentração de divisores perto de √n (conexão com a função Δ(n) de Hooley) e estabilidade do polinômio de Newton P_n(T)."
@@ -2282,7 +2326,9 @@
       "updatedAt": "2026-12-12T22:25:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#8"],
+      "relatedIssues": [
+        "#8"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Estender medições empíricas da distribuição de t = ln(b/a) e da sensibilidade numérica dos coeficientes de Newton para QST-0004."
@@ -2334,7 +2380,9 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 1,
       "reviewStatus": "PENDING",
-      "relatedIssues": ["#11"],
+      "relatedIssues": [
+        "#11"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Submeter demonstração de não-cancelamento de resíduos e ordem de polos à revisão independente (Reviewer) antes de promover a VERIFIED_INFORMALLY."
@@ -2385,7 +2433,9 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 1,
       "reviewStatus": "PENDING",
-      "relatedIssues": ["#11"],
+      "relatedIssues": [
+        "#11"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Revisar independentemente o cálculo de salto E_k(p) − E_k(p−1) e o fator 1/2 na desigualdade triangular do limsup."
@@ -2441,7 +2491,9 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 1,
       "reviewStatus": "PENDING",
-      "relatedIssues": ["#11"],
+      "relatedIssues": [
+        "#11"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Validar rigorosamente o deslocamento de contorno até Re(s) = −5/2 (estimativa da integral vertical usando Stirling e Phragmén–Lindelöf) em revisão independente."
@@ -2513,7 +2565,10 @@
       "updatedAt": "2026-12-13T10:35:00-03:00",
       "revision": 2,
       "reviewStatus": "IN_REVIEW",
-      "relatedIssues": ["#11", "#22"],
+      "relatedIssues": [
+        "#11",
+        "#22"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Prosseguir Etapa 2 (ChatGPT): restrições modulares adicionais (módulos ímpares, ex. mod 3/mod 5 usando p ≥ 5) e equação diofantina M_2(n) = (p²+1)² sobre candidatos sobreviventes (ex.: n = 2 p_1 p_2).",
@@ -2571,7 +2626,9 @@
       "updatedAt": "2026-12-12T23:35:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#11"],
+      "relatedIssues": [
+        "#11"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Reproduzir também o binário C++ (__uint128_t) em ambiente com g++ ou CI opcional para escalar além de N = 2.000.000, mantendo QST-0005 estritamente OPEN."
@@ -2643,7 +2700,9 @@
       "updatedAt": "2026-12-13T10:35:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#22"],
+      "relatedIssues": [
+        "#22"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Após aprovação efetiva de ci-lean.yml no PR e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
@@ -2708,7 +2767,9 @@
       "updatedAt": "2026-12-13T10:35:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#22"],
+      "relatedIssues": [
+        "#22"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Após aprovação efetiva de ci-lean.yml no PR e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
@@ -2761,10 +2822,743 @@
       "updatedAt": "2026-12-13T10:35:00-03:00",
       "revision": 1,
       "reviewStatus": "APPROVED",
-      "relatedIssues": ["#22"],
+      "relatedIssues": [
+        "#22"
+      ],
       "relatedPRs": [],
       "nextSteps": [
         "Reaproveitar o motor exato na Etapa 2 (ChatGPT) para validar eventuais filtros modulares adicionais sobre os candidatos sobreviventes."
+      ]
+    },
+    {
+      "id": "DEF-0009",
+      "type": "definition",
+      "title": "Espaço de Hilbert Aritmético ℋ = ℓ²(ℕ^{(ℙ)}; ℂ), Hamiltoniano H e Isometrias Primas T_p",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Sobre o monoide comutativo livre M = ℕ^{(ℙ)} (DEF-0002), definimos o espaço de Hilbert complexo separável ℋ := ℓ²(M; ℂ) com base ortonormal {|a⟩ : a ∈ M} e isomorfismo unitário U : ℓ²(ℤ_{>0}; ℂ) ≃ ℋ dado por U(|n⟩) = |v(n)⟩; o Hamiltoniano diagonal H no domínio maximal D(H) = {ψ ∈ ℋ : ∑_a (ln Φ(a))² |ψ(a)|² < ∞} por (Hψ)(a) = (ln Φ(a))ψ(a); e as isometrias lineares de translação prima T_p ∈ B(ℋ) por T_p|a⟩ = |a + e_p⟩ (equivalentes às isometrias μ_p de Bost–Connes).",
+      "assumptions": [
+        "M = ℕ^{(ℙ)} com bijeção Φ : M ≃ ℤ_{>0} (THM-0001, THM-0002)",
+        "p ∈ ℙ"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0002",
+        "DEF-0003",
+        "THM-0002"
+      ],
+      "thematicLinks": [
+        "INV-0001",
+        "INV-0004",
+        "INV-0005",
+        "THM-0013"
+      ],
+      "sourceRefs": [
+        "Julia (1990), Statistical Theory of Numbers, Springer Proc. Phys. 47",
+        "Spector (1990), Commun. Math. Phys. 127(2):239-252",
+        "Bost & Connes (1995), Selecta Math. 1(3):411-457",
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), revisão bibliográfica e de domínios em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Concluir revisão independente externa da formulação de domínios e da conexão com o espaço de Fock bosônico."
+      ]
+    },
+    {
+      "id": "THM-0013",
+      "type": "theorem",
+      "title": "Autoadjunticidade de H, Comutação [H, T_p] = (ln p) T_p e Traço Tr(e^{−sH}) = ζ(s)",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Para (ℋ, H, T_p) de DEF-0009: (1) H em seu domínio maximal D(H) é fechado, densamente definido, autoadjunto (H* = H), essencialmente autoadjunto em c_{00}(M), positivo semidefinido (ker H = ℂ|0⟩) e tem resolvente compacto com espectro simples σ(H) = {ln n : n ∈ ℤ_{>0}}; (2) cada T_p é isometria limitada (T_p* T_p = I, T_p T_p* = P_{a_p ≥ 1} ≠ I, não unitária e não autoadjunta), preserva D(H) e satisfaz [H, T_p]ψ = (ln p) T_p ψ para todo ψ ∈ D(H); (3) e^{−sH} pertence à classe de traço S_1(ℋ) se e somente se Re(s) > 1, valendo Tr_ℋ(e^{−sH}) = ζ(s).",
+      "assumptions": [
+        "p ∈ ℙ",
+        "ψ ∈ D(H) para a relação de comutação [H, T_p]",
+        "s ∈ ℂ com Re(s) > 1 para classe de traço e identidade Tr(e^{−sH}) = ζ(s)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0009",
+        "LEM-0001",
+        "DEF-0006"
+      ],
+      "thematicLinks": [
+        "INV-0001",
+        "INV-0004",
+        "INV-0005",
+        "THM-0005",
+        "THM-0014"
+      ],
+      "sourceRefs": [
+        "Julia (1990), Statistical Theory of Numbers",
+        "Spector (1990), Commun. Math. Phys. 127(2):239-252",
+        "Bost & Connes (1995), Selecta Math. 1(3):411-457",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), auditado quanto a domínio maximal e isometrias em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.energy_shift_mul",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Formalizada apenas a identidade escalar de deslocamento de energia log(p*n) - log(n) = log(p) em ArithmeticSpectrum.lean; teoria de operadores ilimitados e classe de traço permanecem informais."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Revisão independente externa da demonstração de autoadjunticidade e de classe de traço."
+      ]
+    },
+    {
+      "id": "DEF-0010",
+      "type": "definition",
+      "title": "Operadores Tensoriais K, K_sim em Sym²(ℋ), Operador Geométrico R e Subespaço Primitivo ℋ_sim*",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Em ℋ^{⊗2} = ℋ ⊗̂ ℋ com involução unitária de troca Σ(|a⟩ ⊗ |b⟩) = |b⟩ ⊗ |a⟩, definimos K := closure(H ⊗ I + I ⊗ H) com K(|a⟩ ⊗ |b⟩) = ln(ab)(|a⟩ ⊗ |b⟩), o subespaço simétrico ℋ_sim := Sym²(ℋ) = Im((I+Σ)/2) com base ortonormal {e_{a,b} : 1 ≤ a ≤ b} e restrição K_sim := K|_{ℋ_sim}, o operador geométrico diagonal R := e^{2H} ⊗ I + I ⊗ e^{2H} com autovalores a² + b², e o subespaço primitivo coprimo ℋ_sim* := span_cl{e_{a,b} : 1 ≤ a ≤ b, gcd(a, b) = 1} com restrições K_sim* e R*.",
+      "assumptions": [
+        "a, b ∈ ℤ_{>0}",
+        "Domínio maximal de multiplicação para K e R em ℓ²(ℤ_{>0}²; ℂ)"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0009",
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "INV-0005",
+        "THM-0014",
+        "THM-0015",
+        "THM-0016"
+      ],
+      "sourceRefs": [
+        "Julia (1990), Statistical Theory of Numbers",
+        "Bakas & Bowick (1991), J. Math. Phys. 32(7):1881-1884",
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), revisada em REV-0007 conectando DEF-0005 e DEF-0008 (PR #12)",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.symDivPairs",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Conjuntos finitos indexadores symDivPairs, antiDivPairs, primOrdPairs, primSymPairs, specMoment e primMoment definidos em ArithmeticSpectrum.lean; aguardando CI Lean."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Conectar formalmente com DEF-0008 após integração do PR #12."
+      ]
+    },
+    {
+      "id": "THM-0014",
+      "type": "theorem",
+      "title": "Multiplicidades τ(n) em K e c(n) em K_sim e Traço Tr(e^{−s K_sim}) = C(s) = (ζ(s)² + ζ(2s))/2",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Para todo n ∈ ℤ_{>0}, o autoespaço V_n = ker(K − (ln n)I) ⊂ ℋ^{⊗2} tem dimensão τ(n), o autoespaço simétrico V_n^{sim} = V_n ∩ Sym²(ℋ) tem dimensão c(n) = ⌈τ(n)/2⌉ = (τ(n) + I_□(n))/2 e o complemento antissimétrico V_n^{ant} tem dimensão ⌊τ(n)/2⌋ (com dim V_n^{sim} + dim V_n^{ant} = τ(n)). Para todo s ∈ ℂ com Re(s) > 1, e^{−sK} e e^{−s K_sim} são de classe de traço e satisfazem Tr(e^{−sK}) = ζ(s)² e Tr(e^{−s K_sim}) = C(s) = (ζ(s)² + ζ(2s))/2 (recuperando THM-0004 via Tr(Σ(A ⊗ A)) = Tr(A²)).",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "s ∈ ℂ com Re(s) > 1 para classe de traço"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0010",
+        "THM-0013",
+        "THM-0003",
+        "THM-0004"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "INV-0005",
+        "THM-0015",
+        "THM-0016",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md",
+        "experiments/results/exp-0006-spectral-arithmetic.json"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), revisão e prova functorial via Σ em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.sym_card_eq_cFun",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Identidades finitas de multiplicidades provadas sem sorry em ArithmeticSpectrum.lean (ord_pair_card_eq_tau, sym_add_anti_eq_tau, two_mul_sym_eq_tau_add_sq, sym_card_eq_cFun); parte analítica de traço permanece informal e aguarda CI Lean."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Validar ci-lean.yml para ArithmeticSpectrum.lean e submeter revisão independente externa."
+      ]
+    },
+    {
+      "id": "THM-0015",
+      "type": "theorem",
+      "title": "Representação Espectral dos Momentos Geométricos F_k(s) = Tr(R^k e^{−s K_sim}) para Re(s) > 2k + 1",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "O operador geométrico R = e^{2H} ⊗ I + I ⊗ e^{2H} é autoadjunto, ≥ 2I e comuta fortemente com K e Σ, satisfazendo Tr_{V_n^{sim}}(R^k) = M_k(n) = ∑_{ab=n, a≤b} (a² + b²)^k. Para todo k ∈ ℕ e s ∈ ℂ, o operador R^k e^{−s K_sim} pertence à classe de traço S_1(ℋ_sim) se e somente se Re(s) > 2k + 1, e nessa região vale F_k(s) = Tr_{ℋ_sim}(R^k e^{−s K_sim}) = (1/2) ∑_{j=0}^k C(k, j) ζ(s − 2j) ζ(s − 2k + 2j) + 2^{k−1} ζ(2s − 2k) (conectando-se a DEF-0008 e THM-0007 do PR #12).",
+      "assumptions": [
+        "k ∈ ℕ",
+        "s ∈ ℂ com Re(s) > 2k + 1 (abscissa exata de classe de traço)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0010",
+        "THM-0014",
+        "DEF-0008",
+        "THM-0006",
+        "THM-0007"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "INV-0005",
+        "THM-0016",
+        "QST-0006",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md",
+        "PR #12 (DEF-0008, THM-0006, THM-0007 — ligação pendente após merge)",
+        "experiments/results/exp-0006-spectral-arithmetic.json"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), demonstração via expansão binomial de operadores e Tr(Σ(A⊗B))=Tr(AB) em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.specMoment_zero_eq_cFun",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Formalizadas em ArithmeticSpectrum.lean as identidades finitas specMoment_zero_eq_cFun e specMoment_decomp; a identidade analítica de traço F_k(s) permanece informal."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Vincular explicitamente DEF-0008 e THM-0007 nas dependências após merge do PR #12."
+      ]
+    },
+    {
+      "id": "LEM-0009",
+      "type": "lemma",
+      "title": "Decomposição Canônica Coprima de Pares de Divisores e Fórmula Exata c*(n) = (2^{ω(n)} + δ_{n,1})/2",
+      "domain": "divisor-geometry",
+      "researchLine": 8,
+      "statement": "Para todo n ∈ ℤ_{>0}, sejam τ*(n) = |{(a,b) : ab = n, gcd(a,b) = 1}| e c*(n) = |{(a,b) : ab = n, 1 ≤ a ≤ b, gcd(a,b) = 1}|. Então: (1) τ*(n) = 2^{ω(n)}; (2) c*(1) = 1 e, para todo n ≥ 2, 2 c*(n) = τ*(n) = 2^{ω(n)} (logo c*(n) = 1 ⇔ n = 1 ou n = p^α, potência de primo); (3) pela bijeção canônica (g, (a', b')) ↦ (ga', gb') com g = gcd(a,b), valem exatamente c(n) = ∑_{g² ∣ n} c*(n/g²) e M_k(n) = ∑_{g² ∣ n} g^{2k} M_k*(n/g²) para todo k ∈ ℕ.",
+      "assumptions": [
+        "n ∈ ℤ_{>0}",
+        "k ∈ ℕ",
+        "ω(n) = número de fatores primos distintos de n"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0005",
+        "THM-0001"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0005",
+        "THM-0016",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "Hardy & Wright, An Introduction to the Theory of Numbers (Teorema 302)",
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), refinado com fronteira n=1, c*(p^α)=1 e fatoração de momentos em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.tauStar_eq_two_pow_omega",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Provados sem sorry em ArithmeticSpectrum.lean: tauStar_one, cStar_one, two_mul_cStar_eq_tauStar, tauStar_eq_two_pow_omega, cStar_prime_pow, specMoment_decomp e sym_card_decomp; aguardando aprovação de ci-lean.yml no PR."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Fronteira em c*(n): c*(n) = 1 inclui todas as potências de primos p^α (α ≥ 1), além de n = 1.",
+          "witness": "c*(1) = 1, c*(4) = c*(8) = c*(9) = 1 (pois ω(p^α) = 1 ⇒ 2^{1−1} = 1).",
+          "recordPath": "research/reviews/2026-12-13-REV-0007.md"
+        }
+      ],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Após CI Lean verde, revisar correspondência semântica completa de LEM-0009 (faltando apenas a recíproca c*(n) = 1 ⇒ n = 1 ou potência de primo em Lean)."
+      ]
+    },
+    {
+      "id": "THM-0016",
+      "type": "theorem",
+      "title": "Fatoração Unitária ℋ_sim ≃ ℋ ⊗̂ ℋ_sim* e Traço Primitivo C*(s) = (ζ(s)²/ζ(2s) + 1)/2",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "O mapa W : ℋ ⊗̂ ℋ_sim* → ℋ_sim definido por W(|g⟩ ⊗ e_{a',b'}) = e_{ga', gb'} é um isomorfismo unitário entrelaçando W* K_sim W = 2H ⊗ I + I ⊗ K_sim* e W* R W = e^{2H} ⊗ R*. Consequentemente, para Re(s) > 1, e^{−s K_sim*} é de classe de traço com C(s) = ζ(2s) C*(s), donde C*(s) = Tr_{ℋ_sim*}(e^{−s K_sim*}) = (ζ(s)²/ζ(2s) + 1)/2; analogamente, para Re(s) > 2k + 1, F_k*(s) = Tr_{ℋ_sim*}((R*)^k e^{−s K_sim*}) = F_k(s)/ζ(2s − 2k).",
+      "assumptions": [
+        "Re(s) > 1 para C*(s)",
+        "Re(s) > 2k + 1 para os momentos primitivos F_k*(s)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0010",
+        "LEM-0009",
+        "THM-0014"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0004",
+        "INV-0005",
+        "THM-0015",
+        "THM-0017",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "Hardy & Wright, Teorema 302",
+        "Titchmarsh, The Theory of the Riemann Zeta-Function (§1.2)",
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), complementado com isomorfismo unitário W e fatoração F_k* em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.sym_card_decomp",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Decomposição combinatória finita c(n) = ∑_{g²∣n} c*(n/g²) e M_k(n) = ∑_{g²∣n} g^{2k} M_k*(n/g²) formalizada sem sorry (sym_card_decomp, specMoment_decomp); isomorfismo unitário W e traços analíticos permanecem informais."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Revisar independentemente o argumento do operador unitário W e da série C*(s)."
+      ]
+    },
+    {
+      "id": "THM-0017",
+      "type": "theorem",
+      "title": "Polos da Continuação Meromorfa de C*(s) e Equivalência Condicional com a Hipótese de Riemann",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "A continuação meromorfa de C*(s) = (ζ(s)²/ζ(2s) + 1)/2 a ℂ possui: (1) polo duplo em s = 1 de parte principal 3/(π²(s−1)²) e resíduo (6/π²)(γ − ζ'(2)/ζ(2)); (2) pontos regulares em s = 1/2 (C*(1/2)=1/2), s = 0 (C*(0)=1/4) e singularidades removíveis em todos os inteiros negativos pares s = −2j (C*(−2j)=1/2, pois o zero duplo de ζ(s)² cancela o zero simples de ζ(2s)); (3) polos simples em todos os inteiros negativos ímpares s = −(2j−1) com resíduo ζ(−(2j−1))²/(4ζ'(−2(2j−1))) ≠ 0; (4) equivalência estritamente condicional: a Hipótese de Riemann vale se e somente se C*(s) é holomorfa em {Re(s) > 1/4} \\ {1} (via descida pela parte imaginária mínima γ_0 > 0), caso em que todo zero não trivial ρ gera polo genuíno em s = ρ/2 de ordem m(ρ). Não constitui prova da RH nem operador de Hilbert–Pólya; nenhuma alegação recente de prova da RH é considerada validada.",
+      "assumptions": [
+        "Propriedades clássicas da continuação meromorfa e equação funcional de ζ(s)",
+        "Consequências sobre a reta Re(s) = 1/4 são estritamente CONDICIONAIS à Hipótese de Riemann (OPN-0001)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0016",
+        "DEF-0006"
+      ],
+      "thematicLinks": [
+        "INV-0004",
+        "INV-0005",
+        "OPN-0001",
+        "QST-0006",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "Riemann (1859)",
+        "Titchmarsh, The Theory of the Riemann Zeta-Function (§14)",
+        "Berry & Keating (1999), H = xp and the Riemann Zeros",
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md",
+        "experiments/results/exp-0006-spectral-arithmetic.json"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0007), auditado com classificação de cancelamentos em −2j e prova de descida em γ_0 em REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Cancelamento de polos em inteiros negativos pares s = −2j: zeros triviais de ζ(2s) em −4j NÃO geram polos de C*(s).",
+          "witness": "Em s = −2, ζ(s)² tem zero duplo e ζ(2s) tem zero simples, logo C*(−2) = 1/2 (EXP-0006: erro 2,90e-8 em −2 + 10⁻⁶).",
+          "recordPath": "experiments/results/exp-0006-spectral-arithmetic.json"
+        }
+      ],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Auditoria externa da prova de descida por γ_0 mínimo no argumento de equivalência condicional com a RH."
+      ]
+    },
+    {
+      "id": "QST-0006",
+      "type": "research_question",
+      "title": "Resíduos e Simplicidade dos Polos de C*(s) em ρ/2, Momentos Primitivos F_k*(s) e Fronteira frente a Hilbert–Pólya",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Como se comportam os resíduos Res_{s=ρ/2} C*(s) = ζ(ρ/2)²/(4ζ'(ρ)) (condicionalmente à simplicidade dos zeros de ζ) e a estrutura polar dos momentos primitivos F_k*(s) = F_k(s)/ζ(2s − 2k) na faixa crítica 0 < Re(s) < 2k + 1? Quais limites estruturais separam sistemas de gás de Riemann/Bost–Connes (espectro {ln n}) de eventuais realizações do programa de Hilbert–Pólya?",
+      "assumptions": [
+        "Distinção explícita mantida entre espectro aritmético {ln n} e programa de Hilbert–Pólya",
+        "Nenhuma alegação de resolução da RH"
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0015",
+        "THM-0017"
+      ],
+      "thematicLinks": [
+        "INV-0004",
+        "INV-0005",
+        "OPN-0001",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Questão aberta estruturada a partir de INB-0007 e revisão REV-0007",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Classificar os polos de F_k*(s) = F_k(s)/ζ(2s − 2k) para k ≥ 1 (incluindo cancelamentos entre polos de F_k e zeros de ζ(2s − 2k)).",
+        "Investigar assintótica suavizada de ∑ c*(n) e^{−n/X} em conexão com a faixa Re(s) = 1/4."
+      ]
+    },
+    {
+      "id": "EXP-0006",
+      "type": "experiment",
+      "title": "Verificação Exata e Numérica da Geometria Espectral da Aritmética (N ≤ 10.000)",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Experimento reproduzível em Python 3.13 (sem dependências externas): (A) aritmética inteira exata com 0 discrepâncias em 1 ≤ n ≤ 10.000 para τ(n), c(n) + c_ant(n) = τ(n), τ*(n) = 2^{ω(n)}, c*(n) = (2^{ω(n)} + δ_{n,1})/2, caracterização c*(n) = 1 ⇔ n = 1 ou potência de primo, e decomposição c(n) = ∑_{g²∣n} c*(n/g²), mais 10.000 comparações exatas (n ≤ 2000, 0 ≤ k ≤ 4) para M_k(n) = ∑_{g²∣n} g^{2k} M_k*(n/g²); (B) verificação numérica de [H, T_p] (erro ≤ 1,78e-15 em 12.500 pares), traços truncados, singularidades removíveis em s = −2, −4, resíduos em s = −1, −3 (erro rel. ≤ 7,59e-11) e polos em s = ρ_1/2, ρ_2/2.",
+      "assumptions": [
+        "Parte A é verificação finita exata (N ≤ 10.000 / 2.000); Parte B é aproximação numérica (não prova teoremas universais nem a RH)"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0010",
+        "LEM-0009",
+        "THM-0014",
+        "THM-0016"
+      ],
+      "thematicLinks": [
+        "INV-0005",
+        "THM-0013",
+        "THM-0015",
+        "THM-0017",
+        "QST-0006"
+      ],
+      "sourceRefs": [
+        "experiments/python/spectral_arithmetic_exp.py",
+        "experiments/results/exp-0006-spectral-arithmetic.json",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "agent",
+        "attribution": "Experimentalist / Antigravity (reprodução independente da investigação INB-0007)",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/analytic-number-theory/spectral-arithmetic.mdx",
+      "docSlug": "analytic-number-theory/spectral-arithmetic",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Estender sondagens numéricas dos polos de F_k*(s) (k = 1, 2) e dos resíduos em ρ_j/2 (QST-0006)."
+      ]
+    },
+    {
+      "id": "INV-0005",
+      "type": "investigation",
+      "title": "Investigação G: Geometria Espectral da Aritmética (ℋ = ℓ²(ℕ^{(ℙ)}), Sym²(ℋ), R e Subespaço Primitivo)",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Conectar INV-0001, INV-0003 e INV-0004 via espaço de Hilbert ℋ = ℓ²(ℕ^{(ℙ)}; ℂ), Hamiltoniano diagonal H (autovalores ln n), isometrias T_p ([H, T_p] = (ln p)T_p), operador tensorial simétrico K_sim (multiplicidade c(n), traço C(s)), operador geométrico R (momentos F_k(s) = Tr(R^k e^{−s K_sim})) e subespaço primitivo coprimo ℋ_sim* (traço C*(s) = (ζ(s)²/ζ(2s) + 1)/2 e análise meromorfa condicional frente à RH, preservando estrita distinção do programa de Hilbert–Pólya).",
+      "assumptions": [
+        "Operadores autoadjuntos com espectro puramente aritmético {ln n}; distinto de Hilbert–Pólya",
+        "Consequências envolvendo a RH mantidas estritamente condicionais"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0009",
+        "DEF-0010",
+        "LEM-0009",
+        "THM-0013",
+        "THM-0014",
+        "THM-0015",
+        "THM-0016",
+        "THM-0017"
+      ],
+      "thematicLinks": [
+        "INV-0001",
+        "INV-0003",
+        "INV-0004",
+        "OPN-0001",
+        "QST-0006",
+        "EXP-0006"
+      ],
+      "sourceRefs": [
+        "papers/spectral-arithmetic/main.tex",
+        "research/inbox/2026-12-13-INB-0007.md",
+        "research/reviews/2026-12-13-REV-0007.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Investigação elaborada pelo ChatGPT via Mateus (INB-0007), revisada e formalizada em parte finita por Antigravity (REV-0007)",
+        "inboxPath": "research/inbox/2026-12-13-INB-0007.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0005-spectral-arithmetic.mdx",
+      "docSlug": "investigations/inv-0005-spectral-arithmetic",
+      "proofPath": "papers/spectral-arithmetic/main.tex",
+      "formalization": {
+        "file": "formal/PrimeLab/Spectral/ArithmeticSpectrum.lean",
+        "declaration": "PrimeLab.Spectral.specMoment_decomp",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-13-REV-0007.md",
+        "notes": "Identidades finitas de multiplicidades e decomposição coprima formalizadas sem sorry em ArithmeticSpectrum.lean; aguardando CI Lean no PR independente."
+      },
+      "experiments": [
+        "experiments/python/spectral_arithmetic_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T00:25:00-03:00",
+      "updatedAt": "2026-12-13T00:25:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#12"
+      ],
+      "nextSteps": [
+        "Concluir revisão independente externa dos resultados analíticos propostos (THM-0013..THM-0017) e do experimento EXP-0006.",
+        "Confirmar aprovação de ci-lean.yml para ArithmeticSpectrum.lean antes de qualquer promoção formal.",
+        "Após merge do PR #12, conectar explicitamente DEF-0008, THM-0006 e THM-0007 nas dependências de THM-0015.",
+        "Avançar QST-0006 (polos de F_k*(s) e resíduos de C*(s) em ρ/2)."
       ]
     }
   ]

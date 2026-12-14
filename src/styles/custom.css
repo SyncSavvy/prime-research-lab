@@ -437,7 +437,7 @@
 
 .prl-inv-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 1rem;
   margin: 1.15rem 0 1.5rem 0;
 }
@@ -448,12 +448,40 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1.15rem 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 0.8rem;
   border: 1px solid var(--prl-border);
   border-top: 3px solid var(--prl-inv);
   background: var(--prl-surface);
   box-shadow: var(--prl-shadow);
   transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.prl-inv-card > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.prl-inv-card .prl-pill {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 0.65rem;
+  text-align: left;
+}
+
+.prl-inv-card .prl-chip-list {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.prl-inv-card .prl-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .prl-inv-card:hover {
@@ -467,12 +495,15 @@
   justify-content: space-between;
   gap: 0.5rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .prl-inv-card-title {
   margin: 0.15rem 0 0 0 !important;
   font-size: 1.02rem !important;
   line-height: 1.35 !important;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .prl-inv-card-title a {
@@ -490,6 +521,8 @@
   font-size: 0.85rem;
   color: var(--prl-text-muted);
   line-height: 1.55;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .prl-inv-card-foot {
@@ -500,8 +533,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  min-width: 0;
   font-size: 0.78rem;
   color: var(--prl-text-muted);
+}
+
+.prl-inv-card-foot a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Recent Discoveries / Observatory Feed ---------- */
@@ -860,4 +899,18 @@
   background: var(--prl-surface-alt);
   border: 1px solid var(--prl-border);
   margin: 0;
+}
+
+/* Long Lean status labels also occur outside investigation cards. */
+.prl-box-header > *,
+.prl-viz-controls > *,
+.prl-viz-controls select,
+.prl-pill.prl-pill-warn {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.prl-pill.prl-pill-warn {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

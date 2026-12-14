@@ -49,6 +49,7 @@ export default defineConfig({
             { label: 'INV-0002: Adição Transportada (⊕)', slug: 'investigations/inv-0002-transported-addition' },
             { label: 'INV-0003: Geometria dos Divisores & c(n)', slug: 'investigations/inv-0003-divisor-geometry' },
             { label: 'INV-0004: Ponte Analítica & Dirichlet', slug: 'investigations/inv-0004-analytic-bridge' },
+            { label: 'INV-0005: Geometria Espectral da Aritmética', slug: 'investigations/inv-0005-spectral-arithmetic' },
           ],
         },
         {
@@ -79,6 +80,7 @@ export default defineConfig({
           label: '9–12. Teoria Analítica & Abertos',
           items: [
             { label: '9. Séries de Dirichlet e c(n)', slug: 'analytic-number-theory/dirichlet-series' },
+            { label: '9B. Geometria Espectral da Aritmética', slug: 'analytic-number-theory/spectral-arithmetic' },
             { label: '10. Produto de Euler e Função Zeta', slug: 'analytic-number-theory/euler-product-zeta' },
             { label: '11. Distribuição dos Números Primos', slug: 'analytic-number-theory/prime-distribution' },
             { label: '12. Problemas em Aberto', slug: 'analytic-number-theory/open-problems' },

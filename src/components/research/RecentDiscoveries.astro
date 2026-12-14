@@ -1,116 +1,33 @@
 ---
+import { buildScientificCatalog } from '../../lib/scientificCatalog';
+import { ScientificCatalog } from './ScientificCatalog';
+
 interface Props {
   compact?: boolean;
   id?: string;
 }
 
 const { compact = false, id = 'descobertas-recentes' } = Astro.props;
-
-interface DiscoveryEntry {
-  idBadge: string;
-  tag: string;
-  pillClass: string;
-  title: string;
-  summary: string;
-  href: string;
-  date: string;
-}
-
-const entries: DiscoveryEntry[] = [
-  {
-    idBadge: 'QST-0005 / EXP-0005',
-    tag: 'Issue #11 · Em Aberto',
-    pillClass: 'prl-pill-qst',
-    title: 'Consolidação dos Momentos Geométricos, 3 novos teoremas propostos e injetividade aberta de M_2',
-    summary:
-      'Issue #11 consolidada (REV-0006): correções de fronteira (k=0 em THM-0008, M_2(2)·M_2(3)≠M_2(6)), precisão BigInt corrigida, 39/39 declarações Lean auditadas, THM-0010..0012 registrados como PROOF_PROPOSED e EXP-0005 reproduzido sem colisões de M_2 até N = 2.000.000 (mantendo QST-0005 estritamente OPEN).',
-    href: '/divisor-geometry/divisor-moments/',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'THM-0006',
-    tag: 'Issue #8 · INV-0003/0004',
-    pillClass: 'prl-pill-info',
-    title: 'Teoria dos Momentos Geométricos dos Divisores incorporada (M_k, G_k, F_k, H_z)',
-    summary:
-      'Ingerida e revisada independentemente (REV-0005): identidade aritmética exata de M_k(n), critério de primalidade G_k(n)=0 ⇔ n primo com cota (2n)^k, série de Dirichlet F_k(s), reconstrução de Newton e ponte hiperbólica H_z(n). Reproduzida com 14.000 comparações exatas em Python (EXP-0004) e formalizada em DivisorMoments.lean.',
-    href: '/divisor-geometry/divisor-moments/',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'THM-0001 / 0002',
-    tag: 'Evidência CI · REV-0004',
-    pillClass: 'prl-pill-ok',
-    title: 'Primeiras certificações formais: fatoração única e monoide de expoentes',
-    summary: 'CI Lean 49038362059 aprovado: 26 declarações auditadas no commit 219e565. A revisão REV-0003 confirmou a correspondência completa dos dois resultados clássicos; os demais mantêm suas lacunas explícitas.',
-    href: '/formal-methods/lean4-mathlib/',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'QST-0002',
-    tag: 'Nova Frente · INV-0002',
-    pillClass: 'prl-pill-qst',
-    title: 'Condição exata para saltos de valoração na adição transportada (a ⊕ b)',
-    summary:
-      'Quando dois operandos têm o mesmo expoente primo a_p = b_p = k, o salto Δ_p ≥ r ocorre se, e somente se, u + w ≡ 0 (mod p^r). Para p = 2, o salto Δ_2 ≥ 1 é incondicional (soma de ímpares), formalizado em expVec_add_jump_iff e expVec_add_two_strict_jump.',
-    href: '/multiplicative-geometry/addition-vs-multiplication/#QST-0002',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'REV-0003',
-    tag: 'Auditoria Lean 4.14',
-    pillClass: 'prl-pill-warn',
-    title: 'Compilação Lean 4 reparada e auditoria semântica independente concluída',
-    summary:
-      'Corrigidos os erros do workflow 49024193594 e de TransportedAddition.lean; 26 declarações sem sorry auditadas localmente (somente propext, Classical.choice, Quot.sound). Nenhum item foi promovido antes do CI verde, e lacunas parciais de LEM-0001/0002/0003 e THM-0003 estão mapeadas.',
-    href: '/formal-methods/lean4-mathlib/',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'LEM-0002',
-    tag: 'Revisado · Rev 2',
-    pillClass: 'prl-pill-info',
-    title: 'Fatoração pelo suporte comum e emergência obrigatória de novos primos em a ⊕ b',
-    summary:
-      'Revisão independente (REV-0002) clarificou a subtração bem-definida no monoide, o salto quando a_p = b_p e o caso de fronteira 0 ⊕ 0 = e_2: após fatorar g = min(a, b), o suporte de a′ ⊕ b′ é sempre não vazio e disjunto de supp(a′) ∪ supp(b′).',
-    href: '/investigations/inv-0002-transported-addition/',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'THM-0003',
-    tag: 'Caso de Fronteira n = 1',
-    pillClass: 'prl-pill-err',
-    title: 'Refutação do filtro ingênuo ⌊1/c(n)⌋ e correção rigorosa do critério de primalidade',
-    summary:
-      'O teste de fronteira mostrou que c(1) = 1 faz ⌊1/c(1)⌋ = 1 mesmo com 1 não primo. O contraexemplo foi preservado em research/refuted/ e o teorema corrigido para n ≥ 2 (ou subtração explícita do termo n = 1 na ponte analítica).',
-    href: '/divisor-geometry/hyperbolas-primality/#THM-0003',
-    date: '2026-12-12',
-  },
-  {
-    idBadge: 'QST-0001',
-    tag: 'Rigor Taxonômico',
-    pillClass: 'prl-pill-qst',
-    title: 'Reclassificação transparente de CON-0001 para Questão de Investigação',
-    summary:
-      'CON-0001 foi preservado como SUPERSEDED sem apagar o histórico e convertido em QST-0001, reservando o selo de conjectura (CON-XXXX) estritamente para proposições quantitativas falsificáveis.',
-    href: '/multiplicative-geometry/addition-vs-multiplication/#QST-0001',
-    date: '2026-12-12',
-  },
-];
-
-const visibleEntries = compact ? entries.slice(0, 3) : entries;
+const snapshot = buildScientificCatalog();
 ---
 
-<section class="prl-obs-panel not-content" id={id}>
+<section
+  class="prl-obs-panel prl-obs-panel-grid not-content"
+  id={id}
+  aria-label="Descobertas e resultados científicos"
+>
   <div class="prl-obs-top">
     <div>
       <div class="prl-obs-eyebrow">
         <span class="prl-pill-dot" aria-hidden="true" />
-        <span>Caderno do Observatório</span>
+        <span>Catálogo Vivo do Observatório · Publisher</span>
       </div>
-      <h2 class="prl-obs-heading">Descobertas e Avanços Recentes</h2>
+      <h2 class="prl-obs-heading">Descobertas e Resultados Científicos</h2>
       <p class="prl-obs-lead">
-        Registro cronológico de novos resultados revisados, correções de casos de fronteira, avanços formais em Lean 4 e frentes abertas — sempre com IDs permanentes e sem ocultar limitações.
+        Catálogo gerado automaticamente a cada build a partir de <code>research/registry.json</code>,
+        apresentando apenas teoremas e lemas publicados e revisados — distinguindo explicitamente
+        revisão, formalização em Lean 4 e originalidade (fatos clássicos nunca são apresentados como
+        descobertas inéditas).
       </p>
     </div>
     <div class="prl-obs-telemetry">
@@ -118,25 +35,5 @@ const visibleEntries = compact ? entries.slice(0, 3) : entries;
     </div>
   </div>
 
-  <div class="prl-feed-list">
-    {visibleEntries.map((entry) => (
-      <article class="prl-feed-item">
-        <div class="prl-feed-head">
-          <span class="prl-id-badge">{entry.idBadge}</span>
-          <span class={`prl-pill ${entry.pillClass}`}>
-            <span class="prl-pill-dot" aria-hidden="true" />
-            {entry.tag}
-          </span>
-        </div>
-        <h3 class="prl-feed-title">
-          <a href={entry.href}>{entry.title}</a>
-        </h3>
-        <p class="prl-feed-body">{entry.summary}</p>
-        <div style="margin-top: auto; padding-top: 0.35rem; font-size: 0.75rem; color: var(--prl-text-muted); display: flex; justify-content: space-between; align-items: center;">
-          <span>Registrado em {entry.date}</span>
-          <a href={entry.href} style="text-decoration: none; font-weight: 600;">Ler dossiê →</a>
-        </div>
-      </article>
-    ))}
-  </div>
+  <ScientificCatalog client:load snapshot={snapshot} compact={compact} />
 </section>

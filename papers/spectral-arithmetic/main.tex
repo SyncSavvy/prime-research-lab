@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{definition}{Defini\c{c}\~ao}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{lemma}{Lema}[section]
+\newtheorem{remark}{Observa\c{c}\~ao}[section]
+
+\title{Geometria Espectral da Aritm\'etica: O G\'as de Riemann, Pot\^encias Tensoriais Sim\'etricas, Momentos dos Divisores e o Subespa\c{c}o Primitivo Coprimo}
+\author{Prime Research Lab -- IDs can\^onicos: \texttt{INV-0005}, \texttt{DEF-0009}--\texttt{DEF-0010}, \texttt{LEM-0009}, \texttt{THM-0013}--\texttt{THM-0017}}
+\date{13 de dezembro de 2026 -- Rascunho Estruturado v0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conectamos o monoide comutativo livre $\mathbb{N}^{(\mathbb{P})}$ (\texttt{INV-0001}), a geometria das circunfer\^encias de divisores (\texttt{INV-0003}) e a ponte anal\'itica com $\zeta(s)$ (\texttt{INV-0004}) no espa\c{c}o de Hilbert $\mathcal{H} = \ell^2(\mathbb{N}^{(\mathbb{P})}; \mathbb{C})$. Estudamos o Hamiltoniano diagonal $H$ de autovalores $\ln n$, as isometrias de transla\c{c}\~ao prima $T_p$ com $[H, T_p] = (\ln p) T_p$, o operador tensorial $K = \overline{H \otimes I + I \otimes H}$ e sua restri\c{c}\~ao sim\'etrica $K_{\mathrm{sim}}$ em $\operatorname{Sym}^2(\mathcal{H})$ com multiplicidade $c(n) = \lceil \tau(n)/2 \rceil$ e tra\c{c}o $C(s) = (\zeta(s)^2 + \zeta(2s))/2$. Introduzimos o operador geom\'etrico diagonal $R = e^{2H} \otimes I + I \otimes e^{2H}$ que realiza os momentos $F_k(s) = \operatorname{Tr}(R^k e^{-s K_{\mathrm{sim}}})$ ($\operatorname{Re}(s) > 2k + 1$) e demonstramos a fatora\c{c}\~ao unit\'aria $\mathcal{H}_{\mathrm{sim}} \cong \mathcal{H} \widehat{\otimes} \mathcal{H}_{\mathrm{sim}}^*$ sobre o subespa\c{c}o primitivo de pares coprimos, cujo tra\c{c}o \'e $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s) + 1)$. Classificamos todos os polos da continua\c{c}\~ao meromorfa de $C^*(s)$, explicitando a equival\^encia estritamente condicional com a Hip\'otese de Riemann e a distin\c{c}\~ao estrutural frente ao programa de Hilbert--P\'olya.
+\end{abstract}
+
+\section{Espa\c{c}o de Hilbert, Hamiltoniano $H$ e Isometrias $T_p$}
+
+Na linha do g\'as de Riemann/primons de Julia~\cite{julia1990}, Spector~\cite{spector1990}, Bakas--Bowick~\cite{bakasbowick1991} e do sistema de Bost--Connes~\cite{bostconnes1995}, associamos ao monoide livre $M = \mathbb{N}^{(\mathbb{P})}$ (\texttt{DEF-0002}) o espa\c{c}o de Hilbert complexo separ\'avel $\mathcal{H} := \ell^2(M; \mathbb{C})$ (\texttt{DEF-0009}), unitariamente isomorfo a $\ell^2(\mathbb{Z}_{>0}; \mathbb{C})$ via $U(|n\rangle) = |v(n)\rangle$.
+
+\begin{definition}[\texttt{DEF-0009}]
+Definimos o Hamiltoniano diagonal $H$ no dom\'inio maximal
+\[
+\mathcal{D}(H) := \left\{ \psi \in \mathcal{H} : \sum_{a \in M} (\ln \Phi(a))^2 |\psi(a)|^2 < \infty \right\},
+\qquad (H\psi)(a) := (\ln \Phi(a))\,\psi(a),
+\]
+e, para cada primo $p \in \mathbb{P}$, a isometria linear $T_p \in \mathcal{B}(\mathcal{H})$ dada por $T_p |a\rangle := |a + e_p\rangle$.
+\end{definition}
+
+\begin{theorem}[\texttt{THM-0013}]
+O operador $H$ em $\mathcal{D}(H)$ \'e fechado, autoadjunto ($H^* = H$), positivo semidefinido ($\ker H = \mathbb{C}|0\rangle$) e possui resolvente compacto com espectro simples $\sigma(H) = \{\ln n : n \in \mathbb{Z}_{>0}\}$. Cada $T_p$ \'e isometria limitada ($T_p^* T_p = I$, $T_p T_p^* = P_{\{a_p \ge 1\}} \neq I$), preserva $\mathcal{D}(H)$ e satisfaz $[H, T_p]\psi = (\ln p) T_p \psi$ para todo $\psi \in \mathcal{D}(H)$. Ademais, $e^{-sH}$ pertence \`a classe de tra\c{c}o $\mathcal{S}_1(\mathcal{H})$ se e somente se $\operatorname{Re}(s) > 1$, valendo $\operatorname{Tr}_{\mathcal{H}}(e^{-sH}) = \zeta(s)$.
+\end{theorem}
+
+\section{Espa\c{c}o Tensorial Sim\'etrico e Operador Geom\'etrico $R$}
+
+\begin{definition}[\texttt{DEF-0010}]
+Em $\mathcal{H}^{\otimes 2} = \mathcal{H} \widehat{\otimes} \mathcal{H}$ com involu\c{c}\~ao unit\'aria $\Sigma(|a\rangle \otimes |b\rangle) = |b\rangle \otimes |a\rangle$, seja $K = \overline{H \otimes I + I \otimes H}$, $\mathcal{H}_{\mathrm{sim}} = \operatorname{Sym}^2(\mathcal{H}) = \operatorname{Im}\frac{I+\Sigma}{2}$, $K_{\mathrm{sim}} = K|_{\mathcal{H}_{\mathrm{sim}}}$ e $R = e^{2H} \otimes I + I \otimes e^{2H}$ com a\c{c}\~ao $R(|a\rangle \otimes |b\rangle) = (a^2 + b^2)(|a\rangle \otimes |b\rangle)$.
+\end{definition}
+
+\begin{theorem}[\texttt{THM-0014}, \texttt{THM-0015}]
+Para todo $n \ge 1$, $\dim \ker(K - (\ln n)I) = \tau(n)$ e $\dim \ker(K_{\mathrm{sim}} - (\ln n)I) = c(n) = \lceil \tau(n)/2 \rceil = (\tau(n) + I_\square(n))/2$. Para $\operatorname{Re}(s) > 1$,
+\[
+C(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}}\!\left(e^{-s K_{\mathrm{sim}}}\right) = \frac{\zeta(s)^2 + \zeta(2s)}{2}.
+\]
+Para todo $k \in \mathbb{N}$, $R^k e^{-s K_{\mathrm{sim}}} \in \mathcal{S}_1(\mathcal{H}_{\mathrm{sim}})$ se e somente se $\operatorname{Re}(s) > 2k + 1$, e nessa regi\~ao
+\[
+F_k(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}}\!\left(R^k e^{-s K_{\mathrm{sim}}}\right)
+= \frac{1}{2}\sum_{j=0}^{k}\binom{k}{j}\zeta(s - 2j)\zeta(s - 2k + 2j) + 2^{k-1}\zeta(2s - 2k).
+\]
+\end{theorem}
+
+\section{Subespa\c{c}o Primitivo Coprimo e Continua\c{c}\~ao Meromorfa de $C^*(s)$}
+
+\begin{lemma}[\texttt{LEM-0009}]
+Sejam $\tau^*(n) = |\{(a,b) : ab=n,\, \gcd(a,b)=1\}|$ e $c^*(n) = |\{(a,b) : ab=n,\, a \le b,\, \gcd(a,b)=1\}|$. Ent\~ao $\tau^*(n) = 2^{\omega(n)}$, $c^*(1) = 1$, $c^*(n) = 2^{\omega(n)-1}$ para $n \ge 2$ (em particular $c^*(p^\alpha) = 1$), e para todo $n \ge 1$ e $k \in \mathbb{N}$:
+\[
+c(n) = \sum_{g^2 \mid n} c^*\!\left(\frac{n}{g^2}\right),
+\qquad
+M_k(n) = \sum_{g^2 \mid n} g^{2k} M_k^*\!\left(\frac{n}{g^2}\right).
+\]
+\end{lemma}
+
+\begin{theorem}[\texttt{THM-0016}]
+O operador unit\'ario $W : \mathcal{H} \widehat{\otimes} \mathcal{H}_{\mathrm{sim}}^* \xrightarrow{\sim} \mathcal{H}_{\mathrm{sim}}$, $W(|g\rangle \otimes e_{\{a',b'\}}) = e_{\{ga', gb'\}}$, satisfaz $W^* K_{\mathrm{sim}} W = 2H \otimes I + I \otimes K_{\mathrm{sim}}^*$ e $W^* R W = e^{2H} \otimes R^*$. Consequentemente, para $\operatorname{Re}(s) > 1$,
+\[
+C^*(s) := \operatorname{Tr}_{\mathcal{H}_{\mathrm{sim}}^*}\!\left(e^{-s K_{\mathrm{sim}}^*}\right)
+= \frac{C(s)}{\zeta(2s)} = \frac{1}{2}\left(\frac{\zeta(s)^2}{\zeta(2s)} + 1\right).
+\]
+\end{theorem}
+
+\begin{theorem}[\texttt{THM-0017} -- Estrutura Polar e Equival\^encia Condicional]
+A continua\c{c}\~ao meromorfa de $C^*(s)$ a $\mathbb{C}$ possui: (i) polo duplo em $s = 1$ de parte principal $\frac{3}{\pi^2(s-1)^2}$; (ii) singularidades remov\'iveis em $s = 1/2$ ($C^*(1/2)=1/2$) e em todo inteiro negativo par $s = -2j$ ($C^*(-2j) = 1/2$); (iii) polos simples em todo inteiro negativo \'impar $s = -(2j-1)$ com res\'iduo $\frac{\zeta(-(2j-1))^2}{4\,\zeta'(-2(2j-1))} \neq 0$; e (iv) a Hip\'otese de Riemann~\cite{riemann1859,titchmarsh1986} equivale a $C^*(s)$ ser holomorfa em $\{\operatorname{Re}(s) > 1/4\} \setminus \{1\}$ (provado via descida pela parte imagin\'aria m\'inima $\gamma_0 > 0$). Sob a RH, todo zero n\~ao trivial $\rho$ de multiplicidade $m(\rho)$ produz polo de ordem $m(\rho)$ em $s = \rho/2$.
+\end{theorem}
+
+\begin{remark}[Distin\c{c}\~ao frente ao Programa de Hilbert--P\'olya e Estatuto Condicional]
+Os operadores autoadjuntos $H, K, K_{\mathrm{sim}}, K_{\mathrm{sim}}^*$ t\^em espectro $\{\ln n\}$ e \textbf{n\~ao} realizam o programa de Hilbert--P\'olya~\cite{berrykeating1999}: os zeros $\rho$ entram apenas como polos da continua\c{c}\~ao meromorfa do tra\c{c}o fora da regi\~ao de classe de tra\c{c}o $\operatorname{Re}(s) > 1$. Nenhuma demonstra\c{c}\~ao recente da RH \'e tratada como validada; as consequ\^encias ligadas \`a RH permanecem estritamente condicionais. As identidades finitas de multiplicidades e fatora\c{c}\~ao coprima foram verificadas em Python (\texttt{EXP-0006}, $N \le 10{,}000$) e formalizadas em Lean~4 (\texttt{PrimeLab.Spectral.ArithmeticSpectrum}~\cite{mathlib4}).
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{../bibliography}
+\end{document}
