@@ -127,6 +127,9 @@ export async function runDispatcher(options: RunDispatcherOptions): Promise<RunD
     openPrs = snapshot.openPrs;
     queueSource = snapshot.source;
     warning = snapshot.warning;
+    if (!dryRun && snapshot.source !== 'github-live') {
+      throw new Error(`Execução bloqueada: fila GitHub incompleta. ${warning ?? ''}`);
+    }
   }
 
   const tasks: OperationalTask[] =
@@ -135,9 +138,11 @@ export async function runDispatcher(options: RunDispatcherOptions): Promise<RunD
       : buildLocalFallbackTasks(state.blockedReasons);
 
   const registryItems = getAllItems();
-  const plan = selectNextTask({
+  const resumedCheckpoint = recovery.recovered && options.recoverAction !== 'requeue'
+    ? recovery.checkpoint : null;
+  let plan = selectNextTask({
     mode: options.mode,
-    tasks,
+    tasks: resumedCheckpoint ? tasks.filter((task) => task.id === resumedCheckpoint.taskId) : tasks,
     state,
     registryItems,
     openPrs,
@@ -148,7 +153,15 @@ export async function runDispatcher(options: RunDispatcherOptions): Promise<RunD
     maxMinutes: options.maxMinutes ?? 30,
   });
 
-  if (!dryRun && plan.selected) {
+  if (resumedCheckpoint) {
+    if (!plan.selected || plan.selected.track !== resumedCheckpoint.track) {
+      throw new Error(`Checkpoint ativo ${resumedCheckpoint.taskId} não elegível; use --recover=requeue explicitamente.`);
+    }
+    plan = { ...plan, runId: resumedCheckpoint.runId, suggestedBranch: resumedCheckpoint.branchName };
+  }
+
+  // Retomada preserva o checkpoint e o histórico anteriores, sem iniciar outro ciclo.
+  if (!dryRun && plan.selected && !resumedCheckpoint) {
     const updatedState = {
       ...state,
       updatedAt: plan.timestamp,

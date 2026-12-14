@@ -63,6 +63,10 @@ export async function fetchGitHubOperationalQueue(
       };
     }
 
+    // Fail closed rather than silently accepting a truncated operational queue.
+    if ([issuesRes, prsRes].some((res) => /rel="next"/.test(res.headers.get('link') ?? ''))) {
+      throw new Error('Fila GitHub paginada; leitura completa necessária.');
+    }
     const rawIssues = (await issuesRes.json()) as RawGitHubIssue[];
     const pureIssues = rawIssues.filter((it) => !it.pull_request);
 
@@ -78,17 +82,16 @@ export async function fetchGitHubOperationalQueue(
     for (const pr of rawPrs) {
       let touchedFiles: string[] = [];
       if (includePrFiles) {
-        try {
+        {
           const filesRes = await fetch(
             `https://api.github.com/repos/${repo}/pulls/${pr.number}/files?per_page=50`,
             { headers, signal: controller.signal }
           );
-          if (filesRes.ok) {
-            const filesJson = (await filesRes.json()) as Array<{ filename: string }>;
-            touchedFiles = filesJson.map((f) => f.filename);
+          if (!filesRes.ok || /rel="next"/.test(filesRes.headers.get('link') ?? '')) {
+            throw new Error(`Lista de arquivos incompleta para PR #${pr.number}.`);
           }
-        } catch {
-          // Non-fatal: continue without file list if rate-limited
+          const filesJson = (await filesRes.json()) as Array<{ filename: string; previous_filename?: string }>;
+          touchedFiles = filesJson.flatMap((f) => f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]);
         }
       }
       openPrs.push({

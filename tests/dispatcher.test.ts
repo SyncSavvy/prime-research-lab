@@ -304,6 +304,19 @@ describe('Antigravity Task Dispatcher (Issue #21)', () => {
       expect(fs.existsSync(statePath)).toBe(true);
       const saved = JSON.parse(fs.readFileSync(statePath, 'utf8'));
       expect(saved.activeCheckpoint.taskId).toBe('ISSUE-18');
+      const beforeResume = fs.readFileSync(statePath, 'utf8');
+      const resumed = await runDispatcher({
+        mode: 'ENG', dryRun: false, statePath, prioritizeIssues: [20],
+        injectedIssues: SAMPLE_ISSUES, injectedOpenPrs: SAMPLE_OPEN_PRS,
+      });
+      expect(resumed.plan.selected?.issueNumber).toBe(18);
+      expect(resumed.plan.runId).toBe(saved.activeCheckpoint.runId);
+      expect(fs.readFileSync(statePath, 'utf8')).toBe(beforeResume);
+      await expect(runDispatcher({
+        mode: 'SCI', dryRun: false, statePath,
+        injectedIssues: SAMPLE_ISSUES, injectedOpenPrs: SAMPLE_OPEN_PRS,
+      })).rejects.toThrow('Checkpoint ativo');
+      expect(fs.readFileSync(statePath, 'utf8')).toBe(beforeResume);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
