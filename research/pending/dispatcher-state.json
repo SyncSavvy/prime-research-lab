@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": "SyncSavvy/prime-research-lab",
+  "updatedAt": "2026-12-14T01:49:00.000Z",
+  "lastExecutedTrack": "ENG",
+  "completedIssueNumbers": [
+    11,
+    12,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "blockedReasons": {},
+  "activeCheckpoint": null,
+  "history": [
+    {
+      "runId": "DSP-20261213125717",
+      "timestamp": "2026-12-13T13:10:00.000Z",
+      "mode": "AUTO",
+      "selectedTaskId": "ISSUE-19",
+      "selectedTrack": "ENG",
+      "outcome": "EXECUTED_LOCAL",
+      "branchName": "feat/issue-19-dependency-graph-viewport",
+      "prUrl": "https://github.com/SyncSavvy/prime-research-lab/pull/24",
+      "reason": "Ciclo AUTO (priorizando #18,#19,#20): #18 bloqueada por conflito com PR #13 em src/content/docs/investigations/index.mdx; #19 executada, validada e integrada na main via PR #24 (0911a4f)."
+    }
+  ]
+}

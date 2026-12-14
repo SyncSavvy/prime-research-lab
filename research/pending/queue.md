@@ -1,15 +1,22 @@
 # Fila de Pendências Científicas e Técnicas (`research/pending`)
 
-Esta fila reflete `STATE.json` e `research/registry.json` após a sessão `SES-0011` (Revisão Independente da Issue #22 / `QST-0005`).
+Fila após integração do catálogo e da geometria espectral (59 registros).
 
 | Prioridade | ID | Tarefa | Estado / Pré-requisito |
 | :--- | :--- | :--- | :--- |
 | P0 | `CI-LEAN-PR` | CI Lean na main do PR #4: run 49038362059, 26 declarações auditadas | `CONCLUÍDO` |
 | P0 | `LEAN-PROMOTION` | THM-0001 e THM-0002: promoção integrada (PR #6, evidência REV-0004) | `INTEGRADO` |
+| P0 | `PR-CONSOLIDATION` | PR #12 (`SES-0008` — Momentos Geométricos dos Divisores) integrado na `main` (`a5231dc`) | `INTEGRADO` |
+| P1 | `ISSUE-19` | Grafo ampliado (#24) | `IMPLEMENTADO` |
+| P0 | `ISSUE-22` / `PR-25` | `SES-0011` (`REV-0008`, `LEM-0010`, `LEM-0011`, `EXP-0007`, Lean 51/51) integrada na `main` (`5c54880`); `QST-0005` segue `OPEN` | `INTEGRADO` |
 | P0 | `MAIN-PROTECTION` | Ativar proteção de branch (`Rulesets` / `Branch protection rules`) em `main` no GitHub exigindo PR, revisão humana e workflows obrigatórios sem bypass | `WAITING_HUMAN_ADMIN` (documentado em `CONTRIBUTING.md`) |
 | P0 | `PROTOCOL-V1.1` | Revisar e aprovar `research/pending/protocol-v1.1-proposal.md` (`DEC-0017`) para comunicação via GitHub Issues e experimentos Wolfram opcionais | `WAITING_HUMAN_APPROVAL` |
-| P1 | `QST-0005` (Issue #22) | Revisão independente (`REV-0008`: `APROVADO` + ajuste `$q$ primo` em `LEM-0010`), reprodução exata `EXP-0007` e formalização Lean 4 (`DivisorMomentCongruences.lean`, 51/51 declarações); liberar Etapa 2 (ChatGPT) mantendo `QST-0005` estritamente `OPEN` | `WAITING_REVIEW` (`PR científico independente`) |
-| P1 | `THM-0006` / `LEM-0010` / `LEM-0011` | Após aprovação de `ci-lean.yml`, avaliar promoção formal de `THM-0006`, `LEM-0010` e `LEM-0011`, e formalizar direção reversa $G_k(n) = (2n)^k \Rightarrow n = p^2$ ($k \ge 1$) em `THM-0008` | `READY` (após CI do PR) |
+| P1 | `ISSUE-21` | Dispatcher em modo de simulação por padrão (#23) | `IMPLEMENTADO` |
+| P1 | `ISSUE-18` | Cards responsivos (#27) e ajuste dos avisos Lean | `IMPLEMENTADO` |
+| P1 | `ISSUE-20` | Explorador A/B (#28) | `IMPLEMENTADO` |
+| P1 | `ISSUE-16` | Catálogo científico (#17) | `IMPLEMENTADO` |
+| P1 | `QST-0005` (Etapa 2) | Investigar módulos ímpares e equação diofantina $M_2(n) = (p^2+1)^2$ sobre candidatos sobreviventes (ChatGPT), mantendo `QST-0005` estritamente `OPEN` | `READY` (`OPEN`) |
+| P1 | `THM-0006` / `LEM-0010` / `LEM-0011` | Após aprovação de `ci-lean.yml`, avaliar promoção formal de `THM-0006`, `LEM-0010` e `LEM-0011`, e formalizar direção reversa $G_k(n) = (2n)^k \Rightarrow n = p^2$ ($k \ge 1$) em `THM-0008` | `READY` |
 | P1 | `THM-0010`..`THM-0012` | Revisão independente (`Reviewer`) dos 3 novos teoremas analíticos propostos (estrutura polar completa de $F_k$, otimalidade $\Omega$ de $E_k(X)$ e expansão suavizada de Mellin para $k = 1$) | `READY` (`PROOF_PROPOSED` / `PENDING`) |
 | P1 | `QST-0004` | Estudar distribuição dos ângulos hiperbólicos $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade numérica de Newton (`LEM-0007`/`LEM-0008`) | `READY` |
 | P1 | `QST-0003` | Revisar `LEM-0004`/`0005`/`0006` e reproduzir `EXP-0003`; estudar distribuição de custo mínimo $B_S(p)$ | `READY` |

@@ -900,3 +900,17 @@
   border: 1px solid var(--prl-border);
   margin: 0;
 }
+
+/* Long Lean status labels also occur outside investigation cards. */
+.prl-box-header > *,
+.prl-viz-controls > *,
+.prl-viz-controls select,
+.prl-pill.prl-pill-warn {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.prl-pill.prl-pill-warn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

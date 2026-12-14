@@ -93,6 +93,13 @@
 
 ---
 
+## DEC-0020 — Dispatcher Operacional de Tarefas Antigravity (`SCI`, `ENG`, `PUB`, `ENG_PUB`, `AUTO` — `Issue #21` / `SES-0010`)
+- **Data:** 2026-12-13 (`SES-0010`, reconciliado em PR #23; reservando `DEC-0019` e `SES-0009` para o PR #13 aberto de Geometria Espectral)
+- **Decisão:** Implementar entrada única de despacho local em `agents/dispatcher/` (`npm run dispatch`) e prompt operacional em `agents/prompts/dispatcher.md`, suportando os modos `SCI`, `ENG`, `PUB`, `ENG_PUB` (ciclos exclusivamente de engenharia/publicação sem tocar `SCI`) e `AUTO` com: (a) GitHub Issues como fila operacional (`[SCI]`, `[ENG]`, `[PUB]`, `[OPS]`, `P0`–`P3`, `ready`/`in-progress`/`blocked`/`review`/`done`) e `research/registry.json` + `STATE.json` como fonte única de verdade científica; (b) seleção determinística de exatamente **1 tarefa por ciclo**, com alternância `SCI` ↔ `ENG` em empate de prioridade no modo `AUTO`; (c) deduplicação contra PRs abertos (ex.: Issue #16 ↔ PR #17) e bloqueio por sobreposição de arquivos com PRs concorrentes (`CONCURRENT_PR_FILE_CONFLICT`); (d) orçamento configurável de passos/tempo, checkpoint e recuperação após interrupção em `research/pending/dispatcher-state.json`; (e) modo `--dry-run` por padrão, zero scheduler autônomo instalado, zero API paga, zero autoaprovação e preservação integral da proposta de protocolo v1.1 (`research/pending/protocol-v1.1-proposal.md`).
+- **Justificativa:** Cumpre a direção humana de 13/12 (Issue #21 e PR #23 `#issuecomment-7678212446`), separando manutenção/UI/publicação de investigação científica profunda sem enfraquecer nenhum gate de rigor ou governança.
+
+---
+
 ## DEC-0021 — Parecer Independente da Issue #22 (`QST-0005`: `LEM-0010`, `LEM-0011`, `EXP-0007`, `SES-0011`)
 - **Data:** 2026-12-13
 - **Decisão:** Aprovar o núcleo matemático e experimental da proposta da Issue #22 (`QST-0005`) com ajuste explícito da hipótese `$q$ primo ímpar` no corolário de potências do Lema A (`LEM-0010`, contraexemplo composto $q = 1155, e = 2$), atribuindo IDs sem colisão com PR #13 (`SES-0009`/`LEM-0009`/`EXP-0006`/`DEC-0019`) e PR #21 (`SES-0010`/`DEC-0020`), formalizar ambos os lemas em `formal/PrimeLab/Geometry/DivisorMomentCongruences.lean` sem autoaprovação (`formalizationStatus: "IN_PROGRESS"` até `ci-lean.yml`) e preservar `QST-0005` estritamente `OPEN`.

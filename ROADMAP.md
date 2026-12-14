@@ -39,6 +39,8 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [ ] Avançar Etapa 2 de `QST-0005` (módulos ímpares e análise diofantina de $M_2(n) = (p^2+1)^2$, mantendo `QST-0005` estritamente `OPEN`) e revisar independentemente `THM-0010`, `THM-0011` e `THM-0012` (`PROOF_PROPOSED`).
 - [ ] Aprovar e aplicar proposta de protocolo v1.1 (`research/pending/protocol-v1.1-proposal.md`, `DEC-0017`) para GitHub Issues e experimentos Wolfram opcionais em PR dedicado.
 - [ ] Investigar distribuição hiperbólica $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade da reconstrução via Newton (`QST-0004`).
+- [x] Implementar Dispatcher de Tarefas (`SCI`, `ENG`, `PUB`, `AUTO` — `Issue #21`, `DEC-0020`, `SES-0010`) e executar 1 ciclo `AUTO` priorizando engenharia → selecionada e entregue **Issue #19** (`DependencyGraph` ampliado e navegável em PR independente).
+- [x] Integrar correção dos cards (#27) e exploração A/B ampliada (#28).
 
 - [x] Abrir Investigação G (`INV-0005`): Geometria Espectral da Aritmética ($\mathcal{H}$, $H$, $T_p$, $K_{\mathrm{sim}}$, $R$, $\mathcal{H}_{\mathrm{sim}}^*$, $C^*(s)$), experimento `EXP-0006`, módulo visual `SpectralExplorer`, manuscrito `papers/spectral-arithmetic/main.tex` e formalização finita `ArithmeticSpectrum.lean` (`SES-0009`, PR independente sem colisões com PR #12).
 - [ ] Revisar independentemente `THM-0013`–`THM-0017`, `LEM-0009` e `EXP-0006`; conectar `THM-0015` a `DEF-0008`/`THM-0007` após merge do PR #12; investigar `QST-0006` (polos de $F_k^*(s)$ e resíduos em $\rho/2$).

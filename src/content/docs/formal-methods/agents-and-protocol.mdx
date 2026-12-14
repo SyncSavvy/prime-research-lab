@@ -24,6 +24,22 @@ npm run orchestrate -- --dry-run
 - **Contabilização específica por modelo (`agents/orchestrator/pricing.ts`):** Em vez de tarifas fixas, cada modelo possui tarifas explícitas em USD por 1M de tokens de entrada/saída (`DEFAULT_MODEL_PRICING`, resolução automática de snapshots versionados e sobrescrita por `AGENT_MODEL_PRICING_JSON` ou `modelPricing`). Modelos desconhecidos usam tarifa conservadora explicitamente sinalizada (`isFallback: true`).
 - **Contexto matemático estruturado (`agents/orchestrator/context.ts`):** Cada tarefa gerada pelo orquestrador inclui contrato do papel (`agents/prompts/<role>.md`), enunciado canônico, hipóteses, dependências lógicas resolvidas (com enunciados e declarações Lean), contraexemplos, referências bibliográficas, trecho da demonstração anterior e código Lean existente.
 
+## Dispatcher de Tarefas (`SCI`, `ENG`, `PUB`, `AUTO` — Issue #21)
+
+Para separar o avanço científico da manutenção do observatório sem disparar investigações extensas a cada sessão, o laboratório dispõe de uma entrada única de despacho em `agents/dispatcher/` (prompt de inicialização para Mateus em `agents/prompts/dispatcher.md`):
+
+```bash
+# Modo seguro padrão (--dry-run): seleciona apenas 1 tarefa pronta por ciclo
+npm run dispatch -- --mode=AUTO
+npm run dispatch -- --mode=ENG   # somente engenharia/UI/infraestrutura
+npm run dispatch -- --mode=SCI   # somente pesquisa, experimentos, Lean e revisão
+npm run dispatch -- --mode=PUB   # somente publicação, diário e catálogo humano
+```
+
+- **Fila operacional vs. fonte científica:** GitHub Issues operam como fila operacional com prefixos `[SCI]`, `[ENG]`, `[PUB]`, `[OPS]`, prioridades `P0`–`P3` e estados `ready`/`in-progress`/`blocked`/`review`/`done`, enquanto `research/registry.json` e `STATE.json` permanecem a única fonte de verdade científica.
+- **Regras determinísticas:** `AUTO` escolhe uma única tarefa `ready` de maior prioridade, respeitando dependências, deduplicação (ignorando issues já cobertas por PR aberto) e bloqueio por conflito de arquivos com PRs concorrentes (`CONCURRENT_PR_FILE_CONFLICT`); em empate de prioridade entre `SCI` e `ENG`, alterna entre as faixas via `research/pending/dispatcher-state.json`.
+- **Limites de segurança:** Orçamento configurável de passos/tempo com checkpoint e recuperação após interrupção, modo `--dry-run` por padrão, zero scheduler autônomo instalado, zero API paga e revisão humana obrigatória antes de qualquer merge na `main`.
+
 ## Proteção de Merge na Branch `main`
 
 Para impedir merges com workflows reprovados, configure **Branch protection rules / Rulesets** na branch `main` exigindo aprovação humana, `Do not allow bypassing the above settings`, e aprovação obrigatória dos jobs `Registry, Lean Policy, Security, Tests & Astro Build`, `Lake Build, Sorry-Free Policy & Transitive Axiom Audit` e `Compile LaTeX Papers (latexmk)` (observando o tratamento de `paths:` descrito em `CONTRIBUTING.md`).

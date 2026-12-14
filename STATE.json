@@ -1,10 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T10:50:00-03:00",
-  "lastSessionId": "SES-0011",
-  "activeBranch": "research/inv-0005-spectral-arithmetic",
-  "mainHeadCommit": "59372c1674bcb98b41fa169b66fb89a0837d04cd",
+  "updatedAt": "2026-12-13T22:49:00-03:00",
+  "lastSessionId": "SES-0012",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -59,8 +57,8 @@
       "priority": "P1",
       "id": "QST-0005",
       "role": "researcher",
-      "task": "Issue #22 (Etapa 1 concluída em SES-0011 / REV-0008 com parecer APROVADO + ajuste 'q primo' em LEM-0010, EXP-0007 e Lean 51/51): aguardar revisão humana do PR research/qst-0005-m2-congruence-obstructions e prosseguir Etapa 2 (ChatGPT: módulos ímpares e equação diofantina M_2(n)=(p²+1)²), mantendo QST-0005 estritamente OPEN.",
-      "status": "WAITING_REVIEW"
+      "task": "Etapa 1 integrada na main via PR #25 (SES-0011 / REV-0008, LEM-0010/0011, EXP-0007, Lean 51/51): prosseguir Etapa 2 (ChatGPT: módulos ímpares e equação diofantina M_2(n)=(p²+1)²), mantendo QST-0005 estritamente OPEN.",
+      "status": "READY"
     },
     {
       "priority": "P1",
@@ -160,10 +158,10 @@
     }
   ],
   "nextSteps": [
-    "Publicar o parecer científico REV-0008 na Issue #22 e abrir o PR científico independente de research/qst-0005-m2-congruence-obstructions para revisão humana e validação do ci-lean.yml (51/51 declarações).",
-    "Liberar Etapa 2 de QST-0005 ao ChatGPT (restrições modulares ímpares e equação diofantina M_2(n) = (p²+1)² sobre candidatos sobreviventes, mantendo QST-0005 OPEN).",
-    "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e revisar/aprovar protocol-v1.1-proposal.md (DEC-0017).",
-    "Preservar as branches independentes de engenharia e governança (#18–#21) sem interferência.",
-    "Revisar INV-0005 e executar CI combinado do PR #13 sem promover estados científicos."
-  ]
+    "Revisar #15 e #26 sem promover estados científicos.",
+    "Revisão independente de THM-0010 a THM-0017.",
+    "Avaliar protocolo v1.1 e proteção administrativa de main."
+  ],
+  "activeBranch": "feat/task-dispatcher-ops",
+  "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
 }

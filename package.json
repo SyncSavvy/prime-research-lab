@@ -23,6 +23,7 @@
     "audit:lean-axioms": "node scripts/audit-lean-axioms.mjs",
     "ingest:chatgpt": "node scripts/ingest-chatgpt.mjs",
     "orchestrate": "tsx agents/orchestrator/cli.ts",
+    "dispatch": "node --import tsx agents/dispatcher/cli.ts",
     "experiment:ts": "tsx experiments/typescript/multiplicative-checks.ts",
     "test": "vitest run",
     "test:watch": "vitest"
