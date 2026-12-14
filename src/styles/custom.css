@@ -914,3 +914,47 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* ---------- Keyboard Focus & Fullscreen Observatory Stage ---------- */
+
+.prl-btn:focus-visible,
+.prl-input:focus-visible,
+.prl-chip:focus-visible,
+.prl-viz-card svg [role='button']:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.prl-viz-stage-fullscreen {
+  position: fixed;
+  inset: 0.75rem;
+  z-index: 950;
+  margin: 0 !important;
+  overflow: auto;
+  border-color: var(--sl-color-accent);
+  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.78);
+}
+
+@media (max-width: 640px) {
+  .prl-viz-card {
+    padding: 0.9rem 0.8rem;
+  }
+
+  .prl-box {
+    padding: 0.95rem 0.95rem;
+  }
+
+  .prl-table th,
+  .prl-table td {
+    padding: 0.42rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .prl-stat-value {
+    font-size: 1.25rem;
+  }
+
+  .prl-viz-stage-fullscreen {
+    inset: 0.35rem;
+  }
+}
