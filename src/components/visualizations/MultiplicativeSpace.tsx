@@ -445,288 +445,40 @@ export const MultiplicativeSpace: FC = () => {
   const stageStyle: CSSProperties = {
     position: 'relative',
     width: '100%',
-    height: isExpanded ? 'calc(100vh - 250px)' : 'clamp(440px, 60vh, 650px)',
-    minHeight: '380px',
+    height: isExpanded ? 'calc(100vh - 120px)' : undefined,
     border: '1px solid var(--prl-border)',
-    borderRadius: '0.72rem',
+    borderRadius: '0.78rem',
     background:
-      'radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.09), transparent 48%), radial-gradient(circle at 82% 80%, rgba(167, 139, 250, 0.08), transparent 52%), var(--prl-surface-alt)',
+      'radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.1), transparent 48%), radial-gradient(circle at 82% 80%, rgba(167, 139, 250, 0.08), transparent 52%), var(--prl-surface-alt)',
     overflow: 'hidden',
     cursor: isDragging ? 'grabbing' : dragAction === 'pan' || mode === '2d' ? 'grab' : 'grab',
     userSelect: 'none',
     touchAction: 'none',
-    outline: 'none',
   };
 
   return (
-    <div ref={rootRef} className="prl-viz-card" style={rootStyle}>
-      {/* Algebraic Rigor Banner */}
-      <div
-        style={{
-          marginBottom: '0.85rem',
-          padding: '0.6rem 0.85rem',
-          borderRadius: '0.55rem',
-          border: '1px solid var(--prl-border-subtle)',
-          background: 'var(--prl-surface-alt)',
-          fontSize: '0.83rem',
-          color: 'var(--prl-text-muted)',
-          lineHeight: 1.5,
-        }}
-      >
-        <strong>Domínio e Precisão Algébrica:</strong> O conjunto <code>ℕ^(ℙ)</code> é um{' '}
-        <strong>monoide comutativo livre de suporte finito</strong> (um eixo por primo —{' '}
-        <strong>não</strong> é um espaço vetorial sobre um corpo). O viewport abaixo exibe uma{' '}
-        <strong>fatia finita projetada</strong> sobre os eixos primos selecionados; dimensões extras
-        aparecem integralmente na tabela de coordenadas abaixo.
-      </div>
-
-      {/* Row 1: Presets, Direct Integer Input & Mode / Fullscreen */}
-      <div className="prl-viz-controls" style={{ gap: '0.45rem', marginBottom: '0.6rem' }}>
-        <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Exemplos:</span>
-        <button type="button" className="prl-btn" onClick={() => loadPreset('2x2')}>
-          2 × 2 = 4
-        </button>
-        <button type="button" className="prl-btn" onClick={() => loadPreset('6x5')}>
-          6 × 5 = 30
-        </button>
-        <button type="button" className="prl-btn" onClick={() => loadPreset('20')}>
-          20 = 2²·5
-        </button>
-        <button type="button" className="prl-btn" onClick={() => loadPreset('100')}>
-          100 = 2²·5²
-        </button>
-        <button type="button" className="prl-btn" onClick={() => loadPreset('origin')}>
-          Origem 1
-        </button>
-
-        <span
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.3rem',
-            marginLeft: '0.25rem',
-          }}
+    <div ref={rootRef} className="prl-viz-card prl-ms-root" style={rootStyle}>
+      {/* PRIMARY WORKBENCH: WIDE CANVAS + LATERAL CONTROLS (DESKTOP) / ADAPTIVE (MOBILE) */}
+      <div className={`prl-ms-workbench ${isExpanded ? 'is-expanded' : ''}`}>
+        {/* HERO ENLARGED INTERACTIVE VIEWPORT */}
+        <div
+          ref={stageRef}
+          className="prl-ms-stage"
+          style={stageStyle}
+          tabIndex={0}
+          role="application"
+          aria-label="Viewport interativo 2D/3D do monoide multiplicativo de expoentes primos. Arraste para rotacionar em 3D ou mover em 2D; segure Shift para pan em 3D; use Ctrl ou Command com a roda do mouse para zoom."
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onKeyDown={handleStageKeyDown}
+          onContextMenu={(e) => e.preventDefault()}
         >
-          <label htmlFor="ms-custom-n" style={{ fontSize: '0.78rem', color: 'var(--prl-text-muted)' }}>
-            n:
-          </label>
-          <input
-            id="ms-custom-n"
-            type="number"
-            min={1}
-            max={1000000}
-            className="prl-input"
-            style={{ width: '84px' }}
-            value={customNInput}
-            onChange={(e) => setCustomNInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') handleInspectInteger();
-            }}
-          />
-          <button type="button" className="prl-btn" onClick={handleInspectInteger}>
-            Fatorar
-          </button>
-        </span>
-
-        <span style={{ marginLeft: 'auto', display: 'inline-flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-          <button
-            type="button"
-            className={`prl-btn ${mode === '3d' ? 'prl-btn-primary' : ''}`}
-            onClick={() => handleSwitchMode('3d')}
-          >
-            Projeção 3D
-          </button>
-          <button
-            type="button"
-            className={`prl-btn ${mode === '2d' ? 'prl-btn-primary' : ''}`}
-            onClick={() => handleSwitchMode('2d')}
-          >
-            Projeção 2D
-          </button>
-          <button
-            type="button"
-            className="prl-btn"
-            onClick={handleToggleFullscreen}
-            aria-pressed={isExpanded}
-          >
-            {isExpanded ? 'Sair da tela cheia (Esc)' : 'Expandir / Tela cheia'}
-          </button>
-        </span>
-      </div>
-
-      {/* Row 2: Prime Axis Selectors + Translation Operators T_p */}
-      <div className="prl-viz-controls" style={{ gap: '0.5rem', marginBottom: '0.6rem' }}>
-        <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Eixos primos:</span>
-        {[0, 1, 2].map((slot) => (
-          <label
-            key={slot}
-            style={{
-              fontSize: '0.78rem',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              opacity: mode === '2d' && slot === 2 ? 0.55 : 1,
-            }}
-          >
-            <span
-              style={{
-                fontFamily: 'monospace',
-                fontWeight: 700,
-                color: slot === 0 ? '#38bdf8' : slot === 1 ? '#a78bfa' : '#10b981',
-              }}
-            >
-              {slot === 0 ? 'e_x' : slot === 1 ? 'e_y' : 'e_z'}:
-            </span>
-            <select
-              className="prl-input"
-              aria-label={`Selecionar primo do eixo ${slot === 0 ? 'x' : slot === 1 ? 'y' : 'z'}`}
-              value={axes[slot]}
-              onChange={(e) => updateAxis(slot as 0 | 1 | 2, Number(e.target.value))}
-            >
-              {AXES_OPTIONS.map((p) => (
-                <option key={p} value={p}>
-                  p = {p}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
-
-        <span style={{ fontSize: '0.8rem', fontWeight: 700, marginLeft: '0.35rem' }}>
-          Translação T_p:
-        </span>
-        {[axes[0], axes[1], axes[2], 7, 11]
-          .filter((v, i, arr) => arr.indexOf(v) === i)
-          .map((p) => (
-            <button key={p} type="button" className="prl-btn" onClick={() => handleTranslate(p)}>
-              +e_{p} (×{p})
-            </button>
-          ))}
-      </div>
-
-      {/* Row 3: Camera, Orbit & Zoom Controls */}
-      <div
-        className="prl-viz-controls"
-        style={{
-          gap: '0.45rem',
-          marginBottom: '0.75rem',
-          padding: '0.5rem 0.7rem',
-          borderRadius: '0.55rem',
-          background: 'var(--prl-surface-alt)',
-          border: '1px solid var(--prl-border-subtle)',
-        }}
-      >
-        <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>Câmera:</span>
-        <button type="button" className="prl-btn" onClick={() => handleZoomBy(1 / 1.18)} aria-label="Reduzir zoom">
-          −
-        </button>
-        <span
-          style={{
-            fontFamily: 'monospace',
-            fontSize: '0.78rem',
-            minWidth: '48px',
-            textAlign: 'center',
-          }}
-        >
-          {Math.round(camera.zoom * 100)}%
-        </span>
-        <button type="button" className="prl-btn" onClick={() => handleZoomBy(1.18)} aria-label="Aumentar zoom">
-          +
-        </button>
-        <button type="button" className="prl-btn" onClick={() => handleFitView()}>
-          Enquadrar (F)
-        </button>
-        <button type="button" className="prl-btn" onClick={handleResetView}>
-          Reset (0)
-        </button>
-
-        {mode === '3d' && (
-          <>
-            <span style={{ display: 'inline-flex', gap: '0.3rem', marginLeft: '0.25rem' }}>
-              <button
-                type="button"
-                className="prl-btn"
-                onClick={() => handleApplyCameraPreset('isometric')}
-              >
-                Isométrica
-              </button>
-              <button
-                type="button"
-                className="prl-btn"
-                onClick={() => handleApplyCameraPreset('top')}
-              >
-                Topo (e_x, e_y)
-              </button>
-              <button
-                type="button"
-                className="prl-btn"
-                onClick={() => handleApplyCameraPreset('front')}
-              >
-                Frontal (e_x, e_z)
-              </button>
-            </span>
-
-            <label
-              style={{
-                fontSize: '0.75rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.3rem',
-                marginLeft: 'auto',
-              }}
-            >
-              <span>Azimute:</span>
-              <input
-                type="range"
-                min={-180}
-                max={180}
-                value={Math.round(camera.yawDeg)}
-                onChange={(e) => setCamera((prev) => ({ ...prev, yawDeg: Number(e.target.value) }))}
-                style={{ width: '88px' }}
-              />
-            </label>
-            <label
-              style={{
-                fontSize: '0.75rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.3rem',
-              }}
-            >
-              <span>Elevação:</span>
-              <input
-                type="range"
-                min={-60}
-                max={85}
-                value={Math.round(camera.pitchDeg)}
-                onChange={(e) =>
-                  setCamera((prev) => ({ ...prev, pitchDeg: clampPitch(Number(e.target.value)) }))
-                }
-                style={{ width: '78px' }}
-              />
-            </label>
-          </>
-        )}
-      </div>
-
-      {/* HERO ENLARGED INTERACTIVE VIEWPORT */}
-      <div
-        ref={stageRef}
-        style={stageStyle}
-        tabIndex={0}
-        role="application"
-        aria-label="Viewport interativo 2D/3D do monoide multiplicativo de expoentes primos. Arraste para rotacionar em 3D ou mover em 2D; segure Shift para pan em 3D; use Ctrl ou Command com a roda do mouse para zoom."
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onWheel={handleWheel}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onKeyDown={handleStageKeyDown}
-        onContextMenu={(e) => e.preventDefault()}
-      >
         <svg
           width="100%"
           height="100%"
@@ -988,10 +740,207 @@ export const MultiplicativeSpace: FC = () => {
             fontSize: '0.78rem',
             fontFamily: 'monospace',
             pointerEvents: 'none',
+            maxWidth: 'calc(100% - 1.5rem)',
+            overflowWrap: 'anywhere',
           }}
         >
           n = {inspectedStep.n.toString()} → ({inspectedCoords.join(', ')}) em ({axes.join(', ')})
         </div>
+      </div>
+
+        {/* LATERAL CONTROL DOCK (DESKTOP) / ADAPTIVE STACK (MOBILE) */}
+        <aside className="prl-ms-dock" aria-label="Controles do simulador de geometria multiplicativa">
+          <div className="prl-ms-group">
+            <span className="prl-ms-group-title">Modo & Tela</span>
+            <div className="prl-ms-btn-row">
+              <button
+                type="button"
+                className={`prl-btn ${mode === '3d' ? 'prl-btn-primary' : ''}`}
+                onClick={() => handleSwitchMode('3d')}
+              >
+                3D
+              </button>
+              <button
+                type="button"
+                className={`prl-btn ${mode === '2d' ? 'prl-btn-primary' : ''}`}
+                onClick={() => handleSwitchMode('2d')}
+              >
+                2D
+              </button>
+              <button
+                type="button"
+                className="prl-btn"
+                onClick={handleToggleFullscreen}
+                aria-pressed={isExpanded}
+              >
+                {isExpanded ? 'Sair (Esc)' : 'Tela cheia'}
+              </button>
+            </div>
+          </div>
+
+          <div className="prl-ms-group">
+            <span className="prl-ms-group-title">Exemplos & Inteiro n</span>
+            <div className="prl-ms-btn-row">
+              <button type="button" className="prl-btn" onClick={() => loadPreset('2x2')}>
+                2×2 = 4
+              </button>
+              <button type="button" className="prl-btn" onClick={() => loadPreset('6x5')}>
+                6×5 = 30
+              </button>
+              <button type="button" className="prl-btn" onClick={() => loadPreset('20')}>
+                20
+              </button>
+              <button type="button" className="prl-btn" onClick={() => loadPreset('100')}>
+                100
+              </button>
+              <button type="button" className="prl-btn" onClick={() => loadPreset('origin')}>
+                Origem 1
+              </button>
+            </div>
+            <div className="prl-ms-btn-row" style={{ marginTop: '0.35rem' }}>
+              <label htmlFor="ms-custom-n" style={{ fontSize: '0.78rem', color: 'var(--prl-text-muted)' }}>
+                n:
+              </label>
+              <input
+                id="ms-custom-n"
+                type="number"
+                min={1}
+                max={1000000}
+                className="prl-input"
+                style={{ width: '88px' }}
+                value={customNInput}
+                onChange={(e) => setCustomNInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleInspectInteger();
+                }}
+              />
+              <button type="button" className="prl-btn" onClick={handleInspectInteger}>
+                Fatorar
+              </button>
+            </div>
+          </div>
+
+          <div className="prl-ms-group">
+            <span className="prl-ms-group-title">Eixos Primos</span>
+            <div className="prl-ms-axes-grid">
+              {[0, 1, 2].map((slot) => (
+                <label
+                  key={slot}
+                  style={{
+                    fontSize: '0.76rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.25rem',
+                    opacity: mode === '2d' && slot === 2 ? 0.5 : 1,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'monospace',
+                      fontWeight: 700,
+                      color: slot === 0 ? '#38bdf8' : slot === 1 ? '#a78bfa' : '#10b981',
+                    }}
+                  >
+                    {slot === 0 ? 'e_x' : slot === 1 ? 'e_y' : 'e_z'}
+                  </span>
+                  <select
+                    className="prl-input"
+                    aria-label={`Selecionar primo do eixo ${slot === 0 ? 'x' : slot === 1 ? 'y' : 'z'}`}
+                    value={axes[slot]}
+                    onChange={(e) => updateAxis(slot as 0 | 1 | 2, Number(e.target.value))}
+                    style={{ width: '100%' }}
+                  >
+                    {AXES_OPTIONS.map((p) => (
+                      <option key={p} value={p}>
+                        p={p}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="prl-ms-group">
+            <span className="prl-ms-group-title">Translações T_p(a) = a + e_p</span>
+            <div className="prl-ms-btn-row">
+              {[axes[0], axes[1], axes[2], 7, 11]
+                .filter((v, i, arr) => arr.indexOf(v) === i)
+                .map((p) => (
+                  <button key={p} type="button" className="prl-btn" onClick={() => handleTranslate(p)}>
+                    +e_{p} (×{p})
+                  </button>
+                ))}
+            </div>
+          </div>
+
+          <div className="prl-ms-group">
+            <span className="prl-ms-group-title">Câmera & Órbita</span>
+            <div className="prl-ms-btn-row">
+              <button type="button" className="prl-btn" onClick={() => handleZoomBy(1 / 1.18)} aria-label="Reduzir zoom">
+                −
+              </button>
+              <span style={{ fontFamily: 'monospace', fontSize: '0.78rem', minWidth: '42px', textAlign: 'center' }}>
+                {Math.round(camera.zoom * 100)}%
+              </span>
+              <button type="button" className="prl-btn" onClick={() => handleZoomBy(1.18)} aria-label="Aumentar zoom">
+                +
+              </button>
+              <button type="button" className="prl-btn" onClick={() => handleFitView()}>
+                Enquadrar
+              </button>
+              <button type="button" className="prl-btn" onClick={handleResetView}>
+                Reset
+              </button>
+            </div>
+            {mode === '3d' && (
+              <>
+                <div className="prl-ms-btn-row" style={{ marginTop: '0.35rem' }}>
+                  <button type="button" className="prl-btn" onClick={() => handleApplyCameraPreset('isometric')}>
+                    Isométrica
+                  </button>
+                  <button type="button" className="prl-btn" onClick={() => handleApplyCameraPreset('top')}>
+                    Topo
+                  </button>
+                  <button type="button" className="prl-btn" onClick={() => handleApplyCameraPreset('front')}>
+                    Frontal
+                  </button>
+                </div>
+                <div className="prl-ms-sliders">
+                  <label>
+                    <span>Azimute ({Math.round(camera.yawDeg)}°)</span>
+                    <input
+                      type="range"
+                      min={-180}
+                      max={180}
+                      value={Math.round(camera.yawDeg)}
+                      onChange={(e) => setCamera((prev) => ({ ...prev, yawDeg: Number(e.target.value) }))}
+                    />
+                  </label>
+                  <label>
+                    <span>Elevação ({Math.round(camera.pitchDeg)}°)</span>
+                    <input
+                      type="range"
+                      min={-60}
+                      max={85}
+                      value={Math.round(camera.pitchDeg)}
+                      onChange={(e) =>
+                        setCamera((prev) => ({ ...prev, pitchDeg: clampPitch(Number(e.target.value)) }))
+                      }
+                    />
+                  </label>
+                </div>
+              </>
+            )}
+          </div>
+        </aside>
+      </div>
+
+      {/* Compact Algebraic Precision Note */}
+      <div className="prl-ms-note">
+        <strong>Monoide livre ℕ^(ℙ):</strong> infinitas dimensões enumeráveis com{' '}
+        <strong>suporte finito</strong> (<strong>não</strong> é espaço vetorial). Acima exibe-se uma
+        projeção sobre ({axes.join(', ')}); dimensões ocultas aparecem integralmente na tabela abaixo.
       </div>
 
       {/* RESPONSIVE DETAIL DECK BELOW THE ENLARGED VIEWPORT */}
