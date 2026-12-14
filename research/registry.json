@@ -3621,6 +3621,60 @@
         "Revisar a assíntota e a precisão da reconstrução.",
         "Formalizar a obstrução módulo 7 e estudar outras famílias."
       ]
+    },
+    {
+      "id": "INV-0007",
+      "type": "investigation",
+      "title": "Harmônicos dos momentos geométricos dos divisores",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Investigar a separação entre primos, potências próprias de primos e inteiros com fatores primos distintos pelas médias de Fourier do deslocamento logarítmico.",
+      "assumptions": [
+        "n, k inteiros positivos e q inteiro ≥ 2",
+        "Janela triangular finita somente para k = 2"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0006",
+        "THM-0001"
+      ],
+      "thematicLinks": [
+        "INV-0006",
+        "INV-0003"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0012.md",
+        "src/content/docs/investigations/inv-0007-harmonics.mdx",
+        "https://arxiv.org/abs/2509.24456"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "Mateus Nunes e ChatGPT, propostas sem revisão independente",
+        "inboxPath": "research/inbox/2026-12-14-INB-0012.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0007-harmonics.mdx",
+      "docSlug": "investigations/inv-0007-harmonics",
+      "proofPath": "src/content/docs/investigations/inv-0007-harmonics.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/harmonic_bounds.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-14T00:35:45-03:00",
+      "updatedAt": "2026-12-14T00:35:45-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#33"
+      ],
+      "nextSteps": [
+        "Revisar a margem, a diagonal e a janela triangular.",
+        "Investigar cotas com o máximo divisor comum."
+      ]
     }
   ]
 }

@@ -1,0 +1,102 @@
+---
+title: "INV-0007 · O que resta quando as ondas se cancelam?"
+description: "Uma proposta para separar primos, potências e produtos de primos distintos pelas médias dos momentos geométricos."
+---
+
+**Em investigação.** Dedução proposta, sem revisão independente, sem formalização Lean e sem avaliação de originalidade.
+
+Na [INV-0006](/investigations/inv-0006-ondas/) observamos os divisores de um inteiro. Aqui fixamos um período $q$ e percorremos muitos inteiros $n$. Por que a oscilação de período 6 desaparece na média, enquanto a de período 8 persiste? O logaritmo transforma o produto das contribuições de primos diferentes em uma soma. Cada parcela tem um período que é potência de um único primo. Nenhuma dessas potências é múltipla de 6. Já 8, 16 e 32 são múltiplos de 8.
+
+## Do raio ao sinal
+
+Para $n,k$ inteiros positivos e pares de divisores positivos, escreva
+
+$$
+M_k(n)=\sum_{ab=n,\ a\le b}(a^2+b^2)^k,\qquad
+\Delta_k(n)=\sqrt{M_k(n)^{1/k}-1}-n,\qquad
+L_k(n)=\log(1+\Delta_k(n)/n).
+$$
+
+O par $(1,n)$ garante $\Delta_k\ge0$. Para um primo, esse par é o único e o deslocamento é zero. Também é zero em 1. Nosso sinal mede o excesso relativo em escala logarítmica.
+
+Fixe $s=2k$, $S_s(n)=\sum_{d\mid n}d^{-s}$ e seja $\epsilon_n$ o indicador de quadrado. Como em THM-0006, tome metade da soma sobre pares ordenados e devolva meia diagonal. Os dois extremos do binômio dão $S_s$ após dividir por $n^s$. Nos termos internos, $a^{2j}b^{2(k-j)}/n^{2k}\le n^{-2}$ para $1\le j<k$. Logo, com $\tau$ contando divisores,
+
+$$
+0\le M_k/n^s-S_s\le (2^{k-1}-1)\tau(n)/n^2+2^{k-1}\epsilon_n/n^k.
+$$
+
+Temos $2kL_k=\log(M_k/n^s)+k\log(1-M_k^{-1/k})$. Como $M_k\ge(n^2+1)^k$, o segundo termo tem módulo no máximo $k\log(1+n^{-2})\le k/n^2$. O logaritmo tem derivada no máximo 1 em $[1,\infty)$. Portanto
+
+$$
+|2kL_k-\log S_s|\le
+\frac{(2^{k-1}-1)\tau(n)+k}{n^2}+\frac{2^{k-1}\epsilon_n}{n^k}.
+$$
+
+Esse erro é somável para cada $k$ fixo. De fato, $\sum_n\tau(n)/n^2=(\sum_a a^{-2})^2$ e a diagonal soma $\sum_a a^{-2k}$, inclusive quando $k=1$.
+
+## Quais períodos sobrevivem?
+
+Para $q\ge2$ inteiro, defina
+
+$$
+A_k(q)=\lim_{N\to\infty}\frac1N\sum_{n=1}^N L_k(n)\cos(2\pi n/q).
+$$
+
+A cota anterior permite substituir $2kL_k$ por $\log S_s$ nessa média. Pela fatoração única e multiplicatividade em coprimos,
+
+$$
+\log S_s(n)=\sum_{p^j\mid n} b_s(p^j),\qquad
+b_s(p^j)=\log\left(1+\frac{p^{-sj}}{S_s(p^{j-1})}\right).
+$$
+
+Aqui $p$ é primo e $j\ge1$. Os logaritmos telescopam em cada eixo primo. Como $0<b_s(d)\le d^{-s}$, há convergência absoluta uniforme e podemos trocar soma e média limite. Em um período completo de comprimento $\operatorname{mmc}(d,q)$, a média de $\mathbf1_{d\mid n}\cos(2\pi n/q)$ vale $1/d$ se $q\mid d$ e zero nos demais casos, pela soma de raízes da unidade. Isso demonstra a existência do limite e dá
+
+$$
+2kA_k(q)=\sum_{q\mid p^j}\frac{b_s(p^j)}{p^j},\qquad
+R_k(q)=\frac{2kqA_k(q)}{\log(1+q^{-s})}.
+$$
+
+Para contexto sobre expansões de Ramanujan, veja [Coppola](https://arxiv.org/abs/2509.24456). A comparação abaixo é uma proposta para esta normalização.
+
+## Uma margem do lado dos compostos
+
+- Se $q$ tem dois ou mais fatores primos distintos, a soma é vazia e $R_k(q)=0$.
+- Se $q=p$, o primeiro termo normalizado vale 1 e a cauda é positiva. Assim $R_k(p)>1$.
+- Se $q=p^a$ com $a\ge2$, propomos $3/4<R_k(q)<1-1/(10q^k)$.
+
+Para o terceiro caso, ponha $t=p^{-s}\le1/4$ e $x=q^{-s}\le t^2$. Só o termo $j=a$, usando $\log(1+y)>y/(1+y)$ e $\log(1+x)<x$, já dá $R_k(q)>1/S_s(p^a)>1-t$. Por outro lado, $S_s(p^{j-1})\ge1+t$ para $j\ge a$. Somando a série geométrica,
+
+$$
+2kqA_k(q)\le\frac{x}{D},\qquad D=(1+t)(1-t/p).
+$$
+
+Como $1+t(1-t)/2\le D\le1+t$, segue
+
+$$
+1-R_k(q)>\frac{D-1-x}{D}
+\ge\frac{t(1-t)/2-t^2}{1+t}
+\ge t/10\ge q^{-k}/10.
+$$
+
+Logo um valor aproximado com erro absoluto menor que $1/(20q^k)$ separa primos de compostos pelo corte $1-1/(20q^k)$. Também podemos comparar um intervalo que contém o valor exato com esse corte, deixando indeterminado o caso de sobreposição.
+
+## Janela finita para o segundo momento
+
+Seja $T_H$ a média de $4L_2(n)\cos(2\pi n/q)$ sobre $n=H+u+v$, com $u,v$ independentes e uniformes de 0 a $H-1$, para $H$ inteiro positivo. Então
+
+$$
+|T_H-4A_2(q)|\le\frac{3(5+\log(3H))+q^2/4}{H^2}.
+$$
+
+1. Cada inteiro recebe peso no máximo $1/H$. O erro de trocar o sinal por $\log S_4$ é limitado pela soma de $(\tau(n)+4)/n^2$ na janela vezes esse peso. Use $n\ge H$ e $\sum_{n\le X}\tau(n)=\sum_{a\le X}\lfloor X/a\rfloor\le X(1+\log X)$.
+2. Expanda $\mathbf1_{d\mid n}=d^{-1}\sum_{r=0}^{d-1} e^{2\pi i rn/d}$ e multiplique por $e^{-2\pi i n/q}$ antes de tomar a parte real. A frequência inteira fornece exatamente o termo limite. Toda frequência restante $\alpha=r/d-1/q$ dista pelo menos $1/(dq)$ dos inteiros. Pela soma geométrica e $|\sin(\pi\alpha)|\ge2\operatorname{dist}(\alpha,\mathbb Z)$, cada média simples tem módulo no máximo $dq/(2H)$. A independência eleva essa cota ao quadrado. A média em $r$ preserva a cota, e $\sum_d d^2b_4(d)\le\sum_{d\ge2}d^{-2}<1$ sobre as potências primas.
+
+Para passar a $R_2$, multiplique por $q/\log(1+q^{-4})\le17q^5/16$. Por exemplo, $H=\lceil32q^{9/2}\rceil$ basta em aritmética exata. De fato $\log(3H)\le5+(9/2)(q-1)\le5q$, o numerador da cota é no máximo $12q^2$ e $12\cdot17/(16\cdot1024)<1/20$. É uma condição suficiente cara. Não reivindicamos eficiência computacional nem implicação para a Hipótese de Riemann.
+
+## O caso que atravessa 1
+
+Execute `python experiments/python/harmonic_bounds.py` e compare com `experiments/results/inv-0007-bounds.csv`. Para $H=60000$, são 119999 valores de $n$, de 60000 a 179998. Os intervalos incluem a cota teórica acima e o arredondamento para fora. O código usa raízes inteiras, séries alternadas de graus 20 e 21 para $\log(1+x)$ em $[0,0.1]$ e ângulos exatos. Para 7, a soma das raízes sétimas da unidade dá $8z^3+4z^2-4z-1=0$ para os três cossenos distintos não triviais. Há mudança de sinal em cada um dos três intervalos disjuntos em seu interior usados na bisseção. A ordem decrescente identifica as raízes.
+
+O intervalo de 7 é $[0.999681674,1.000440483]$. Ele cruza 1, mas fica todo acima de $1-1/980$. O de 6 contém zero e o de 8 fica entre 0.967 e 0.969. A distinção entre zero exato e um valor pequeno depende da demonstração. O experimento sozinho não resolve essa diferença.
+
+**Próxima revisão.** Verificar a diagonal em $k=1$, a margem uniforme e a estimativa da janela. Investigar se estimativas que exploram o máximo divisor comum de $d$ e $q$ reduzem o tamanho suficiente da amostra.

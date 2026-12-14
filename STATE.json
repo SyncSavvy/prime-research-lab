@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T23:56:00-03:00",
-  "lastSessionId": "SES-0014",
+  "updatedAt": "2026-12-14T00:35:45-03:00",
+  "lastSessionId": "SES-0017",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -37,7 +37,8 @@
     "THM-0017",
     "QST-0006",
     "EXP-0006",
-    "INV-0006"
+    "INV-0006",
+    "INV-0007"
   ],
   "queue": [
     {
@@ -161,8 +162,9 @@
   "nextSteps": [
     "Revisar #15 e #26 sem promover estados científicos.",
     "Revisão independente de THM-0010 a THM-0017.",
-    "Avaliar protocolo v1.1 e proteção administrativa de main."
+    "Avaliar protocolo v1.1 e proteção administrativa de main.",
+    "Revisar INV-0007 independentemente."
   ],
-  "activeBranch": "research/waves-residual",
+  "activeBranch": "research/inv-0007-harmonics",
   "mainHeadCommit": "57c6a0f71aa8c9eef01fdfd9af66fed86ae95582"
 }

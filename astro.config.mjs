@@ -51,6 +51,7 @@ export default defineConfig({
             { label: 'INV-0004: Ponte Analítica & Dirichlet', slug: 'investigations/inv-0004-analytic-bridge' },
             { label: 'INV-0005: Geometria Espectral da Aritmética', slug: 'investigations/inv-0005-spectral-arithmetic' },
             { label: 'INV-0006: Ondas dos divisores', slug: 'investigations/inv-0006-ondas' },
+            { label: 'INV-0007: Harmônicos dos momentos', slug: 'investigations/inv-0007-harmonics' },
           ],
         },
         {

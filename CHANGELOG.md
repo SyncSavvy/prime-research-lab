@@ -96,3 +96,7 @@ Todas as alterações relevantes do **Prime Research Lab** são registradas em o
 ## SES-0014 · INV-0006 · 13/12/2026
 
 Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
+
+## SES-0017 · INV-0007 · 14/12/2026
+
+Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
