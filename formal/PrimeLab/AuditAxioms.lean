@@ -79,3 +79,6 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Spectral.specMoment_zero_eq_cFun
 #print axioms PrimeLab.Spectral.specMoment_decomp
 #print axioms PrimeLab.Spectral.sym_card_decomp
+#print axioms PrimeLab.Geometry.collision_unit_residue
+#print axioms PrimeLab.Geometry.moment_two_mod_three
+#print axioms PrimeLab.Geometry.variance_gap_sum

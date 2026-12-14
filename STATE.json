@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T22:49:00-03:00",
-  "lastSessionId": "SES-0012",
+  "updatedAt": "2026-12-13T22:50:30-03:00",
+  "lastSessionId": "SES-0013",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -162,6 +162,6 @@
     "Revisão independente de THM-0010 a THM-0017.",
     "Avaliar protocolo v1.1 e proteção administrativa de main."
   ],
-  "activeBranch": "feat/task-dispatcher-ops",
+  "activeBranch": "research/finite-checks",
   "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
 }

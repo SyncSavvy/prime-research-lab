@@ -1,5 +1,8 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0013 — Experimentos das issues #15 e #26
+Variância ordenada e coprima, crivo de M₂ e identidades finitas em revisão. Ver research/sessions/2026-12-13-SES-0013.md.
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 
