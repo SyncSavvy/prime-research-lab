@@ -3628,17 +3628,19 @@
       "title": "Harmônicos dos momentos geométricos dos divisores",
       "domain": "analytic-number-theory",
       "researchLine": 9,
-      "statement": "Investigar a separação entre primos, potências próprias de primos e inteiros com fatores primos distintos pelas médias de Fourier do deslocamento logarítmico.",
+      "statement": "Investigar a separação entre primos, potências próprias de primos e inteiros com fatores primos distintos pelas médias de Fourier do deslocamento logarítmico. Reconstruir um deslocamento desconhecido pela fase dos períodos sobreviventes.",
       "assumptions": [
         "n, k inteiros positivos e q inteiro ≥ 2",
-        "Janela triangular finita somente para k = 2"
+        "Janela triangular finita somente para k = 2",
+        "Para o ensaio de fase, 1 ≤ h ≤ H e origem relativa conhecida."
       ],
       "status": "INVESTIGATING",
       "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_STARTED",
       "dependencies": [
         "THM-0006",
-        "THM-0001"
+        "THM-0001",
+        "DEF-0002"
       ],
       "thematicLinks": [
         "INV-0006",
@@ -3647,7 +3649,9 @@
       "sourceRefs": [
         "research/inbox/2026-12-14-INB-0012.md",
         "src/content/docs/investigations/inv-0007-harmonics.mdx",
-        "https://arxiv.org/abs/2509.24456"
+        "https://arxiv.org/abs/2509.24456",
+        "research/inbox/2026-12-14-INB-0013.md",
+        "https://www.pdmi.ras.ru/EIMI/2014/EG/presentations/Valery%20Liskovets.pdf"
       ],
       "origin": {
         "kind": "chatgpt_via_mateus",
@@ -3660,12 +3664,13 @@
       "proofPath": "src/content/docs/investigations/inv-0007-harmonics.mdx",
       "formalization": null,
       "experiments": [
-        "experiments/python/harmonic_bounds.py"
+        "experiments/python/harmonic_bounds.py",
+        "experiments/python/phase_recovery.py"
       ],
       "counterexamples": [],
       "createdAt": "2026-12-14T00:35:45-03:00",
-      "updatedAt": "2026-12-14T00:35:45-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-14T00:42:13-03:00",
+      "revision": 2,
       "reviewStatus": "PENDING",
       "relatedIssues": [],
       "relatedPRs": [
@@ -3673,7 +3678,8 @@
       ],
       "nextSteps": [
         "Revisar a margem, a diagonal e a janela triangular.",
-        "Investigar cotas com o máximo divisor comum."
+        "Investigar cotas com o máximo divisor comum.",
+        "Revisar a recuperação por fase e a tolerância a ruído."
       ]
     }
   ]

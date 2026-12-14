@@ -94,3 +94,7 @@ Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propos
 ## SES-0017 · INV-0007 · 14/12/2026
 
 Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
+
+## SES-0018 · INV-0007 · 14/12/2026
+
+Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.

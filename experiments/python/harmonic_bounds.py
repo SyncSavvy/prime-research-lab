@@ -59,9 +59,9 @@ def cosine(q, r):
     raise ValueError(q)
 
 
-def samples():
-    """Triangular weights times S*4L_2(n), by direct unordered divisor pairs."""
-    M = [0]*(3*H-1)
+def signal(stop):
+    """S*4L_2(n), by direct unordered divisor pairs."""
+    M = [0]*stop
     for a in range(1, isqrt(len(M)-1)+1):
         for b in range(max(a, up(H, a)), (len(M)-1)//a+1):
             M[a*b] += (a*a+b*b)**2
@@ -72,8 +72,13 @@ def samples():
         # 4L_2 = 2 log(1 + (sqrt(M)-1-n²)/n²)
         a = isqrt(m*S*S) - (n*n+1)*S
         lo, hi = log_bounds(a//(n*n), up(a+1, n*n))
+        yield n, 2*lo, 2*hi
+
+
+def samples():
+    for n, lo, hi in signal(3*H-1):
         weight = H-abs(n-(2*H-1))
-        yield n, 2*weight*lo, 2*weight*hi
+        yield n, weight*lo, weight*hi
 
 
 def run():
