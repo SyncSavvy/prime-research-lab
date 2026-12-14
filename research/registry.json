@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T23:35:00-03:00",
+  "updatedAt": "2026-12-13T23:56:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -3559,6 +3559,67 @@
         "Confirmar aprovação de ci-lean.yml para ArithmeticSpectrum.lean antes de qualquer promoção formal.",
         "Após merge do PR #12, conectar explicitamente DEF-0008, THM-0006 e THM-0007 nas dependências de THM-0015.",
         "Avançar QST-0006 (polos de F_k*(s) e resíduos de C*(s) em ρ/2)."
+      ]
+    },
+    {
+      "id": "INV-0006",
+      "type": "investigation",
+      "title": "Ondas dos divisores, reconstrução e deslocamento acumulado",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Estudar a reconstrução de n por zeros de W_n numa janela fixa, a média do deslocamento geométrico e a estrutura residual de QST-0005.",
+      "assumptions": [
+        "n inteiro positivo, n ≥ 2 para o deslocamento",
+        "Zeros exatos na reconstrução teórica"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0001"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0005",
+        "QST-0004",
+        "QST-0005",
+        "OPN-0001"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-13-INB-0011.md",
+        "src/content/docs/investigations/inv-0006-ondas.mdx",
+        "https://dlmf.nist.gov/27.11",
+        "https://arxiv.org/abs/2612.09198"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "Mateus Nunes e ChatGPT, propostas sem revisão independente",
+        "inboxPath": "research/inbox/2026-12-13-INB-0011.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0006-ondas.mdx",
+      "docSlug": "investigations/inv-0006-ondas",
+      "proofPath": "src/content/docs/investigations/inv-0006-ondas.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/wave_residual.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T23:56:00-03:00",
+      "updatedAt": "2026-12-13T23:56:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#15",
+        "#26"
+      ],
+      "relatedPRs": [
+        "#29"
+      ],
+      "nextSteps": [
+        "Revisar a assíntota e a precisão da reconstrução.",
+        "Formalizar a obstrução módulo 7 e estudar outras famílias."
       ]
     }
   ]

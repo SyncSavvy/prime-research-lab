@@ -92,3 +92,7 @@ Todas as alterações relevantes do **Prime Research Lab** são registradas em o
 - **Experimentos (`experiments/`):** `EXP-0001` (TypeScript) e `EXP-0002` (Python) com resultados reproduzíveis em `experiments/results/`.
 - **Agentes & Governança (`agents/`, `.github/`):** 6 papéis independentes, orquestrador manual/dry-run com orçamento/retries/timeout/cancelamento, 4 workflows GitHub Actions e templates de PR/Issue.
 - **Documentação de Continuidade:** `AGENTS.md`, `README.md`, `RESEARCH.md`, `CONTEXT.md`, `STATE.json`, `ROADMAP.md`, `DECISIONS.md`, `CONTRIBUTING.md` e registro de sessão `research/sessions/2026-12-12-SES-0001.md`.
+
+## SES-0014 · INV-0006 · 13/12/2026
+
+Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.

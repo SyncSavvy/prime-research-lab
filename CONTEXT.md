@@ -86,3 +86,7 @@ Após a integração do PR #4 (`219e565`, correção do build Lean 4.14.0, audit
 - **Promoção formal (`THM-0001`, `THM-0002`):** Verificar logs de `ci-lean.yml` na `main` (PR #4) antes de promover itens com correspondência semântica completa confirmada em `REV-0003`; manter `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003` em `IN_PROGRESS` até fechar suas lacunas parciais.
 - **Proteção da branch `main`:** Etapa administrativa humana documentada em `CONTRIBUTING.md` e `DEC-0011`.
 - **Registros canônicos de referência:** `research/registry.json`, `STATE.json`, `DECISIONS.md`, `ROADMAP.md`, `research/reviews/2026-12-12-REV-0003.md`, `research/sessions/2026-12-12-SES-0004.md`.
+
+## SES-0014 · INV-0006 · 13/12/2026
+
+Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
