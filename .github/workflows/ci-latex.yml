@@ -47,6 +47,13 @@ jobs:
           working_directory: papers/riemann-zeta
           args: -pdf -interaction=nonstopmode -halt-on-error
 
+      - name: Compile spectral-arithmetic paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: papers/spectral-arithmetic
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:

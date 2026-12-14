@@ -5,3 +5,5 @@ import PrimeLab.Geometry.DivisorCount
 import PrimeLab.Geometry.DivisorMoments
 import PrimeLab.Geometry.DivisorMomentCongruences
 import PrimeLab.Analysis.DirichletBridge
+
+import PrimeLab.Spectral.ArithmeticSpectrum

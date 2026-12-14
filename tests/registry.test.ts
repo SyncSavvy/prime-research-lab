@@ -49,7 +49,10 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
     const snap = getObservatorySnapshot();
     const state = getLabState();
     expect(snap.total).toBe(getAllItems().length);
-    expect(snap.investigating.length).toBe(4);
+        expect(snap.investigating.length).toBe(5);
+    expect(snap.investigating.map((inv) => inv.id)).toEqual(
+      expect.arrayContaining(['INV-0001', 'INV-0002', 'INV-0003', 'INV-0004', 'INV-0005'])
+    );
     expect(snap.reviewedInformally.length).toBeGreaterThanOrEqual(10);
     expect(snap.formallyVerified.map((item) => item.id).sort()).toEqual(
       getAllItems().filter((item) => item.status === 'FORMALLY_VERIFIED' && item.formalizationStatus === 'VERIFIED').map((item) => item.id).sort(),
@@ -63,7 +66,7 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
     }
     expect(snap.leanInProgress.length).toBeGreaterThan(0);
     expect(snap.openAndQuestions.map((q) => q.id)).toEqual(
-      expect.arrayContaining(['QST-0001', 'QST-0002', 'QST-0004', 'QST-0005', 'OPN-0001', 'OPN-0002'])
+      expect.arrayContaining(['QST-0001', 'QST-0002', 'QST-0004', 'QST-0005', 'QST-0006', 'OPN-0001', 'OPN-0002'])
     );
     const qst5 = getItemById('QST-0005');
     expect(qst5?.type).toBe('research_question');

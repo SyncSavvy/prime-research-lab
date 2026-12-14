@@ -15,7 +15,8 @@ O projeto Lean 4 vive em `formal/` com toolchain e revisão de Mathlib fixadas:
 - `formal/PrimeLab/Geometry/DivisorCount.lean` — `cFun`, `cFun_one`, `cFun_eq_one_iff_prime` e identidades `k² − h² = 4n` (`DEF-0005`, `THM-0003`, `LEM-0003`)
 - `formal/PrimeLab/Geometry/DivisorMoments.lean` — `divisorMoment`, `excessMoment`, `two_mul_divisorMoment_eq_binom`, `divisorMoment_zero_eq_cFun`, `composite_excessMoment_ge`, `excessMoment_eq_zero_iff_prime`, `excessMoment_zero_eq_one_iff`, `excessMoment_prime_sq` (`DEF-0008`, `THM-0006`, `THM-0008`)
 - `formal/PrimeLab/Analysis/DirichletBridge.lean` — preparação da ponte analítica (`THM-0004`, lemas pendentes isolados)
-- `formal/PrimeLab/AuditAxioms.lean` — script formal de auditoria `#print axioms` cobrindo **39 / 39 (100%)** das declarações públicas (`theorem`/`lemma`) da biblioteca certificada, verificado por teste automatizado em `tests/security_and_axioms.test.ts` e executado por `npm run audit:lean-axioms` e pelo CI `ci-lean.yml`
+- `formal/PrimeLab/Spectral/ArithmeticSpectrum.lean` — deslocamentos de energia `energy_shift_mul`, multiplicidades `ord_pair_card_eq_tau`, `sym_add_anti_eq_tau`, `two_mul_sym_eq_tau_add_sq`, `sym_card_eq_cFun`, setor primitivo `tauStar_eq_two_pow_omega`, `cStar_prime_pow` e fatoração coprima `specMoment_decomp`, `sym_card_decomp` (`INV-0005`, `DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0016`)
+- `formal/PrimeLab/AuditAxioms.lean` — script formal de auditoria `#print axioms` cobrindo as declarações públicas (`theorem`/`lemma`) da biblioteca certificada, verificado por teste automatizado em `tests/security_and_axioms.test.ts` e executado por `npm run audit:lean-axioms` e pelo CI `ci-lean.yml`
 - `formal/lake-manifest.json` — manifesto determinístico fixando Mathlib `v4.14.0` (`4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`)
 
 ## Política de Certificação e Axiomas

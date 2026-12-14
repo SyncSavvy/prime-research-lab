@@ -65,3 +65,17 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.no_prime_collision_pow_two
 
 #print axioms PrimeLab.Analysis.isSquareIndicator_one
+
+#print axioms PrimeLab.Spectral.energy_shift_mul
+#print axioms PrimeLab.Spectral.ord_pair_card_eq_tau
+#print axioms PrimeLab.Spectral.sym_add_anti_eq_tau
+#print axioms PrimeLab.Spectral.two_mul_sym_eq_tau_add_sq
+#print axioms PrimeLab.Spectral.sym_card_eq_cFun
+#print axioms PrimeLab.Spectral.tauStar_one
+#print axioms PrimeLab.Spectral.cStar_one
+#print axioms PrimeLab.Spectral.two_mul_cStar_eq_tauStar
+#print axioms PrimeLab.Spectral.tauStar_eq_two_pow_omega
+#print axioms PrimeLab.Spectral.cStar_prime_pow
+#print axioms PrimeLab.Spectral.specMoment_zero_eq_cFun
+#print axioms PrimeLab.Spectral.specMoment_decomp
+#print axioms PrimeLab.Spectral.sym_card_decomp

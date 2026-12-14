@@ -3,8 +3,8 @@
   "repository": "SyncSavvy/prime-research-lab",
   "updatedAt": "2026-12-13T10:50:00-03:00",
   "lastSessionId": "SES-0011",
-  "activeBranch": "research/qst-0005-m2-congruence-obstructions",
-  "mainHeadCommit": "c703055",
+  "activeBranch": "research/inv-0005-spectral-arithmetic",
+  "mainHeadCommit": "59372c1674bcb98b41fa169b66fb89a0837d04cd",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -27,7 +27,18 @@
     "EXP-0003",
     "EXP-0004",
     "EXP-0005",
-    "EXP-0007"
+    "EXP-0007",
+    "INV-0005",
+    "DEF-0009",
+    "DEF-0010",
+    "LEM-0009",
+    "THM-0013",
+    "THM-0014",
+    "THM-0015",
+    "THM-0016",
+    "THM-0017",
+    "QST-0006",
+    "EXP-0006"
   ],
   "queue": [
     {
@@ -113,6 +124,27 @@
       "role": "formalizer",
       "task": "Formalizar as séries de Dirichlet THM-0004 (k=0) e THM-0007 (k geral) usando módulos LSeries de Mathlib4.",
       "status": "PENDING"
+    },
+    {
+      "priority": "P0",
+      "id": "INV-0005",
+      "role": "reviewer",
+      "task": "Revisar integração espectral #13 e conferir o CI da revisão reconciliada; manter estados científicos propostos até revisão independente.",
+      "status": "WAITING_REVIEW"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0015",
+      "role": "publisher",
+      "task": "Revisar ligação de THM-0015 a DEF-0008, THM-0006 e THM-0007 após integração; ligar documentação e verificar correspondência semântica.",
+      "status": "PENDING"
+    },
+    {
+      "priority": "P1",
+      "id": "QST-0006",
+      "role": "researcher",
+      "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
+      "status": "READY"
     }
   ],
   "blockers": [
@@ -131,6 +163,7 @@
     "Publicar o parecer científico REV-0008 na Issue #22 e abrir o PR científico independente de research/qst-0005-m2-congruence-obstructions para revisão humana e validação do ci-lean.yml (51/51 declarações).",
     "Liberar Etapa 2 de QST-0005 ao ChatGPT (restrições modulares ímpares e equação diofantina M_2(n) = (p²+1)² sobre candidatos sobreviventes, mantendo QST-0005 OPEN).",
     "Revisar independentemente THM-0010, THM-0011 e THM-0012 (atualmente PROOF_PROPOSED / PENDING) e revisar/aprovar protocol-v1.1-proposal.md (DEC-0017).",
-    "Preservar as branches independentes de engenharia e governança (#18–#21) sem interferência."
+    "Preservar as branches independentes de engenharia e governança (#18–#21) sem interferência.",
+    "Revisar INV-0005 e executar CI combinado do PR #13 sem promover estados científicos."
   ]
 }
