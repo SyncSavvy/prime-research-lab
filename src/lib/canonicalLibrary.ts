@@ -108,7 +108,7 @@ export function buildCanonicalLibrary(
         dependents: (dependentsMap.get(item.id) ?? []).sort(),
         directHref: `/library/?record=${encodeURIComponent(item.id)}`,
         dossierHref: item.docSlug ? `/${item.docSlug}/#${item.id}` : null,
-        graphHref: '/investigations/#grafo-navegavel-de-dependencias-matematicas',
+        graphHref: '/investigations/#grafo-navegável-de-dependências-matemáticas',
         proofUrl: item.proofPath ? `${GITHUB_BLOB_BASE}${item.proofPath}` : null,
         leanFileUrl: item.formalization?.file ? `${GITHUB_BLOB_BASE}${item.formalization.file}` : null,
         gaps: {
@@ -171,16 +171,9 @@ export function filterLibraryRecords(
     }
 
     if (normQuery) {
-      const hay = normalizeSearchText(
-        [
-          rec.item.id,
-          rec.item.title,
-          rec.item.statement,
-          rec.typeLabel,
-          rec.domainLabel,
-          rec.statusLabel,
-        ].join(' ')
-      );
+      const id = normalizeSearchText(rec.item.id);
+      if (/^[a-z]{3}-[0-9]{4}$/i.test(normQuery)) return id === normQuery;
+      const hay = id + ' ' + normalizeSearchText(rec.item.title);
       if (!hay.includes(normQuery)) return false;
     }
 

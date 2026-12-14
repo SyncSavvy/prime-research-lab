@@ -13,7 +13,6 @@ interface CanonicalLibraryProps {
   snapshot: CanonicalLibrarySnapshot;
 }
 
-const SCROLL_STORAGE_KEY = 'prl-canonical-library-scroll';
 
 function getStatusPillTone(status: CanonicalLibraryRecord['item']['status']): string {
   if (status === 'FORMALLY_VERIFIED') return 'prl-pill-ok';
@@ -63,7 +62,7 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
     setFilters(parsedFilters);
     setSelectedId(initialSelected);
 
-    const checkMobile = () => setIsMobileView(window.innerWidth < 980);
+    const checkMobile = () => setIsMobileView(window.innerWidth < 1180);
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
@@ -104,11 +103,6 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
       if (isMobileView && !selectedId) {
         const y = window.scrollY;
         savedScrollRef.current = y;
-        try {
-          sessionStorage.setItem(SCROLL_STORAGE_KEY, String(y));
-        } catch {
-          // ignore storage errors
-        }
       }
       if (pushHistory && selectedId && selectedId !== id) {
         setNavStack((prev) => [...prev.slice(-12), selectedId]);
@@ -117,10 +111,10 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
       }
       setSelectedId(id);
       if (isMobileView) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelector('.prl-lib-shell')?.scrollIntoView();
       }
       requestAnimationFrame(() => {
-        detailHeadingRef.current?.focus();
+        detailHeadingRef.current?.focus({ preventScroll: true });
       });
     },
     [isMobileView, selectedId]
@@ -134,10 +128,7 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
       return;
     }
     setSelectedId(null);
-    const targetY =
-      savedScrollRef.current ||
-      Number(typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(SCROLL_STORAGE_KEY) : 0) ||
-      0;
+    const targetY = savedScrollRef.current;
     requestAnimationFrame(() => {
       window.scrollTo({ top: targetY, behavior: 'auto' });
     });
@@ -165,7 +156,13 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
     }
   };
 
+  const resetSelection = () => {
+    setSelectedId(null);
+    setNavStack([]);
+  };
+
   const clearFilters = () => {
+    resetSelection();
     setFilters(DEFAULT_LIBRARY_FILTERS);
   };
 
@@ -176,7 +173,7 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
       {/* Filter Toolbar (always visible unless mobile detail sheet is open) */}
       {!showMobileDetail && (
         <section
-          className="prl-lib-toolbar"
+          className="prl-lib-toolbar" onChangeCapture={resetSelection}
           aria-label="Busca e filtros da biblioteca canônica"
         >
           <div className="prl-lib-search-row">
@@ -187,7 +184,7 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
               id="prl-lib-search"
               type="search"
               className="prl-input prl-lib-search-input"
-              placeholder="Buscar por ID (ex.: QST-0005, OPN-0001) ou título (ex.: Hipótese de Riemann)..."
+              placeholder="Buscar por ID ou título"
               value={filters.query}
               onChange={(e) => setFilters((prev) => ({ ...prev, query: e.target.value }))}
             />

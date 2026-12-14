@@ -44,7 +44,7 @@ describe('Issue #30 — Interactive Canonical Scientific Library', () => {
       ...DEFAULT_LIBRARY_FILTERS,
       query: 'QST-0005',
     });
-    expect(qst.length).toBeGreaterThanOrEqual(1);
+    expect(qst).toHaveLength(1);
     const exactQst = qst.find((r) => r.item.id === 'QST-0005');
     expect(exactQst).toBeDefined();
     expect(exactQst?.item.status).toBe('OPEN');
