@@ -3,6 +3,7 @@ title: "3–4. Geometria Multiplicativa e Espaço de Expoentes Primos (A/B)"
 description: Representação de inteiros positivos como pontos no monoide comutativo livre de expoentes primos N^(P) com visualização 2D/3D interativa.
 ---
 
+import { LinkButton } from '@astrojs/starlight/components';
 import Definition from '../../../components/mathematics/Definition.astro';
 import Theorem from '../../../components/mathematics/Theorem.astro';
 import Proof from '../../../components/mathematics/Proof.astro';
@@ -37,6 +38,8 @@ import { MultiplicativeSpace } from '../../../components/visualizations/Multipli
   $$
   Pela unicidade da fatoração, $\nu_p(mn) = \nu_p(m) + \nu_p(n)$ para todo $p \in \mathbb{P}$, isto é, $v(mn) = v(m) + v(n)$. A identidade $\Phi(v(n)) = n$ é o próprio enunciado do TFA, e $v(\Phi(a)) = a$ decorre da unicidade dos expoentes.
 </Proof>
+
+<LinkButton href="https://github.com/SyncSavvy/zeta-lab" variant="secondary" icon="github" iconPlacement="start">Abrir Zeta Lab no GitHub</LinkButton>
 
 ## Laboratório Interativo A/B: Projeções 2D/3D, Translações e Coordenadas
 
