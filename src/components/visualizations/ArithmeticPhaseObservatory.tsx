@@ -5,6 +5,7 @@ import {
   PLANE_BOUNDS,
   REMOVABLE_PERIOD_T,
   buildCompositePhaseDecomposition,
+  buildEulerMaclaurinSpiral,
   buildOscillators,
   buildPrimeSemiprimeDecomposition,
   buildTipToTailWalk,
@@ -15,6 +16,11 @@ import {
   type ObservatoryMode,
 } from '../../lib/arithmeticPhase';
 
+type WalkScaleMode = 'auto' | 'fixed';
+type FixedAnchorMode = 'origin' | 'zeta';
+
+const FIXED_HALF_SPANS = [1.5, 3, 6, 12, 25] as const;
+
 const MODE_META: Record<
   ObservatoryMode,
   { label: string; shortFormula: string; description: string }
@@ -23,7 +29,7 @@ const MODE_META: Record<
     label: 'Série de Dirichlet parcial',
     shortFormula: 'S_N(s) = ∑_{n=1}^N n^{-s}',
     description:
-      'Soma parcial direta dos osciladores n^{-s}. Converge absolutamente para σ > 1 e oscila/diverge para σ ≤ 1.',
+      'Soma parcial direta dos osciladores n^{-s}. Converge absolutamente para σ > 1 e espirala em torno de ζ(s) conforme S_N(s) − ζ(s) = N^{1−s}/(1−s) + O_s(N^{−σ}).',
   },
   eta: {
     label: 'Função eta η(s)',
@@ -33,15 +39,15 @@ const MODE_META: Record<
   },
   zeta: {
     label: 'Zeta ζ(s) · Continuação analítica',
-    shortFormula: 'ζ(s) via Euler–Maclaurin + cota |R_{N,M}(s)|',
+    shortFormula: 'ζ(s) via Euler–Maclaurin (DLMF §25.2.9)',
     description:
-      'Continuação meromorfa válida em ℂ \\ {1}, com tratamento explícito do polo simples s = 1 e das singularidades removíveis de (1 − 2^{1−s})⁻¹.',
+      'Continuação meromorfa válida em ℂ \\ {1}, com tratamento rigoroso da vizinhança do polo s = 1 (Laurent–Stieltjes), singularidades removíveis de (1 − 2^{1−s})⁻¹ evitadas e sobreposição da espiral assintótica.',
   },
   'prime-semiprime': {
     label: 'Primos e semiprimos',
     shortFormula: 'S_P(s) = ∑_{Ω=1} p^{-s}  vs.  S_B(s) = ∑_{Ω=2} n^{-s}',
     description:
-      'Separa a soma vetorial entre primos (Ω(n) = 1) e semiprimos (Ω(n) = 2), medindo interferência construtiva/destrutiva e ângulo relativo Δφ.',
+      'Separa as somas brutas não normalizadas em frequência logarítmica entre primos (Ω=1) e semiprimos (Ω=2) — distinta do campo de contraste aditivo normalizado F da INV-0010.',
   },
 };
 
@@ -54,12 +60,28 @@ const PRESETS: ReadonlyArray<{
   note: string;
 }> = [
   {
+    id: 'contractive',
+    label: 'σ = 1,35 + 14,135i (k < 1)',
+    sigma: 1.35,
+    t: FIRST_RIEMANN_ZEROS[0].gamma,
+    recommendedMode: 'zeta',
+    note: 'Regime σ > 1: espiral logarítmica contrativa convergindo para ζ(s).',
+  },
+  {
+    id: 'border1',
+    label: 'σ = 1 + 14,135i (k = 1)',
+    sigma: 1.0,
+    t: FIRST_RIEMANN_ZEROS[0].gamma,
+    recommendedMode: 'zeta',
+    note: 'Fronteira σ = 1 (t ≠ 0): circunferência assintótica de raio constante 1/|t|.',
+  },
+  {
     id: 'zero1',
-    label: 'ρ₁ (1/2 + 14,135i)',
+    label: 'ρ₁ (1/2 + 14,135i, k > 1)',
     sigma: 0.5,
     t: FIRST_RIEMANN_ZEROS[0].gamma,
     recommendedMode: 'zeta',
-    note: 'Primeiro zero não trivial na reta crítica σ = 1/2.',
+    note: 'Primeiro zero não trivial na reta crítica σ = 1/2: espiral expansiva centrada na origem 0.',
   },
   {
     id: 'zero2',
@@ -70,14 +92,6 @@ const PRESETS: ReadonlyArray<{
     note: 'Segundo zero não trivial na reta crítica σ = 1/2.',
   },
   {
-    id: 'zero3',
-    label: 'ρ₃ (1/2 + 25,011i)',
-    sigma: 0.5,
-    t: FIRST_RIEMANN_ZEROS[2].gamma,
-    recommendedMode: 'zeta',
-    note: 'Terceiro zero não trivial na reta crítica σ = 1/2.',
-  },
-  {
     id: 'removable',
     label: 'Sing. removível 1 + 9,065i',
     sigma: 1.0,
@@ -86,28 +100,36 @@ const PRESETS: ReadonlyArray<{
     note: 'Ponto s₁ = 1 + i·2π/ln 2 onde 1 − 2^{1−s} = 0; Euler–Maclaurin evita cancelamento 0/0.',
   },
   {
+    id: 'nearpole',
+    label: 'Perto do polo 1,05 + 0i',
+    sigma: 1.05,
+    t: 0.0,
+    recommendedMode: 'zeta',
+    note: 'Vizinhança real do polo s = 1: ζ(s) permanece finita e dominada por 1/(s−1) + γ.',
+  },
+  {
     id: 'pole',
     label: 'Polo s = 1',
     sigma: 1.0,
     t: 0.0,
     recommendedMode: 'zeta',
-    note: 'Polo simples genuíno de ζ(s) com resíduo 1; η(1) = ln 2 permanece finita.',
+    note: 'Polo simples genuíno de ζ(s) com resíduo 1; soma parcial harmônica H_N ~ ln N + γ.',
   },
   {
     id: 'zeta2',
-    label: 's = 2 (π²/6)',
+    label: 's = 2 (t = 0, π²/6)',
     sigma: 2.0,
     t: 0.0,
     recommendedMode: 'dirichlet',
-    note: 'Regime de convergência absoluta: ζ(2) = π²/6 ≈ 1,6449.',
+    note: 'Eixo real convergente (sem rotação): ζ(2) = π²/6 ≈ 1,6449.',
   },
   {
     id: 'neg1',
-    label: 's = −1 (−1/12)',
+    label: 's = −1 (t = 0, −1/12)',
     sigma: -1.0,
     t: 0.0,
     recommendedMode: 'zeta',
-    note: 'Continuação analítica para σ < 0: ζ(−1) = −1/12 ≈ −0,0833.',
+    note: 'Eixo real divergente em S_N com continuação analítica finita ζ(−1) = −1/12.',
   },
 ];
 
@@ -158,7 +180,8 @@ function buildArcPath(
 }
 
 /** Formats scientific notation cleanly for error control telemetry. */
-function formatSci(v: number): string {
+function formatSci(v: number | null): string {
+  if (v === null) return 'N/A';
   if (!Number.isFinite(v)) return '∞';
   if (v === 0) return '0';
   if (v >= 1e-3 && v < 1e4) return v.toFixed(4);
@@ -173,14 +196,19 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
   const [selectedN, setSelectedN] = useState<number>(12);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const [showContrastVector, setShowContrastVector] = useState<boolean>(false);
+  const [showRawDifference, setShowRawDifference] = useState<boolean>(false);
+
+  // New PR #43 refinement controls: Euler-Maclaurin spiral overlay + Fixed/Auto scale
+  const [showSpiralOverlay, setShowSpiralOverlay] = useState<boolean>(true);
+  const [scaleMode, setScaleMode] = useState<WalkScaleMode>('auto');
+  const [fixedHalfSpan, setFixedHalfSpan] = useState<number>(3);
+  const [fixedAnchor, setFixedAnchor] = useState<FixedAnchorMode>('origin');
 
   const planeSvgRef = useRef<SVGSVGElement | null>(null);
   const draggingRef = useRef<boolean>(false);
 
   const s: Complex = useMemo(() => ({ re: sigma, im: tVal }), [sigma, tVal]);
 
-  // Escape exits fullscreen
   useEffect(() => {
     if (!isFullscreen) return;
     const onKey = (ev: KeyboardEvent) => {
@@ -190,7 +218,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [isFullscreen]);
 
-  // Smooth t-sweep animation (all 3 panels synchronized at 60fps)
   useEffect(() => {
     if (!isAnimating) return;
     let rafId = 0;
@@ -208,11 +235,11 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, [isAnimating]);
 
-  // Keep selectedN within [1, maxN]
   const activeN = Math.min(maxN, Math.max(1, selectedN));
 
-  // Core synchronized computations
+  // Core synchronized mathematical evaluations
   const analytic = useMemo(() => evaluateZetaAnalytic(s, maxN), [s, maxN]);
+  const spiral = useMemo(() => buildEulerMaclaurinSpiral(s, maxN, analytic), [s, maxN, analytic]);
   const oscillators = useMemo(() => buildOscillators(maxN, s, mode), [maxN, s, mode]);
   const mainWalk = useMemo(() => buildTipToTailWalk(oscillators), [oscillators]);
   const psDecomp = useMemo(() => buildPrimeSemiprimeDecomposition(oscillators), [oscillators]);
@@ -221,7 +248,11 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     [activeN, s]
   );
 
-  // Precomputed background |zeta(s)| luminance field on Panel 1 (computed ONCE!)
+  // Spiral overlay applies strictly to S_N(s) modes ('dirichlet' and 'zeta')
+  const spiralApplicable = mode === 'dirichlet' || mode === 'zeta';
+  const renderSpiral = spiralApplicable && showSpiralOverlay && spiral.center !== null;
+
+  // Panel 1: Input Complex Plane geometry
   const planeW = 460;
   const planeH = 390;
   const pPadL = 46;
@@ -251,7 +282,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
           ((cIdx + 0.5) / cols) * (PLANE_BOUNDS.sigmaMax - PLANE_BOUNDS.sigmaMin);
         const res = evaluateZetaAnalytic({ re: sg, im: tv });
         const mag = res.zeta ? cAbs(res.zeta) : 12;
-        // Log-scaled intensity: dark wells near zeros (mag < 0.25), luminous glow near pole
         const intensity = clamp(Math.log1p(mag) / Math.log1p(6), 0, 1);
         const isWell = mag < 0.35;
         const fill = isWell
@@ -269,7 +299,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     return cells;
   }, [pInnerW, pInnerH]);
 
-  // Pointer dragging on Panel 1
   const updateFromPointer = (clientX: number, clientY: number) => {
     const svg = planeSvgRef.current;
     if (!svg) return;
@@ -284,8 +313,12 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
       PLANE_BOUNDS.tMin +
       (1 - (sy - pPadT) / pInnerH) * (PLANE_BOUNDS.tMax - PLANE_BOUNDS.tMin);
     const clampedSigma = clamp(newSigma, PLANE_BOUNDS.sigmaMin, PLANE_BOUNDS.sigmaMax);
-    // Gentle magnetic snap onto the critical line sigma = 0.5 when within 0.025
-    const snappedSigma = Math.abs(clampedSigma - 0.5) < 0.025 ? 0.5 : clampedSigma;
+    const snappedSigma =
+      Math.abs(clampedSigma - 0.5) < 0.025
+        ? 0.5
+        : Math.abs(clampedSigma - 1.0) < 0.02
+          ? 1.0
+          : clampedSigma;
     setSigma(Number(snappedSigma.toFixed(3)));
     setTVal(Number(clamp(newT, PLANE_BOUNDS.tMin, PLANE_BOUNDS.tMax).toFixed(3)));
   };
@@ -296,7 +329,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     try {
       ev.currentTarget.setPointerCapture(ev.pointerId);
     } catch {
-      // ignore synthetic pointer events without active capture
+      // ignore synthetic events without active pointer capture
     }
     updateFromPointer(ev.clientX, ev.clientY);
   };
@@ -321,10 +354,14 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     const stepT = ev.shiftKey ? 1.0 : 0.15;
     if (ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      setSigma((v) => Number(clamp(v - stepSigma, PLANE_BOUNDS.sigmaMin, PLANE_BOUNDS.sigmaMax).toFixed(3)));
+      setSigma((v) =>
+        Number(clamp(v - stepSigma, PLANE_BOUNDS.sigmaMin, PLANE_BOUNDS.sigmaMax).toFixed(3))
+      );
     } else if (ev.key === 'ArrowRight') {
       ev.preventDefault();
-      setSigma((v) => Number(clamp(v + stepSigma, PLANE_BOUNDS.sigmaMin, PLANE_BOUNDS.sigmaMax).toFixed(3)));
+      setSigma((v) =>
+        Number(clamp(v + stepSigma, PLANE_BOUNDS.sigmaMin, PLANE_BOUNDS.sigmaMax).toFixed(3))
+      );
     } else if (ev.key === 'ArrowUp') {
       ev.preventDefault();
       setTVal((v) => Number(clamp(v + stepT, PLANE_BOUNDS.tMin, PLANE_BOUNDS.tMax).toFixed(3)));
@@ -334,22 +371,52 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     }
   };
 
-  // Panel 3: Output complex plane scaling (collects all visible points for active mode)
+  // Panel 3: Output complex plane scaling (Auto OR Fixed isotropic scale!)
   const walkW = 460;
   const walkH = 390;
   const wPad = 36;
   const walkViewport = useMemo(() => {
+    const availW = walkW - 2 * wPad;
+    const availH = walkH - 2 * wPad;
+
+    if (scaleMode === 'fixed') {
+      const anchorPt =
+        fixedAnchor === 'zeta' && analytic.zeta && cAbs(analytic.zeta) < 1e4
+          ? analytic.zeta
+          : { re: 0, im: 0 };
+      const scale = Math.min(availW, availH) / (2 * fixedHalfSpan);
+      const toX = (re: number) => walkW / 2 + (re - anchorPt.re) * scale;
+      const toY = (im: number) => walkH / 2 - (im - anchorPt.im) * scale;
+      const originX = toX(0);
+      const originY = toY(0);
+      const ringStep =
+        fixedHalfSpan >= 20 ? 5 : fixedHalfSpan >= 10 ? 3 : fixedHalfSpan >= 5 ? 2 : fixedHalfSpan >= 2.5 ? 1 : 0.5;
+      const rings: number[] = [];
+      for (let r = ringStep; r <= fixedHalfSpan * 1.05; r += ringStep) {
+        if (rings.length < 5) rings.push(Number(r.toFixed(2)));
+      }
+      const keyPt = mode === 'prime-semiprime' ? psDecomp.combinedPB : mainWalk.resultant;
+      const clipped =
+        Math.abs(keyPt.re - anchorPt.re) > fixedHalfSpan ||
+        Math.abs(keyPt.im - anchorPt.im) > fixedHalfSpan;
+      return { toX, toY, originX, originY, scale, rings, anchorPt, clipped };
+    }
+
+    // Automatic scale mode (isotropic)
     const pts: Complex[] = [{ re: 0, im: 0 }];
     if (mode === 'prime-semiprime') {
       for (const v of psDecomp.primeWalk) pts.push(v.to);
       for (const v of psDecomp.semiprimeWalk) pts.push(v.to);
       pts.push(psDecomp.combinedPB);
-      if (showContrastVector) pts.push(psDecomp.contrastPB);
+      if (showRawDifference) pts.push(psDecomp.contrastPB);
     } else {
       for (const v of mainWalk.vertices) pts.push(v.to);
       if (mode === 'eta') pts.push(analytic.eta);
       if ((mode === 'zeta' || mode === 'dirichlet') && analytic.zeta && cAbs(analytic.zeta) < 40) {
         pts.push(analytic.zeta);
+        if (renderSpiral && spiral.asymptoticEndpoint && cAbs(spiral.asymptoticEndpoint) < 40) {
+          pts.push(spiral.asymptoticEndpoint);
+        }
       }
     }
 
@@ -369,9 +436,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
     const spanIm = Math.max(0.5, maxIm - minIm);
     const midRe = (minRe + maxRe) / 2;
     const midIm = (minIm + maxIm) / 2;
-    const availW = walkW - 2 * wPad;
-    const availH = walkH - 2 * wPad;
-    // Uniform isotropic scale so angles and vector lengths are never distorted!
     const scale = Math.min(availW / (spanRe * 1.18), availH / (spanIm * 1.18));
 
     const toX = (re: number) => walkW / 2 + (re - midRe) * scale;
@@ -389,10 +453,41 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
       if (rings.length < 5) rings.push(r);
     }
 
-    return { toX, toY, originX, originY, scale, rings };
-  }, [mode, mainWalk, psDecomp, analytic, showContrastVector]);
+    return {
+      toX,
+      toY,
+      originX,
+      originY,
+      scale,
+      rings,
+      anchorPt: { re: midRe, im: midIm },
+      clipped: false,
+    };
+  }, [
+    scaleMode,
+    fixedHalfSpan,
+    fixedAnchor,
+    mode,
+    mainWalk,
+    psDecomp,
+    analytic,
+    showRawDifference,
+    renderSpiral,
+    spiral,
+  ]);
 
-  // Mode resultant readout
+  // Prebuilt SVG path for the asymptotic Euler-Maclaurin spiral on the EXACT same coordinates
+  const spiralPathD = useMemo(() => {
+    if (!renderSpiral || spiral.spiralPoints.length < 2) return '';
+    return spiral.spiralPoints
+      .map((pt, idx) => {
+        const x = walkViewport.toX(pt.re);
+        const y = walkViewport.toY(pt.im);
+        return `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+      })
+      .join(' ');
+  }, [renderSpiral, spiral.spiralPoints, walkViewport]);
+
   const primaryResultant: Complex | null = useMemo(() => {
     if (mode === 'zeta') return analytic.zeta;
     if (mode === 'prime-semiprime') return psDecomp.combinedPB;
@@ -400,20 +495,26 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
   }, [mode, analytic, psDecomp, mainWalk]);
 
   const truncationDiff: number | null = useMemo(() => {
-    if (mode === 'eta') return cAbs({ re: mainWalk.resultant.re - analytic.eta.re, im: mainWalk.resultant.im - analytic.eta.im });
+    if (mode === 'eta') {
+      return cAbs({
+        re: mainWalk.resultant.re - analytic.eta.re,
+        im: mainWalk.resultant.im - analytic.eta.im,
+      });
+    }
     if ((mode === 'dirichlet' || mode === 'zeta') && analytic.zeta) {
-      return cAbs({ re: mainWalk.resultant.re - analytic.zeta.re, im: mainWalk.resultant.im - analytic.zeta.im });
+      return cAbs({
+        re: mainWalk.resultant.re - analytic.zeta.re,
+        im: mainWalk.resultant.im - analytic.zeta.im,
+      });
     }
     return null;
   }, [mode, mainWalk, analytic]);
 
-  // Normalization scale for oscillator dial radii (so pointers stay legible even for sigma < 0!)
   const maxOscAmp = useMemo(
     () => Math.max(1, ...oscillators.map((o) => o.amplitude)),
     [oscillators]
   );
 
-  // Removable singularity markers visible in plane
   const removableMarkers = useMemo(() => {
     const out: Array<{ k: number; t: number }> = [];
     for (let k = 1; k * REMOVABLE_PERIOD_T <= PLANE_BOUNDS.tMax; k++) {
@@ -430,7 +531,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
         ? 'prl-pill prl-pill-warn'
         : 'prl-pill prl-pill-ok';
 
-  // Composite composition diagram geometry
   const compCx = 165;
   const compCy = 138;
   const compMaxR = 96;
@@ -448,6 +548,11 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
           null)
       : (mainWalk.vertices.find((v) => v.n === activeN) ?? null);
 
+  const spiralCirclePx =
+    renderSpiral && spiral.theoreticalRadius !== null
+      ? spiral.theoreticalRadius * walkViewport.scale
+      : 0;
+
   return (
     <section
       className={`prl-viz-card prl-phase-obs${isFullscreen ? ' prl-viz-stage-fullscreen' : ''}`}
@@ -457,7 +562,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
       <div className="prl-phase-head">
         <div>
           <div className="prl-phase-eyebrow">
-            Observatório Interativo · Engenharia Visual (ENG) · 3 Painéis Sincronizados
+            Observatório Interativo · Engenharia Visual (ENG) · 3 Painéis Sincronizados + Referência Euler–Maclaurin
           </div>
           <h2 className="prl-phase-title">ArithmeticPhaseObservatory</h2>
         </div>
@@ -470,9 +575,9 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
           )}
           <span className={singularityBadgeClass}>
             {analytic.singularity === 'pole_s1'
-              ? 'Polo s = 1'
+              ? 'Polo exato s = 1'
               : analytic.singularity === 'near_pole_s1'
-                ? 'Perto do polo s = 1'
+                ? 'Vizinhança do polo s = 1 (ζ finita)'
                 : analytic.singularity === 'removable_eta_singularity'
                   ? 'Sing. removível 1 − 2^{1−s} = 0'
                   : 'Região regular'}
@@ -511,7 +616,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
 
       <p className="prl-phase-mode-desc">{MODE_META[mode].description}</p>
 
-      {/* Synchronized Parameter Controls & Presets */}
+      {/* Synchronized Parameter Controls */}
       <div className="prl-phase-controls">
         <label className="prl-phase-slider-group">
           <span>
@@ -583,11 +688,11 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
           {mode === 'prime-semiprime' && (
             <button
               type="button"
-              className={`prl-btn${showContrastVector ? ' prl-btn-primary' : ''}`}
-              onClick={() => setShowContrastVector((v) => !v)}
-              aria-pressed={showContrastVector}
+              className={`prl-btn${showRawDifference ? ' prl-btn-primary' : ''}`}
+              onClick={() => setShowRawDifference((v) => !v)}
+              aria-pressed={showRawDifference}
             >
-              {showContrastVector ? 'Ocultar S_P − S_B' : 'Mostrar contraste S_P − S_B'}
+              {showRawDifference ? 'Ocultar diferença bruta S_P − S_B' : 'Mostrar diferença bruta S_P − S_B'}
             </button>
           )}
         </div>
@@ -595,7 +700,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
 
       {/* Presets Strip */}
       <div className="prl-phase-presets" aria-label="Pontos notáveis no plano complexo">
-        <span className="prl-phase-presets-label">Pontos notáveis:</span>
+        <span className="prl-phase-presets-label">Pontos e regimes notáveis:</span>
         {PRESETS.map((pr) => (
           <button
             key={pr.id}
@@ -606,7 +711,10 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               setIsAnimating(false);
               setSigma(pr.sigma);
               setTVal(pr.t);
-              if (pr.recommendedMode && (pr.id === 'pole' || pr.id === 'removable' || pr.id === 'neg1')) {
+              if (
+                pr.recommendedMode &&
+                (pr.id === 'pole' || pr.id === 'nearpole' || pr.id === 'removable' || pr.id === 'neg1')
+              ) {
                 setMode(pr.recommendedMode);
               }
             }}
@@ -616,7 +724,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
         ))}
       </div>
 
-      {/* Top Row: Panel 1 (Input s-plane) + Panel 3 (Tip-to-tail interference walk) */}
+      {/* Top Row: Panel 1 (Input s-plane) + Panel 3 (Tip-to-tail interference walk & EM spiral) */}
       <div className="prl-phase-top-grid">
         {/* PANEL 1: Complex Input Plane */}
         <div className="prl-phase-panel" data-panel="input-plane">
@@ -724,7 +832,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               );
             })}
 
-            {/* Labels for regions */}
             <text
               x={mapSigmaToX(0.5)}
               y={pPadT + 13}
@@ -754,27 +861,21 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               stroke="#a78bfa"
               strokeWidth={1.6}
             />
-            <text
-              x={mapSigmaToX(-2) + 6}
-              y={mapTToY(0) - 6}
-              fontSize={9}
-              fill="#c084fc"
-            >
+            <text x={mapSigmaToX(-2) + 6} y={mapTToY(0) - 6} fontSize={9} fill="#c084fc">
               zero trivial (−2)
             </text>
 
             {/* Removable singularities of 1 - 2^{1-s} on sigma = 1 */}
             {removableMarkers.map((rm) => (
-              <g key={`rm-${rm.k}`}>
-                <circle
-                  cx={mapSigmaToX(1)}
-                  cy={mapTToY(rm.t)}
-                  r={4}
-                  fill="rgba(245, 158, 11, 0.16)"
-                  stroke="#f59e0b"
-                  strokeWidth={1.4}
-                />
-              </g>
+              <circle
+                key={`rm-${rm.k}`}
+                cx={mapSigmaToX(1)}
+                cy={mapTToY(rm.t)}
+                r={4}
+                fill="rgba(245, 158, 11, 0.16)"
+                stroke="#f59e0b"
+                strokeWidth={1.4}
+              />
             ))}
 
             {/* Genuine simple pole at s = 1 + 0i */}
@@ -822,7 +923,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               );
             })}
 
-            {/* Live crosshairs and draggable point s = sigma + i*t */}
+            {/* Live crosshairs and draggable point */}
             <line
               x1={mapSigmaToX(sigma)}
               y1={pPadT}
@@ -856,7 +957,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               strokeWidth={1.5}
             />
 
-            {/* Axis labels */}
             <text
               x={pPadL + pInnerW / 2}
               y={planeH - 6}
@@ -891,15 +991,82 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
           </div>
         </div>
 
-        {/* PANEL 3: Tip-to-Tail Vector Sum & Interference */}
+        {/* PANEL 3: Tip-to-Tail Vector Sum, Interference & Euler-Maclaurin Spiral Overlay */}
         <div className="prl-phase-panel" data-panel="vector-chain">
           <div className="prl-phase-panel-head">
-            <h3>3. Soma Vetorial Encadeada & Interferência</h3>
+            <h3>3. Soma Vetorial Encadeada & Espiral Assintótica</h3>
             <span className="prl-phase-panel-hint">
-              {mode === 'prime-semiprime'
-                ? 'Cadeias paralelas: Primos (ciano) vs. Semiprimos (âmbar)'
-                : `Encadeamento de N = ${maxN} vetores ponta-a-cauda`}
+              {scaleMode === 'fixed'
+                ? `Escala fixa (±${fixedHalfSpan}) · ${fixedAnchor === 'zeta' ? 'centro ζ(s)' : 'centro 0'}`
+                : 'Escala automática isotrópica'}
             </span>
+          </div>
+
+          {/* Panel 3 Geometric Controls: Spiral Overlay + Fixed vs Auto Scale */}
+          <div className="prl-phase-walk-toolbar" aria-label="Controles geométricos da soma vetorial">
+            <button
+              type="button"
+              className={`prl-btn prl-phase-mini-btn${renderSpiral ? ' prl-btn-primary' : ''}`}
+              disabled={!spiralApplicable}
+              aria-pressed={showSpiralOverlay && spiralApplicable}
+              title={
+                spiralApplicable
+                  ? 'Sobrepor a espiral logarítmica assintótica ζ(s) + u^{1−s}/(1−s) (Euler–Maclaurin)'
+                  : 'Disponível nos modos Série de Dirichlet parcial e Zeta · Continuação analítica'
+              }
+              onClick={() => setShowSpiralOverlay((v) => !v)}
+            >
+              {showSpiralOverlay && spiralApplicable
+                ? '✓ Espiral Euler–Maclaurin ativa'
+                : 'Sobrepor espiral Euler–Maclaurin'}
+            </button>
+
+            <div className="prl-phase-scale-group" role="group" aria-label="Modo de escala do gráfico vetorial">
+              <button
+                type="button"
+                className={`prl-btn prl-phase-mini-btn${scaleMode === 'auto' ? ' prl-btn-primary' : ''}`}
+                aria-pressed={scaleMode === 'auto'}
+                onClick={() => setScaleMode('auto')}
+              >
+                Escala automática
+              </button>
+              <button
+                type="button"
+                className={`prl-btn prl-phase-mini-btn${scaleMode === 'fixed' ? ' prl-btn-primary' : ''}`}
+                aria-pressed={scaleMode === 'fixed'}
+                onClick={() => setScaleMode('fixed')}
+              >
+                Escala fixa
+              </button>
+            </div>
+
+            {scaleMode === 'fixed' && (
+              <div className="prl-phase-fixed-opts">
+                <label className="prl-phase-inline-select">
+                  <span>Janela:</span>
+                  <select
+                    aria-label="Amplitude da escala fixa"
+                    className="prl-input prl-phase-mini-select"
+                    value={fixedHalfSpan}
+                    onChange={(ev) => setFixedHalfSpan(Number(ev.target.value))}
+                  >
+                    {FIXED_HALF_SPANS.map((span) => (
+                      <option key={span} value={span}>
+                        ±{span}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  className={`prl-btn prl-phase-mini-btn${fixedAnchor === 'zeta' ? ' prl-btn-primary' : ''}`}
+                  aria-pressed={fixedAnchor === 'zeta'}
+                  onClick={() => setFixedAnchor((a) => (a === 'origin' ? 'zeta' : 'origin'))}
+                >
+                  {fixedAnchor === 'zeta' ? 'Centrado em ζ(s)' : 'Centrar em ζ(s)'}
+                </button>
+              </div>
+            )}
           </div>
 
           <svg
@@ -909,6 +1076,9 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
             aria-label={`Soma vetorial encadeada no modo ${MODE_META[mode].label}. Resultante: ${formatComplex(primaryResultant, 3)}.`}
           >
             <defs>
+              <clipPath id="prl-walk-clip">
+                <rect x={4} y={4} width={walkW - 8} height={walkH - 8} rx={6} />
+              </clipPath>
               <marker
                 id="prl-arr-res"
                 markerWidth="8"
@@ -951,231 +1121,344 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               </marker>
             </defs>
 
-            {/* Concentric modulus rings around origin */}
-            {walkViewport.rings.map((r) => (
-              <g key={`ring-${r}`}>
-                <circle
-                  cx={walkViewport.originX}
-                  cy={walkViewport.originY}
-                  r={r * walkViewport.scale}
-                  fill="none"
-                  stroke="rgba(148, 163, 184, 0.16)"
-                  strokeDasharray="3 4"
-                />
-                <text
-                  x={walkViewport.originX + r * walkViewport.scale + 3}
-                  y={walkViewport.originY - 3}
-                  fontSize={9}
-                  fill="#64748b"
-                >
-                  |z|={r}
-                </text>
-              </g>
-            ))}
-
-            {/* Origin axes */}
-            <line
-              x1={10}
-              y1={walkViewport.originY}
-              x2={walkW - 10}
-              y2={walkViewport.originY}
-              stroke="rgba(148, 163, 184, 0.35)"
-              strokeWidth={1}
-            />
-            <line
-              x1={walkViewport.originX}
-              y1={10}
-              x2={walkViewport.originX}
-              y2={walkH - 10}
-              stroke="rgba(148, 163, 184, 0.35)"
-              strokeWidth={1}
-            />
-            <circle cx={walkViewport.originX} cy={walkViewport.originY} r={3.5} fill="#e2e8f0" />
-
-            {/* Mode-specific chained vector paths */}
-            {mode === 'prime-semiprime' ? (
-              <>
-                {/* Prime chain S_P */}
-                {psDecomp.primeWalk.slice(1).map((v) => {
-                  const isSel = v.n === activeN;
-                  return (
-                    <line
-                      key={`pw-${v.n}`}
-                      x1={walkViewport.toX(v.from.re)}
-                      y1={walkViewport.toY(v.from.im)}
-                      x2={walkViewport.toX(v.to.re)}
-                      y2={walkViewport.toY(v.to.im)}
-                      stroke={isSel ? '#ffffff' : '#38bdf8'}
-                      strokeWidth={isSel ? 3.2 : 1.7}
-                      strokeOpacity={isSel ? 1 : 0.85}
-                    />
-                  );
-                })}
-                {/* Semiprime chain S_B */}
-                {psDecomp.semiprimeWalk.slice(1).map((v) => {
-                  const isSel = v.n === activeN;
-                  return (
-                    <line
-                      key={`bw-${v.n}`}
-                      x1={walkViewport.toX(v.from.re)}
-                      y1={walkViewport.toY(v.from.im)}
-                      x2={walkViewport.toX(v.to.re)}
-                      y2={walkViewport.toY(v.to.im)}
-                      stroke={isSel ? '#ffffff' : '#f59e0b'}
-                      strokeWidth={isSel ? 3.2 : 1.7}
-                      strokeOpacity={isSel ? 1 : 0.85}
-                    />
-                  );
-                })}
-                {/* Resultant arrows S_P, S_B, and S_P + S_B */}
-                <line
-                  x1={walkViewport.originX}
-                  y1={walkViewport.originY}
-                  x2={walkViewport.toX(psDecomp.primeSum.re)}
-                  y2={walkViewport.toY(psDecomp.primeSum.im)}
-                  stroke="#38bdf8"
-                  strokeWidth={2.5}
-                  markerEnd="url(#prl-arr-prime)"
-                />
-                <line
-                  x1={walkViewport.originX}
-                  y1={walkViewport.originY}
-                  x2={walkViewport.toX(psDecomp.semiprimeSum.re)}
-                  y2={walkViewport.toY(psDecomp.semiprimeSum.im)}
-                  stroke="#f59e0b"
-                  strokeWidth={2.5}
-                  markerEnd="url(#prl-arr-semi)"
-                />
-                <line
-                  x1={walkViewport.originX}
-                  y1={walkViewport.originY}
-                  x2={walkViewport.toX(psDecomp.combinedPB.re)}
-                  y2={walkViewport.toY(psDecomp.combinedPB.im)}
-                  stroke="#34d399"
-                  strokeWidth={2.6}
-                  strokeDasharray="6 3"
-                  markerEnd="url(#prl-arr-res)"
-                />
-                {showContrastVector && (
-                  <line
-                    x1={walkViewport.originX}
-                    y1={walkViewport.originY}
-                    x2={walkViewport.toX(psDecomp.contrastPB.re)}
-                    y2={walkViewport.toY(psDecomp.contrastPB.im)}
-                    stroke="#f472b6"
-                    strokeWidth={2.1}
-                    strokeDasharray="4 3"
-                    markerEnd="url(#prl-arr-bridge)"
+            <g clipPath="url(#prl-walk-clip)">
+              {/* Concentric modulus rings around origin */}
+              {walkViewport.rings.map((r) => (
+                <g key={`ring-${r}`}>
+                  <circle
+                    cx={walkViewport.originX}
+                    cy={walkViewport.originY}
+                    r={r * walkViewport.scale}
+                    fill="none"
+                    stroke="rgba(148, 163, 184, 0.16)"
+                    strokeDasharray="3 4"
                   />
-                )}
-              </>
-            ) : (
-              <>
-                {/* Main tip-to-tail chain */}
-                {mainWalk.vertices.slice(1).map((v) => {
-                  const isSel = v.n === activeN;
-                  const segColor =
-                    v.kind === 'origin' ? '#94a3b8' : KIND_COLOR[v.kind];
-                  return (
-                    <g key={`mw-${v.n}`}>
+                  <text
+                    x={walkViewport.originX + r * walkViewport.scale + 3}
+                    y={walkViewport.originY - 3}
+                    fontSize={9}
+                    fill="#64748b"
+                  >
+                    |z|={r}
+                  </text>
+                </g>
+              ))}
+
+              {/* Origin axes */}
+              <line
+                x1={8}
+                y1={walkViewport.originY}
+                x2={walkW - 8}
+                y2={walkViewport.originY}
+                stroke="rgba(148, 163, 184, 0.35)"
+                strokeWidth={1}
+              />
+              <line
+                x1={walkViewport.originX}
+                y1={8}
+                x2={walkViewport.originX}
+                y2={walkH - 8}
+                stroke="rgba(148, 163, 184, 0.35)"
+                strokeWidth={1}
+              />
+              <circle cx={walkViewport.originX} cy={walkViewport.originY} r={3.5} fill="#e2e8f0" />
+
+              {/* EULER-MACLAURIN ASYMPTOTIC LOGARITHMIC SPIRAL OVERLAY (same coordinates & scale!) */}
+              {renderSpiral && spiral.center && (
+                <g data-layer="euler-maclaurin-spiral">
+                  {/* Theoretical radius circle centered at zeta(s) */}
+                  {spiralCirclePx > 2 && spiralCirclePx < 1400 && (
+                    <circle
+                      cx={walkViewport.toX(spiral.center.re)}
+                      cy={walkViewport.toY(spiral.center.im)}
+                      r={spiralCirclePx}
+                      fill="none"
+                      stroke="rgba(251, 191, 36, 0.32)"
+                      strokeWidth={1.2}
+                      strokeDasharray="3 3"
+                    />
+                  )}
+
+                  {/* Continuous asymptotic spiral u -> zeta(s) + u^{1-s}/(1-s), u in [1, N] */}
+                  {spiralPathD && (
+                    <path
+                      d={spiralPathD}
+                      fill="none"
+                      stroke="#fbbf24"
+                      strokeWidth={1.85}
+                      strokeDasharray="6 3"
+                      strokeOpacity={0.92}
+                    />
+                  )}
+
+                  {/* Theoretical radius line from center zeta(s) to asymptotic endpoint */}
+                  {spiral.asymptoticEndpoint && (
+                    <>
                       <line
+                        x1={walkViewport.toX(spiral.center.re)}
+                        y1={walkViewport.toY(spiral.center.im)}
+                        x2={walkViewport.toX(spiral.asymptoticEndpoint.re)}
+                        y2={walkViewport.toY(spiral.asymptoticEndpoint.im)}
+                        stroke="rgba(251, 191, 36, 0.6)"
+                        strokeWidth={1.3}
+                        strokeDasharray="2 3"
+                      />
+                      {/* Deviation segment: S_asymp(N) <-> S_N(s) */}
+                      <line
+                        x1={walkViewport.toX(spiral.asymptoticEndpoint.re)}
+                        y1={walkViewport.toY(spiral.asymptoticEndpoint.im)}
+                        x2={walkViewport.toX(mainWalk.resultant.re)}
+                        y2={walkViewport.toY(mainWalk.resultant.im)}
+                        stroke="#fb7185"
+                        strokeWidth={2.2}
+                      />
+                      <circle
+                        cx={walkViewport.toX(spiral.asymptoticEndpoint.re)}
+                        cy={walkViewport.toY(spiral.asymptoticEndpoint.im)}
+                        r={4.2}
+                        fill="#fbbf24"
+                        stroke="#020617"
+                        strokeWidth={1.2}
+                      />
+                    </>
+                  )}
+                </g>
+              )}
+
+              {/* Mode-specific chained vector paths */}
+              {mode === 'prime-semiprime' ? (
+                <>
+                  {psDecomp.primeWalk.slice(1).map((v) => {
+                    const isSel = v.n === activeN;
+                    return (
+                      <line
+                        key={`pw-${v.n}`}
                         x1={walkViewport.toX(v.from.re)}
                         y1={walkViewport.toY(v.from.im)}
                         x2={walkViewport.toX(v.to.re)}
                         y2={walkViewport.toY(v.to.im)}
-                        stroke={isSel ? '#ffffff' : segColor}
-                        strokeWidth={isSel ? 3.5 : 1.75}
+                        stroke={isSel ? '#ffffff' : '#38bdf8'}
+                        strokeWidth={isSel ? 3.2 : 1.7}
                         strokeOpacity={isSel ? 1 : 0.85}
                       />
-                      <circle
-                        cx={walkViewport.toX(v.to.re)}
-                        cy={walkViewport.toY(v.to.im)}
-                        r={isSel ? 4.4 : 2.1}
-                        fill={isSel ? '#ffffff' : segColor}
+                    );
+                  })}
+                  {psDecomp.semiprimeWalk.slice(1).map((v) => {
+                    const isSel = v.n === activeN;
+                    return (
+                      <line
+                        key={`bw-${v.n}`}
+                        x1={walkViewport.toX(v.from.re)}
+                        y1={walkViewport.toY(v.from.im)}
+                        x2={walkViewport.toX(v.to.re)}
+                        y2={walkViewport.toY(v.to.im)}
+                        stroke={isSel ? '#ffffff' : '#f59e0b'}
+                        strokeWidth={isSel ? 3.2 : 1.7}
+                        strokeOpacity={isSel ? 1 : 0.85}
                       />
-                    </g>
-                  );
-                })}
-
-                {/* Partial sum resultant vector */}
-                <line
-                  x1={walkViewport.originX}
-                  y1={walkViewport.originY}
-                  x2={walkViewport.toX(mainWalk.resultant.re)}
-                  y2={walkViewport.toY(mainWalk.resultant.im)}
-                  stroke="#34d399"
-                  strokeWidth={2.6}
-                  markerEnd="url(#prl-arr-res)"
-                />
-
-                {/* Exact analytic target & bridge */}
-                {mode === 'eta' && (
-                  <>
+                    );
+                  })}
+                  <line
+                    x1={walkViewport.originX}
+                    y1={walkViewport.originY}
+                    x2={walkViewport.toX(psDecomp.primeSum.re)}
+                    y2={walkViewport.toY(psDecomp.primeSum.im)}
+                    stroke="#38bdf8"
+                    strokeWidth={2.5}
+                    markerEnd="url(#prl-arr-prime)"
+                  />
+                  <line
+                    x1={walkViewport.originX}
+                    y1={walkViewport.originY}
+                    x2={walkViewport.toX(psDecomp.semiprimeSum.re)}
+                    y2={walkViewport.toY(psDecomp.semiprimeSum.im)}
+                    stroke="#f59e0b"
+                    strokeWidth={2.5}
+                    markerEnd="url(#prl-arr-semi)"
+                  />
+                  <line
+                    x1={walkViewport.originX}
+                    y1={walkViewport.originY}
+                    x2={walkViewport.toX(psDecomp.combinedPB.re)}
+                    y2={walkViewport.toY(psDecomp.combinedPB.im)}
+                    stroke="#34d399"
+                    strokeWidth={2.6}
+                    strokeDasharray="6 3"
+                    markerEnd="url(#prl-arr-res)"
+                  />
+                  {showRawDifference && (
                     <line
-                      x1={walkViewport.toX(mainWalk.resultant.re)}
-                      y1={walkViewport.toY(mainWalk.resultant.im)}
-                      x2={walkViewport.toX(analytic.eta.re)}
-                      y2={walkViewport.toY(analytic.eta.im)}
+                      x1={walkViewport.originX}
+                      y1={walkViewport.originY}
+                      x2={walkViewport.toX(psDecomp.contrastPB.re)}
+                      y2={walkViewport.toY(psDecomp.contrastPB.im)}
                       stroke="#f472b6"
-                      strokeWidth={1.6}
+                      strokeWidth={2.1}
                       strokeDasharray="4 3"
                       markerEnd="url(#prl-arr-bridge)"
                     />
-                    <circle
-                      cx={walkViewport.toX(analytic.eta.re)}
-                      cy={walkViewport.toY(analytic.eta.im)}
-                      r={5.2}
-                      fill="#f472b6"
-                      stroke="#020617"
-                      strokeWidth={1.4}
-                    />
-                  </>
-                )}
+                  )}
+                </>
+              ) : (
+                <>
+                  {mainWalk.vertices.slice(1).map((v) => {
+                    const isSel = v.n === activeN;
+                    const segColor = v.kind === 'origin' ? '#94a3b8' : KIND_COLOR[v.kind];
+                    return (
+                      <g key={`mw-${v.n}`}>
+                        <line
+                          x1={walkViewport.toX(v.from.re)}
+                          y1={walkViewport.toY(v.from.im)}
+                          x2={walkViewport.toX(v.to.re)}
+                          y2={walkViewport.toY(v.to.im)}
+                          stroke={isSel ? '#ffffff' : segColor}
+                          strokeWidth={isSel ? 3.5 : 1.75}
+                          strokeOpacity={isSel ? 1 : 0.85}
+                        />
+                        <circle
+                          cx={walkViewport.toX(v.to.re)}
+                          cy={walkViewport.toY(v.to.im)}
+                          r={isSel ? 4.4 : 2.1}
+                          fill={isSel ? '#ffffff' : segColor}
+                        />
+                      </g>
+                    );
+                  })}
 
-                {(mode === 'zeta' || mode === 'dirichlet') &&
-                  analytic.zeta &&
-                  cAbs(analytic.zeta) < 40 && (
+                  {/* Partial sum resultant vector */}
+                  <line
+                    x1={walkViewport.originX}
+                    y1={walkViewport.originY}
+                    x2={walkViewport.toX(mainWalk.resultant.re)}
+                    y2={walkViewport.toY(mainWalk.resultant.im)}
+                    stroke="#34d399"
+                    strokeWidth={2.6}
+                    markerEnd="url(#prl-arr-res)"
+                  />
+
+                  {/* Analytic target & bridge */}
+                  {mode === 'eta' && (
                     <>
                       <line
                         x1={walkViewport.toX(mainWalk.resultant.re)}
                         y1={walkViewport.toY(mainWalk.resultant.im)}
-                        x2={walkViewport.toX(analytic.zeta.re)}
-                        y2={walkViewport.toY(analytic.zeta.im)}
+                        x2={walkViewport.toX(analytic.eta.re)}
+                        y2={walkViewport.toY(analytic.eta.im)}
                         stroke="#f472b6"
-                        strokeWidth={mode === 'zeta' ? 2.2 : 1.4}
-                        strokeDasharray="5 3"
+                        strokeWidth={1.6}
+                        strokeDasharray="4 3"
                         markerEnd="url(#prl-arr-bridge)"
                       />
                       <circle
-                        cx={walkViewport.toX(analytic.zeta.re)}
-                        cy={walkViewport.toY(analytic.zeta.im)}
-                        r={5.8}
+                        cx={walkViewport.toX(analytic.eta.re)}
+                        cy={walkViewport.toY(analytic.eta.im)}
+                        r={5.2}
                         fill="#f472b6"
                         stroke="#020617"
-                        strokeWidth={1.5}
+                        strokeWidth={1.4}
                       />
                     </>
                   )}
-              </>
+
+                  {(mode === 'zeta' || mode === 'dirichlet') &&
+                    analytic.zeta &&
+                    (scaleMode === 'fixed' || cAbs(analytic.zeta) < 40) && (
+                      <>
+                        <line
+                          x1={walkViewport.toX(mainWalk.resultant.re)}
+                          y1={walkViewport.toY(mainWalk.resultant.im)}
+                          x2={walkViewport.toX(analytic.zeta.re)}
+                          y2={walkViewport.toY(analytic.zeta.im)}
+                          stroke="#f472b6"
+                          strokeWidth={mode === 'zeta' ? 2.1 : 1.3}
+                          strokeDasharray="5 3"
+                          markerEnd="url(#prl-arr-bridge)"
+                        />
+                        {/* Center crosshair at zeta(s) */}
+                        <line
+                          x1={walkViewport.toX(analytic.zeta.re) - 8}
+                          y1={walkViewport.toY(analytic.zeta.im)}
+                          x2={walkViewport.toX(analytic.zeta.re) + 8}
+                          y2={walkViewport.toY(analytic.zeta.im)}
+                          stroke="#f472b6"
+                          strokeWidth={1.5}
+                        />
+                        <line
+                          x1={walkViewport.toX(analytic.zeta.re)}
+                          y1={walkViewport.toY(analytic.zeta.im) - 8}
+                          x2={walkViewport.toX(analytic.zeta.re)}
+                          y2={walkViewport.toY(analytic.zeta.im) + 8}
+                          stroke="#f472b6"
+                          strokeWidth={1.5}
+                        />
+                        <circle
+                          cx={walkViewport.toX(analytic.zeta.re)}
+                          cy={walkViewport.toY(analytic.zeta.im)}
+                          r={5.2}
+                          fill="#f472b6"
+                          stroke="#020617"
+                          strokeWidth={1.4}
+                        />
+                        <text
+                          x={walkViewport.toX(analytic.zeta.re) + 8}
+                          y={walkViewport.toY(analytic.zeta.im) - 7}
+                          fontSize={10}
+                          fontWeight={700}
+                          fill="#f9a8d4"
+                        >
+                          ζ(s)
+                        </text>
+                      </>
+                    )}
+                </>
+              )}
+
+              {/* Selected vector beacon */}
+              {selectedWalkVertex && (
+                <circle
+                  cx={walkViewport.toX(selectedWalkVertex.to.re)}
+                  cy={walkViewport.toY(selectedWalkVertex.to.im)}
+                  r={7}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={1.6}
+                  strokeDasharray="2 2"
+                />
+              )}
+            </g>
+
+            {walkViewport.clipped && (
+              <g>
+                <rect
+                  x={10}
+                  y={10}
+                  width={220}
+                  height={22}
+                  rx={4}
+                  fill="rgba(245, 158, 11, 0.18)"
+                  stroke="#f59e0b"
+                />
+                <text x={18} y={24} fontSize={10} fontWeight={600} fill="#fcd34d">
+                  Resultante fora da janela fixa (±{fixedHalfSpan})
+                </text>
+              </g>
             )}
 
-            {/* Selected vector beacon */}
-            {selectedWalkVertex && (
-              <circle
-                cx={walkViewport.toX(selectedWalkVertex.to.re)}
-                cy={walkViewport.toY(selectedWalkVertex.to.im)}
-                r={7}
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth={1.6}
-                strokeDasharray="2 2"
-              />
-            )}
-
-            <text x={walkW - 14} y={walkViewport.originY - 6} textAnchor="end" fontSize={10} fill="#94a3b8">
+            <text
+              x={walkW - 14}
+              y={clamp(walkViewport.originY - 6, 16, walkH - 12)}
+              textAnchor="end"
+              fontSize={10}
+              fill="#94a3b8"
+            >
               Re
             </text>
-            <text x={walkViewport.originX + 8} y={20} fontSize={10} fill="#94a3b8">
+            <text
+              x={clamp(walkViewport.originX + 8, 12, walkW - 24)}
+              y={20}
+              fontSize={10}
+              fill="#94a3b8"
+            >
               Im
             </text>
           </svg>
@@ -1196,22 +1479,97 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
             ) : (
               <>
                 <span>
-                  <i style={{ background: '#34d399' }} /> Resultante parcial (N={maxN})
+                  <i style={{ background: '#34d399' }} /> Trajetória discreta S_N (N={maxN})
                 </span>
                 <span>
                   <i style={{ background: '#f472b6' }} />{' '}
-                  {mode === 'eta' ? 'Alvo analítico η(s)' : 'Continuação analítica ζ(s)'}
+                  {mode === 'eta' ? 'Alvo analítico η(s)' : 'Centro analítico ζ(s)'}
                 </span>
-                <span>
-                  <i style={{ background: '#ffffff' }} /> Passo selecionado (n={activeN})
-                </span>
+                {renderSpiral && (
+                  <>
+                    <span>
+                      <i style={{ background: '#fbbf24' }} /> Espiral assintótica ζ + u^(1−s)/(1−s)
+                    </span>
+                    <span>
+                      <i style={{ background: '#fb7185' }} /> Desvio discreto O(N^−σ)
+                    </span>
+                  </>
+                )}
               </>
             )}
           </div>
         </div>
       </div>
 
-      {/* Live Numeric Telemetry & Error Control Strip */}
+      {/* EULER-MACLAURIN GEOMETRIC REFERENCE & DYNAMIC REGIME PANEL */}
+      <div
+        className={`prl-phase-panel prl-phase-em-panel prl-phase-regime-${spiral.regime}`}
+        data-panel="euler-maclaurin-reference"
+      >
+        <div className="prl-phase-panel-head">
+          <h3>
+            Referência Geométrica de Euler–Maclaurin ·{' '}
+            <code>S_N(s) − ζ(s) = N^(1−s)/(1−s) + O_s(N^−σ)</code>
+          </h3>
+          <span className="prl-phase-panel-hint">
+            Consequência clássica de Euler–Maclaurin (
+            <a href="https://dlmf.nist.gov/25.2" target="_blank" rel="noreferrer">
+              NIST DLMF §25.2 ↗
+            </a>
+            )
+          </span>
+        </div>
+
+        <div className="prl-phase-telemetry">
+          <div className="prl-phase-metric">
+            <span className="prl-phase-metric-k">Centro assintótico ζ(s)</span>
+            <strong className="prl-phase-metric-v">{formatComplex(spiral.center, 5)}</strong>
+          </div>
+
+          <div className="prl-phase-metric">
+            <span className="prl-phase-metric-k">
+              Raio teórico R_th(N) = N^(1−σ)/|1−s| · real |S_N − ζ|
+            </span>
+            <strong className="prl-phase-metric-v">
+              {spiral.theoreticalRadius !== null
+                ? `${formatSci(spiral.theoreticalRadius)} · real ${formatSci(spiral.actualRadius)}`
+                : `Harmônica H_${maxN} = ${spiral.partialSum.re.toFixed(4)}`}
+            </strong>
+          </div>
+
+          <div className="prl-phase-metric">
+            <span className="prl-phase-metric-k">
+              Desvio |S_N − (ζ + N^(1−s)/(1−s))| · razão / N^−σ
+            </span>
+            <strong className="prl-phase-metric-v">
+              {spiral.deviation !== null
+                ? `${formatSci(spiral.deviation)} · ${spiral.deviationRatio !== null ? `${spiral.deviationRatio.toFixed(3)}·N^−σ` : '—'}`
+                : spiral.harmonicEstimateAtPole !== null
+                  ? `|H_N − (ln N + γ + 1/2N)| = ${formatSci(Math.abs(spiral.partialSum.re - spiral.harmonicEstimateAtPole))}`
+                  : 'N/A'}
+            </strong>
+          </div>
+
+          <div className="prl-phase-metric">
+            <span className="prl-phase-metric-k">
+              Fator radial por volta k = exp(2π(1−σ)/|t|)
+            </span>
+            <strong className="prl-phase-metric-v">
+              {spiral.radialFactorPerTurn !== null
+                ? `${formatSci(spiral.radialFactorPerTurn)} (${spiral.turnsCompleted.toFixed(2)} voltas em [1, ${maxN}])`
+                : spiral.regime === 'pole_s1'
+                  ? 'Degenerado (polo s = 1)'
+                  : 'N/A (sem rotação, t = 0)'}
+            </strong>
+          </div>
+        </div>
+
+        <div className="prl-phase-regime-box">
+          <strong>{spiral.regimeTitle}:</strong> {spiral.regimeExplanation}
+        </div>
+      </div>
+
+      {/* Live Numeric Telemetry & Strictly Separated Error Control Strip */}
       <div className="prl-phase-telemetry" aria-label="Telemetria numérica e controle de erro">
         <div className="prl-phase-metric">
           <span className="prl-phase-metric-k">
@@ -1234,7 +1592,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               ? `Semiprimos S_B(s) · |S_B| = ${cAbs(psDecomp.semiprimeSum).toFixed(4)}`
               : mode === 'eta'
                 ? `Analítico η(s) · |η| = ${cAbs(analytic.eta).toFixed(4)}`
-                : `Continuação ζ(s) · |ζ| = ${analytic.zeta ? cAbs(analytic.zeta).toFixed(4) : '∞'}`}
+                : `Analítico ζ(s) · |ζ| = ${analytic.zeta ? cAbs(analytic.zeta).toFixed(4) : '∞'}`}
           </span>
           <strong className="prl-phase-metric-v">
             {mode === 'prime-semiprime'
@@ -1249,42 +1607,44 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
           <span className="prl-phase-metric-k">
             {mode === 'prime-semiprime'
               ? 'Ângulo relativo Δφ(S_P, S_B) · cos Δφ'
-              : 'Erro de truncamento |parcial − analítico|'}
+              : analytic.evaluationMethod === 'stieltjes-laurent'
+                ? 'Cota analítica de resto (Laurent–Stieltjes)'
+                : `Cota analítica rigorosa |R_{${analytic.emN},${analytic.emM}}(s)| (DLMF §25.2.9)`}
           </span>
           <strong className="prl-phase-metric-v">
             {mode === 'prime-semiprime'
               ? `${radToDeg(psDecomp.relativePhaseRad).toFixed(1)}° · cos = ${psDecomp.coherenceCos.toFixed(3)}`
-              : truncationDiff !== null
-                ? formatSci(truncationDiff)
-                : '∞ (polo)'}
+              : `≤ ${formatSci(analytic.analyticRemainderBound)}`}
           </strong>
         </div>
 
         <div className="prl-phase-metric">
           <span className="prl-phase-metric-k">
-            Cota de erro Euler–Maclaurin (N={analytic.emN}, M={analytic.emM})
+            {mode === 'prime-semiprime'
+              ? 'Diferença bruta S_P − S_B (não normalizada)'
+              : 'Estimativa heurística de arredondamento (IEEE-754)'}
           </span>
           <strong className="prl-phase-metric-v">
-            |R| ≤ {formatSci(analytic.analyticRemainderBound)} · total ≤{' '}
-            {formatSci(analytic.totalErrorBound)}
+            {mode === 'prime-semiprime'
+              ? formatComplex(psDecomp.contrastPB, 4)
+              : `~ ${formatSci(analytic.heuristicRoundingEstimate)} (trunc. ${truncationDiff !== null ? formatSci(truncationDiff) : '∞'})`}
           </strong>
         </div>
       </div>
 
       {/* Singularity / Convergence Diagnostic Banner */}
       <div className={`prl-phase-notice prl-phase-notice-${analytic.singularity}`}>
-        <strong>Diagnóstico analítico:</strong> {analytic.singularityNote}
+        <strong>Diagnóstico analítico ({analytic.evaluationMethod}):</strong> {analytic.singularityNote}
         {analytic.laurentPrincipal && (
           <span>
             {' '}
             Parte principal 1/(s−1) + γ = <code>{formatComplex(analytic.laurentPrincipal, 4)}</code>.
           </span>
         )}
-        {mode === 'dirichlet' && sigma <= 1 && (
+        {mode === 'prime-semiprime' && (
           <span>
             {' '}
-            Atenção: para σ ≤ 1, a série direta ∑ n⁻ˢ não converge; compare com os modos{' '}
-            <em>Função eta</em> (σ &gt; 0) ou <em>Zeta · Continuação analítica</em>.
+            Nota: <code>S_P − S_B</code> usa somas não normalizadas em frequência logarítmica <code>ln n</code> e é distinta do campo de contraste aditivo normalizado <code>F</code> da <code>INV-0010</code>.
           </span>
         )}
       </div>
@@ -1345,7 +1705,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
                   />
                   <line x1={6} y1={28} x2={50} y2={28} stroke="rgba(148, 163, 184, 0.16)" />
                   <line x1={28} y1={6} x2={28} y2={50} stroke="rgba(148, 163, 184, 0.16)" />
-                  {/* In eta mode, show dashed unflipped phase on even n */}
                   {osc.sign === -1 && (
                     <line
                       x1={28}
@@ -1384,7 +1743,8 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
       <div className="prl-phase-panel prl-phase-composite" data-panel="composite-inspector">
         <div className="prl-phase-panel-head">
           <h3>
-            Composição Multiplicativa do Ponteiro: n = {compositeDecomp.n} ({compositeDecomp.factorizationLabel})
+            Composição Multiplicativa do Ponteiro: n = {compositeDecomp.n} (
+            {compositeDecomp.factorizationLabel})
           </h3>
           <div className="prl-phase-quick-composites">
             <span>Compostos rápidos:</span>
@@ -1402,7 +1762,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
         </div>
 
         <div className="prl-phase-comp-grid">
-          {/* Left: Cumulative Rotation Composition Diagram */}
           <div className="prl-phase-comp-diagram">
             <svg
               viewBox="0 0 330 276"
@@ -1410,7 +1769,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
               role="img"
               aria-label={`Composição das rotações dos fatores primos para n = ${compositeDecomp.n}`}
             >
-              {/* Reference rings */}
               <circle
                 cx={compCx}
                 cy={compCy}
@@ -1426,10 +1784,21 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
                 stroke="rgba(148, 163, 184, 0.16)"
                 strokeDasharray="3 3"
               />
-              <line x1={compCx - compMaxR - 14} y1={compCy} x2={compCx + compMaxR + 14} y2={compCy} stroke="rgba(148, 163, 184, 0.22)" />
-              <line x1={compCx} y1={compCy - compMaxR - 14} x2={compCx} y2={compCy + compMaxR + 14} stroke="rgba(148, 163, 184, 0.22)" />
+              <line
+                x1={compCx - compMaxR - 14}
+                y1={compCy}
+                x2={compCx + compMaxR + 14}
+                y2={compCy}
+                stroke="rgba(148, 163, 184, 0.22)"
+              />
+              <line
+                x1={compCx}
+                y1={compCy - compMaxR - 14}
+                x2={compCx}
+                y2={compCy + compMaxR + 14}
+                stroke="rgba(148, 163, 184, 0.22)"
+              />
 
-              {/* Starting unit direction (1 + 0i) */}
               <line
                 x1={compCx}
                 y1={compCy}
@@ -1443,7 +1812,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
                 0° (1)
               </text>
 
-              {/* Step-by-step prime factor rotation arcs & intermediate vectors */}
               {compositeDecomp.steps.map((st, idx) => {
                 const col = FACTOR_PALETTE[idx % FACTOR_PALETTE.length];
                 const arcR = 24 + ((idx * 15) % 62);
@@ -1493,7 +1861,6 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
                 );
               })}
 
-              {/* If n = 1, draw unit vector */}
               {compositeDecomp.steps.length === 0 && (
                 <line
                   x1={compCx}
@@ -1507,13 +1874,12 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
 
               <text x={compCx} y={266} textAnchor="middle" fontSize={10} fill="#cbd5e1">
                 arg({compositeDecomp.n}⁻ˢ) = −t·ln({compositeDecomp.n}) ≡{' '}
-                {radToDeg(compositeDecomp.totalWrappedAngle).toFixed(1)}° · |{compositeDecomp.n}⁻ˢ| ={' '}
-                {compositeDecomp.finalAmplitude.toFixed(4)}
+                {radToDeg(compositeDecomp.totalWrappedAngle).toFixed(1)}° · |{compositeDecomp.n}
+                ⁻ˢ| = {compositeDecomp.finalAmplitude.toFixed(4)}
               </text>
             </svg>
           </div>
 
-          {/* Right: Prime-Factor Step Breakdown & Identity Verification */}
           <div className="prl-phase-comp-details">
             <div className="prl-phase-comp-summary">
               <span className="prl-pill">{KIND_LABEL[compositeDecomp.kind]}</span>
@@ -1540,8 +1906,8 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
                   <p>
                     <strong>n = {compositeDecomp.n}</strong> é um <strong>número primo</strong>: sua
                     frequência logarítmica ω = ln({compositeDecomp.n}) ={' '}
-                    {compositeDecomp.totalFrequency.toFixed(4)} é fundamental e irredutível. Selecione
-                    um múltiplo composto (ex.:{' '}
+                    {compositeDecomp.totalFrequency.toFixed(4)} é fundamental e irredutível.
+                    Selecione um múltiplo composto (ex.:{' '}
                     {compositeDecomp.n * 2 <= maxN ? (
                       <button
                         type="button"
@@ -1591,7 +1957,8 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
                         </td>
                         <td>×{st.primeAmplitude.toFixed(4)}</td>
                         <td>
-                          <strong>{st.productAfter}⁻ˢ</strong> = {formatComplex(st.cumulativeVector, 3)}
+                          <strong>{st.productAfter}⁻ˢ</strong> ={' '}
+                          {formatComplex(st.cumulativeVector, 3)}
                         </td>
                       </tr>
                     );
@@ -1620,11 +1987,16 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
       </div>
 
       <p className="prl-phase-epistemic-note">
-        <strong>Nota metodológica (ENG):</strong> Os cálculos analíticos de ζ(s) e η(s) usam
-        continuação via Euler–Maclaurin com cota certificada de resto |R_&#123;N,M&#125;(s)| e
-        estimativa de arredondamento IEEE-754. Os zeros ρ₁…ρ₁₀ exibidos na reta crítica são valores
-        de referência clássicos; este módulo visual não constitui nem reivindica nova investigação
-        científica ou prova da Hipótese de Riemann.
+        <strong>Nota metodológica (ENG):</strong> A espiral logarítmica assintótica{' '}
+        <code>S_N(s) − ζ(s) = N^(1−s)/(1−s) + O_s(N^−σ)</code> e a cota analítica de resto{' '}
+        <code>|R_&#123;N,M&#125;(s)|</code> decorrem diretamente da fórmula clássica de
+        Euler–Maclaurin (
+        <a href="https://dlmf.nist.gov/25.2" target="_blank" rel="noreferrer">
+          NIST DLMF §25.2
+        </a>
+        ), sem reivindicação de originalidade. A estimativa de arredondamento IEEE-754 é heurística
+        e exibida separadamente da cota analítica. Este módulo visual não abre nova investigação
+        científica nem reivindica resultado sobre a Hipótese de Riemann.
       </p>
     </section>
   );

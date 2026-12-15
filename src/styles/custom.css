@@ -1730,6 +1730,61 @@ main:has(.prl-phase-page) .sl-container {
   line-height: 1.5;
 }
 
+.prl-phase-walk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.prl-phase-scale-group,
+.prl-phase-fixed-opts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.prl-phase-inline-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--prl-text-muted);
+}
+
+.prl-phase-mini-select {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.75rem;
+}
+
+.prl-phase-em-panel {
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.prl-phase-regime-box {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.58rem;
+  border-left: 3px solid #fbbf24;
+  background: var(--prl-surface-alt);
+  font-size: 0.84rem;
+  line-height: 1.52;
+}
+
+.prl-phase-regime-pole_s1 .prl-phase-regime-box {
+  border-left-color: #f43f5e;
+}
+
+.prl-phase-regime-contractive .prl-phase-regime-box,
+.prl-phase-regime-real_convergent .prl-phase-regime-box {
+  border-left-color: #34d399;
+}
+
+.prl-phase-regime-expansive .prl-phase-regime-box,
+.prl-phase-regime-real_divergent .prl-phase-regime-box {
+  border-left-color: #38bdf8;
+}
+
 @media (max-width: 980px) {
   .prl-phase-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));

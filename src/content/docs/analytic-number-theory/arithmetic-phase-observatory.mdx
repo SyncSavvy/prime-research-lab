@@ -1,6 +1,6 @@
 ---
 title: "9D. Observatório de Fases Aritméticas"
-description: Observatório interativo de engenharia visual com três painéis sincronizados (plano complexo s = σ + it, grade de osciladores individuais e soma vetorial encadeada), continuação analítica via Euler–Maclaurin, decomposição por primos/semiprimos e composição multiplicativa de rotações.
+description: Observatório interativo de engenharia visual com três painéis sincronizados (plano complexo s = σ + it, grade de osciladores individuais e soma vetorial encadeada), camada geométrica clássica de Euler–Maclaurin (NIST DLMF §25.2), escala fixa/automática e composição multiplicativa de rotações.
 template: splash
 tableOfContents: false
 ---
@@ -12,16 +12,35 @@ import { ArithmeticPhaseObservatory } from '../../../components/visualizations/A
 <ArithmeticPhaseObservatory client:load />
 
 <details class="prl-theory-drawer">
-  <summary>Como ler os três painéis sincronizados e o controle de erro numérico</summary>
+  <summary>Referência geométrica clássica de Euler–Maclaurin (NIST DLMF §25.2) e controle numérico</summary>
   <div class="prl-theory-drawer-body">
 
-1. **Plano complexo de entrada ($s = \sigma + it$):** Arraste o ponto ou use as setas do teclado para variar $\sigma = \operatorname{Re}(s)$ e $t = \operatorname{Im}(s)$ em tempo real. A faixa crítica $0 < \sigma < 1$ e a **reta crítica** $\sigma = 1/2$ são destacadas com os dez primeiros zeros não triviais clássicos $\rho_1 \dots \rho_{10}$, o polo simples $s = 1$ e as singularidades removíveis $s_k = 1 + i\frac{2\pi k}{\ln 2}$ de $(1 - 2^{1-s})^{-1}$.
-2. **Grade de osciladores individuais ($n^{-s} = n^{-\sigma} e^{-it\ln n}$):** Cada inteiro $n \in \{1, \dots, N\}$ gira com frequência logarítmica $\omega_n = \ln n$ e amplitude $n^{-\sigma}$. No modo $\eta(s)$, os inteiros pares sofrem inversão de fase ($+\pi$). Clicar em qualquer composto exibe a **composição multiplicativa exata** das rotações de seus fatores primos: $\arg(n^{-s}) = \sum \nu_p(n)(-t\ln p)$ e $|n^{-s}| = \prod p^{-\nu_p(n)\sigma}$.
-3. **Soma vetorial encadeada & modos de interferência:**
-   - **Série de Dirichlet parcial:** $S_N(s) = \sum_{n=1}^N n^{-s}$ (convergente apenas para $\sigma > 1$).
-   - **Função eta de Dirichlet:** $\eta_N(s) = \sum_{n=1}^N (-1)^{n-1} n^{-s}$ (estende a convergência para $\sigma > 0$).
-   - **Continuação analítica de $\zeta(s)$:** avaliada por **Euler–Maclaurin** com cota certificada de resto $|R_{N,M}(s)|$ e estimativa de arredondamento IEEE-754. Como não divide por $1 - 2^{1-s}$, permanece regular e precisa nos pontos $s_k = 1 + i\frac{2\pi k}{\ln 2}$ onde a razão $\eta(s)/(1 - 2^{1-s})$ sofreria cancelamento $0/0$, isolando exclusivamente o polo genuíno em $s = 1$.
-   - **Decomposição por primos e semiprimos:** separa simultaneamente as cadeias $S_P(s) = \sum_{\Omega(n)=1} p^{-s}$ e $S_B(s) = \sum_{\Omega(n)=2} n^{-s}$, medindo a interferência relativa ($\Delta\phi$ e $\cos\Delta\phi$).
+### 1. Consequência clássica de Euler–Maclaurin (sem reivindicação de originalidade)
+
+Pela fórmula somatória clássica de Euler–Maclaurin para a função zeta de Riemann ([NIST DLMF §25.2](https://dlmf.nist.gov/25.2)), para todo $s = \sigma + it \in \mathbb{C} \setminus \{1\}$ e inteiro $N \ge 1$:
+
+$$
+S_N(s) - \zeta(s) \;=\; \sum_{n=1}^N n^{-s} - \zeta(s) \;=\; \frac{N^{1-s}}{1 - s} + \frac{1}{2} N^{-s} + O_s\!\left(N^{-\sigma - 1}\right) \;=\; \frac{N^{1-s}}{1 - s} + O_s\!\left(N^{-\sigma}\right).
+$$
+
+Assim, a trajetória discreta $S_N(s)$ acompanha a **espiral logarítmica assintótica** $u \mapsto \zeta(s) + \frac{u^{1-s}}{1-s}$ ($u \in [1, N]$), centrada exatamente em $\zeta(s)$ com raio teórico $R_{\text{th}}(N) = \frac{N^{1-\sigma}}{|1-s|}$ e desvio discreto de ordem $\frac{1}{2} N^{-\sigma}$. Quando $t \neq 0$, completar uma volta de $2\pi$ radianos exige $u \mapsto u\,e^{2\pi/|t|}$, multiplicando o raio teórico pelo **fator radial por volta**:
+
+$$
+k(\sigma, t) \;=\; \exp\!\left(\frac{2\pi(1 - \sigma)}{|t|}\right).
+$$
+
+- **$\sigma > 1$ ($t \neq 0$):** $0 < k < 1$ — espiral logarítmica **contrativa**, convergindo para o centro $\zeta(s)$.
+- **$\sigma = 1$ ($t \neq 0$):** $k = 1$ — **circunferência assintótica** de raio constante $R_{\text{th}} = 1/|t|$ centrada em $\zeta(1 + it)$, com oscilação perpétua de erro $O(N^{-1})$.
+- **$\sigma < 1$ ($t \neq 0$, incluindo a reta crítica $\sigma = 1/2$):** $k > 1$ — espiral logarítmica **expansiva** de raio $N^{1-\sigma}/|1-s|$ ($\propto \sqrt{N}$ em $\sigma = 1/2$), ainda centrada em $\zeta(s)$ (em particular, nos zeros não triviais $\rho_k = \frac{1}{2} + i\gamma_k$, o centro coincide com a origem $0$).
+- **Eixo real ($t = 0, \sigma \neq 1$):** não há rotação e o fator $k$ não se aplica; a soma parcial move-se puramente sobre $\mathbb{R}$, convergindo a $\zeta(\sigma)$ para $\sigma > 1$ e divergindo como $N^{1-\sigma}/(1-\sigma)$ para $\sigma < 1$.
+- **Polo simples ($s = 1$, isto é, $\sigma = 1, t = 0$):** não existe centro finito $\zeta(1)$; Euler–Maclaurin fornece a assintótica harmônica clássica $S_N(1) = H_N = \ln N + \gamma + \frac{1}{2N} + O(N^{-2})$.
+
+### 2. Controle numérico, pontos singulares e separação de cotas
+
+1. **Polo vs. vizinhança perfurada:** apenas $s = 1$ exato é polo (`zeta = null`, $\eta(1) = \ln 2$ exata). Em toda a vizinhança perfurada $0 < |s - 1| < 10^{-4}$, $\zeta(s)$ é **finita** e avaliada pela expansão de Laurent–Stieltjes $\frac{1}{w} + \gamma_0 - \gamma_1 w + \frac{\gamma_2}{2}w^2 - \frac{\gamma_3}{6}w^3$ ($w = s - 1$), enquanto $\eta(1 + w)$ é computada por série livre de cancelamento $0/0$ (distinta do valor constante $\ln 2$).
+2. **Singularidades removíveis de $(1 - 2^{1-s})^{-1}$:** nos pontos $s_k = 1 + i\frac{2\pi k}{\ln 2}$ ($k \in \mathbb{Z} \setminus \{0\}$), a avaliação por Euler–Maclaurin nunca divide por $1 - 2^{1-s}$, permanecendo estável e precisa.
+3. **Cota analítica rigorosa vs. estimativa heurística de arredondamento:** para $\sigma + 2M + 1 > 0$, o resto de truncamento de Euler–Maclaurin (DLMF §25.2.9) satisfaz o teorema analítico exato $|R_{N,M}(s)| \le \bigl(1 + \frac{|s+2M+1|}{\sigma+2M+1}\bigr)|T_{M+1}(s)|$; a estimativa de arredondamento IEEE-754 é estritamente heurística e exibida separadamente.
+4. **Distinção frente à `INV-0010`:** no modo *Primos e semiprimos*, as somas $S_P(s)$ e $S_B(s)$ (e a diferença bruta $S_P - S_B$) operam em frequência logarítmica $\ln n$ sem normalização de densidade, sendo conceitualmente distintas do campo de contraste aditivo normalizado $F(n) = P(n)/a - B(n)/b$ estudado na `INV-0010`.
 
   </div>
 </details>

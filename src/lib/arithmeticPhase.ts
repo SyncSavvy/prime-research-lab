@@ -8,11 +8,17 @@
  * 3. Tip-to-tail phasor walks across four synchronized modes:
  *    - 'dirichlet': Partial Dirichlet sum S_N(s) = sum_{n=1}^N n^{-s}
  *    - 'eta': Dirichlet eta sum eta_N(s) = sum_{n=1}^N (-1)^{n-1} n^{-s}
- *    - 'zeta': Analytic continuation via Euler-Maclaurin with certified remainder bound
- *              and explicit handling of s = 1 (simple pole) and s_k = 1 + i*2*pi*k/ln(2)
- *              (removable singularities of (1 - 2^{1-s})^{-1});
- *    - 'prime-semiprime': Separate prime (Omega=1) and semiprime (Omega=2) chains & interference;
- * 4. Step-by-step multiplicative rotation composition for any composite integer n = prod p_j.
+ *    - 'zeta': Analytic continuation via Euler-Maclaurin (NIST DLMF §25.2.9) with
+ *              rigorous analytic remainder bound |R_{N,M}(s)| strictly separated from
+ *              heuristic IEEE-754 rounding estimates, Stieltjes-Laurent stabilization
+ *              in the punctured neighborhood 0 < |s - 1| < 1e-4, exact pole only at
+ *              s = 1, and removable singularities s_k = 1 + i*2*pi*k/ln(2) avoided;
+ *    - 'prime-semiprime': Separate prime (Omega=1) and semiprime (Omega=2) chains;
+ * 4. Classical Euler-Maclaurin geometric reference layer:
+ *    S_N(s) - zeta(s) = N^{1-s}/(1-s) + O_s(N^{-sigma}) (NIST DLMF §25.2),
+ *    asymptotic logarithmic spiral, center zeta(s), theoretical radius, deviation,
+ *    radial factor per turn k = exp(2*pi*(1 - sigma)/|t|), and regime diagnostics;
+ * 5. Step-by-step multiplicative rotation composition for any composite integer n = prod p_j.
  */
 
 export interface Complex {
@@ -29,6 +35,16 @@ export type SingularityKind =
   | 'pole_s1'
   | 'near_pole_s1'
   | 'removable_eta_singularity';
+
+export type EvaluationMethod = 'exact-pole' | 'stieltjes-laurent' | 'euler-maclaurin';
+
+export type SpiralRegimeKind =
+  | 'pole_s1'
+  | 'real_convergent'
+  | 'real_divergent'
+  | 'contractive'
+  | 'critical_circle'
+  | 'expansive';
 
 export interface PrimeFactorExp {
   p: number;
@@ -63,22 +79,55 @@ export interface WalkVertex {
 
 export interface ZetaContinuationResult {
   s: Complex;
-  zeta: Complex | null; // null only right on the pole |s - 1| < 1e-6
-  eta: Complex; // always finite (eta(1) = ln 2)
+  zeta: Complex | null; // null ONLY at exact pole s = 1 + 0i
+  eta: Complex; // finite everywhere (eta(1) = ln 2)
   etaDenominator: Complex; // 1 - 2^{1-s}
   etaDenominatorAbs: number;
   singularity: SingularityKind;
   singularityNote: string;
+  evaluationMethod: EvaluationMethod;
   poleDistance: number;
   nearestRemovableT: number;
   laurentPrincipal: Complex | null; // 1/(s-1) + gamma when near s = 1
-  emN: number; // Euler-Maclaurin cutoff N
-  emM: number; // Euler-Maclaurin Bernoulli order M
-  analyticRemainderBound: number; // certified |R_{N,M}(s)|
-  roundingErrorBound: number; // conservative IEEE-754 summation bound
-  totalErrorBound: number;
+  emN: number; // Euler-Maclaurin cutoff N (0 if Stieltjes-Laurent used)
+  emM: number; // Euler-Maclaurin Bernoulli order M (0 if Stieltjes-Laurent used)
+  /**
+   * Rigorous analytic truncation bound (theorem in C, independent of floating-point):
+   * - For Euler-Maclaurin (DLMF §25.2.9, sigma + 2M + 1 > 0):
+   *   |R_{N,M}(s)| <= (1 + |s + 2M + 1| / (sigma + 2M + 1)) * |T_{M+1}(s)|.
+   * - For Stieltjes-Laurent near s = 1 (|w| < 1e-4):
+   *   <= (|gamma_4|/24) * |w|^4 / (1 - |w|).
+   */
+  analyticRemainderBound: number;
+  /**
+   * Heuristic IEEE-754 floating-point rounding estimate (NOT a certified proof bound).
+   * Strictly separated from analyticRemainderBound.
+   */
+  heuristicRoundingEstimate: number;
   partialHead: Complex; // sum_{n=1}^{N-1} n^{-s}
-  continuationBridge: Complex | null; // zeta(s) - S_N_view(s)
+  continuationBridge: Complex | null; // zeta(s) - S_{viewN}(s)
+}
+
+export interface EulerMaclaurinSpiralAnalysis {
+  s: Complex;
+  N: number;
+  regime: SpiralRegimeKind;
+  regimeTitle: string;
+  regimeExplanation: string;
+  center: Complex | null; // zeta(s) for s != 1, null at exact pole s = 1
+  partialSum: Complex; // S_N(s) = sum_{n=1}^N n^{-s}
+  asymptoticTerm: Complex | null; // N^{1-s} / (1 - s)
+  asymptoticEndpoint: Complex | null; // zeta(s) + N^{1-s} / (1 - s)
+  theoreticalRadius: number | null; // N^{1-sigma} / |1 - s|
+  actualRadius: number | null; // |S_N(s) - zeta(s)|
+  deviation: number | null; // |S_N(s) - (zeta(s) + N^{1-s}/(1-s))|
+  referenceScaleNSigma: number; // N^{-sigma}
+  deviationRatio: number | null; // deviation / N^{-sigma} (asymptotically ~ 0.5)
+  radialFactorPerTurn: number | null; // k = exp(2*pi*(1 - sigma)/|t|) for t != 0
+  logRadialFactorPerTurn: number | null; // 2*pi*(1 - sigma)/|t| for t != 0
+  turnsCompleted: number; // |t| * ln(N) / (2*pi)
+  spiralPoints: Complex[]; // sampled continuous curve u -> zeta(s) + u^{1-s}/(1-s), u in [1, N]
+  harmonicEstimateAtPole: number | null; // ln(N) + gamma + 1/(2N) when s = 1
 }
 
 export interface CompositeRotationStep {
@@ -124,7 +173,7 @@ export interface PrimeSemiprimeDecomposition {
   higherSum: Complex;
   unitSum: Complex;
   combinedPB: Complex; // S_P + S_B
-  contrastPB: Complex; // S_P - S_B
+  contrastPB: Complex; // Raw unnormalized difference S_P - S_B (distinct from INV-0010 additive contrast F)
   totalAll: Complex; // 1 + S_P + S_B + S_H = S_N
   primeCount: number;
   semiprimeCount: number;
@@ -140,6 +189,15 @@ export interface KnownZero {
 }
 
 export const EULER_GAMMA = 0.5772156649015329;
+/** Stieltjes constants gamma_0..gamma_4 for Laurent expansion zeta(1+w) = 1/w + sum (-1)^k gamma_k w^k / k!. */
+const STIELTJES_GAMMA = [
+  0.5772156649015329, // gamma_0
+  -0.07281584548367672, // gamma_1
+  -0.009690363192872318, // gamma_2
+  0.0020538344203033458, // gamma_3
+  0.0023253700654673001, // gamma_4 (used for Laurent remainder bound)
+] as const;
+
 export const LN_2 = Math.LN2;
 export const TWO_PI = 2 * Math.PI;
 export const REMOVABLE_PERIOD_T = TWO_PI / LN_2; // ~ 9.064720283654388
@@ -254,6 +312,26 @@ export function wrapAngle(theta: number): number {
   return a;
 }
 
+/** Evaluates (1 - exp(-u)) / u stably via Taylor series for |u| < 1e-2 (avoids 0/0 cancellation). */
+function oneMinusExpNegOverU(u: Complex): Complex {
+  if (cAbs(u) < 1e-2) {
+    // 1 - u/2! + u^2/3! - u^3/4! + u^4/5! - u^5/6!
+    const negU = cScale(u, -1);
+    let term: Complex = c(1, 0);
+    let sum: Complex = c(1, 0);
+    for (let m = 1; m <= 6; m++) {
+      term = cScale(cMul(term, negU), 1 / (m + 1));
+      sum = cAdd(sum, term);
+    }
+    return sum;
+  }
+  const expNegU = {
+    re: Math.exp(-u.re) * Math.cos(-u.im),
+    im: Math.exp(-u.re) * Math.sin(-u.im),
+  };
+  return cDiv(cSub(c(1, 0), expNegU), u);
+}
+
 // ---------------------------------------------------------------------------
 // Arithmetic Factorization & Classification
 // ---------------------------------------------------------------------------
@@ -320,7 +398,7 @@ export function classifyArithmeticKind(n: number, factors: PrimeFactorExp[]): {
 }
 
 // ---------------------------------------------------------------------------
-// Euler-Maclaurin Analytic Continuation of zeta(s) and eta(s)
+// Euler-Maclaurin Analytic Continuation of zeta(s) and eta(s) (DLMF §25.2.9)
 // ---------------------------------------------------------------------------
 
 /** Exact B_{2k} / (2k)! for k = 1..10 (up to B_20 / 20!). */
@@ -338,63 +416,125 @@ const BERNOULLI_OVER_FACTORIAL: readonly number[] = [
 ];
 
 /**
- * Computes zeta(s) via Euler-Maclaurin analytic continuation across all s != 1,
- * together with eta(s) = (1 - 2^{1-s})*zeta(s) (and exact limit eta(1) = ln 2),
- * explicit singular-point detection (s = 1 pole and s_k = 1 + i*2*pi*k/ln(2) removable
- * singularities of 1 - 2^{1-s}), and a certified numerical error bound!
+ * Computes zeta(s) and eta(s) across C:
+ * - ONLY exact s = 1 + 0i is classified as pole_s1 (zeta = null, eta(1) = ln 2 exact).
+ * - In the punctured neighborhood 0 < |s - 1| < 1e-4, uses the 4-term Stieltjes-Laurent
+ *   expansion for zeta(1+w) and cancellation-free series for eta(1+w) = (1-2^{-w})zeta(1+w),
+ *   keeping both zeta and eta finite and accurate without 0/0 cancellation.
+ * - Everywhere else (|s - 1| >= 1e-4), uses Euler-Maclaurin (NIST DLMF §25.2.9) with M = 8
+ *   and adaptive N, providing the rigorous analytic remainder bound
+ *     |R_{N,M}(s)| <= (1 + |s + 2M + 1| / (sigma + 2M + 1)) * |T_{M+1}(s)|
+ *   strictly separated from the heuristic IEEE-754 rounding estimate.
  */
 export function evaluateZetaAnalytic(s: Complex, viewPartialN?: number): ZetaContinuationResult {
-  const poleDiff = cSub(s, c(1, 0));
-  const poleDistance = cAbs(poleDiff);
+  const w = cSub(s, c(1, 0));
+  const poleDistance = cAbs(w);
 
-  // Denominator 1 - 2^{1-s}
-  const oneMinusS = cSub(c(1, 0), s);
-  const twoPowOneMinusS = cPowRealBase(2, oneMinusS);
-  const etaDenominator = cSub(c(1, 0), twoPowOneMinusS);
+  // Denominator 1 - 2^{1-s} = 1 - exp(-w * ln 2)
+  const u = cScale(w, LN_2);
+  const etaDenominator =
+    poleDistance < 1e-2
+      ? cMul(u, oneMinusExpNegOverU(u))
+      : cSub(c(1, 0), cPowRealBase(2, cSub(c(1, 0), s)));
   const etaDenominatorAbs = cAbs(etaDenominator);
 
-  // Nearest nonzero removable singularity k * (2*pi/ln 2)
   const nearestK = Math.max(1, Math.round(Math.abs(s.im) / REMOVABLE_PERIOD_T));
   const nearestRemovableT = (s.im < 0 ? -1 : 1) * nearestK * REMOVABLE_PERIOD_T;
 
-  // Choose adaptive Euler-Maclaurin N and M = 8 (uses B_2..B_16, certified bound uses B_18)
   const M = 8;
   const sAbs = cAbs(s);
-  const minNForDecay = Math.ceil(1.6 * sAbs + 20);
-  const emN = Math.min(260, Math.max(24, minNForDecay));
+  const emN = Math.min(280, Math.max(24, Math.ceil(1.6 * sAbs + 20)));
 
-  // Direct pole case: |s - 1| < 1e-6
-  if (poleDistance < 1e-6) {
+  const computeViewPartial = (): Complex | null => {
+    if (typeof viewPartialN !== 'number' || viewPartialN < 1) return null;
+    let re = 0;
+    let im = 0;
+    for (let n = 1; n <= viewPartialN; n++) {
+      const term = dirichletTerm(n, s);
+      re += term.re;
+      im += term.im;
+    }
+    return { re, im };
+  };
+
+  // 1. Exact pole ONLY at s = 1 + 0i
+  if (s.re === 1 && s.im === 0) {
     let headRe = 0;
     let headIm = 0;
     for (let n = 1; n < emN; n++) {
-      const term = dirichletTerm(n, s);
-      headRe += term.re;
-      headIm += term.im;
+      headRe += 1 / n;
     }
     return {
       s,
       zeta: null,
       eta: c(LN_2, 0),
-      etaDenominator,
-      etaDenominatorAbs,
+      etaDenominator: c(0, 0),
+      etaDenominatorAbs: 0,
       singularity: 'pole_s1',
       singularityNote:
-        'Polo simples genuíno em s = 1 (resíduo 1): ζ(s) = 1/(s−1) + γ + O(s−1); η(1) = ln 2 permanece finita e regular.',
-      poleDistance,
+        'Polo simples genuíno em s = 1 (resíduo 1): ζ(s) diverge como 1/(s−1) + γ + O(s−1); η(1) = ln 2 é exata e regular.',
+      evaluationMethod: 'exact-pole',
+      poleDistance: 0,
       nearestRemovableT,
       laurentPrincipal: null,
       emN,
       emM: M,
       analyticRemainderBound: 0,
-      roundingErrorBound: 1e-15,
-      totalErrorBound: 1e-15,
+      heuristicRoundingEstimate: Number.EPSILON,
       partialHead: { re: headRe, im: headIm },
       continuationBridge: null,
     };
   }
 
-  // 1. Finite Dirichlet head: sum_{n=1}^{emN - 1} n^{-s}
+  // 2. Punctured neighborhood 0 < |s - 1| < 1e-4: Stieltjes-Laurent + cancellation-free eta(1+w)
+  if (poleDistance < 1e-4) {
+    const w2 = cMul(w, w);
+    const w3 = cMul(w2, w);
+    // Regular part g(w) = gamma_0 - gamma_1 w + (gamma_2/2) w^2 - (gamma_3/6) w^3
+    const regPart = cAdd(
+      cAdd(c(STIELTJES_GAMMA[0], 0), cScale(w, -STIELTJES_GAMMA[1])),
+      cAdd(cScale(w2, STIELTJES_GAMMA[2] / 2), cScale(w3, -STIELTJES_GAMMA[3] / 6))
+    );
+    const invW = cDiv(c(1, 0), w);
+    const zeta = cAdd(invW, regPart);
+    const laurentPrincipal = cAdd(invW, c(EULER_GAMMA, 0));
+
+    // eta(1+w) = ln(2) * ((1 - e^{-w ln 2})/(w ln 2)) * (1 + w * g(w)) — zero 0/0 cancellation!
+    const sincExp = oneMinusExpNegOverU(u);
+    const onePlusWg = cAdd(c(1, 0), cMul(w, regPart));
+    const eta = cScale(cMul(sincExp, onePlusWg), LN_2);
+
+    // Analytic Laurent remainder bound after degree 3: <= (|gamma_4|/24) * |w|^4 / (1 - |w|)
+    const w4 = Math.pow(poleDistance, 4);
+    const analyticRemainderBound =
+      (Math.abs(STIELTJES_GAMMA[4]) / 24) * (w4 / Math.max(0.5, 1 - poleDistance));
+    // Heuristic floating-point estimate reflecting both output magnitude and 1/|w|^2 input sensitivity
+    const heuristicRoundingEstimate =
+      Number.EPSILON * (8 * Math.max(1, cAbs(zeta)) + 1 / (poleDistance * poleDistance));
+
+    const viewS = computeViewPartial();
+    return {
+      s,
+      zeta,
+      eta,
+      etaDenominator,
+      etaDenominatorAbs,
+      singularity: 'near_pole_s1',
+      singularityNote: `Vizinhança perfurada do polo s = 1 (0 < |s−1| = ${poleDistance.toExponential(2)} < 10⁻⁴): ζ(s) é finita e avaliada via expansão de Laurent–Stieltjes; η(s) usa série sem cancelamento 0/0 (distinta de η(1) = ln 2).`,
+      evaluationMethod: 'stieltjes-laurent',
+      poleDistance,
+      nearestRemovableT,
+      laurentPrincipal,
+      emN: 0,
+      emM: 0,
+      analyticRemainderBound,
+      heuristicRoundingEstimate,
+      partialHead: viewS ?? c(0, 0),
+      continuationBridge: viewS ? cSub(zeta, viewS) : null,
+    };
+  }
+
+  // 3. General complex plane (|s - 1| >= 1e-4): Euler-Maclaurin (NIST DLMF §25.2.9)
   let sumRe = 0;
   let sumIm = 0;
   let absSum = 0;
@@ -406,21 +546,18 @@ export function evaluateZetaAnalytic(s: Complex, viewPartialN?: number): ZetaCon
   }
   const partialHead: Complex = { re: sumRe, im: sumIm };
 
-  // 2. Integral term N^{1-s} / (s - 1) and trapezoidal term (1/2) N^{-s}
   const nPowNegS = dirichletTerm(emN, s);
   const nPowOneMinusS = cScale(nPowNegS, emN);
-  const integralTerm = cDiv(nPowOneMinusS, poleDiff);
+  const integralTerm = cDiv(nPowOneMinusS, w);
   const halfTerm = cScale(nPowNegS, 0.5);
 
   let zRe = sumRe + integralTerm.re + halfTerm.re;
   let zIm = sumIm + integralTerm.im + halfTerm.im;
   let condScale = absSum + cAbs(integralTerm) + cAbs(halfTerm);
 
-  // 3. Bernoulli correction terms: sum_{k=1}^M (B_{2k}/(2k)!) * prod_{j=0}^{2k-2}(s+j) * N^{-(s + 2k - 1)}
   const invN2 = 1 / (emN * emN);
-  // Start with risingProd = s (for k=1: j=0..0) and nPow = N^{-(s+1)}
-  let risingProd: Complex = { re: s.re, im: s.im };
-  let nPowShift: Complex = cScale(nPowNegS, 1 / emN);
+  let risingProd: Complex = { re: s.re, im: s.im }; // (s)_1
+  let nPowShift: Complex = cScale(nPowNegS, 1 / emN); // N^{-(s+1)}
 
   for (let k = 1; k <= M; k++) {
     const coeff = BERNOULLI_OVER_FACTORIAL[k - 1];
@@ -429,7 +566,7 @@ export function evaluateZetaAnalytic(s: Complex, viewPartialN?: number): ZetaCon
     zIm += term.im;
     condScale += cAbs(term);
 
-    // Advance risingProd from prod_{j=0}^{2k-2}(s+j) to prod_{j=0}^{2k}(s+j)
+    // Advance risingProd from (s)_{2k-1} to (s)_{2k+1} and nPowShift from N^{-(s+2k-1)} to N^{-(s+2k+1)}
     const f1: Complex = { re: s.re + (2 * k - 1), im: s.im };
     const f2: Complex = { re: s.re + 2 * k, im: s.im };
     risingProd = cMul(cMul(risingProd, f1), f2);
@@ -439,50 +576,41 @@ export function evaluateZetaAnalytic(s: Complex, viewPartialN?: number): ZetaCon
   const zeta: Complex = { re: zRe, im: zIm };
   const eta: Complex = cMul(etaDenominator, zeta);
 
-  // 4. Certified Euler-Maclaurin remainder bound using k = M + 1 (B_{2M+2} / (2M+2)!)
-  // |R_{N,M}(s)| <= |s + 2M + 1| / (sigma + 2M + 1) * |B_{2M+2}/(2M+2)!| * |prod_{j=0}^{2M}(s+j)| * N^{-(sigma+2M+1)}
+  // Rigorous Euler-Maclaurin remainder bound (NIST DLMF §25.2.9):
+  // Splitting R_{N,M}(s) = T_{M+1}(s) + R_{N,M+1}(s), where
+  // |R_{N,M+1}(s)| <= (|s + 2M + 1| / (sigma + 2M + 1)) * |T_{M+1}(s)| for sigma + 2M + 1 > 0:
+  // |R_{N,M}(s)| <= (1 + |s + 2M + 1| / (sigma + 2M + 1)) * |T_{M+1}(s)|.
+  // Here risingProd === (s)_{2M+1} and nPowShift === N^{-(s + 2M + 1)}.
   const denomReal = s.re + 2 * M + 1;
   let analyticRemainderBound: number;
   if (denomReal > 0) {
-    const nextCoeffAbs = Math.abs(BERNOULLI_OVER_FACTORIAL[M]);
-    const tailFactor = Math.hypot(s.re + 2 * M + 1, s.im) / denomReal;
-    // risingProd is ALREADY prod_{j=0}^{2M}(s+j) and nPowShift is N^{-(s + 2M + 1)}!
-    analyticRemainderBound = tailFactor * nextCoeffAbs * cAbs(risingProd) * cAbs(nPowShift);
+    const nextTermMag =
+      Math.abs(BERNOULLI_OVER_FACTORIAL[M]) * cAbs(risingProd) * cAbs(nPowShift);
+    const tailRatio = Math.hypot(s.re + 2 * M + 1, s.im) / denomReal;
+    analyticRemainderBound = (1 + tailRatio) * nextTermMag;
   } else {
     analyticRemainderBound = Number.POSITIVE_INFINITY;
   }
 
-  // Conservative IEEE-754 floating-point condition bound
-  const roundingErrorBound = 4 * Math.sqrt(emN) * Number.EPSILON * Math.max(1, condScale);
-  const totalErrorBound = analyticRemainderBound + roundingErrorBound;
+  // Strictly separated heuristic IEEE-754 rounding estimate (NOT a formal theorem bound)
+  const heuristicRoundingEstimate = 4 * Math.sqrt(emN) * Number.EPSILON * Math.max(1, condScale);
 
-  // Singularity classification
   let singularity: SingularityKind = 'regular';
   let singularityNote =
-    'Região regular: continuação analítica via Euler–Maclaurin com cota de erro certificada |R_{N,M}(s)|.';
+    'Região regular: continuação analítica via Euler–Maclaurin (DLMF §25.2.9) com cota analítica rigorosa |R_{N,M}(s)| separada da estimativa heurística de arredondamento.';
   let laurentPrincipal: Complex | null = null;
 
   if (poleDistance < 0.12) {
     singularity = 'near_pole_s1';
-    laurentPrincipal = cAdd(cDiv(c(1, 0), poleDiff), c(EULER_GAMMA, 0));
-    singularityNote = `Proximidade do polo simples s = 1 (|s−1| = ${poleDistance.toExponential(2)}): parte principal 1/(s−1) + γ domina a amplitude.`;
+    laurentPrincipal = cAdd(cDiv(c(1, 0), w), c(EULER_GAMMA, 0));
+    singularityNote = `Proximidade do polo simples s = 1 (0 < |s−1| = ${poleDistance.toExponential(2)}): ζ(s) permanece finita e dominada por 1/(s−1) + γ.`;
   } else if (etaDenominatorAbs < 0.08) {
     singularity = 'removable_eta_singularity';
     singularityNote = `Singularidade removível de (1 − 2^{1−s})⁻¹ próxima a s = 1 + i·2πk/ln 2 (|1 − 2^{1−s}| = ${etaDenominatorAbs.toExponential(2)}): Euler–Maclaurin evita cancelamento 0/0 mantendo precisão completa.`;
   }
 
-  // Optional bridge vector from displayed partial sum S_{viewN}(s) to analytic zeta(s)
-  let continuationBridge: Complex | null = null;
-  if (typeof viewPartialN === 'number' && viewPartialN >= 1) {
-    let viewRe = 0;
-    let viewIm = 0;
-    for (let n = 1; n <= viewPartialN; n++) {
-      const term = dirichletTerm(n, s);
-      viewRe += term.re;
-      viewIm += term.im;
-    }
-    continuationBridge = cSub(zeta, { re: viewRe, im: viewIm });
-  }
+  const viewS = computeViewPartial();
+  const continuationBridge = viewS ? cSub(zeta, viewS) : null;
 
   return {
     s,
@@ -492,16 +620,174 @@ export function evaluateZetaAnalytic(s: Complex, viewPartialN?: number): ZetaCon
     etaDenominatorAbs,
     singularity,
     singularityNote,
+    evaluationMethod: 'euler-maclaurin',
     poleDistance,
     nearestRemovableT,
     laurentPrincipal,
     emN,
     emM: M,
     analyticRemainderBound,
-    roundingErrorBound,
-    totalErrorBound,
+    heuristicRoundingEstimate,
     partialHead,
     continuationBridge,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Classical Euler-Maclaurin Geometric Reference Layer (DLMF §25.2)
+// S_N(s) - zeta(s) = N^{1-s}/(1-s) + O_s(N^{-sigma})
+// ---------------------------------------------------------------------------
+
+/**
+ * Computes the classical Euler-Maclaurin asymptotic spiral reference around zeta(s):
+ *   S_N(s) = zeta(s) + N^{1-s}/(1 - s) + O_s(N^{-sigma})   (s != 1),
+ * including continuous spiral points u -> zeta(s) + u^{1-s}/(1 - s) for u in [1, N],
+ * theoretical radius R_th = N^{1-sigma}/|1-s|, discrete deviation, radial factor
+ * per full turn k = exp(2*pi*(1 - sigma)/|t|), and regime diagnostics.
+ */
+export function buildEulerMaclaurinSpiral(
+  s: Complex,
+  N: number,
+  analyticRes?: ZetaContinuationResult
+): EulerMaclaurinSpiralAnalysis {
+  const safeN = Math.max(2, Math.floor(N));
+  const res = analyticRes ?? evaluateZetaAnalytic(s, safeN);
+
+  // Direct partial sum S_N(s) = sum_{n=1}^N n^{-s}
+  let pRe = 0;
+  let pIm = 0;
+  for (let n = 1; n <= safeN; n++) {
+    const term = dirichletTerm(n, s);
+    pRe += term.re;
+    pIm += term.im;
+  }
+  const partialSum: Complex = { re: pRe, im: pIm };
+  const referenceScaleNSigma = Math.pow(safeN, -s.re);
+  const absT = Math.abs(s.im);
+  const isRealAxis = absT < 1e-9;
+  const turnsCompleted = (absT * Math.log(safeN)) / TWO_PI;
+
+  // Exact pole s = 1 + 0i
+  if (res.singularity === 'pole_s1' || !res.zeta) {
+    const harmonicEstimateAtPole = Math.log(safeN) + EULER_GAMMA + 1 / (2 * safeN);
+    return {
+      s,
+      N: safeN,
+      regime: 'pole_s1',
+      regimeTitle: 'Polo simples s = 1 (σ = 1, t = 0) — divergência harmônica',
+      regimeExplanation:
+        'Em s = 1 o termo N^{1−s}/(1−s) degenera no polo simples de ζ(s) (resíduo 1). Por Euler–Maclaurin (DLMF §25.2), a soma parcial é a série harmônica H_N = ln N + γ + 1/(2N) + O(N⁻²), divergindo logaritmicamente no eixo real sem centro finito nem rotação.',
+      center: null,
+      partialSum,
+      asymptoticTerm: null,
+      asymptoticEndpoint: null,
+      theoreticalRadius: null,
+      actualRadius: null,
+      deviation: null,
+      referenceScaleNSigma,
+      deviationRatio: null,
+      radialFactorPerTurn: null,
+      logRadialFactorPerTurn: null,
+      turnsCompleted: 0,
+      spiralPoints: [],
+      harmonicEstimateAtPole,
+    };
+  }
+
+  const center = res.zeta;
+  const oneMinusS = cSub(c(1, 0), s);
+  const nPowOneMinusS = cPowRealBase(safeN, oneMinusS);
+  const asymptoticTerm = cDiv(nPowOneMinusS, oneMinusS);
+  const asymptoticEndpoint = cAdd(center, asymptoticTerm);
+  const theoreticalRadius = cAbs(asymptoticTerm);
+  const actualRadius = cAbs(cSub(partialSum, center));
+  const deviation = cAbs(cSub(partialSum, asymptoticEndpoint));
+  const deviationRatio =
+    referenceScaleNSigma > 0 ? deviation / referenceScaleNSigma : null;
+
+  // Radial factor per full 2*pi rotation: k = exp(2*pi*(1 - sigma)/|t|)
+  let logRadialFactorPerTurn: number | null = null;
+  let radialFactorPerTurn: number | null = null;
+  if (!isRealAxis) {
+    logRadialFactorPerTurn = (TWO_PI * (1 - s.re)) / absT;
+    radialFactorPerTurn =
+      logRadialFactorPerTurn > 700
+        ? Number.POSITIVE_INFINITY
+        : Math.exp(logRadialFactorPerTurn);
+  }
+
+  // Classify geometric regime rigorously (separating t = 0 and sigma > 1 / = 1 / < 1)
+  let regime: SpiralRegimeKind;
+  let regimeTitle: string;
+  let regimeExplanation: string;
+
+  if (isRealAxis) {
+    if (s.re > 1) {
+      regime = 'real_convergent';
+      regimeTitle = 'Eixo real t = 0, σ > 1 — aproximação radial convergente';
+      regimeExplanation = `Com t = 0 não há rotação (fator por volta k não se aplica). Os termos n⁻σ somam-se positivamente no eixo real, aproximando-se monotonicamente de ζ(${s.re.toFixed(2)}) por baixo com resto negativo N^{1−σ}/(1−σ) → 0.`;
+    } else {
+      regime = 'real_divergent';
+      regimeTitle = 'Eixo real t = 0, σ < 1 — divergência radial no eixo real';
+      regimeExplanation = `Com t = 0 não há rotação (fator por volta k não se aplica). A soma parcial S_N(${s.re.toFixed(2)}) cresce monotonicamente para +∞ como N^{1−σ}/(1−σ), afastando-se do valor finito da continuação analítica ζ(${s.re.toFixed(2)}) ≈ ${center.re.toFixed(4)}.`;
+    }
+  } else if (Math.abs(s.re - 1) < 1e-6) {
+    regime = 'critical_circle';
+    regimeTitle = 'Fronteira σ = 1 (t ≠ 0) — circunferência assintótica (k = 1)';
+    regimeExplanation = `Em σ = 1 com t ≠ 0, o fator radial por volta é k = exp(0) = 1: a espiral degenera em uma circunferência assintótica de raio constante R = 1/|t| = ${(1 / absT).toFixed(4)} centrada em ζ(1 + it), com erro O(N⁻¹). A série oscila indefinidamente sem convergir nem divergir em módulo.`;
+  } else if (s.re > 1) {
+    regime = 'contractive';
+    regimeTitle = 'Regime σ > 1 (t ≠ 0) — espiral logarítmica contrativa (0 < k < 1)';
+    regimeExplanation = `Como 1 − σ < 0, o raio teórico R(N) = N^{1−σ}/|1−s| decai para 0 e cada volta completa (u ↦ u·e^{2π/|t|}) contrai o raio pelo fator k = exp(2π(1−σ)/|t|) < 1: a trajetória discreta S_N(s) espirala convergentemente para o centro ζ(s).`;
+  } else {
+    regime = 'expansive';
+    regimeTitle =
+      Math.abs(s.re - 0.5) < 1e-3
+        ? 'Regime σ = 1/2 < 1 (t ≠ 0) — espiral expansiva na reta crítica (k > 1)'
+        : 'Regime σ < 1 (t ≠ 0) — espiral logarítmica expansiva (k > 1)';
+    regimeExplanation = `Como 1 − σ > 0, o fator por volta satisfaz k = exp(2π(1−σ)/|t|) > 1 e o raio teórico cresce como N^{1−σ}/|1−s| (∝ √N na reta crítica σ = 1/2). Apesar da divergência da soma parcial, a espiral permanece centrada em ζ(s) — nos zeros de ζ, o centro coincide com a origem 0.`;
+  }
+
+  // Sample smooth continuous spiral u -> zeta(s) + u^{1-s}/(1 - s) uniformly in ln(u) in [0, ln(N)]
+  const logN = Math.log(safeN);
+  const sampleCount = isRealAxis
+    ? 60
+    : Math.max(160, Math.min(900, Math.ceil(absT * logN * 10) + 80));
+  const spiralPoints: Complex[] = [];
+  for (let i = 0; i <= sampleCount; i++) {
+    const tau = (i / sampleCount) * logN; // ln(u)
+    const rad = Math.exp((1 - s.re) * tau);
+    const ang = -s.im * tau;
+    const uPowOneMinusS: Complex = {
+      re: rad * Math.cos(ang),
+      im: rad * Math.sin(ang),
+    };
+    const pt = cAdd(center, cDiv(uPowOneMinusS, oneMinusS));
+    if (Number.isFinite(pt.re) && Number.isFinite(pt.im)) {
+      spiralPoints.push(pt);
+    }
+  }
+
+  return {
+    s,
+    N: safeN,
+    regime,
+    regimeTitle,
+    regimeExplanation,
+    center,
+    partialSum,
+    asymptoticTerm,
+    asymptoticEndpoint,
+    theoreticalRadius,
+    actualRadius,
+    deviation,
+    referenceScaleNSigma,
+    deviationRatio,
+    radialFactorPerTurn,
+    logRadialFactorPerTurn,
+    turnsCompleted,
+    spiralPoints,
+    harmonicEstimateAtPole: null,
   };
 }
 
