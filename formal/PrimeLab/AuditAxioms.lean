@@ -126,3 +126,18 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.christoffel_eval_bound
 #print axioms PrimeLab.Geometry.tp_hankel_minor_two
 #print axioms PrimeLab.Geometry.part5_atom_det_neg
+
+#print axioms PrimeLab.Geometry.shiftOp_add
+#print axioms PrimeLab.Geometry.shiftOp_comm
+#print axioms PrimeLab.Geometry.deltaOp_exp_half_eq_zero
+#print axioms PrimeLab.Geometry.deltaOp_sq_t_exp_half_eq_zero
+#print axioms PrimeLab.Geometry.dirichletTrans_causal
+#print axioms PrimeLab.Geometry.dirichletTrans_comp
+#print axioms PrimeLab.Geometry.dirichletTrans_comm_shift
+#print axioms PrimeLab.Geometry.dirichletTrans_comm_deltaOp
+#print axioms PrimeLab.Geometry.identity3_S_eq_T1_P
+#print axioms PrimeLab.Geometry.identity6_Hq_eq_Tmu_Jq
+#print axioms PrimeLab.Geometry.deltaOp_sq_multiplier_ne_zero
+#print axioms PrimeLab.Geometry.deltaOp_sq_decay_bound
+#print axioms PrimeLab.Geometry.prime_axis_energy_step
+#print axioms PrimeLab.Geometry.prime_axis_zero_corr_bound

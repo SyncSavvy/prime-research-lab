@@ -1,5 +1,11 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0026 · 15/12/2026 · `INV-0009` Parte X (`REV-0012`): Translações Multiplicativas, Energia Local e Certificação Intervalar Pura de Ordem 256
+
+- **Preservação integral da Parte VI (`REV-0011`) + autoauditoria da ordem 256:** Identificada lacuna metodológica em `8c71d2e` (sinais de $Z(t)$ avaliados em ponto flutuante) e **fechada ponta a ponta** com `mpmath.iv` 160 bits puro + Gabcke (1979) + Binet–Stirling (`audit_r256_true_interval.py`): certificados em intervalos puros **$r = 128$** ($M\varepsilon_{\text{sharp}} \le 0{,}0940$), **$r = 160$** ($0{,}1471$) e **$r = 256$** ($0{,}3845 < 1$, todos $g_i > 202{,}49 > 200$).
+- **Parte X (`REV-0012`):** Auditadas (1)–(6), provado decaimento explícito de $J_q$ via Euler–Maclaurin (com refutação de $C = \mathbf{1}_{[0,\infty)}$), estabelecida equivalência precisa RH $\iff E(T) = O(T^A) \iff \lambda_E = 0$ (com hipóteses de não-anulamento de $\widehat{C}$ e regularidade), confirmada concordância de 5 dígitos entre $E(T)$ puramente aritmético e fórmula explícita, demonstrado cancelamento de Möbius de $502{,}088\times$ em $T=7$, refutadas monotonicidade por eixo primo (24/121 negativos) e passividade/Lyapunov direto ($\sigma_K > 1{,}18058$), construídos contraexemplos sintéticos ($\tilde{\zeta}$ e $f_\eta$) e realizada comparação com Nyman–Beurling e Alpöge–Sernau–Rubinstein sem importar RH.
+- **Lean 4 (`MultiplicativeTranslationAlgebra.lean`):** 14 novos teoremas sem `sorry` (**124/124** declarações públicas auditadas em `AuditAxioms.lean`). Sem promoção de status nem merge.
+
 ## SES-0025 · 15/12/2026 · Revisão Adversarial `REV-0011` (`INV-0009` Parte VI) e Além da Ordem 128
 
 - **Veredito (`REV-0011`, `research/inv-0009-part6-review-and-beyond`):** Demonstração da Parte VI (`INB-0017`) **aprovada e livre de circularidade com RH** (dependente apenas de Platt–Trudgian até $T = 2\times 10^{12}$).

@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "tool": "audit_r256_true_interval.py \u2014 100% pure directed-rounding mpmath.iv (160-bit) + Gabcke (1979) + Binet-Stirling",
+    "total_seconds": 355.7,
+    "floating_point_used_for_sign_certification": false
+  },
+  "gabcke_sign_convention_validation": {
+    "points_checked": 20,
+    "all_strictly_contained": true,
+    "max_interval_width": 0.004688331614488117,
+    "max_actual_err_over_gabcke_bound": 0.882434709175629
+  },
+  "audit_of_commit_8c71d2e": {
+    "previous_commit": "8c71d2e",
+    "previous_H0": 90000,
+    "zeros_below_200_outside_gabcke": 31,
+    "zeros_ge_200": 225,
+    "audit_finding": "In 8c71d2e, B, M, eps, and M*eps used directed-rounding mpmath.iv, but Z(t) sign changes used pointwise floating-point mp.siegelz/mp.zeta (35-40 dps), NOT rigorous interval enclosures; also 31 zeros in the H0=90000 grid lay below t=200. Shifting to H0=105000 puts all 256 zeros strictly above t=200 and enables a 100% pure mpmath.iv end-to-end certification via Gabcke (1979)."
+  },
+  "true_interval_r128": {
+    "d": 128,
+    "H_0": 52000.0,
+    "H_max": 53000,
+    "g_min_lower": 201.26377868652344,
+    "g_max_upper": 51999.13137817383,
+    "all_zeros_strictly_above_200": true,
+    "all_brackets_pairwise_disjoint": true,
+    "max_bracket_width": 0.021484375,
+    "min_endpoint_Z_gap": 1.0291099879154589e-05,
+    "B_lower": 4425808005.407164,
+    "B_upper": 4425987168.859288,
+    "M_lower": 4425808005.407953,
+    "M_upper": 4425987168.860078,
+    "M_eps_inb17_upper": 0.37608721634667447,
+    "M_eps_sharp_upper": 0.09402180408666862,
+    "certified_end_to_end_true_interval_inb17": true,
+    "certified_end_to_end_true_interval_sharp": true,
+    "seconds": 82.88,
+    "sample_first_3_brackets": [
+      {
+        "index_hint": 80,
+        "tL": 201.26377868652344,
+        "tR": 201.26573181152344,
+        "width": 0.001953125,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0004083166449932063
+      },
+      {
+        "index_hint": 81,
+        "tL": 202.49163818359375,
+        "tR": 202.49554443359375,
+        "width": 0.00390625,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.0014269093977383699
+      },
+      {
+        "index_hint": 82,
+        "tL": 204.18771362304688,
+        "tR": 204.19161987304688,
+        "width": 0.00390625,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0010605646426498309
+      }
+    ],
+    "sample_last_3_brackets": [
+      {
+        "index_hint": 10613,
+        "tL": 10399.387298583984,
+        "tR": 10399.389251708984,
+        "width": 0.001953125,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.003698710638283167
+      },
+      {
+        "index_hint": 19097,
+        "tL": 17332.146850585938,
+        "tR": 17332.148803710938,
+        "width": 0.001953125,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.007261214663541094
+      },
+      {
+        "index_hint": 66383,
+        "tL": 51999.12942504883,
+        "tR": 51999.13137817383,
+        "width": 0.001953125,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.0051735593644289595
+      }
+    ]
+  },
+  "true_interval_r160": {
+    "d": 160,
+    "H_0": 65000.0,
+    "H_max": 66000,
+    "g_min_lower": 201.26377868652344,
+    "g_max_upper": 64999.32093811035,
+    "all_zeros_strictly_above_200": true,
+    "all_brackets_pairwise_disjoint": true,
+    "max_bracket_width": 0.021484375,
+    "min_endpoint_Z_gap": 7.157910945518896e-05,
+    "B_lower": 6922370543.305341,
+    "B_upper": 6922649921.127324,
+    "M_lower": 6922370543.307737,
+    "M_upper": 6922649921.129722,
+    "M_eps_inb17_upper": 0.5882349042712531,
+    "M_eps_sharp_upper": 0.14705872606781328,
+    "certified_end_to_end_true_interval_inb17": true,
+    "certified_end_to_end_true_interval_sharp": true,
+    "seconds": 100.6,
+    "sample_first_3_brackets": [
+      {
+        "index_hint": 80,
+        "tL": 201.26377868652344,
+        "tR": 201.26573181152344,
+        "width": 0.001953125,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0004083166449932063
+      },
+      {
+        "index_hint": 81,
+        "tL": 202.49163818359375,
+        "tR": 202.49554443359375,
+        "width": 0.00390625,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.0014269093977383699
+      },
+      {
+        "index_hint": 82,
+        "tL": 204.18771362304688,
+        "tR": 204.19161987304688,
+        "width": 0.00390625,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0010605646426498309
+      }
+    ],
+    "sample_last_3_brackets": [
+      {
+        "index_hint": 13728,
+        "tL": 12998.883224487305,
+        "tR": 12998.885177612305,
+        "width": 0.001953125,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.014003454217228676
+      },
+      {
+        "index_hint": 24641,
+        "tL": 21666.0528717041,
+        "tR": 21666.0548248291,
+        "width": 0.001953125,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.007432061320581107
+      },
+      {
+        "index_hint": 85288,
+        "tL": 64999.31898498535,
+        "tR": 64999.32093811035,
+        "width": 0.001953125,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0030801945432880114
+      }
+    ]
+  },
+  "true_interval_r256": {
+    "d": 256,
+    "H_0": 105000.0,
+    "H_max": 106000,
+    "g_min_lower": 202.49163818359375,
+    "g_max_upper": 104999.19396972656,
+    "all_zeros_strictly_above_200": true,
+    "all_brackets_pairwise_disjoint": true,
+    "max_bracket_width": 0.021484375,
+    "min_endpoint_Z_gap": 7.157910945518896e-05,
+    "B_lower": 18093885808.587215,
+    "B_upper": 18101386091.1473,
+    "M_lower": 18093885808.613136,
+    "M_upper": 18101386091.173233,
+    "M_eps_inb17_upper": 1.5381201181383202,
+    "M_eps_sharp_upper": 0.38453002953458004,
+    "certified_end_to_end_true_interval_inb17": false,
+    "certified_end_to_end_true_interval_sharp": true,
+    "seconds": 169.85,
+    "sample_first_3_brackets": [
+      {
+        "index_hint": 81,
+        "tL": 202.49163818359375,
+        "tR": 202.49554443359375,
+        "width": 0.00390625,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.0014269093977383699
+      },
+      {
+        "index_hint": 82,
+        "tL": 204.18771362304688,
+        "tR": 204.19161987304688,
+        "width": 0.00390625,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0010605646426498309
+      },
+      {
+        "index_hint": 83,
+        "tL": 205.3927459716797,
+        "tR": 205.3966522216797,
+        "width": 0.00390625,
+        "zL_sign": -1,
+        "zR_sign": 1,
+        "min_endpoint_gap": 0.0024526276519492643
+      }
+    ],
+    "sample_last_3_brackets": [
+      {
+        "index_hint": 23778,
+        "tL": 20998.629333496094,
+        "tR": 20998.631286621094,
+        "width": 0.001953125,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.0038586270677766175
+      },
+      {
+        "index_hint": 42476,
+        "tL": 34999.27996826172,
+        "tR": 34999.28192138672,
+        "width": 0.001953125,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.01582380249226891
+      },
+      {
+        "index_hint": 145786,
+        "tL": 104999.17248535156,
+        "tR": 104999.19396972656,
+        "width": 0.021484375,
+        "zL_sign": 1,
+        "zR_sign": -1,
+        "min_endpoint_gap": 0.07262497902908281
+      }
+    ]
+  }
+}

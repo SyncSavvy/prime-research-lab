@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## SES-0026 · 15/12/2026 · `INV-0009` Parte X (`REV-0012`) e Certificação Intervalar Pura de Ordem 256
+
+- Preserva integralmente `REV-0011` (Parte VI) e executa autoauditoria rigorosa da ordem 256: distingue sinais em ponto flutuante de englobamentos intervalares e fecha integralmente a lacuna via Gabcke (1979) + Binet–Stirling em `mpmath.iv` 160 bits puro (`audit_r256_true_interval.py`), certificando ponta a ponta $r = 128, 160$ e **$r = 256$** ($M\varepsilon_{\text{sharp}} \le 0{,}38453 < 1$).
+- Audita as construções (1)–(6) da Parte X (`REV-0012`, bibliografia verificada, catálogo de resultados negativos e `part10_multiplicative_translations_exp.py`): decaimento explícito de $J_q$ por Euler–Maclaurin, equivalência RH $\iff E(T)$ polinomial / $\lambda_E = 0$, lei de propagação causal e por eixos primos, cancelamento de Möbius, falha de Lyapunov/passividade ($\sigma_K > 1{,}18058$), contraexemplos sintéticos e comparação com Nyman–Beurling e Alpöge–Sernau–Rubinstein (sem importar RH).
+- Formaliza 14 novos teoremas em Lean 4 (`MultiplicativeTranslationAlgebra.lean`, zero `sorry`, 124/124 declarações auditadas). Sem promoção de status nem merge.
+
 ## SES-0025 · 15/12/2026 · Revisão `REV-0011` (`INV-0009` Parte VI) e Extensão Incondicional a Ordem 256
 
 - Revisão adversarial independente (`research/reviews/2026-12-15-REV-0011.md`, bibliografia verificada e catálogo de contraexemplos em `research/refuted/2026-12-15-inv0009-part6-obstructions.md`): confirma a validade não circular de `INB-0017`, aperta a cota de cauda em 4× ($\varepsilon_{\text{sharp}} = \frac{3\ln T}{2T}$), reduz o corte de $Q_k^{(N)}$ para $N \ge 10^{5{,}6+3{,}4k}$, reproduz independentemente via `mpmath.iv` com 128 zeros distintos ($M\varepsilon_{\text{sharp}} \le 0{,}0482$) e certifica incondicionalmente **$r = 160$** e **$r = 256$** ($M\varepsilon_{\text{sharp}} \le 0{,}2823 < 1$).
