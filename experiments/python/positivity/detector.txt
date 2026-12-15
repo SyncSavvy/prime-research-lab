@@ -1,0 +1,4 @@
+ordem 128 M < 3300000000, 2RM < 7e-17
+a = 0 k = 0..7, determinante negativo na ordem 130
+a = 1 k = 0..7, determinante negativo na ordem 130
+a = 9/4 k = 0..7, determinante negativo na ordem 130

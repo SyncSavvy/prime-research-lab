@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T00:32:00-03:00",
-  "lastSessionId": "SES-0024",
+  "updatedAt": "2026-12-15T00:52:00-03:00",
+  "lastSessionId": "SES-0025",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -176,7 +176,7 @@
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
     "Revisão independente de INV-0006 a INV-0009 e dos módulos Lean antes de promover qualquer resultado.",
     "Revisar o erro de truncagem de INV-0009.",
-    "Auditar INB-0017, ordem e deslocamentos."
+    "Auditar INB-0017 e INB-0018, incluindo a uniformidade em centro e deslocamento."
   ],
   "activeBranch": "research/consolidacao-inv-0009",
   "mainHeadCommit": "b9c49ec240e3f867bca3165eb1285e9719b150da"

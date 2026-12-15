@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0025 · 15/12/2026 · INV-0009, Parte VII
+
+INB-0018 propõe detectar um par não real por uma restrição bidimensional uniforme em centro e deslocamento. O modelo sintético passa até ordem 128 e falha na ordem 130. A equivalência proposta requer ordens ilimitadas e não prova RH. Revisão independente pendente.
+
 ## SES-0024 · 15/12/2026 · INV-0009, Parte VI
 
 INB-0017 propõe positividade em todos os deslocamentos para matrizes até ordem 128. Usa Platt–Trudgian e interpolação intervalar. Ordem arbitrária e QST-0007 continuam em aberto. Sem promoção de status ou merge.
