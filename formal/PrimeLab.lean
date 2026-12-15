@@ -10,3 +10,4 @@ import PrimeLab.Spectral.ArithmeticSpectrum
 import PrimeLab.Geometry.FiniteChecks
 import PrimeLab.Geometry.DivisorWaveCore
 import PrimeLab.Geometry.IntrinsicArithmeticGeometry
+import PrimeLab.Geometry.HankelShiftPositivity

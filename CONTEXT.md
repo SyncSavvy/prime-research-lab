@@ -1,5 +1,12 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0025 · 15/12/2026 · Revisão Adversarial `REV-0011` (`INV-0009` Parte VI) e Além da Ordem 128
+
+- **Veredito (`REV-0011`, `research/inv-0009-part6-review-and-beyond`):** Demonstração da Parte VI (`INB-0017`) **aprovada e livre de circularidade com RH** (dependente apenas de Platt–Trudgian até $T = 2\times 10^{12}$).
+- **Aperfeiçoamentos originais:** Cota incondicional de cauda **4× mais fina** ($\sum_{\gamma>T}|\lambda_a| < \frac{3\ln T}{2T} \approx 2{,}124\times 10^{-11}$ via $2TG(T^2) < \frac{1}{2}\ln T$); redução exponencial do corte de $Q_k^{(N)}$ para $N \ge 10^{5{,}6+3{,}4k}$ ($Q_k > (207\cdot 202{,}05^k)^{-1}$, $r_{\text{opt}} = 0{,}36$); reprodução independente via `mpmath.iv` 160 bits com 76 zeros novos ($B = 2{,}269\times 10^9$, $M\varepsilon_{\text{sharp}} \le 0{,}0482 < 1$) e **extensão incondicional certificada para $r = 160$ e $r = 256$** ($M\varepsilon_{\text{sharp}} \le 0{,}2823 < 1$, via produto de Wallis).
+- **Missão 2 (10 avenidas):** Explicação pelo expoente de Jacobi $\beta = -1/2$ da função de Christoffel ($K_d(0,0) = O(d)$ linear), **Teorema da Barreira de Altura Finita** (contraexemplos sintéticos $F_{\sigma,\gamma_*}$ provando que eliminar todo limite $r_{\max}$ equivale à própria RH), contraexemplo de curvatura negativa $K_P < 0$ para $P=\{2,3,5\}$ sem linha crítica e catálogo de obstruções em `research/refuted/2026-12-15-inv0009-part6-obstructions.md`.
+- **Lean 4:** 10 novos teoremas em `formal/PrimeLab/Geometry/HankelShiftPositivity.lean` (zero `sorry`), `lake build` OK, **110/110** declarações auditadas em `AuditAxioms.lean` com 0 violações. Nenhuma promoção de status nem merge.
+
 ## SES-0024 · 15/12/2026 · INV-0009, Parte VI
 
 INB-0017 propõe positividade em todos os deslocamentos para matrizes até ordem 128. Usa Platt–Trudgian e interpolação intervalar. Ordem arbitrária e QST-0007 continuam em aberto. Sem promoção de status ou merge.

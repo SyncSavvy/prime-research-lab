@@ -115,3 +115,14 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.floor_sqrt_rat_iff
 #print axioms PrimeLab.Geometry.half_round_sq_iff
 #print axioms PrimeLab.Geometry.rev_embed_cond
+
+#print axioms PrimeLab.Geometry.shift_hankel_quad_eq
+#print axioms PrimeLab.Geometry.shift_hankel_quad_ge_lower
+#print axioms PrimeLab.Geometry.uniform_shift_pos_of_tail
+#print axioms PrimeLab.Geometry.principal_submatrix_pos
+#print axioms PrimeLab.Geometry.lagrange_recip_factor
+#print axioms PrimeLab.Geometry.weighted_cs_eval
+#print axioms PrimeLab.Geometry.tail_real_part_bound
+#print axioms PrimeLab.Geometry.christoffel_eval_bound
+#print axioms PrimeLab.Geometry.tp_hankel_minor_two
+#print axioms PrimeLab.Geometry.part5_atom_det_neg

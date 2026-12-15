@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## SES-0025 · 15/12/2026 · Revisão `REV-0011` (`INV-0009` Parte VI) e Extensão Incondicional a Ordem 256
+
+- Revisão adversarial independente (`research/reviews/2026-12-15-REV-0011.md`, bibliografia verificada e catálogo de contraexemplos em `research/refuted/2026-12-15-inv0009-part6-obstructions.md`): confirma a validade não circular de `INB-0017`, aperta a cota de cauda em 4× ($\varepsilon_{\text{sharp}} = \frac{3\ln T}{2T}$), reduz o corte de $Q_k^{(N)}$ para $N \ge 10^{5{,}6+3{,}4k}$, reproduz independentemente via `mpmath.iv` com 128 zeros distintos ($M\varepsilon_{\text{sharp}} \le 0{,}0482$) e certifica incondicionalmente **$r = 160$** e **$r = 256$** ($M\varepsilon_{\text{sharp}} \le 0{,}2823 < 1$).
+- Investigação original das 10 avenidas além de 128: scaling linear de Christoffel $O(d)$, mecanismo de Wallis $O(d^2)$, Teorema da Barreira de Altura Finita (equivalência à RH para $r \to \infty$), contraexemplos sintéticos fora da linha crítica e contraexemplo $P=\{2,3,5\}$ de curvatura negativa sem linha crítica.
+- Formalização Lean 4 (`formal/PrimeLab/Geometry/HankelShiftPositivity.lean`): 10 novos teoremas sem `sorry`, `lake build` aprovado, **110/110** declarações em `AuditAxioms.lean` com 0 violações. Sem promoção de status nem merge.
+
 ## SES-0024 · 15/12/2026 · INV-0009, Parte VI
 
 INB-0017 propõe positividade em todos os deslocamentos para matrizes até ordem 128. Usa Platt–Trudgian e interpolação intervalar. Ordem arbitrária e QST-0007 continuam em aberto. Sem promoção de status ou merge.

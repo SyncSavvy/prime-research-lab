@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T00:32:00-03:00",
-  "lastSessionId": "SES-0024",
+  "updatedAt": "2026-12-15T01:15:00-03:00",
+  "lastSessionId": "SES-0025",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -176,8 +176,8 @@
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
     "Revisão independente de INV-0006 a INV-0009 e dos módulos Lean antes de promover qualquer resultado.",
     "Revisar o erro de truncagem de INV-0009.",
-    "Auditar INB-0017, ordem e deslocamentos."
+    "Auditoria independente REV-0011 concluída para INB-0017 (cota 4x, r=256, Barreira de Altura Finita, 10 lemas Lean 4 em HankelShiftPositivity.lean): aguardar revisão do ChatGPT e autorização humana antes de merge ou promoção."
   ],
-  "activeBranch": "research/consolidacao-inv-0009",
+  "activeBranch": "research/inv-0009-part6-review-and-beyond",
   "mainHeadCommit": "b9c49ec240e3f867bca3165eb1285e9719b150da"
 }
