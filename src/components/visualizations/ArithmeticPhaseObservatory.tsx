@@ -1608,7 +1608,7 @@ export const ArithmeticPhaseObservatory: React.FC = () => {
             {mode === 'prime-semiprime'
               ? 'Ângulo relativo Δφ(S_P, S_B) · cos Δφ'
               : analytic.evaluationMethod === 'stieltjes-laurent'
-                ? 'Cota analítica de resto (Laurent–Stieltjes)'
+                ? 'Cota analítica rigorosa de Cauchy (Laurent–Stieltjes)'
                 : `Cota analítica rigorosa |R_{${analytic.emN},${analytic.emM}}(s)| (DLMF §25.2.9)`}
           </span>
           <strong className="prl-phase-metric-v">

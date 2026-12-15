@@ -504,10 +504,13 @@ export function evaluateZetaAnalytic(s: Complex, viewPartialN?: number): ZetaCon
     const onePlusWg = cAdd(c(1, 0), cMul(w, regPart));
     const eta = cScale(cMul(sincExp, onePlusWg), LN_2);
 
-    // Analytic Laurent remainder bound after degree 3: <= (|gamma_4|/24) * |w|^4 / (1 - |w|)
-    const w4 = Math.pow(poleDistance, 4);
-    const analyticRemainderBound =
-      (Math.abs(STIELTJES_GAMMA[4]) / 24) * (w4 / Math.max(0.5, 1 - poleDistance));
+    // Rigorous Cauchy remainder bound for g(w) = zeta(1+w) - 1/w = 1 - (1+w) * \int_1^\infty {x} x^{-2-w} dx,
+    // holomorphic on Re(w) > -1 (with removable singularity at w = 0).
+    // On |w| = 1/2, Re(w) >= -1/2 => |g(w)| <= 1 + (3/2)/(1/2) = 4, so |a_k| <= 4 * 2^k by Cauchy's inequality.
+    // Hence for |w| < 1/2 the degree-3 Taylor remainder satisfies rigorously:
+    //   |R_3(w)| <= sum_{k>=4} 4 * (2|w|)^k = 4 * (2|w|)^4 / (1 - 2|w|).
+    const twoW = 2 * poleDistance;
+    const analyticRemainderBound = (4 * Math.pow(twoW, 4)) / (1 - twoW);
     // Heuristic floating-point estimate reflecting both output magnitude and 1/|w|^2 input sensitivity
     const heuristicRoundingEstimate =
       Number.EPSILON * (8 * Math.max(1, cAbs(zeta)) + 1 / (poleDistance * poleDistance));
@@ -664,7 +667,7 @@ export function buildEulerMaclaurinSpiral(
   const partialSum: Complex = { re: pRe, im: pIm };
   const referenceScaleNSigma = Math.pow(safeN, -s.re);
   const absT = Math.abs(s.im);
-  const isRealAxis = absT < 1e-9;
+  const isRealAxis = s.im === 0;
   const turnsCompleted = (absT * Math.log(safeN)) / TWO_PI;
 
   // Exact pole s = 1 + 0i
@@ -716,7 +719,8 @@ export function buildEulerMaclaurinSpiral(
         : Math.exp(logRadialFactorPerTurn);
   }
 
-  // Classify geometric regime rigorously (separating t = 0 and sigma > 1 / = 1 / < 1)
+  // Classify geometric regime with exact equalities (s.re === 1, s.im === 0)
+  // so no point with small nonzero t (e.g. s = 1 + 1e-10i) or sigma != 1 is mislabeled.
   let regime: SpiralRegimeKind;
   let regimeTitle: string;
   let regimeExplanation: string;
@@ -731,7 +735,7 @@ export function buildEulerMaclaurinSpiral(
       regimeTitle = 'Eixo real t = 0, σ < 1 — divergência radial no eixo real';
       regimeExplanation = `Com t = 0 não há rotação (fator por volta k não se aplica). A soma parcial S_N(${s.re.toFixed(2)}) cresce monotonicamente para +∞ como N^{1−σ}/(1−σ), afastando-se do valor finito da continuação analítica ζ(${s.re.toFixed(2)}) ≈ ${center.re.toFixed(4)}.`;
     }
-  } else if (Math.abs(s.re - 1) < 1e-6) {
+  } else if (s.re === 1) {
     regime = 'critical_circle';
     regimeTitle = 'Fronteira σ = 1 (t ≠ 0) — circunferência assintótica (k = 1)';
     regimeExplanation = `Em σ = 1 com t ≠ 0, o fator radial por volta é k = exp(0) = 1: a espiral degenera em uma circunferência assintótica de raio constante R = 1/|t| = ${(1 / absT).toFixed(4)} centrada em ζ(1 + it), com erro O(N⁻¹). A série oscila indefinidamente sem convergir nem divergir em módulo.`;
@@ -742,7 +746,7 @@ export function buildEulerMaclaurinSpiral(
   } else {
     regime = 'expansive';
     regimeTitle =
-      Math.abs(s.re - 0.5) < 1e-3
+      s.re === 0.5
         ? 'Regime σ = 1/2 < 1 (t ≠ 0) — espiral expansiva na reta crítica (k > 1)'
         : 'Regime σ < 1 (t ≠ 0) — espiral logarítmica expansiva (k > 1)';
     regimeExplanation = `Como 1 − σ > 0, o fator por volta satisfaz k = exp(2π(1−σ)/|t|) > 1 e o raio teórico cresce como N^{1−σ}/|1−s| (∝ √N na reta crítica σ = 1/2). Apesar da divergência da soma parcial, a espiral permanece centrada em ζ(s) — nos zeros de ζ, o centro coincide com a origem 0.`;

@@ -172,6 +172,9 @@ describe('ArithmeticPhaseObservatory Mathematical Engine, EM Spiral & PR #43 Fix
     expect(nearImag.singularity).toBe('near_pole_s1');
     expect(nearImag.zeta).not.toBeNull();
     expect(Math.abs(nearImag.eta.im - 1.598689e-8)).toBeLessThan(1e-12);
+    // Rigorous Cauchy bound: 4 * (2|w|)^4 / (1 - 2|w|) at |w| = 1e-7
+    const expectedCauchy = (4 * Math.pow(2e-7, 4)) / (1 - 2e-7);
+    expect(nearImag.analyticRemainderBound).toBeCloseTo(expectedCauchy, 35);
 
     // Removable singularity s_1 = 1 + i * 2*pi/ln 2
     const rem = evaluateZetaAnalytic(c(1, REMOVABLE_PERIOD_T));
@@ -225,6 +228,20 @@ describe('ArithmeticPhaseObservatory Mathematical Engine, EM Spiral & PR #43 Fix
     expect(spPole.center).toBeNull();
     expect(spPole.radialFactorPerTurn).toBeNull();
     expect(Math.abs(spPole.partialSum.re - spPole.harmonicEstimateAtPole!)).toBeLessThan(1e-3);
+
+    // 7. Exact equality checks on boundaries: small nonzero t at sigma = 1 MUST be critical_circle (never real_divergent),
+    //    and sigma = 1 + 1e-7 with t != 0 MUST be contractive (never critical_circle)
+    const spTinyImagAtOne = buildEulerMaclaurinSpiral(c(1.0, 1e-10), N);
+    expect(spTinyImagAtOne.regime).toBe('critical_circle');
+    expect(spTinyImagAtOne.radialFactorPerTurn!).toBeCloseTo(1.0, 12);
+
+    const spSlightlyAboveOne = buildEulerMaclaurinSpiral(c(1 + 1e-7, 20.0), N);
+    expect(spSlightlyAboveOne.regime).toBe('contractive');
+    expect(spSlightlyAboveOne.radialFactorPerTurn!).toBeLessThan(1.0);
+
+    const spSlightlyBelowOne = buildEulerMaclaurinSpiral(c(1 - 1e-7, 20.0), N);
+    expect(spSlightlyBelowOne.regime).toBe('expansive');
+    expect(spSlightlyBelowOne.radialFactorPerTurn!).toBeGreaterThan(1.0);
   });
 
   it('constructs exact prime-factor rotation composition for composites (prod p_j^{-s} = n^{-s})', () => {
