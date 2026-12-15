@@ -1,0 +1,32 @@
+{
+  "experiment": "EXP-0008-calibrated-scaling",
+  "note": "Calibrated curvature recovery confirming twin-prime separation law s >= (q/2) ln(2q) and digits >= s log10(q/3), plus numerical equivalence of gauss_601.csv reproduction.",
+  "gauss_601_reproduction": {
+    "rows": 601,
+    "max_abs_diff_vs_reference_bundle": 1.8189894035458565e-12
+  },
+  "primes_50_calibrated_curvature": {
+    "target_count": 50,
+    "max_prime": 229,
+    "s": 500,
+    "h": 8,
+    "N_trunc": 512,
+    "dps": 1300,
+    "exact_match": true,
+    "correct_prefix": 50,
+    "max_abs_err": 0.023833051389411778,
+    "seconds": 11.0
+  },
+  "primes_100_calibrated_curvature": {
+    "target_count": 100,
+    "max_prime": 541,
+    "s": 1200,
+    "h": 8,
+    "N_trunc": 1024,
+    "dps": 3200,
+    "exact_match": true,
+    "correct_prefix": 100,
+    "max_abs_err": 0.01966251050771466,
+    "seconds": 167.72
+  }
+}

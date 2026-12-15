@@ -50,6 +50,7 @@ export default defineConfig({
             { label: 'INV-0003: Geometria dos Divisores & c(n)', slug: 'investigations/inv-0003-divisor-geometry' },
             { label: 'INV-0004: Ponte Analítica & Dirichlet', slug: 'investigations/inv-0004-analytic-bridge' },
             { label: 'INV-0005: Geometria Espectral da Aritmética', slug: 'investigations/inv-0005-spectral-arithmetic' },
+            { label: 'INV-0008: Geometria Intrínseca do Espectro', slug: 'investigations/inv-0008-intrinsic-arithmetic-geometry' },
           ],
         },
         {

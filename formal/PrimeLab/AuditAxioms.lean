@@ -64,6 +64,25 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.even_prime_composite_collision_tau_mod_16
 #print axioms PrimeLab.Geometry.no_prime_collision_pow_two
 
+#print axioms PrimeLab.Geometry.weighted_var_identity
+#print axioms PrimeLab.Geometry.weighted_var_nonneg
+#print axioms PrimeLab.Geometry.weighted_var_pos_of_two
+#print axioms PrimeLab.Geometry.weighted_curv_neg
+#print axioms PrimeLab.Geometry.curvature_sub_identity
+#print axioms PrimeLab.Geometry.single_euler_curv_const
+#print axioms PrimeLab.Geometry.quadratic_r_recovery
+#print axioms PrimeLab.Geometry.gram_quadForm_eq_sum_sq
+#print axioms PrimeLab.Geometry.gram_quadForm_nonneg
+#print axioms PrimeLab.Geometry.hankel_quadForm_eq_sum_sq
+#print axioms PrimeLab.Geometry.hankel_quadForm_nonneg
+#print axioms PrimeLab.Geometry.shifted_hankel_quadForm_eq_sum_sq
+#print axioms PrimeLab.Geometry.shifted_hankel_quadForm_nonneg
+#print axioms PrimeLab.Geometry.hankel_two_by_two_nonneg
+#print axioms PrimeLab.Geometry.rational_diff_sq_identity
+#print axioms PrimeLab.Geometry.floor_sqrt_rat_iff
+#print axioms PrimeLab.Geometry.half_round_sq_iff
+#print axioms PrimeLab.Geometry.rev_embed_cond
+
 #print axioms PrimeLab.Analysis.isSquareIndicator_one
 
 #print axioms PrimeLab.Spectral.energy_shift_mul

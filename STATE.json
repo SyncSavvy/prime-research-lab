@@ -1,13 +1,23 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T22:49:00-03:00",
-  "lastSessionId": "SES-0012",
+  "updatedAt": "2026-12-14T23:25:00-03:00",
+  "lastSessionId": "SES-0021",
   "activeIds": [
     "INV-0001",
     "INV-0002",
     "INV-0003",
     "INV-0004",
+    "INV-0008",
+    "DEF-0011",
+    "DEF-0012",
+    "LEM-0012",
+    "LEM-0013",
+    "THM-0018",
+    "THM-0019",
+    "THM-0020",
+    "QST-0007",
+    "EXP-0008",
     "LEM-0002",
     "DEF-0008",
     "THM-0006",
@@ -158,10 +168,11 @@
     }
   ],
   "nextSteps": [
-    "Revisar #15 e #26 sem promover estados científicos.",
-    "Revisão independente de THM-0010 a THM-0017.",
+    "Revisão externa pelo ChatGPT e aprovação humana de INV-0008 (REV-0010, EXP-0008 e 18 teoremas finitos em IntrinsicArithmeticGeometry.lean).",
+    "Revisar Observatório Geométrico interativo na branch de engenharia separada feat/intrinsic-geometry-observatory.",
+    "Avançar QST-0007 (linha crítica, menores de Hankel de G(z) e restrições multiplicativas).",
     "Avaliar protocolo v1.1 e proteção administrativa de main."
   ],
-  "activeBranch": "feat/task-dispatcher-ops",
-  "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
+  "activeBranch": "research/intrinsic-arithmetic-geometry",
+  "mainHeadCommit": "57c6a0f"
 }

@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [SES-0021] — 2026-12-14 (`research/intrinsic-arithmetic-geometry` — `INV-0008`: Geometria Intrínseca do Espectro Aritmético Infinito)
+- **Nova Investigação (`INV-0008`, `INB-0015`, `REV-0010`, `DEC-0022`):** Registro expandido de 59 → **69 itens** sem colisão com `PR #29`, `PR #33` (`INV-0006`), `PR #36` (`INV-0007`) ou `research/issue-37-divisor-wave-review` (`REV-0009`). Adicionados `DEF-0011`–`0012`, `LEM-0012`–`0013`, `THM-0018`–`0020`, `QST-0007`, `EXP-0008` e `INV-0008`, mantendo estritamente `PROOF_PROPOSED` / `IN_PROGRESS` / `OPEN`.
+- **Revisão Adversarial, Bibliografia e Contraexemplos:** `REV-0010` + relatório bibliográfico + catálogo de contraexemplos (singularidade removível $K(1)=-4$ com $R_K \approx 2{,}30$, limiar de mergulho isométrico $s_{\mathrm{crit}} \approx 4{,}009364$, degenerescência unitária, deslocamento de coordenada, falsos positivos compostos em $s=80,120$, contraexemplos simétricos positivos em $\mathbb{R}$ com zeros fora da linha crítica).
+- **Experimentos Reproduzíveis (`EXP-0008`):** Reprodução verbatim de `curvatura_primos.py`, `gauss_curvatura.py` (`gauss_601.csv` `max_abs_diff = 1,82e-12`) e `estabilidade.py`, mais recuperação calibrada de 50 e 100 primos via $K(s)$, 50 primos via Bernoulli racional, condicionamento de Prony ($\kappa \approx 3{,}04\times 10^{40}$) e momentos de Stieltjes–Hankel sem zeros em 160 dígitos ($r=1..10$ positivos; quebra em $r=5$ para $\sigma = 0{,}05$).
+- **Lean 4 (`formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean`):** 18 teoremas algébricos e de matrizes de momentos finitas sem `sorry`, `lake build` aprovado, **82/82** declarações auditadas em `AuditAxioms.lean` com 0 violações.
+- **Documentação & LaTeX:** `src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx`, `papers/intrinsic-arithmetic-geometry/main.tex` (adicionado ao `ci-latex.yml`, compilado localmente com `pdflatex`).
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 
