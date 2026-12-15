@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## SES-0028 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0014`): Energia de Contraste Espectral Primo–Semiprimo
+
+- Ingerido o comentário #7738362107 da Issue #42 (`INB-0020`) mantendo foco exclusivo dentro de `INV-0010` (66 → 70 registros: `DEF-0014`, `THM-0023`, `EXP-0010`, `QST-0009`), acompanhado de `REV-0014`, bibliografia verificada (`REV-0014-bibliography.md`), catálogo de contraexemplos (`prime-semiprime-contrast-counterexamples.md`), decisão `DEC-0026` e Seção 5 em `inv-0010-sieve-energy-correlations.mdx`.
+- Executado `experiments/python/prime_semiprime_contrast.py` até $X = 10^8$ (`exp-0010-prime-semiprime-contrast.json` + gráfico `exp-0010-contrast-R-Delta.png`, erro sliding vs. FFT $\le 1{,}67\times 10^{-12}$): demonstrada inversão de sinal por deriva espacial dos semiprimos em $\alpha = 0{,}40 / 0{,}45$ ($R_{\text{global}} = 1{,}1514 \to R_{\text{block100}} = 0{,}9657$ em $X=10^8, H=3000$; contraexemplo sintético $14{,}4354 \to 0{,}9965$), efeito desprezível de `mod 12` ($< 2\times 10^{-4}$), e decomposição exata provando que 52%–72% da supressão residual vêm da cauda de congruências $p > y$ (`HL_tail`).
+- Formalizados **15 novos teoremas públicos** sem `sorry` em `formal/PrimeLab/Geometry/PrimeSemiprimeContrast.lean` (`lake build` + `AuditAxioms.lean` 91/91 sem violações; mantidos em `IN_PROGRESS` sem merge).
+
 ## SES-0027 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0013`): Energia do Crivo, Correlações CRT e Transferência Global–Local
 
 - Ingerida a Issue #42 (`INB-0019`) e registrada `INV-0010` (`DEF-0013`, `THM-0021`, `LEM-0014`, `THM-0022`, `QST-0008`, `EXP-0009`) sem colisões com `PR #41` (59 → 66 itens), acompanhada de `REV-0013`, bibliografia (Gorodetsky 2024, Montgomery–Soundararajan 2004, Goldston–Montgomery 1987, Buchstab 1937), catálogo de obstruções e página MDX `inv-0010-sieve-energy-correlations.mdx`.

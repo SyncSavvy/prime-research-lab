@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T09:15:00-03:00",
-  "lastSessionId": "SES-0027",
+  "updatedAt": "2026-12-15T15:55:00-03:00",
+  "lastSessionId": "SES-0028",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -36,7 +36,12 @@
     "THM-0016",
     "THM-0017",
     "QST-0006",
-    "EXP-0006"
+    "EXP-0006",
+    "INV-0010",
+    "DEF-0014",
+    "THM-0023",
+    "EXP-0010",
+    "QST-0009"
   ],
   "queue": [
     {
@@ -158,10 +163,10 @@
     }
   ],
   "nextSteps": [
-    "Revisar #15 e #26 sem promover estados científicos.",
-    "Revisão independente de THM-0010 a THM-0017.",
-    "Avaliar protocolo v1.1 e proteção administrativa de main."
+    "Revisão pelo ChatGPT e autorização humana para integração do PR da branch research/issue-42-prime-semiprime-contrast (INV-0010 / REV-0014 / EXP-0010).",
+    "Investigar QST-0009: lei de escala assintótica do resíduo de contraste além de HL_tail no regime crítico H ≍ y ln y.",
+    "Revisar #15 e #26 sem promover estados científicos e avaliar protocolo v1.1 + proteção administrativa de main."
   ],
-  "activeBranch": "feat/task-dispatcher-ops",
+  "activeBranch": "research/issue-42-prime-semiprime-contrast",
   "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
 }

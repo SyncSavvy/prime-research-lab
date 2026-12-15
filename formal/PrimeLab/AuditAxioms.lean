@@ -92,3 +92,19 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.corr_single_prime_dvd
 #print axioms PrimeLab.Geometry.corr_single_prime_not_dvd
 #print axioms PrimeLab.Geometry.norm_corr_single_prime_factors
+
+#print axioms PrimeLab.Geometry.contrast_sigma_sq_eq
+#print axioms PrimeLab.Geometry.contrast_sum_eq_zero
+#print axioms PrimeLab.Geometry.contrast_sq_sum_eq
+#print axioms PrimeLab.Geometry.contrast_eq_liouville
+#print axioms PrimeLab.Geometry.zero_ext_window_energy_eq_autocorr
+#print axioms PrimeLab.Geometry.card_powersetCard_mem
+#print axioms PrimeLab.Geometry.card_powersetCard_pair_mem
+#print axioms PrimeLab.Geometry.hypergeom_window_expectation_algebra
+#print axioms PrimeLab.Geometry.powersetCard_window_sq_avg
+#print axioms PrimeLab.Geometry.contrast_defect_diagonal_cancel
+#print axioms PrimeLab.Geometry.contrast_defect_at_one
+#print axioms PrimeLab.Geometry.stratum_variance_eq
+#print axioms PrimeLab.Geometry.stratified_reduces_to_global
+#print axioms PrimeLab.Geometry.contrast_polarization_identity
+#print axioms PrimeLab.Geometry.contrast_defect_at_two_of_no_adj

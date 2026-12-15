@@ -3946,12 +3946,264 @@
       ]
     },
     {
-      "id": "INV-0010",
-      "type": "investigation",
-      "title": "Investigação I: Propagação da Energia do Crivo por Eixos Primos, Correlações CRT e Transferência Global–Local",
+      "id": "DEF-0014",
+      "type": "definition",
+      "title": "Campo de Contraste Primo–Semiprimo F(n), Energia J(H), Modelos Nulos Condicionados e Defeito Δ(H), R(H)",
       "domain": "analytic-number-theory",
       "researchLine": 11,
-      "statement": "Investigar a propagação ortogonal da energia periódica do crivo E_Q(H) por eixos primos (Issue #42), a fatoração CRT e convergência das correlações normalizadas G_Q(d) para a série singular de Hardy–Littlewood S(d), a transferência global–local até X = 10⁸ (função de Buchstab, variância vs. viés, controle H=1), a interferência espectral frente a controles aleatórios de paridade e roda mod 30, e os limites estruturais da transferência para os números primos reais.",
+      "statement": "Em I = (X, 2X] no regime cúbico (y+1)³ > 2X e y < √(2X), os sobreviventes do crivo Q_y partem-se disjuntamente em A = P + B (P primos, B semiprimos pq com y < p ≤ q), com M = |A| > 1, a = |P|/X > 0, b = |B|/X > 0, ρ = a + b, w = a/ρ e σ² = (1/a + 1/b)/ρ = 1/(ab). Definimos o campo de contraste estendido por zero fora de I por F(n) = P(n)/a − B(n)/b, a energia de contraste J(H) = (1/X) ∑_{x∈ℤ} (∑_{j=1}^H F(x+j))², o modelo nulo global E₀[J(H)] por permutação uniforme de rótulos em S_A, o modelo nulo estratificado E_S[J(H)] por permutações independentes em estratos disjuntos S_A = ⊔_s S_s (blocos espaciais e/ou classes residuais), o defeito espectral Δ(H) = J(H) − E[J(H)] e a razão R(H) = J(H)/E[J(H)].",
+      "assumptions": [
+        "X ∈ ℤ_{≥1}, I = (X, 2X] com extensão por zero fora de I",
+        "Regime cúbico (y + 1)³ > 2X e y < √(2X), garantindo A = P + B disjunto com a, b > 0 e M > 1"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0013"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "THM-0023",
+        "EXP-0010",
+        "QST-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
+        "research/inbox/2026-12-15-INB-0020.md",
+        "research/reviews/2026-12-15-REV-0014.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Issue #42 comentário #7738362107 (ChatGPT via Mateus) + extensão estratificada e simplificação σ² = 1/(ab) em REV-0014 (SES-0028)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0020.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/PrimeSemiprimeContrast.lean",
+        "declaration": "PrimeLab.Geometry.contrastField",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0014.md",
+        "notes": "Definidos contrastField, cubicLiouville e zeroExtVal em PrimeSemiprimeContrast.lean (lake build e AuditAxioms.lean aprovados localmente sem sorry; aguardando CI Lean no PR)."
+      },
+      "experiments": [
+        "experiments/python/prime_semiprime_contrast.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-15T15:55:00-03:00",
+      "updatedAt": "2026-12-15T15:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Validar compilação formal de PrimeSemiprimeContrast.lean via ci-lean.yml no PR."
+      ]
+    },
+    {
+      "id": "THM-0023",
+      "type": "theorem",
+      "title": "Identidades Exatas da Energia de Contraste Primo–Semiprimo, Modelos Nulos (Global e Estratificado) e Decomposição Polarizada f_P + f_B − f_A",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Sob DEF-0014: (1) F(n) = −A(n)(λ(n)−m)/(2ρw(1−w)) = (ρ/(ab))(P(n)−wA(n)) com ∑ F = 0, (1/X)∑ F² = 1/a + 1/b e J(H) = H(1/a + 1/b) + 2 ∑_{d=1}^{H−1}(H−d)C(d); (2) sob permutação uniforme sem reposição em S_A, E₀[J(H)] = (σ²/(X(M−1))) ∑_x c_x(H)(M − c_x(H)) = H(1/a + 1/b) − (2σ²/(M−1)) ∑_{d=1}^{H−1}(H−d)K_{AA}(d), donde o termo diagonal cancela-se identicamente em Δ(H) (em particular Δ(1) = 0 e, para y ≥ 2, Δ(2) = 0 com Var(J(2)) = 0); (3) para qualquer estratificação disjunta S_A = ⊔_{s=1}^K S_s com permutações independentes intra-estrato, E_S[J(H)] = J_{het,S}(H) + J_{fluct,S}(H) = (1/X)∑_x(∑_s μ_s c_{x,s}(H))² + (1/X)∑_{M_s≥2} (v_s/(M_s−1)) ∑_x c_{x,s}(H)(M_s − c_{x,s}(H)), com μ_s = (P_s/a − B_s/b)/M_s e v_s = (P_s B_s / M_s²)(1/a + 1/b)², reduzindo-se a E₀ em K = 1; (4) pela identidade de polarização (P_x/a − B_x/b)² = σ²(P_x²/w + B_x²/(1−w) − A_x²), vale J_{det}(H)/((1/a+1/b)H) = f_P(H) + f_B(H) − f_A(H) e C(d) = (G_{PP}(d) − G_{PA}(d) − G_{AP}(d) + G_{AA}(d))/(1−w)².",
+      "assumptions": [
+        "Regime cúbico A = P + B disjunto com a, b > 0, M > 1 e extensão por zero fora de I = (X, 2X]",
+        "Permutações uniformes independentes dentro de cada estrato S_s para o item (3); resultado algébrico-combinatório incondicional (não assume RH nem Hardy–Littlewood)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0014",
+        "THM-0021",
+        "THM-0022"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "EXP-0010",
+        "QST-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
+        "research/reviews/2026-12-15-REV-0014.md",
+        "research/reviews/2026-12-15-REV-0014-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Itens (1)–(2) propostos na Issue #42 (#7738362107) e demonstrados independentemente; itens (3)–(4), degenerescência H=2 e formalização combinatória exata sobre powersetCard desenvolvidos por Antigravity em REV-0014 (SES-0028)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0020.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": "research/reviews/2026-12-15-REV-0014.md",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/PrimeSemiprimeContrast.lean",
+        "declaration": "PrimeLab.Geometry.powersetCard_window_sq_avg",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0014.md",
+        "notes": "15 teoremas públicos provados sem sorry em PrimeSemiprimeContrast.lean (incluindo zero_ext_window_energy_eq_autocorr, powersetCard_window_sq_avg sobre C(M, nP) subconjuntos, stratum_variance_eq, stratified_reduces_to_global, contrast_polarization_identity e contrast_defect_at_two_of_no_adj); lake build e AuditAxioms.lean (91/91) aprovados localmente; mantido em IN_PROGRESS até CI Lean no PR."
+      },
+      "experiments": [
+        "experiments/python/prime_semiprime_contrast.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "X=10^8, alpha=0.45, H=3000: R_global=1.1514 (z=+40.77) -> R_block100=0.9657 (z=-6.84); contraexemplo sintético R_global=14.4354 -> R_block10=0.9965",
+          "summary": "Catálogo de contraexemplos e refutações de hipóteses ingênuas no contraste espectral primo–semiprimo (REV-0014): inversão de sinal por deriva espacial de semiprimos, contraexemplo sintético de heterogeneidade pura, decomposição em cauda CRT p > y e fronteiras H=1, 2 e α ≤ 1/3.",
+          "ref": "research/refuted/2026-12-15-prime-semiprime-contrast-counterexamples.md"
+        }
+      ],
+      "createdAt": "2026-12-15T15:55:00-03:00",
+      "updatedAt": "2026-12-15T15:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Verificar aprovação de ci-lean.yml no PR e avaliar promoção formal apenas dos 15 teoremas finitos após revisão humana."
+      ]
+    },
+    {
+      "id": "EXP-0010",
+      "type": "experiment",
+      "title": "Experimentos Reproduzíveis de Contraste Espectral Primo–Semiprimo (X = 10⁵..10⁸), Controles Estratificados, Cauda HL e Contraexemplo Sintético",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Execução completa de experiments/python/prime_semiprime_contrast.py (NumPy 2.3.4 + fractions.Fraction, 1823,62s): (1) enumeração exata em frações de todas as 126 permutações globais (X=16, M=9, |P|=4) e 20 permutações estratificadas em 2 blocos com erro 0; (2) reprodução bit-a-bit do benchmark #7738362107 em X=10⁷, y=630, d=2 (P=606028, B=264011, pares 48427/21057/21024/9254); (3) matriz completa X ∈ {10⁵, 10⁶, 10⁷, 10⁸} × α ∈ {0,38, 0,40, 0,45} × H ∈ {1..3000} com checagem dupla somas deslizantes vs. FFT (erro relativo máx. 1,67e-12) e 4 controles nulos analíticos + Monte Carlo (global, blocos K=20/100, mod 12 e blocos×mod 12); (4) descoberta de inversão de sinal por deriva espacial em α=0,45 (X=10⁸, H=3000: R_global=1,1514, z=+40,77σ -> R_blk100=0,9657, z=-6,84σ) e α=0,40 (1,0178 -> 0,9460), com efeito mod 12 < 2e-4; (5) decomposição em 4 termos confirmando que a cauda de congruências p > y (HL_tail) explica 52%–72% da supressão residual e o restante (~0,020 em X=10⁸, H=3000) vem do resíduo finito-X (PA_res + A_res + P_res); (6) contraexemplo sintético de deriva pura (R_global=14,4354 -> R_blk10=0,9965).",
+      "assumptions": [
+        "Aritmética racional exata (Fraction) nas verificações exaustivas; crivo segmentado exato sem amostragem até X = 10^8; sementes determinísticas derivadas de (X, alpha) e semente 20261215 no contraexemplo sintético"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0014",
+        "THM-0023"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0009",
+        "EXP-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
+        "experiments/python/prime_semiprime_contrast.py",
+        "experiments/results/exp-0010-prime-semiprime-contrast.json",
+        "experiments/results/exp-0010-contrast-R-Delta.png",
+        "research/reviews/2026-12-15-REV-0014.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Experimento projetado e executado independentemente por Antigravity sobre a especificação da Issue #42 (#7738362107) em SES-0028",
+        "inboxPath": "research/inbox/2026-12-15-INB-0020.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_semiprime_contrast.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "X=10^8, alpha=0.45, H=3000: R_global=1.1514 (z=+40.77) -> R_block100=0.9657 (z=-6.84); contraexemplo sintético R_global=14.4354 -> R_block10=0.9965",
+          "summary": "Refutação da interpretação global em α=0,45 e contraexemplo sintético de heterogeneidade espacial pura.",
+          "ref": "research/refuted/2026-12-15-prime-semiprime-contrast-counterexamples.md"
+        }
+      ],
+      "createdAt": "2026-12-15T15:55:00-03:00",
+      "updatedAt": "2026-12-15T15:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Explorar o regime crítico escalado H = c · y ln y (QST-0009) para isolar a assintótica do resíduo além de HL_tail."
+      ]
+    },
+    {
+      "id": "QST-0009",
+      "type": "research_question",
+      "title": "Lei de Escala Assintótica do Resíduo de Contraste Além da Cauda CRT (p > y) no Regime Crítico H ≍ y ln y",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Após remover exatamente a deriva espacial (blocos) e a cauda de congruências dos primos não crivados HL_tail = (a/(1−w))(2/H)∑_{d<H}(H−d)(G_{Q_y}(d) − S(d)), qual é o comportamento assintótico exato do resíduo remanescente R_res(X, α, H) := (1 − R_det(H)) − HL_tail = P_resid + A_resid + PA_resid no regime crítico H = c · X^α ln X (onde HL_tail é Θ(1))? Em particular, R_res(X, α, c X^α ln X) converge para uma função positiva universal de (α, c) governada pelas variâncias finito-X de primos, semiprimos e y-rugosos (Montgomery–Soundararajan 2004, Evans 2023, Gorodetsky 2024) e pelas correlações promediadas de Liouville (Matomäki–Radziwiłł–Tao 2015), ou anula-se como O(1/ln X) quando X → ∞?",
+      "assumptions": [
+        "Regime cúbico 1/3 < α < 1/2, y = floor(X^α), destendenciamento espacial exato",
+        "Não assume a Hipótese de Riemann nem a Conjectura de Hardy–Littlewood"
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0022",
+        "THM-0023"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0008",
+        "EXP-0010"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
+        "research/reviews/2026-12-15-REV-0014.md",
+        "research/reviews/2026-12-15-REV-0014-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Questão única recomendada para continuidade científica derivada da decomposição de 4 termos em REV-0014 / EXP-0010 (SES-0028)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0020.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_semiprime_contrast.py"
+      ],
+      "counterexamples": [],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-15T15:55:00-03:00",
+      "updatedAt": "2026-12-15T15:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Medir R_res ao longo de janelas escaladas H = c · y ln y (c ∈ {0,25, 0,5, 1, 2, 4}) para X = 10^6, 10^7, 10^8 e derivar a previsão de Gorodetsky (2024) + Evans (2023) para A_resid e PA_resid."
+      ]
+    },
+    {
+      "id": "INV-0010",
+      "type": "investigation",
+      "title": "Investigação I: Propagação da Energia do Crivo por Eixos Primos, Correlações CRT e Contraste Espectral Primo–Semiprimo",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Investigar a propagação ortogonal da energia periódica do crivo E_Q(H) por eixos primos (Issue #42), a fatoração CRT e convergência das correlações normalizadas G_Q(d) para a série singular de Hardy–Littlewood S(d), a transferência global–local até X = 10⁸, e a energia de contraste espectral J(H) entre primos e semiprimos no regime cúbico A = P + B frente a modelos nulos exatos (global, blocos espaciais e blocos × mod 12), isolando o confounder de deriva espacial de semiprimos, a cauda de congruências p > y (HL_tail) e o resíduo finito-X em intervalos curtos.",
       "assumptions": [
         "Não assume a conjectura dos pares de primos nem a Hipótese de Riemann",
         "Vínculos temáticos com INV-0005 e Issue #37 sem presumir dependência lógica"
@@ -3963,24 +4215,32 @@
         "DEF-0013",
         "THM-0021",
         "LEM-0014",
-        "THM-0022"
+        "THM-0022",
+        "DEF-0014",
+        "THM-0023"
       ],
       "thematicLinks": [
         "INV-0001",
         "INV-0005",
         "OPN-0001",
         "QST-0008",
-        "EXP-0009"
+        "EXP-0009",
+        "QST-0009",
+        "EXP-0010"
       ],
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
         "research/inbox/2026-12-15-INB-0019.md",
+        "research/inbox/2026-12-15-INB-0020.md",
         "research/reviews/2026-12-15-REV-0013.md",
-        "research/reviews/2026-12-15-REV-0013-bibliography.md"
+        "research/reviews/2026-12-15-REV-0013-bibliography.md",
+        "research/reviews/2026-12-15-REV-0014.md",
+        "research/reviews/2026-12-15-REV-0014-bibliography.md"
       ],
       "origin": {
         "kind": "hybrid",
-        "attribution": "Issue #42 (ChatGPT via Mateus), revisada, expandida experimentalmente até X = 10⁸ e formalizada em Lean 4 por Antigravity (REV-0013 / SES-0027)",
+        "attribution": "Issue #42 (ChatGPT via Mateus), revisada, expandida experimentalmente até X = 10⁸ e formalizada em Lean 4 por Antigravity (REV-0013/SES-0027 e REV-0014/SES-0028)",
         "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
       },
       "originalityAssessment": "reformulacao",
@@ -3988,29 +4248,35 @@
       "docSlug": "investigations/inv-0010-sieve-energy-correlations",
       "proofPath": null,
       "formalization": {
-        "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
-        "declaration": "PrimeLab.Geometry.sieve_law_of_total_variance",
+        "file": "formal/PrimeLab/Geometry/PrimeSemiprimeContrast.lean",
+        "declaration": "PrimeLab.Geometry.powersetCard_window_sq_avg",
         "state": "IN_PROGRESS",
         "axioms": [],
         "lastCheckedAt": null,
         "verifiedCommit": null,
         "semanticMatchVerified": false,
-        "semanticReviewRef": "research/reviews/2026-12-15-REV-0013.md",
-        "notes": "12 teoremas finitos de CRT, correlações e variância formalizados sem sorry em SieveEnergyCRT.lean; mantidos em IN_PROGRESS até CI Lean no PR."
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0014.md",
+        "notes": "27 teoremas finitos sem sorry em SieveEnergyCRT.lean (12) + PrimeSemiprimeContrast.lean (15), todos auditados em AuditAxioms.lean (91/91); mantidos em IN_PROGRESS até aprovação do CI Lean no PR."
       },
       "experiments": [
-        "experiments/python/sieve_energy.py"
+        "experiments/python/sieve_energy.py",
+        "experiments/python/prime_semiprime_contrast.py"
       ],
       "counterexamples": [
         {
           "witness": "H=1, y=sqrt(2X) (Var_loc(F)/E_Q -> e^gamma/2) e H=30, Q=30, p=7 (recorrência p>=H falha)",
           "summary": "Catálogo de obstruções e contraexemplos de transferência global–local (Issue #42 / REV-0013): persistência do desvio de variância já em H=1, falha da recorrência para p < H e perda de uniformidade quando (ln d)/(y ln y) não tende a 0.",
           "ref": "research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md"
+        },
+        {
+          "witness": "X=10^8, alpha=0.45, H=3000: R_global=1.1514 (z=+40.77) -> R_block100=0.9657 (z=-6.84); contraexemplo sintético R_global=14.4354 -> R_block10=0.9965",
+          "summary": "Catálogo de contraexemplos e refutações do contraste espectral primo–semiprimo (REV-0014): inversão de sinal por deriva espacial de semiprimos, contraexemplo sintético de heterogeneidade pura, decomposição pela cauda CRT p > y e degenerescência H = 2.",
+          "ref": "research/refuted/2026-12-15-prime-semiprime-contrast-counterexamples.md"
         }
       ],
       "createdAt": "2026-12-15T09:10:00-03:00",
-      "updatedAt": "2026-12-15T09:10:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-15T15:55:00-03:00",
+      "revision": 2,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [
         "#42",
@@ -4019,7 +4285,7 @@
       "relatedPRs": [],
       "nextSteps": [
         "Aguardar revisão do ChatGPT e autorização humana para integração do PR.",
-        "Avançar QST-0008 estudando o cancelamento do fator de Buchstab nas correlações autonormalizadas G_loc(d)."
+        "Avançar QST-0009 medindo o resíduo além da cauda CRT no regime escalado H ≍ y ln y."
       ]
     }
   ]

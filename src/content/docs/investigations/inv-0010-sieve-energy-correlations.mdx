@@ -32,4 +32,29 @@ Os experimentos reproduzíveis em `experiments/python/sieve_energy.py` confirmam
 
 ## 4. Formalização Lean 4
 
-As identidades finitas de CRT, conservação da média, Lei da Variância Total, Cauchy–Schwarz, recorrência $p \ge H$, caso $H = 1$, decomposição variância + viés² e correlações periódicas $K_p(d)$ / $G_p(d)$ foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/SieveEnergyCRT.lean` (mantidas em `IN_PROGRESS` até aprovação do CI no PR).
+As identidades finitas de CRT, conservação da média, Lei da Variância Total, Cauchy–Schwarz, recorrência $p \ge H$, caso $H = 1$, decomposição variância + viés² e correlações periódicas $K_p(d)$ / $G_p(d)$ foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/SieveEnergyCRT.lean` (12 teoremas), e as identidades de contraste primo–semiprimo, amostragem combinatória sem reposição sobre `Finset.powersetCard`, decomposição estratificada e polarização em `formal/PrimeLab/Geometry/PrimeSemiprimeContrast.lean` (15 teoremas), totalizando 27 novos teoremas auditados sem violações em `AuditAxioms.lean` (mantidos em `IN_PROGRESS` até aprovação do CI no PR).
+
+---
+
+## 5. Energia de Contraste Espectral Primo–Semiprimo (`REV-0014` / `SES-0028`, `DEF-0014`, `THM-0023`, `EXP-0010`, `QST-0009`)
+
+No regime cúbico $(y+1)^3 > 2X$ e $y < \sqrt{2X}$ sobre $I = (X, 2X]$, os sobreviventes do crivo $Q_y$ decompõem-se exatamente em $A = P + B$ (primos $P$ e semiprimos $B = \{pq : y < p \le q\}$). Com $a = |P|/X$, $b = |B|/X$, $\rho = a+b$, $w = a/\rho$, $\sigma^2 = (1/a+1/b)/\rho = 1/(ab)$ e $F(n) = P(n)/a - B(n)/b$ estendido por zero fora de $I$:
+
+### 5.1 Identidades exatas e modelos nulos (`THM-0023`)
+
+1. **Autocovariância e Liouville:** $F(n) = -\frac{A(n)(\lambda(n) - m)}{2\rho w(1-w)} = \frac{\rho}{ab}(P(n) - wA(n))$, e
+   $$J(H) = H\!\left(\frac{1}{a} + \frac{1}{b}\right) + 2\sum_{d=1}^{H-1}(H-d)C(d).$$
+2. **Modelo nulo global condicionado a $A$:** permutando uniformemente os rótulos $P, B$ em $S_A$ ($M = |S_A| > 1$),
+   $$\mathbb{E}_0[J(H)] = \frac{\sigma^2}{X(M-1)}\sum_{x\in\mathbb{Z}} c_x(H)\bigl(M - c_x(H)\bigr), \qquad \Delta(H) = 2\sum_{d=1}^{H-1}(H-d)\!\left[C(d) + \frac{\sigma^2}{M-1}K_{AA}(d)\right],$$
+   com cancelamento exato da diagonal ($\Delta(1) \equiv 0$, e $\Delta(2) \equiv 0$ com $\operatorname{Var}(J(2)) \equiv 0$ para todo $y \ge 2$).
+3. **Modelo nulo estratificado exato (blocos espaciais e/ou classes residuais):** para qualquer partição disjunta $S_A = \bigsqcup_{s=1}^K S_s$, com $\mu_s = (P_s/a - B_s/b)/M_s$ e $v_s = \frac{P_s B_s}{M_s^2}(1/a+1/b)^2$,
+   $$\mathbb{E}_{\mathcal{S}}[J(H)] = \underbrace{\frac{1}{X}\sum_x\left(\sum_s \mu_s c_{x,s}(H)\right)^2}_{J_{\text{het},\mathcal{S}}(H)} + \underbrace{\frac{1}{X}\sum_{M_s\ge 2}\frac{v_s}{M_s-1}\sum_x c_{x,s}(H)(M_s - c_{x,s}(H))}_{J_{\text{fluct},\mathcal{S}}(H)}.$$
+4. **Identidade exata de polarização e cauda CRT ($p > y$):** para os sinais destendenciados,
+   $$\frac{J_{\text{det}}(H)}{(1/a + 1/b)H} = f_P(H) + f_B(H) - f_A(H), \qquad C_{\text{HL}}(d) = \frac{\mathfrak{S}(d) - G_{Q_y}(d)}{(1-w)^2}.$$
+
+### 5.2 Descobertas experimentais até $X = 10^8$ e contraexemplos (`EXP-0010`)
+
+- **Inversão de sinal por deriva espacial de semiprimos (`CE-1` / `CE-2`):** em $(X, 2X]$, enquanto a densidade de primos cai suavemente como $1/\ln n$, a densidade local de semiprimos $y$-rugosos cresce como $\frac{1}{\ln n}\ln(\frac{\ln n}{\ln y} - 1)$ ($+27{,}4\%$ entre o 1º e o 10º decil em $\alpha = 0{,}45$), injetando $J_{\text{het}}(H) \propto H^2$. Em $X = 10^8, \alpha = 0{,}45, H = 3000$, o modelo nulo global acusa um **excesso espúrio de $+15{,}1\%$** ($R_{\text{global}} = 1{,}1514$, $z = +40{,}77\sigma$), que **inverte completamente de sinal** após estratificação por blocos ($R_{\text{block100}} = 0{,}9657$, $z = -6{,}84\sigma$; idêntico sob `blocos × mod 12`, mostrando efeito desprezível $< 2\times 10^{-4}$ do viés de Chebyshev mod 12). A mesma inversão ocorre já em $\alpha = 0{,}40$ ($1{,}0178 \to 0{,}9460$). Um contraexemplo sintético de deriva linear pura sem correlação intrínseca produz $R_{\text{global}}(3000) = 14{,}4354 \to R_{\text{block10}}(3000) = 0{,}9965$.
+- **Origem estrutural da supressão residual ($R_{\text{strat}}(H) < 1$):** a supressão genuína remanescente ($-3{,}4\%$ a $-6{,}4\%$ em $X = 10^8, H = 3000$, $z = -4{,}6\sigma$ a $-10{,}4\sigma$) **não** é uma assinatura inexplicada fora das congruências: **52% a 72%** de $1 - R_{\text{det}}(H)$ provêm diretamente da **cauda de congruências dos primos não crivados $p > y$** (`HL_tail`), incluindo picos positivos em $d = 2p$ ($p > y$) e repulsão uniforme em $p \nmid d$, escalando como $H/(y\ln y)$. O resíduo restante ($\approx +0{,}020$ em $X = 10^8, H = 3000$, onde `P_resid` cai para $\le 0{,}004$) concentra-se no descompasso finito-$X$ das correlações $P$–$A$ e $A$–$A$ (`QST-0009`).
+
+![Contraste espectral primo–semiprimo R(H) e Delta(H) de 10^5 a 10^8](/images/exp-0010-contrast-R-Delta.png)

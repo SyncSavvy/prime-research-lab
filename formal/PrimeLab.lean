@@ -8,3 +8,4 @@ import PrimeLab.Analysis.DirichletBridge
 
 import PrimeLab.Spectral.ArithmeticSpectrum
 import PrimeLab.Geometry.SieveEnergyCRT
+import PrimeLab.Geometry.PrimeSemiprimeContrast

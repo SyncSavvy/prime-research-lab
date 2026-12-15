@@ -1,5 +1,12 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0028 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0014`): Energia de Contraste Espectral Primo–Semiprimo
+
+- Branch independente `research/issue-42-prime-semiprime-contrast` sobre `research/issue-42-sieve-energy-correlations` (`308cccb`), mantendo foco exclusivo dentro de `INV-0010` (zero nova frente `INV-XXXX`; registro 66 → **70 itens** com `DEF-0014`, `THM-0023`, `EXP-0010`, `QST-0009`, `INB-0020`, `REV-0014`, `DEC-0026`).
+- Revisão independente (`REV-0014`): provadas todas as identidades de contraste $J(H)$, amostragem sem reposição $\mathbb{E}_0[J(H)]$, esperança analítica exata estratificada $\mathbb{E}_{\mathcal{S}}[J(H)] = J_{\text{het},\mathcal{S}} + J_{\text{fluct},\mathcal{S}}$, identidade de polarização $J_{\text{det}}/((1/a+1/b)H) = f_P + f_B - f_A$, cauda de congruências $C_{\text{HL}}(d) = (\mathfrak{S}(d) - G_{Q_y}(d))/(1-w)^2$ e degenerescências $H = 1, 2$.
+- Experimentos reproduzíveis até $X = 10^8$ (`experiments/python/prime_semiprime_contrast.py` → `exp-0010-prime-semiprime-contrast.json` + `exp-0010-contrast-R-Delta.png`, erro sliding vs. FFT $\le 1{,}67\times 10^{-12}$): (1) descoberta de **inversão de sinal** causada pela deriva espacial dos semiprimos em $(X, 2X]$ ($X=10^8, \alpha=0{,}45, H=3000$: $R_{\text{global}} = 1{,}1514, z = +40{,}77\sigma \to R_{\text{block100}} = 0{,}9657, z = -6{,}84\sigma$; efeito mod 12 $< 2\times 10^{-4}$; contraexemplo sintético $14{,}4354 \to 0{,}9965$); (2) **52%–72%** da supressão residual genuína provém da cauda de congruências $p > y$ (`HL_tail`), escalando como $H/(y\ln y)$, restando $\approx 0{,}020$ em $X=10^8, H=3000$ (`QST-0009`).
+- Lean 4 (`PrimeSemiprimeContrast.lean`): **15 novos teoremas públicos** sem `sorry` (incluindo `powersetCard_window_sq_avg`), `lake build` e `AuditAxioms.lean` aprovados localmente (**91/91 declarações**). Mantidos em `IN_PROGRESS` sem merge.
+
 ## SES-0027 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0013`): Energia do Crivo por Eixos Primos e Transferência Global–Local
 
 - Branch independente `research/issue-42-sieve-energy-correlations` sobre `origin/main` (`b9c49ec`), alocando IDs sem colisão com `PR #41` (`INB-0019`, `REV-0013`, `DEC-0025`, `INV-0010`, `DEF-0013`, `THM-0021`, `LEM-0014`, `THM-0022`, `QST-0008`, `EXP-0009`; registro 59 → **66 itens**).
