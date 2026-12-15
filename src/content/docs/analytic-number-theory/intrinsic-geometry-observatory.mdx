@@ -1,0 +1,17 @@
+---
+title: "Observatório da Geometria Intrínseca"
+description: Módulo visual interativo da superfície de Fubini–Study de Ψ(s,t), curvatura K(s), métrica V(s), entropia H(s), recuperação progressiva de primos, frequências de Prony, oscilações do erro de Gauss e matrizes de Stieltjes–Hankel.
+---
+
+import { IntrinsicGeometryObservatory } from '../../../components/visualizations/IntrinsicGeometryObservatory';
+
+Este observatório interativo apresenta os dados computacionais verificados de `EXP-0008` (reprodução verbatim e estresse adversarial da investigação `INV-0008` / `REV-0010`), separando explicitamente resultados **exatos**, **aproximados**, **condicionais** e **contraexemplos**.
+
+<IntrinsicGeometryObservatory client:load />
+
+## Como Ler Este Observatório
+
+1. **Superfície e limiar isométrico ($s_{\mathrm{crit}} \approx 4{,}0094$):** Na projeção 3D da superfície de revolução $d\ell^2 = V(s)(ds^2/4 + dt^2)$, apenas a região verde ($s \ge s_{\mathrm{crit}}$, onde $|V'(s)| \le V(s)$) admite imersão isométrica local em $\mathbb{R}^3$. A região âmbar ($1 < s < s_{\mathrm{crit}}$) é uma visualização ilustrativa — nunca confundida com imersão isométrica.
+2. **Recuperação de primos sem semente:** Compara a inversão por curvatura $K(s)$ (com seus sucessos calibrados até 25, 50 e 100 primos e seus falsos positivos compostos em $s$ insuficiente) frente à inversão racional livre de $\pi$ via números de Bernoulli $D(s) \in \mathbb{Q}$.
+3. **Frequências locais de Prony e erro de Gauss:** Exibe os 6 candidatos extraídos exclusivamente do jato de Taylor local de $K(2+h)$ (sem fornecer zeros de referência) e sua redução na REQM do erro de Gauss nos 601 pontos até $N = 10^6$.
+4. **Matrizes de Hankel e contraexemplos da linha crítica:** Permite alternar entre os momentos de Stieltjes de $\xi(s)$ (calculados sem zeros em 160 dígitos, positivos até $r = 10$) e contraexemplos simétricos positivos em $\mathbb{R}$ com zeros fora da linha crítica, evidenciando por que nenhuma checagem finita demonstra a Hipótese de Riemann.
