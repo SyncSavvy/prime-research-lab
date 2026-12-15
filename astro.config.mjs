@@ -45,6 +45,7 @@ export default defineConfig({
           label: 'Investigações (Hub)',
           items: [
             { label: 'Painel de Investigações', slug: 'investigations' },
+            { label: 'Biblioteca Canônica', slug: 'library' },
             { label: 'INV-0001: Monoide Livre de Expoentes', slug: 'investigations/inv-0001-exponent-monoid' },
             { label: 'INV-0002: Adição Transportada (⊕)', slug: 'investigations/inv-0002-transported-addition' },
             { label: 'INV-0003: Geometria dos Divisores & c(n)', slug: 'investigations/inv-0003-divisor-geometry' },

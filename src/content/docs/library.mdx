@@ -1,0 +1,22 @@
+---
+title: Biblioteca Científica Canônica
+description: Consulta interativa de todos os registros científicos canônicos do Prime Research Lab — definições, teoremas, lemas, questões abertas, experimentos, investigações e histórico substituído.
+tableOfContents: false
+---
+
+import { buildCanonicalLibrary } from '../../lib/canonicalLibrary';
+import { CanonicalLibrary } from '../../components/research/CanonicalLibrary';
+
+export const snapshot = buildCanonicalLibrary();
+
+<div class="prl-library-intro not-content">
+  <p>Os <strong>{snapshot.total} registros canônicos</strong> são as referências oficiais do laboratório. Cada ficha mostra se o resultado foi revisado, demonstrado ou formalizado em Lean.</p>
+  <nav aria-label="Outras consultas">
+    <a href="/#descobertas-recentes">Resultados revisados</a>
+    <a href="/investigations/#grafo-navegável-de-dependências-matemáticas">Grafo de dependências</a>
+  </nav>
+</div>
+
+<div class="not-content">
+  <CanonicalLibrary client:load snapshot={snapshot} />
+</div>
