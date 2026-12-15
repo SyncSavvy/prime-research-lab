@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0029 · 15/12/2026 · ENG: `ArithmeticPhaseObservatory` com 3 Painéis Sincronizados (`feat/arithmetic-phase-observatory`)
+- Criado o motor `src/lib/arithmeticPhase.ts` (Euler–Maclaurin com cota de erro certificada $|R_{N,M}(s)|$, tratamento explícito do polo $s = 1$ e das singularidades removíveis $s_k = 1 + i\frac{2\pi k}{\ln 2}$, composição multiplicativa de rotações primas e decomposição primos/semiprimos) e o componente interativo `src/components/visualizations/ArithmeticPhaseObservatory.tsx` com 3 painéis sincronizados e 4 modos.
+- Integrada a página dedicada `src/content/docs/analytic-number-theory/arithmetic-phase-observatory.mdx` (`9D` na barra lateral, link direto na home e em `euler-product-zeta.mdx`), estilos responsivos em `src/styles/custom.css` e suíte `tests/arithmetic_phase.test.ts` (incluindo teste SSR sem `NaN`/`Infinity`). Preservados integralmente os 59 registros canônicos e todas as visualizações existentes (`DEC-0027`).
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 

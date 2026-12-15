@@ -1,0 +1,29 @@
+---
+title: "9D. Observatório de Fases Aritméticas"
+description: Observatório interativo de engenharia visual com três painéis sincronizados (plano complexo s = σ + it, grade de osciladores individuais e soma vetorial encadeada), continuação analítica via Euler–Maclaurin, decomposição por primos/semiprimos e composição multiplicativa de rotações.
+template: splash
+tableOfContents: false
+---
+
+import { ArithmeticPhaseObservatory } from '../../../components/visualizations/ArithmeticPhaseObservatory';
+
+<div class="prl-phase-page">
+
+<ArithmeticPhaseObservatory client:load />
+
+<details class="prl-theory-drawer">
+  <summary>Como ler os três painéis sincronizados e o controle de erro numérico</summary>
+  <div class="prl-theory-drawer-body">
+
+1. **Plano complexo de entrada ($s = \sigma + it$):** Arraste o ponto ou use as setas do teclado para variar $\sigma = \operatorname{Re}(s)$ e $t = \operatorname{Im}(s)$ em tempo real. A faixa crítica $0 < \sigma < 1$ e a **reta crítica** $\sigma = 1/2$ são destacadas com os dez primeiros zeros não triviais clássicos $\rho_1 \dots \rho_{10}$, o polo simples $s = 1$ e as singularidades removíveis $s_k = 1 + i\frac{2\pi k}{\ln 2}$ de $(1 - 2^{1-s})^{-1}$.
+2. **Grade de osciladores individuais ($n^{-s} = n^{-\sigma} e^{-it\ln n}$):** Cada inteiro $n \in \{1, \dots, N\}$ gira com frequência logarítmica $\omega_n = \ln n$ e amplitude $n^{-\sigma}$. No modo $\eta(s)$, os inteiros pares sofrem inversão de fase ($+\pi$). Clicar em qualquer composto exibe a **composição multiplicativa exata** das rotações de seus fatores primos: $\arg(n^{-s}) = \sum \nu_p(n)(-t\ln p)$ e $|n^{-s}| = \prod p^{-\nu_p(n)\sigma}$.
+3. **Soma vetorial encadeada & modos de interferência:**
+   - **Série de Dirichlet parcial:** $S_N(s) = \sum_{n=1}^N n^{-s}$ (convergente apenas para $\sigma > 1$).
+   - **Função eta de Dirichlet:** $\eta_N(s) = \sum_{n=1}^N (-1)^{n-1} n^{-s}$ (estende a convergência para $\sigma > 0$).
+   - **Continuação analítica de $\zeta(s)$:** avaliada por **Euler–Maclaurin** com cota certificada de resto $|R_{N,M}(s)|$ e estimativa de arredondamento IEEE-754. Como não divide por $1 - 2^{1-s}$, permanece regular e precisa nos pontos $s_k = 1 + i\frac{2\pi k}{\ln 2}$ onde a razão $\eta(s)/(1 - 2^{1-s})$ sofreria cancelamento $0/0$, isolando exclusivamente o polo genuíno em $s = 1$.
+   - **Decomposição por primos e semiprimos:** separa simultaneamente as cadeias $S_P(s) = \sum_{\Omega(n)=1} p^{-s}$ e $S_B(s) = \sum_{\Omega(n)=2} n^{-s}$, medindo a interferência relativa ($\Delta\phi$ e $\cos\Delta\phi$).
+
+  </div>
+</details>
+
+</div>

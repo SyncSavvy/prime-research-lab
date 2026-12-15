@@ -1,5 +1,10 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0029 · 15/12/2026 · ENG: `ArithmeticPhaseObservatory` com 3 Painéis Sincronizados (`feat/arithmetic-phase-observatory`)
+- Tarefa estritamente **ENG** sobre `origin/main` (`b9c49ec`), preservando integralmente os 59 registros canônicos (`research/registry.json` intocado) e todas as visualizações existentes, sem abrir nova frente científica (`DEC-0027`).
+- Implementados `src/lib/arithmeticPhase.ts` (Euler–Maclaurin com cota certificada $|R_{N,M}(s)|$, tratamento do polo $s=1$ e das singularidades removíveis $1 + i\frac{2\pi k}{\ln 2}$, decomposição primos/semiprimos e composição multiplicativa de rotações) e `src/components/visualizations/ArithmeticPhaseObservatory.tsx` (3 painéis sincronizados + inspetor de compostos + 4 modos + tela cheia + acessibilidade).
+- Integrados `src/content/docs/analytic-number-theory/arithmetic-phase-observatory.mdx`, sidebar `9D`, link direto na home e em `euler-product-zeta.mdx`, estilos responsivos em `src/styles/custom.css` e 6 testes (incluindo renderização SSR) em `tests/arithmetic_phase.test.ts`.
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 

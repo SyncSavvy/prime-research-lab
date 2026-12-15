@@ -83,6 +83,7 @@ export default defineConfig({
             { label: '9. Séries de Dirichlet e c(n)', slug: 'analytic-number-theory/dirichlet-series' },
             { label: '9B. Geometria Espectral da Aritmética', slug: 'analytic-number-theory/spectral-arithmetic' },
             { label: '9C. Observatório da Geometria Intrínseca', slug: 'analytic-number-theory/intrinsic-geometry-observatory' },
+            { label: '9D. Observatório de Fases Aritméticas', slug: 'analytic-number-theory/arithmetic-phase-observatory' },
             { label: '10. Produto de Euler e Função Zeta', slug: 'analytic-number-theory/euler-product-zeta' },
             { label: '11. Distribuição dos Números Primos', slug: 'analytic-number-theory/prime-distribution' },
             { label: '12. Problemas em Aberto', slug: 'analytic-number-theory/open-problems' },
