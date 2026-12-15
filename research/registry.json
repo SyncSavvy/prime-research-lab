@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T23:35:00-03:00",
+  "updatedAt": "2026-12-15T09:10:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -3559,6 +3559,467 @@
         "Confirmar aprovação de ci-lean.yml para ArithmeticSpectrum.lean antes de qualquer promoção formal.",
         "Após merge do PR #12, conectar explicitamente DEF-0008, THM-0006 e THM-0007 nas dependências de THM-0015.",
         "Avançar QST-0006 (polos de F_k*(s) e resíduos de C*(s) em ρ/2)."
+      ]
+    },
+    {
+      "id": "DEF-0013",
+      "type": "definition",
+      "title": "Energia Periódica do Crivo E_Q(H) e Correlação Normalizada G_Q(d)",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Para Q produto finito de primos distintos (Q = 1 permitido), A_Q(n) = 1 se gcd(n, Q) = 1 e 0 caso contrário, densidade ρ_Q = φ(Q)/Q e contagem C_Q(x, H) = ∑_{j=1}^H A_Q(x+j), definimos a energia periódica global E_Q(H) = mean_{x mod Q} (C_Q(x,H)/ρ_Q − H)², a correlação de 2 pontos K_Q(d) = mean_{n mod Q} A_Q(n)A_Q(n+d) e a correlação normalizada G_Q(d) = K_Q(d)/ρ_Q².",
+      "assumptions": [
+        "Q ≥ 1 livre de quadrados",
+        "H ≥ 1 inteiro",
+        "d ≥ 1 inteiro"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0001"
+      ],
+      "thematicLinks": [
+        "INV-0005",
+        "INV-0010",
+        "THM-0021",
+        "LEM-0014",
+        "THM-0022"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "research/inbox/2026-12-15-INB-0019.md",
+        "research/reviews/2026-12-15-REV-0013.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Issue #42 (ChatGPT via Mateus), revisada e formalizada por Antigravity (REV-0013)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
+        "declaration": "PrimeLab.Geometry.sieve_mean_conservation",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0013.md",
+        "notes": "Definições e conservação global da média formalizadas sem sorry em SieveEnergyCRT.lean; aguardando CI Lean no PR."
+      },
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Confirmar aprovação do CI Lean no PR antes de promover formalizationStatus."
+      ]
+    },
+    {
+      "id": "THM-0021",
+      "type": "theorem",
+      "title": "Lei de Propagação Ortogonal da Energia Global do Crivo e Representação de Fourier",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Para todo Q livre de quadrados, primo p ∤ Q e H ≥ 1, a média normalizada E_{x mod Q}[C_Q/ρ_Q] = H é conservada com estrutura de martingala sob CRT, e E_{Qp}(H) = E_Q(H) + Δ_p(Q, H) com incremento ortogonal não negativo Δ_p = E_x[p ∑_{r mod p} B_r² − C_Q²]/((p−1)² ρ_Q²) = (1/(p² ρ_{Qp}²)) ∑_{k=1}^{p-1} E_x |∑_{j=1}^H A_Q(x+j) e^{2πikj/p}|² ≥ 0.",
+      "assumptions": [
+        "Q ≥ 1 livre de quadrados",
+        "p primo com gcd(p, Q) = 1",
+        "H ≥ 1"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0013"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "LEM-0014",
+        "EXP-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "research/reviews/2026-12-15-REV-0013.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Proposto na Issue #42 (INB-0019), auditado e formalizado parcialmente em Lean 4 por Antigravity (REV-0013)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
+        "declaration": "PrimeLab.Geometry.sieve_law_of_total_variance",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0013.md",
+        "notes": "CRT, Lei da Variância Total, Cauchy–Schwarz e conservação da média formalizados sem sorry; identidade de Parseval validada numericamente em EXP-0009."
+      },
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Formalizar a identidade de Parseval finita em ZMod p para completar a cobertura formal de THM-0021."
+      ]
+    },
+    {
+      "id": "LEM-0014",
+      "type": "lemma",
+      "title": "Recorrência Exata para p ≥ H e Fórmula de Correlações Periódicas CRT",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Para todo Q livre de quadrados e primo p ∤ Q com p ≥ H ≥ 1, vale a recorrência fechada E_{Qp}(H) = E_Q(H) + (pH/ρ_Q − H² − E_Q(H))/(p−1)² (em particular E_Q(1) = 1/ρ_Q − 1). Para qualquer p e H, E_Q(H) = H/ρ_Q − H + 2 ∑_{d=1}^{H-1} (H − d)(G_Q(d) − 1). A recorrência fechada falha estritamente para p < H (contraexemplo: H = 30, Q = 30, p = 7).",
+      "assumptions": [
+        "Q ≥ 1 livre de quadrados",
+        "p primo com p ∤ Q",
+        "Recorrência fechada exige p ≥ H"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0013",
+        "THM-0021"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "THM-0022",
+        "EXP-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "research/reviews/2026-12-15-REV-0013.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Issue #42 (INB-0019) + auditoria de fronteira p < H e formalização Lean 4 (REV-0013)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
+        "declaration": "PrimeLab.Geometry.sieve_recurrence_p_ge_H",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0013.md",
+        "notes": "Recorrência algébrica p ≥ H, caso H = 1 e expansão de (∑ f_j)² em pares formalizados sem sorry."
+      },
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "H=1, y=sqrt(2X) (Var_loc(F)/E_Q -> e^gamma/2) e H=30, Q=30, p=7 (recorrência p>=H falha)",
+          "summary": "Catálogo de obstruções e contraexemplos de transferência global–local (Issue #42 / REV-0013): persistência do desvio de variância já em H=1, falha da recorrência para p < H e perda de uniformidade quando (ln d)/(y ln y) não tende a 0.",
+          "ref": "research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md"
+        }
+      ],
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Verificar aprovação do CI Lean no PR."
+      ]
+    },
+    {
+      "id": "THM-0022",
+      "type": "theorem",
+      "title": "Fatoração de G_Q(d), Convergência à Série Singular de Hardy–Littlewood e Desvio de Buchstab",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Para Q livre de quadrados e d ≥ 1, G_Q(d) = ∏_{q|Q, q|d} (q/(q−1)) · ∏_{q|Q, q∤d} (1 − 1/(q−1)²). Para todo d ≥ 2 par fixo e y ≥ P+(d), G_{Q_y}(d) converge incondicionalmente para a série singular de Hardy–Littlewood S(d) com erro (1+o(1))/(y log y) (sem assumir a conjectura dos primos gêmeos), com uniformidade em d sob (ln d)/(y ln y) → 0. Em (X, 2X] com y = X^α, ρ_local/ρ_{Q_y} → e^γ ω(1/α) (em particular e^γ/2 ≈ 0,890536 para y = √(2X)), e mesmo após remover o viés persiste Var_loc(F)/E_Q(1) → e^γ/2 ≠ 1.",
+      "assumptions": [
+        "Resultado incondicional baseado em CRT, PNT, Mertens (1874) e Buchstab (1937); não assume conjectura dos pares de primos"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0013",
+        "LEM-0014"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0008",
+        "EXP-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "research/reviews/2026-12-15-REV-0013.md",
+        "research/reviews/2026-12-15-REV-0013-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Issue #42 (INB-0019) + análise de uniformidade, Buchstab e persistência em H=1 por Antigravity (REV-0013)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
+        "declaration": "PrimeLab.Geometry.norm_corr_single_prime_factors",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0013.md",
+        "notes": "Núcleo finito CRT de K_p(d), G_p(d) e decomposição variância+viés² formalizados sem sorry; limites assintóticos PNT/Mertens/Buchstab permanecem fora do escopo Lean atual."
+      },
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "H=1, y=sqrt(2X) (Var_loc(F)/E_Q -> e^gamma/2) e H=30, Q=30, p=7 (recorrência p>=H falha)",
+          "summary": "Catálogo de obstruções e contraexemplos de transferência global–local (Issue #42 / REV-0013): persistência do desvio de variância já em H=1, falha da recorrência para p < H e perda de uniformidade quando (ln d)/(y ln y) não tende a 0.",
+          "ref": "research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md"
+        }
+      ],
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar correlações autonormalizadas G_loc(d) na transição u = ln X / ln y ↓ 2."
+      ]
+    },
+    {
+      "id": "QST-0008",
+      "type": "research_question",
+      "title": "Transferência Quantitativa das Correlações Globais do Crivo para Intervalos Reais dos Primos",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Sob quais regimes conjuntos de (X, H, y) existe uma estimativa quantitativa que transfira o controle das correlações globais G_{Q_y}(d) e da energia E_{Q_y}(H) para intervalos reais (X, 2X] dos números primos? Como quantificar a transição entre o regime de números y-rugosos de Gorodetsky (2024) (u = ln X / ln y grande) e o regime dos primos (u = 2), onde emergem a barreira de paridade de Selberg, o cancelamento de Buchstab em G_loc(d) e a equivalência de Goldston–Montgomery com a correlação de pares?",
+      "assumptions": [
+        "Não assume a conjectura dos pares de primos nem a Hipótese de Riemann"
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0021",
+        "THM-0022"
+      ],
+      "thematicLinks": [
+        "INV-0005",
+        "INV-0010",
+        "OPN-0001",
+        "EXP-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "research/reviews/2026-12-15-REV-0013.md",
+        "research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Questão central estruturada a partir da Issue #42 e da revisão REV-0013",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "H=1, y=sqrt(2X) (Var_loc(F)/E_Q -> e^gamma/2) e H=30, Q=30, p=7 (recorrência p>=H falha)",
+          "summary": "Catálogo de obstruções e contraexemplos de transferência global–local (Issue #42 / REV-0013): persistência do desvio de variância já em H=1, falha da recorrência para p < H e perda de uniformidade quando (ln d)/(y ln y) não tende a 0.",
+          "ref": "research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md"
+        }
+      ],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Investigar a estabilidade da razão G_loc(d)/G_Q(d) ≈ 1 na transição u ↓ 2 (EXP-0009 observou 0,9993 em X = 10^8)."
+      ]
+    },
+    {
+      "id": "EXP-0009",
+      "type": "experiment",
+      "title": "Reprodução Exata (H=30), Transferência Global–Local até X = 10⁸ e Interferência Espectral com Controles",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Execução reproduzível de experiments/python/sieve_energy.py (NumPy + fractions.Fraction): EXP-A confirma exatamente os valores da Issue #42 para H=30, p ≤ 17 por 3 métodos independentes (enumeração periódica, correlações CRT e Parseval/FFT com erro ≤ 3,55e-15) e valida a recorrência p ≥ H; EXP-B executa crivo segmentado exato em (X, 2X] para X = 10⁴..10⁸ (incluindo H=1), confirmando erro ≤ 4,18e-11 na decomposição variância+viés², o overshoot de Buchstab em α=0,4 (+0,38%), a persistência de Var_loc(F)/E_Q(1) = 0,9110 nos primos em X=10⁸ e o cancelamento de Buchstab em G_loc(2)/G_Q(2) = 0,9993; EXP-C compara primos reais contra controles i.i.d., paridade e roda mod 30 em X=10⁶, isolando supressão genuína de baixas frequências (V_1000/H = 6,28 vs. 11,53 roda mod 30 e 13,72 i.i.d.).",
+      "assumptions": [
+        "Verificação exata em frações para EXP-A; crivo segmentado exato sem amostragem em (X, 2X] até X = 10^8 para EXP-B; sementes fixas 42/43/44 nos controles de EXP-C"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0021",
+        "LEM-0014",
+        "THM-0022"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0008"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "experiments/python/sieve_energy.py",
+        "experiments/results/exp-0009-sieve-energy-correlations.json",
+        "research/reviews/2026-12-15-REV-0013.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Experimentos EXP-A, EXP-B e EXP-C executados por Antigravity (SES-0027)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Ampliar EXP-C para faixas de H = X^θ comparando diretamente com a assintótica de Gorodetsky (2024) e Montgomery–Soundararajan (2004)."
+      ]
+    },
+    {
+      "id": "INV-0010",
+      "type": "investigation",
+      "title": "Investigação I: Propagação da Energia do Crivo por Eixos Primos, Correlações CRT e Transferência Global–Local",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Investigar a propagação ortogonal da energia periódica do crivo E_Q(H) por eixos primos (Issue #42), a fatoração CRT e convergência das correlações normalizadas G_Q(d) para a série singular de Hardy–Littlewood S(d), a transferência global–local até X = 10⁸ (função de Buchstab, variância vs. viés, controle H=1), a interferência espectral frente a controles aleatórios de paridade e roda mod 30, e os limites estruturais da transferência para os números primos reais.",
+      "assumptions": [
+        "Não assume a conjectura dos pares de primos nem a Hipótese de Riemann",
+        "Vínculos temáticos com INV-0005 e Issue #37 sem presumir dependência lógica"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0013",
+        "THM-0021",
+        "LEM-0014",
+        "THM-0022"
+      ],
+      "thematicLinks": [
+        "INV-0001",
+        "INV-0005",
+        "OPN-0001",
+        "QST-0008",
+        "EXP-0009"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42",
+        "research/inbox/2026-12-15-INB-0019.md",
+        "research/reviews/2026-12-15-REV-0013.md",
+        "research/reviews/2026-12-15-REV-0013-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Issue #42 (ChatGPT via Mateus), revisada, expandida experimentalmente até X = 10⁸ e formalizada em Lean 4 por Antigravity (REV-0013 / SES-0027)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
+        "declaration": "PrimeLab.Geometry.sieve_law_of_total_variance",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-15-REV-0013.md",
+        "notes": "12 teoremas finitos de CRT, correlações e variância formalizados sem sorry em SieveEnergyCRT.lean; mantidos em IN_PROGRESS até CI Lean no PR."
+      },
+      "experiments": [
+        "experiments/python/sieve_energy.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "H=1, y=sqrt(2X) (Var_loc(F)/E_Q -> e^gamma/2) e H=30, Q=30, p=7 (recorrência p>=H falha)",
+          "summary": "Catálogo de obstruções e contraexemplos de transferência global–local (Issue #42 / REV-0013): persistência do desvio de variância já em H=1, falha da recorrência para p < H e perda de uniformidade quando (ln d)/(y ln y) não tende a 0.",
+          "ref": "research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md"
+        }
+      ],
+      "createdAt": "2026-12-15T09:10:00-03:00",
+      "updatedAt": "2026-12-15T09:10:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [
+        "#42",
+        "#37"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Aguardar revisão do ChatGPT e autorização humana para integração do PR.",
+        "Avançar QST-0008 estudando o cancelamento do fator de Buchstab nas correlações autonormalizadas G_loc(d)."
       ]
     }
   ]

@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## SES-0027 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0013`): Energia do Crivo, Correlações CRT e Transferência Global–Local
+
+- Ingerida a Issue #42 (`INB-0019`) e registrada `INV-0010` (`DEF-0013`, `THM-0021`, `LEM-0014`, `THM-0022`, `QST-0008`, `EXP-0009`) sem colisões com `PR #41` (59 → 66 itens), acompanhada de `REV-0013`, bibliografia (Gorodetsky 2024, Montgomery–Soundararajan 2004, Goldston–Montgomery 1987, Buchstab 1937), catálogo de obstruções e página MDX `inv-0010-sieve-energy-correlations.mdx`.
+- Implementado `experiments/python/sieve_energy.py` (`EXP-A`, `EXP-B` até $X=10^8$ com $H=1$, `EXP-C` com controles i.i.d., paridade e roda mod 30) e formalizados 12 teoremas finitos sem `sorry` em `formal/PrimeLab/Geometry/SieveEnergyCRT.lean`. Sem merge nem promoção prematura.
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 

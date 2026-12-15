@@ -1,5 +1,12 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0027 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0013`): Energia do Crivo por Eixos Primos e Transferência Global–Local
+
+- Branch independente `research/issue-42-sieve-energy-correlations` sobre `origin/main` (`b9c49ec`), alocando IDs sem colisão com `PR #41` (`INB-0019`, `REV-0013`, `DEC-0025`, `INV-0010`, `DEF-0013`, `THM-0021`, `LEM-0014`, `THM-0022`, `QST-0008`, `EXP-0009`; registro 59 → **66 itens**).
+- Revisão independente (`REV-0013`): confirmados os 6 resultados da Issue #42, demonstrada a fatoração CRT e convergência incondicional $G_{Q_y}(d) \to \mathfrak{S}(d)$ (com condição de uniformidade $\frac{\ln d}{y\ln y} \to 0$), generalizado o desvio de densidade via Buchstab $e^\gamma\omega(1/\alpha)$ e formalizadas 5 obstruções de transferência em `research/refuted/2026-12-15-issue-42-sieve-transfer-obstructions.md` (persistência do desvio de variância já em $H=1$, barreira de paridade de Selberg e equivalência de Goldston–Montgomery).
+- Experimentos (`experiments/python/sieve_energy.py` → `exp-0009-sieve-energy-correlations.json`): `EXP-A` reproduz exatamente $H=30, p\le 17$ por 3 métodos; `EXP-B` até $X=10^8$ confirma overshoot de Buchstab em $\alpha=0{,}4$, persistência em $H=1$ e cancelamento em $G_{\text{loc}}(2)/G_Q(2) = 0{,}9993$; `EXP-C` isola supressão genuína de baixas frequências ($V_{1000}/H = 6{,}28$ vs. $11{,}53$ roda mod 30).
+- Lean 4 (`SieveEnergyCRT.lean`): 12 novos teoremas sem `sorry`, `lake build` e `AuditAxioms.lean` executados. Mantidos em `IN_PROGRESS` sem merge.
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 

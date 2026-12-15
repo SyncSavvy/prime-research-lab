@@ -1,0 +1,35 @@
+---
+title: "INV-0010 · Propagação da Energia do Crivo e Correlações entre Eixos Primos"
+description: "Revisão independente da Issue #42: lei de propagação ortogonal por CRT, correlações G_Q(d) e série singular de Hardy–Littlewood, transferência global–local até X = 10⁸ e obstruções espectrais."
+---
+
+**Em investigação (`REV-0013` / `SES-0027`, Issue #42).** Esta investigação analisa a propagação exata da energia periódica do crivo $E_Q(H)$ ao incorporar novos eixos primos, a convergência das correlações normalizadas $G_Q(d)$ para a série singular de Hardy–Littlewood $\mathfrak{S}(d)$ e os limites rigorosos de transferência para intervalos reais $(X, 2X]$ dos números primos.
+
+## 1. Lei exata de propagação global (CRT e Parseval finito)
+
+Para $Q = \prod_{q \in S} q$ livre de quadrados, $A_Q(n) = \mathbf{1}_{\gcd(n,Q)=1}$, $\rho_Q = \phi(Q)/Q$, $C_Q(x,H) = \sum_{j=1}^H A_Q(x+j)$ e $E_Q(H) = \mathbb{E}_{x\bmod Q}[(C_Q/\rho_Q - H)^2]$:
+
+- **Conservação da média e estrutura de martingala (`THM-0021`):** $\mathbb{E}_{x\bmod Q}[C_Q/\rho_Q] = H$, e ao acrescentar um primo $p \nmid Q$, a média condicional de $C_{Qp}/\rho_{Qp}$ dado $x \bmod Q$ é exatamente $C_Q/\rho_Q$.
+- **Decomposição ortogonal não negativa:** $E_{Qp}(H) = E_Q(H) + \Delta_p(Q, H)$ com
+  $$\Delta_p(Q, H) = \frac{\mathbb{E}_x\bigl[p\sum_{r \bmod p} B_r(x)^2 - C_Q(x, H)^2\bigr]}{(p-1)^2 \rho_Q^2} = \frac{1}{p^2\rho_{Qp}^2}\sum_{k=1}^{p-1}\mathbb{E}_x\left|\sum_{j=1}^H A_Q(x+j)e^{2\pi i k j/p}\right|^2 \ge 0.$$
+- **Recorrência exata para $p \ge H$ (`LEM-0014`):** quando $p \ge H$, $B_r(x) \in \{0, 1\}$, donde $E_{Qp} = E_Q + \frac{pH/\rho_Q - H^2 - E_Q}{(p-1)^2}$ (falha para $p < H$, onde entram correlações de 2 pontos).
+
+## 2. Correlações por eixos primos e série singular (`THM-0022`)
+
+Pelo Teorema Chinês dos Restos, a correlação periódica normalizada $G_Q(d) = K_Q(d)/\rho_Q^2$ fatora-se exatamente por eixo primo:
+
+$$G_Q(d) = \prod_{\substack{q\mid Q\\ q\mid d}}\!\left(1+\frac{1}{q-1}\right)\prod_{\substack{q\mid Q\\ q\nmid d}}\!\left(1-\frac{1}{(q-1)^2}\right).$$
+
+Sem assumir a Conjectura dos Primos Gêmeos, para todo $d \ge 2$ par fixo e $y \ge P^+(d)$, $G_{Q_y}(d)$ converge monotonicamente de cima para a série singular de Hardy–Littlewood $\mathfrak{S}(d)$ com erro relativo $(1+o(1))/(y\log y)$. Para $d$ crescente com $y$, a uniformidade exige $\frac{\ln d}{y\ln y} \to 0$.
+
+## 3. Transferência global–local até $X = 10^8$ e obstruções (`EXP-0009`, `QST-0008`)
+
+Os experimentos reproduzíveis em `experiments/python/sieve_energy.py` confirmam:
+
+1. **`EXP-A` ($H = 30$, $p \le 17$):** concordância racional exata (`Fraction`) entre enumeração periódica, fórmula CRT de correlações e Parseval/FFT ($\text{erro} \le 3{,}55\times 10^{-15}$): $0, 0, 0, \frac{215}{32}, \frac{9277}{640}, \frac{2041901}{92160}, \frac{45519037}{1572864}$.
+2. **`EXP-B` ($X = 10^4 \dots 10^8$, controle $H = 1$):** a razão de densidades $\rho_{\text{loc}}/\rho_Q$ segue a função de Buchstab $e^\gamma\omega(\ln X/\ln y)$ (incluindo o overshoot $+0{,}38\%$ em $\alpha = 0{,}4$ e convergência a $e^\gamma/2 \approx 0{,}8905$ nos primos reais). Mesmo após remover o viés ao quadrado, o desvio de variância persiste já em $H = 1$ ($\operatorname{Var}_{\text{loc}}(F)/E_Q(1) \to e^\gamma/2$, $\operatorname{Var}_{\text{self}}/E_Q(1) \to 2/e^\gamma$). Em contraste, as correlações autonormalizadas $G_{\text{loc}}(d) = K_{\text{loc}}(d)/\rho_{\text{loc}}^2$ cancelam o fator de Buchstab e atingem $G_{\text{loc}}(2)/G_Q(2) = 0{,}9993$ em $X = 10^8$.
+3. **`EXP-C` ($X = 10^6$, controles aleatórios, paridade e roda mod 30):** os primos reais exibem supressão genuína de baixas frequências ($V_{1000}/H = 6{,}28$ contra $11{,}53$ na roda mod 30 e $13{,}72$ em Bernoulli i.i.d.), coerente com Montgomery–Soundararajan (2004) e Gorodetsky (2024).
+
+## 4. Formalização Lean 4
+
+As identidades finitas de CRT, conservação da média, Lei da Variância Total, Cauchy–Schwarz, recorrência $p \ge H$, caso $H = 1$, decomposição variância + viés² e correlações periódicas $K_p(d)$ / $G_p(d)$ foram formalizadas sem `sorry` em `formal/PrimeLab/Geometry/SieveEnergyCRT.lean` (mantidas em `IN_PROGRESS` até aprovação do CI no PR).

@@ -79,3 +79,16 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Spectral.specMoment_zero_eq_cFun
 #print axioms PrimeLab.Spectral.specMoment_decomp
 #print axioms PrimeLab.Spectral.sym_card_decomp
+
+#print axioms PrimeLab.Geometry.local_energy_bias_variance
+#print axioms PrimeLab.Geometry.sieve_law_of_total_variance
+#print axioms PrimeLab.Geometry.sieve_increment_cs_nonneg
+#print axioms PrimeLab.Geometry.crt_coprime_indicator_mul
+#print axioms PrimeLab.Geometry.crt_zmod_sum_factor
+#print axioms PrimeLab.Geometry.sieve_mean_conservation
+#print axioms PrimeLab.Geometry.sieve_recurrence_p_ge_H
+#print axioms PrimeLab.Geometry.sieve_energy_H_one
+#print axioms PrimeLab.Geometry.sieve_energy_corr_expansion
+#print axioms PrimeLab.Geometry.corr_single_prime_dvd
+#print axioms PrimeLab.Geometry.corr_single_prime_not_dvd
+#print axioms PrimeLab.Geometry.norm_corr_single_prime_factors
