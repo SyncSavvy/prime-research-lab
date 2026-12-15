@@ -1,0 +1,118 @@
+---
+title: "INV-0006 · Ondas dos divisores e reconstrução"
+description: "Como os zeros de uma soma finita identificam fatores primos e como o deslocamento das circunferências se acumula."
+---
+
+**Em investigação.** Demonstrações propostas para revisão independente. Sem alegação de ineditismo ou de prova própria da Hipótese de Riemann (RH).
+
+## O que se cancela?
+
+Cada divisor positivo $d$ de $n\ge1$ dá um par ordenado $(d,n/d)$. A troca dos fatores inverte a fase. Defina
+$$
+W_n(t)=\sum_{d\mid n}e^{it\log(n/d^2)}=n^{it}\sigma_{-2it}(n).
+$$
+
+Em frequência real, as partes imaginárias se anulam. Em $t=0$ sobra a contagem $\tau(n)$. Para $n=6$ obtemos $4\cos(t\log2)\cos(t\log3)$. No primeiro zero, a contribuição do fator 3 se anula. O fator 2 ainda pode ser identificado nos zeros seguintes.
+
+Por fatoração única, os expoentes dos divisores variam independentemente. Somando cada progressão geométrica finita,
+$$
+W_n(t)=\prod_{p^a\parallel n}\frac{\sin((a+1)t\log p)}{\sin(t\log p)}.
+$$
+Nos denominadores nulos usa-se a soma original. A magnitude do fator ali é $a+1$. Somando sobre $n$ e escrevendo $n=ab$, por convergência absoluta, para $t$ real e $\Re s>1$,
+$$
+\sum_{n\ge1}W_n(t)n^{-s}=\zeta(s+it)\zeta(s-it).
+$$
+Os zeros de cada soma finita são distintos conceitualmente dos zeros da zeta.
+
+## Reconstrução em uma janela fixa
+
+**Proposição.** O conjunto exato dos zeros em $0<t\le\pi/\log4$ determina $n$.
+
+Para cada $p^a\parallel n$ os zeros positivos são $kt_p$, com $t_p=\pi/((a+1)\log p)$ e $k$ inteiro positivo não múltiplo de $a+1$. Duas famílias de primos distintos nem sequer têm razão racional entre dois zeros, pois isso igualaria potências positivas de primos distintos.
+
+Cada família começa dentro da janela, pois $p^{a+1}\ge4$. Tome o menor zero restante $t$. Então $m=\exp(\pi/t)$ é exatamente $p^{a+1}$. O maior expoente inteiro $b\ge2$ para o qual $m$ é potência perfeita fornece $p=\sqrt[b]{m}$ e $a=b-1$. Retire os múltiplos inteiros de $t$ presentes na lista e repita. O conjunto vazio corresponde a $n=1$. Para 12, os primeiros valores recuperados são 9 e 8, portanto $3\cdot2^2$.
+
+**Custo e precisão.** A janela contém no máximo $2\log(n)/\log4$ zeros, pois $a+1\le2a$. A obtenção dos zeros ainda depende de informação sobre os divisores no experimento. Para arredondar $m$ corretamente basta que $|\pi/\widehat t-\pi/t|<\log(1+1/(2m))$. Isso não certifica a separação das famílias com ruído.
+
+## Qual é a ligação com Riemann?
+
+A [memória de 1859](https://www.claymath.org/collections/riemanns-1859-manuscript/) trata da contagem de primos e das oscilações ligadas aos zeros da zeta. O [problema de Dirichlet](https://dlmf.nist.gov/27.11) mede o erro de uma soma distinta, a de $W_n(0)=\tau(n)$ após subtrair $x\log x+(2\gamma-1)x$.
+
+Se $N_n(T)$ conta zeros positivos até $T$, cada família fornece a diferença dos pisos de $(a+1)T\log p/\pi$ e $T\log p/\pi$. Logo $D(n)=\lim N_n(T)/T=\log n/\pi$. Como $\log n=\sum_{d\mid n}\Lambda(d)$, por [inversão de Möbius](https://dlmf.nist.gov/27.6),
+$$
+\Lambda(n)=\pi\sum_{d\mid n}\mu(n/d)D(d).
+$$
+
+Exemplo: em 6, $\pi(D(6)-D(3)-D(2)+D(1))=0$. Em 8, $\pi(D(8)-D(4))=\log2$. São os pesos de [von Mangoldt](https://dlmf.nist.gov/27.2), suportados nas potências primas. Na [exposição de Banks, equação (1.1)](https://arxiv.org/abs/2612.09198), multiplica-se esse peso por $1-\chi_d(n)$ e restringe-se a $n\equiv1\pmod q$. A identidade acima recupera o insumo aritmético, sem fornecer as estimativas da prova. A [nota do Clay](https://www.claymath.org/news/millennium-prize-problems-update/) distingue anúncio e compreensão humana. Não foi refeita aqui a verificação externa.
+
+## Das ondas às circunferências
+
+Escreva $\epsilon_n=1$ nos quadrados e 0 nos demais. Expandindo a quarta potência do raio e corrigindo a diagonal, obtemos
+$$
+M_2(n)=\sigma_4(n)+n^2(\tau(n)+2\epsilon_n)
+=n^2(W_n(2i)+W_n(0)+2\epsilon_n).
+$$
+De fato, $W_n(2i)=n^{-2}\sum_{d\mid n}d^4$. O valor imaginário do argumento converte fases em pesos positivos. Para $n=2$, $16+1+8=25$. Para $n=4$, $273+16(3+2)=353$.
+
+## Quanto se acumula?
+
+Para $n\ge2$ defina $\Delta(n)=\sqrt{\sqrt{M_2(n)}-1}-n$. É zero nos primos e positiva nos compostos pela contribuição dos pares adicionais.
+
+**Proposição.** Com $f(n)=\sigma_{-4}(n)^{1/4}$ e $h=\mu*f$ (convolução de Dirichlet),
+$$
+\sum_{2\le n\le X}\Delta(n)=CX^2+O(X),\qquad
+C=\frac12\left(\sum_{d\ge1}\frac{h(d)}d-1\right)>0.
+$$
+
+Como $\sigma_4(n)=n^4 f(n)^4$, a desigualdade do valor médio para a raiz quarta acima de $n^4$ limita $M_2(n)^{1/4}-nf(n)$ por $(\tau(n)+2)/(4n)$. Racionalizando a raiz externa, a subtração de 1 altera $M_2^{1/4}$ em no máximo $1/n$. Assim $\Delta(n)=n(f(n)-1)+O(1)$ uniformemente.
+
+A função $h$ é multiplicativa e $0<h(p^a)=f(p^a)-f(p^{a-1})\le p^{-4a}/4$ para $a\ge1$. Logo $0\le h(d)\le d^{-4}$ e $h(2)>0$. Por $f(n)=\sum_{d\mid n}h(d)$,
+$$
+\sum_{n\le X}nf(n)=\sum_{d\le X}d\,h(d)\sum_{j\le X/d}j
+=\frac{X^2}{2}\sum_{d\ge1}\frac{h(d)}d+O(X).
+$$
+A troca pela série infinita custa $O(X^{-2})$ e o erro dos pisos é $O(X\sum h(d))$. Subtraia a soma dos naturais. O produto de Euler truncado em primos até 10000 e expoentes até 15 dá $C\approx0{,}00450547517$. Em $X=10^6$ a razão observada foi $0{,}00450548409$. O estudo do resíduo após subtrair $CX^2$ continua aberto.
+
+## Os 50 sobreviventes de QST-0005
+
+A condição necessária vem de $M_2(n)=M_2(p)$ com $n$ composto e $p$ primo. O par $(1,n)$ e os pares adicionais implicam $p>n$. Para módulos cujos fatores primos não excedam $n$, exige-se $M_2(n)\bmod d$ entre os valores de $(1+x^2)^2$ com $x$ invertível módulo $d$.
+
+Reaplicamos as condições de LEM-0010/0011 e depois os módulos 256, 9, 25, 7, 11 e 13. Cada sobrevivente observado é $2^vqr$ com $q<r$ primos ímpares. As colunas são cumulativas.
+
+| $v$ | Até 100 mil | Até 1 milhão |
+|---|---:|---:|
+| 1 | 40 | 409 |
+| 4 | 10 | 101 |
+| 7 | 0 | 1 |
+| 10 | 0 | 5 |
+| Total | 50 | 516 |
+
+**Restrição geral dentro dessa família.** Por multiplicatividade,
+$$
+M_2(n)=\frac{16^{v+1}-1}{15}(1+q^4)(1+r^4)+4(v+1)n^2.
+$$
+Módulo 3, se nenhum primo é 3, o primeiro termo vale $v+1$ e o segundo também. Se um é 3, o primeiro vale $2(v+1)$ e o segundo desaparece. A colisão exige $2(v+1)\equiv1$, ou seja, $v\equiv1\pmod3$.
+
+Módulo 7, seja $x=q^2$ e $y=r^2$ reduzidos. Como $16\equiv2$, $1+2+4\equiv0$ e $4^v\equiv4$, precisamos de
+$$
+3(1+x^2)(1+y^2)+2(v+1)xy\pmod7\in\{2,4\}.
+$$
+Para $v\equiv7\pmod{21}$, os pares não ordenados de resíduos não nulos $(1,1),(1,2),(1,4),(2,2),(2,4),(4,4)$ dão respectivamente 0, 6, 5, 6, 5, 3 módulo 7, portanto nenhum serve. Com um zero, apenas o par $(0,4)$ serve. Logo um dos primos deve ser 7 e o outro é congruente a $\pm2$ módulo 7. O exemplo $531328=2^7\cdot7\cdot593$ passa essa condição, mas cai módulo 23.
+
+**Limite da inferência.** A forma $2^vqr$ não foi demonstrada fora da amostra. Entre os 50, vinte são múltiplos de 7. Usando em ordem os primos de 17 a 59, todos os 50 caem até 37 e todos os 516 até 59. Isso exclui colisões com qualquer primo para compostos até um milhão, sem concluir injetividade geral.
+
+## Reprodução e limites
+
+Execute python experiments/python/wave_residual.py na raiz. O arquivo experiments/results/wave-residual.csv lista cada fatoração, momento e primeira obstrução adicional. O crivo usa inteiros exatos. A reconstrução até 10000 usa zeros simulados a partir da fatoração conhecida e compara a soma direta com o produto. O erro máximo observado foi inferior a $2\cdot10^{-13}$. A revisão matemática e a formalização Lean são pendentes.
+
+## Por que uma lista fixa de módulos nunca basta
+
+**Contraexemplo ao padrão da amostra.** O composto ímpar $43^{48}$ tem 25 pares. Passa pelo lema A e seus resíduos de $M_2$ nos módulos 256, 9, 25, 7, 11 e 13 são respectivamente 100, 1, 0, 2, 1 e 0. Todos passam, mas o módulo 19 o exclui. É um contraexemplo à paridade dos sobreviventes, não uma colisão.
+
+**Proposição.** Fixe qualquer lista finita de módulos positivos. Seja $L$ o mínimo múltiplo comum deles e de 32. Escolha um primo $q$ que não divida $L$. Para cada inteiro $k$ positivo tome $e=2kL\varphi(L)$ e $n=q^e$. Então $n$ é um quadrado ímpar, $n\equiv1\pmod L$ e $c(n)=1+e/2\equiv1\pmod8$.
+
+Por Euler, a sequência $q^{4j}$ módulo $L$ tem período que divide $\varphi(L)$. Nos primeiros $e$ termos a partir de $j=0$ há $2kL$ blocos iguais módulo $L$, cuja soma é zero módulo $L$. O termo final $q^{4e}$ vale 1 módulo $L$. Logo
+$$
+M_2(q^e)=\sum_{j=0}^{e}q^{4j}+(e+3)q^{2e}\equiv 1+3=4\pmod L.
+$$
+Em cada módulo o mesmo resíduo unitário $x=1$ produz $(1+x^2)^2=4$. Assim infinitos compostos passam pelo teste de resíduos, mesmo com compatibilidade simultânea. Isso não implica que $M_2$ seja quadrado. A conclusão só abrange este crivo fixo. A próxima etapa é escolher módulos dependentes de $n$ ou controlar a distância a quadrados consecutivos.

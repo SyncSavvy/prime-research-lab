@@ -1,5 +1,24 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0023 · 15/12/2026 · Consolidação em revisão
+
+Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 59 itens da base e reúne 71 IDs anteriores. INV-0009 é o 72º item, em investigação. Não há aprovação científica ou prova de RH.
+
+## SES-0021 — Investigação `INV-0008`: Geometria Intrínseca do Espectro Aritmético Infinito (`research/intrinsic-arithmetic-geometry`)
+- **Consolidação operacional (Fase 1):** Verificado que `PR #36` (`c7f84b2`) é superconjunto estrito de `PR #33` (`b98b5ec`); preservados PRs `#29`, `#33`, `#34`, `#35`, `#36` e branches `feat/ui-observatory-polish` (`3039ea6`) e `research/issue-37-divisor-wave-review` (`66d9b58`).
+- **Ingestão e Revisão Adversarial (`INB-0015`, `REV-0010`, `DEC-0022`):** Auditadas as Partes I e II (`Curvatura_e_primos.pdf`, `curvatura_primos.py`, `Geometria_e_erro_de_Gauss.pdf`, `Experimentos_Gauss.zip`). Registro expandido de 59 → **69 itens** sem colisões (`INV-0008`, `DEF-0011`–`0012`, `LEM-0012`–`0013`, `THM-0018`–`0020`, `QST-0007`, `EXP-0008`). Confirmadas a métrica de Fubini–Study $d\ell^2 = V(s)(ds^2/4+dt^2)$, curvatura $K(s) = -2\operatorname{Var}_w(k\ln p)/V(s) < 0$, entropia $H'=-sV$, singularidade removível $K(1)=-4$ ($R_K \approx 2{,}30 > 1 = R_V$), limiar exato de mergulho isométrico de revolução em $\mathbb{R}^3$ ($s_{\mathrm{crit}} \approx 4{,}009364$), lema da primeira contribuição ausente, equação integral de Liouville, inversão racional livre de $\pi$ ($q \le 100, s \ge 1024$) e equivalência condicional RH $\iff \forall r \ge 1, H_r, H'_r \succ 0$ (com contraexemplos explícitos de simetria funcional e quebra de Hankel em $r=5$ para $\sigma = 0{,}05$).
+- **Experimentos (`EXP-0008`) e Lean 4:** Reprodução verbatim confirmada (`gauss_601.csv` `max_abs_diff = 1,82e-12`); recuperação calibrada de **50 primos** (`s=500, dps=1300`) e **100 primos** (`s=1200, dps=3200`) via $K(s)$ e **50 primos** via Bernoulli racional (`s=2048`); momentos de Stieltjes sem zeros em 160 dígitos (36 dígitos de concordância com 250 zeros; $\det H_r, \det H'_r > 0$ para $r=1..10$; Li $\lambda_1..\lambda_{12} > 0$). 18 teoremas finitos formalizados em `formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean`, `lake build` OK, 82/82 declarações auditadas com 0 violações (mantidos em `IN_PROGRESS` até CI).
+
+## SES-0014 · INV-0006 · 13/12/2026
+Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
+## SES-0017 · INV-0007 · 14/12/2026
+Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
+## SES-0018 · INV-0007 · 14/12/2026
+Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.
+
+## SES-0013 — Experimentos das issues #15 e #26
+Variância ordenada e coprima, crivo de M₂ e identidades finitas em revisão. Ver research/sessions/2026-12-13-SES-0013.md.
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 

@@ -1,5 +1,26 @@
 # CHANGELOG.md
 
+## SES-0023 · 15/12/2026 · Consolidação em revisão
+
+Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 59 itens da base e reúne 71 IDs anteriores. INV-0009 é o 72º item, em investigação. Não há aprovação científica ou prova de RH.
+
+## [SES-0021] — 2026-12-14 (`research/intrinsic-arithmetic-geometry` — `INV-0008`: Geometria Intrínseca do Espectro Aritmético Infinito)
+- **Nova Investigação (`INV-0008`, `INB-0015`, `REV-0010`, `DEC-0022`):** Registro expandido de 59 → **69 itens** sem colisão com `PR #29`, `PR #33` (`INV-0006`), `PR #36` (`INV-0007`) ou `research/issue-37-divisor-wave-review` (`REV-0009`). Adicionados `DEF-0011`–`0012`, `LEM-0012`–`0013`, `THM-0018`–`0020`, `QST-0007`, `EXP-0008` e `INV-0008`, mantendo estritamente `PROOF_PROPOSED` / `IN_PROGRESS` / `OPEN`.
+- **Revisão Adversarial, Bibliografia e Contraexemplos:** `REV-0010` + relatório bibliográfico + catálogo de contraexemplos (singularidade removível $K(1)=-4$ com $R_K \approx 2{,}30$, limiar de mergulho isométrico $s_{\mathrm{crit}} \approx 4{,}009364$, degenerescência unitária, deslocamento de coordenada, falsos positivos compostos em $s=80,120$, contraexemplos simétricos positivos em $\mathbb{R}$ com zeros fora da linha crítica).
+- **Experimentos Reproduzíveis (`EXP-0008`):** Reprodução verbatim de `curvatura_primos.py`, `gauss_curvatura.py` (`gauss_601.csv` `max_abs_diff = 1,82e-12`) e `estabilidade.py`, mais recuperação calibrada de 50 e 100 primos via $K(s)$, 50 primos via Bernoulli racional, condicionamento de Prony ($\kappa \approx 3{,}04\times 10^{40}$) e momentos de Stieltjes–Hankel sem zeros em 160 dígitos ($r=1..10$ positivos; quebra em $r=5$ para $\sigma = 0{,}05$).
+- **Lean 4 (`formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean`):** 18 teoremas algébricos e de matrizes de momentos finitas sem `sorry`, `lake build` aprovado, **82/82** declarações auditadas em `AuditAxioms.lean` com 0 violações.
+- **Documentação & LaTeX:** `src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx`, `papers/intrinsic-arithmetic-geometry/main.tex` (adicionado ao `ci-latex.yml`, compilado localmente com `pdflatex`).
+
+## SES-0014 · INV-0006 · 13/12/2026
+Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
+## SES-0017 · INV-0007 · 14/12/2026
+Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
+## SES-0018 · INV-0007 · 14/12/2026
+Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.
+
+## SES-0013 — Experimentos das issues #15 e #26
+Variância ordenada e coprima, crivo de M₂ e identidades finitas em revisão. Ver research/sessions/2026-12-13-SES-0013.md.
+
 ## SES-0012 — Integração de #13, #17 e reconciliação de #23
 Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional atualizada.
 

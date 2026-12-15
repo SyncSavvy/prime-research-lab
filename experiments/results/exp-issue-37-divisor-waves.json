@@ -1,0 +1,189 @@
+{
+  "prop_b_primality_via_Q": {
+    "range": [
+      2,
+      10000
+    ],
+    "all_passed": true,
+    "min_Q_for_n_ge_2": 4,
+    "boundary_n_eq_1_Q": 1
+  },
+  "prop_e_primitive_intersection_and_kernel": {
+    "rational_grid_a_range": [
+      1,
+      40
+    ],
+    "rational_grid_exact_match": true,
+    "squarefree_kernel_range": [
+      1,
+      5000
+    ],
+    "squarefree_kernel_properties_ok": true
+  },
+  "prop_f_g_spectral_lattice": {
+    "divisibility_range": [
+      1,
+      120
+    ],
+    "G_divides_m_n_and_gcd": true,
+    "strict_gap_examples": [
+      {
+        "m": 2,
+        "n": 4,
+        "G": 1,
+        "gcd": 2
+      },
+      {
+        "m": 2,
+        "n": 12,
+        "G": 1,
+        "gcd": 2
+      },
+      {
+        "m": 2,
+        "n": 16,
+        "G": 1,
+        "gcd": 2
+      },
+      {
+        "m": 2,
+        "n": 20,
+        "G": 1,
+        "gcd": 2
+      },
+      {
+        "m": 2,
+        "n": 28,
+        "G": 1,
+        "gcd": 2
+      }
+    ],
+    "distributivity_checked_triples": 13500,
+    "distributivity_ok": true
+  },
+  "prop_i_additive_shift": {
+    "h_range": [
+      1,
+      200
+    ],
+    "G_n_n_plus_h_divides_h": true,
+    "witness_achieves_h_below_4h2": true,
+    "max_min_n_over_h2": 1.992188,
+    "sample_witnesses": [
+      {
+        "h": 1,
+        "min_n": 1,
+        "bound_4h2": 4
+      },
+      {
+        "h": 2,
+        "min_n": 6,
+        "bound_4h2": 16
+      },
+      {
+        "h": 4,
+        "min_n": 28,
+        "bound_4h2": 64
+      },
+      {
+        "h": 6,
+        "min_n": 24,
+        "bound_4h2": 144
+      },
+      {
+        "h": 8,
+        "min_n": 120,
+        "bound_4h2": 256
+      },
+      {
+        "h": 12,
+        "min_n": 84,
+        "bound_4h2": 576
+      },
+      {
+        "h": 24,
+        "min_n": 384,
+        "bound_4h2": 2304
+      },
+      {
+        "h": 30,
+        "min_n": 480,
+        "bound_4h2": 3600
+      },
+      {
+        "h": 60,
+        "min_n": 420,
+        "bound_4h2": 14400
+      },
+      {
+        "h": 120,
+        "min_n": 1920,
+        "bound_4h2": 57600
+      }
+    ]
+  },
+  "curvature_B_equals_Lambda_sq": {
+    "discrete_variance_exact_a_range": [
+      0,
+      200
+    ],
+    "discrete_variance_exact_ok": true,
+    "A_and_B_range": [
+      1,
+      2000
+    ],
+    "max_abs_err_A_vs_sum_Lambda_sq": 7.105427357601002e-15,
+    "max_abs_err_B_vs_Lambda_sq": 1.504352198367087e-14
+  },
+  "primitive_excess_G_star": {
+    "range": [
+      1,
+      2000
+    ],
+    "zero_iff_one_or_prime_power": true,
+    "boundary_n_eq_1_diff": 0,
+    "non_integer_G_star_examples": [
+      {
+        "n": 6,
+        "M1_star": 50,
+        "diff": 13,
+        "G_star": "13/6"
+      },
+      {
+        "n": 10,
+        "M1_star": 130,
+        "diff": 29,
+        "G_star": "29/10"
+      },
+      {
+        "n": 12,
+        "M1_star": 170,
+        "diff": 25,
+        "G_star": "25/12"
+      },
+      {
+        "n": 14,
+        "M1_star": 250,
+        "diff": 53,
+        "G_star": "53/14"
+      },
+      {
+        "n": 15,
+        "M1_star": 260,
+        "diff": 34,
+        "G_star": "34/15"
+      }
+    ]
+  },
+  "lem_0008_normalization_bridge": {
+    "n_range": [
+      1,
+      80
+    ],
+    "k_range": [
+      0,
+      4
+    ],
+    "exact_rational_match": true
+  }
+}

@@ -1,0 +1,212 @@
+PRIME RESEARCH LAB         /      NOTA DE INVESTIGAÇÃO                       14 DEZ 2026   /     01
+
+
+
+
+PARTE III     /   EXPERIMENTO COM INTERVALOS
+
+
+O alcance dos testes de Hankel
+Pergunta de Mateus Nunes — qual propriedade geométrica obrigaria os zeros da zeta a ter
+parte real ½? Uma resposta é a existência de um produto interno positivo sobre todos os
+polinômios, construído com os coeficientes da função ξ. A dificuldade é provar positividade
+sem limite de grau.
+
+Resultado para a função ξ de Riemann
+Calculamos 256 momentos sem fornecer zeros de referência. As matrizes de Hankel comum e
+deslocada são definidas positivas em todas as ordens de 1 a 128. Aritmética de bolas Arb
+separou todos os pivôs de zero. A conclusão é computacional, depende da implementação e
+não está formalizada em Lean.
+
+Experimento de controle
+Inserimos quatro zeros artificiais nas posições ½ ± δ ± iT, preservando as simetrias da função
+completada. A tabela dá a primeira ordem em que pelo menos uma das duas matrizes perdeu
+positividade. Um traço indica que ambas passaram até 128.
+
+  Altura T                δ = 0,25                   δ = 0,01          δ = 0,000001
+
+  10                      4                          5                 8
+
+  20                      8                          10                14
+
+  50                      23                         29                35
+
+  100                     62                         66                74
+
+  150                     99                         113               122
+
+  175                     123                        —                 —
+
+  200                     —                          —                 —
+
+  500                     —                          —                 —
+
+  1.000                   —                          —                 —
+
+
+Resultado uniforme para funções modificadas
+A cota da página 3 permite acrescentar até 26 quartetos com T ≥ 3.000 e 0 < δ < ½ sem que
+nenhuma das duas famílias detecte a modificação até a ordem 128. Também é possível inserir
+infinitos quartetos suficientemente espaçados. A altura 3.000 é suficiente e não foi otimizada.
+
+Este controle mede a sensibilidade de um critério finito. As funções alteradas não são a zeta de
+Riemann e não se supõe que preservem o produto de Euler. A tabela não fornece uma região
+livre de zeros para ζ.
+
+
+
+
+Matemática experimental       •   Proposta para revisão independente
+
+PRIME RESEARCH LAB        /   NOTA DE INVESTIGAÇÃO                           14 DEZ 2026    /      02
+
+
+
+
+02    /   PROVA PROPOSTA
+
+
+Uma única família é suficiente
+Escreva ξ(s) = s(s−1) π^(−s/2) Γ(s/2) ζ(s)/2. Pela simetria funcional, F(z) = ξ(½+√z) é inteira,
+de ordem ½, e F(0) ≠ 0. O produto de Hadamard de gênero zero dá F(z) = F(0) ∏ (1+λz/200),
+com λ = −200/z₀ para cada zero z₀ de F, contado com multiplicidade. Temos Σ |λ| < ∞. O fator
+200 melhora a escala computacional.
+
+ G = F′/F,      mⱼ = (−1)ʲ 200^(j+1) [zʲ]G = Σ λ^(j+1).
+
+Defina H(r,h) pela entrada mᵢ₊ⱼ₊ₕ, com índices de 0 a r−1 e h = 0 ou 1. Para um polinômio real
+p de grau abaixo de r, a forma quadrática correspondente é
+
+ Qₕ(p) = Σ λ^(1+h) p(λ)².
+
+O quadrado é algébrico, sem conjugação. Os termos conjugados dão uma soma real. Sob RH, λ
+= 200/γ² é positivo para cada par de zeros ½ ± iγ. Assim as duas formas são estritamente
+positivas para p não nulo, pois o suporte é infinito.
+
+Recíproca por um polinômio que isola o par
+Suponha um λ = w não real. Escolha 0 < b < |w|. Há apenas finitos valores distintos de módulo
+≥ b. Forme o polinômio real A anulando todos esses valores exceto w e seu conjugado, com
+um fator linear por valor. Para cada N, defina
+
+ p_N(x) = (x/|w|)^N A(x) (a_N + b_N x).
+
+Escolha os dois coeficientes reais para que p_N(w) = i/√w. Isso é possível porque 1 e w formam
+uma base real de ℂ. Os coeficientes permanecem limitados, pois |(w/|w|)^N| = 1 e A(w) ≠ 0. O
+par contribui com −2 vezes a multiplicidade de w para Q₀. Os demais termos de módulo ≥ b
+desaparecem.
+
+Sobre o disco |x| ≤ b, temos |p_N(x)| ≤ C(b/|w|)^N com C independente de N. Portanto o
+restante é limitado em módulo por C²(b/|w|)^(2N) Σ |λ| e tende a zero. Q₀ torna-se negativo em
+algum grau finito. Um λ real negativo também daria contradição por isolamento com
+p_N(w)=1. Isso prova a recíproca.
+
+Consequência
+A semidefinição positiva de H(r,0) para todo r equivale a RH. A família deslocada é útil para
+detectar algumas falhas mais cedo. A demonstração não estabelece a hipótese de positividade
+em todas as ordens.
+
+
+
+
+Matemática experimental   •   Proposta para revisão independente
+
+PRIME RESEARCH LAB        /   NOTA DE INVESTIGAÇÃO                            14 DEZ 2026     /   03
+
+
+
+
+03    /   COTA UNIFORME
+
+
+Como um quarteto pode escapar
+Para o controle, substitua F por F(z)(1+wz/200)(1+conj(w)z/200), com w = 200/(T+iδ)². Em s
+surgem os quatro zeros indicados na página 1. A contribuição extra à forma Qₕ é 2
+Re[w^(1+h) p(w)²].
+
+Redução a uma atualização de posto dois
+Para r = 128 fixe h e fatore H = LLᵀ. As linhas de L inversa são os coeficientes cᵢⱼ de polinômios
+ortonormais Pᵢ na forma original. Escreva p = Σ xᵢ Pᵢ e uᵢ = w^((1+h)/2) Pᵢ(w). Se a e b são as
+partes real e imaginária de u, a nova matriz nessa base é
+
+ I + 2aaᵀ − 2bbᵀ.
+
+O determinante relativo é (1+2‖a‖²)(1−2‖b‖²)+4(a·b)². A parte negativa tem posto no máximo
+um, logo o sinal positivo desse determinante garante definição positiva. Para atualizar vários
+quartetos, basta limitar a soma das contribuições negativas.
+
+Controle de todas as alturas acima de um corte
+Se T ≥ T₀ e |δ| ≤ ½, ponha R = 200/T₀². Temos |w| ≤ R e |arg w| ≤ 1/T₀. Usando |sin v| ≤ |v| e
+j+(1+h)/2 ≤ j+1+h, obtemos
+
+ Bₕ = 2 R^(1+h) T₀⁻² Σᵢ (Σⱼ |cᵢⱼ| (j+1+h) Rʲ)² ≥ 2‖b‖².
+
+Com T₀ = 3.000, o cálculo a 7.168 bits dá B₀ < 0,027063 e B₁ < 0,037196. Em particular, 26 B₁
+< 0,968 e 26 B₀ < 0,704. Para um vetor unitário, as parcelas negativas somadas ficam abaixo
+de 1. As matrizes de ordem inferior são submatrizes principais.
+
+Extensão a infinitos quartetos
+Escolha uma altura Tⱼ ≥ 3.000 j para cada j ≥ 1. Cada cota individual cai pelo menos como
+Bₕ/j⁴. A soma não excede (4/3) Bₕ por comparação com uma integral. O produto dos novos
+fatores converge uniformemente em compactos pois Σ |wⱼ| < ∞. A soma dos momentos
+converge absolutamente, e a margem positiva permanece no limite.
+
+Este argumento é uma demonstração proposta com constantes computacionais. A perda de
+sensibilidade decorre da transformação que leva alturas grandes para pontos próximos de
+zero.
+
+
+
+
+Matemática experimental   •   Proposta para revisão independente
+
+PRIME RESEARCH LAB        /    NOTA DE INVESTIGAÇÃO                        14 DEZ 2026    /     04
+
+
+
+
+04    /   AUDITORIA
+
+
+Como reproduzir e interpretar
+Dois cálculos e um controle de precisão
+Execute python -m pip install python-flint==0.9.0 e, no diretório do pacote, rode python
+hankel_xi.py 128 6144 e python certificado.py 7168. O primeiro script calcula os coeficientes
+de ξ(½+t) até o grau 512. Checa se os intervalos ímpares contêm zero e usa os coeficientes
+pares para obter F. A divisão formal F′/F fornece os momentos até m₂₅₅.
+
+O primeiro teste aplica Cholesky diretamente, inclusive às matrizes alteradas. Os últimos pivôs
+antes da raiz, com os momentos reescalados, são aproximadamente 1,48707 × 10⁻⁵⁷⁵ e
+2,20900 × 10⁻⁵⁷⁸. Um intervalo contendo zero é inconclusivo. O sinal positivo foi separado de
+zero em todos os passos da função original.
+
+O segundo teste recalcula os momentos e usa os polinômios ortonormais e o determinante de
+posto dois. Confere os casos do primeiro método e acrescenta as alturas 150 e 175. Os dois
+cálculos compartilham a biblioteca Arb e a mesma construção dos momentos. Não equivalem a
+uma auditoria independente de software.
+
+Qual é a propriedade geométrica?
+Com todos os testes positivos, os polinômios têm produto interno dado pela matriz de
+momentos. Sob a identificação com o suporte positivo, a multiplicação por x é um operador
+limitado e autoadjunto, pois os pontos λ são reais e limitados. Essa interpretação depende da
+positividade global. Usá-la como premissa para demonstrar RH seria circular.
+
+O próximo problema é produzir uma decomposição em quadrados para Q₀ diretamente da
+função ξ, sem conhecer seus zeros. O produto de Euler é uma restrição adicional que os
+controles sintéticos não preservam. É preciso justificar qualquer passagem do semiplano de
+convergência à linha crítica.
+
+Antecedentes e limites da contribuição
+R. Zhang, On Power Sums of Positive Numbers. Critérios por momentos.
+NIST DLMF, § 25.10. Zeros e linha crítica.
+Platt e Trudgian. Verificação da RH até a altura 3 × 10¹².
+FLINT. Séries de potências com aritmética de bolas reais.
+
+O critério de momentos tem antecedentes. Não reivindicamos ineditismo, recorde de
+verificação ou prova de RH. A nota e os experimentos estão em revisão. Nenhum resultado foi
+promovido a teorema formal do laboratório.
+
+
+
+
+Matemática experimental    •   Proposta para revisão independente
+

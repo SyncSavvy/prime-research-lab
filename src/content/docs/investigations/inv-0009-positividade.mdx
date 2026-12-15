@@ -1,0 +1,76 @@
+---
+title: "INV-0009 · Positividade entre primos e zeros"
+description: "Um teste que elimina o polo da função zeta e revela uma obstrução nos cortes finitos da soma aritmética."
+---
+
+**Em investigação.** A matriz construída diretamente com os primos é positiva. Ao mudar de coordenada e dividir pelas fatoriais de Taylor, essa garantia se perde. Investigamos uma forma de separar o efeito da truncagem do problema da linha crítica.
+
+## Qual é a dificuldade?
+
+Para $s>1$, as derivadas alternadas de $V=(\log\zeta)''$ são momentos da medida positiva que põe massa $\Lambda(n)\log(n)n^{-s}$ no ponto $\log n$. A forma quadrática de Hankel é uma soma de quadrados com esses pesos. Já os momentos de [INV-0008](/investigations/inv-0008-intrinsic-arithmetic-geometry/) usam outra função e outra variável.
+
+## Uma identidade no ponto s = 2
+
+Escreva $F(z)=\xi(1/2+\sqrt z)$, $G=F'/F$, $z_0=9/4$, $z=z_0-v$, $y=\sqrt z$ e $s=1/2+y$. Com $\psi=\Gamma'/\Gamma$, temos para $|v|<2$:
+
+$$
+G(z_0-v)=\frac1{2-v}
+ +\frac{\psi(s/2)-\log\pi}{4y}
+ -\sum_{n\ge 2}\frac{\Lambda(n)n^{-s}}{2y}.
+$$
+
+Segue da derivação logarítmica de $\xi$. Nessa região $\Re y>1/2$, o que justifica a expansão aritmética. Sob RH, cada zero distinto de $F$ em $-\gamma^2$ contribui, com multiplicidade, com a sequência de momentos $(z_0+\gamma^2)^{-j-1}$. Os testes aqui usam o centro deslocado $z_0$, em vez da origem.
+
+**Falha local.** Para um termo positivo do somatório, divida os coeficientes pelo termo constante e use $v/z_0$ como variável. Com $x=3\log n/2$ os três primeiros coeficientes são $1,(1+x)/2,(3+3x+x^2)/8$. O determinante de ordem dois é $(1-x-x^2)/8<0$ para todo $n\ge2$ com peso não nulo. Uma soma de matrizes indefinidas pode ser positiva. Por isso o bloco completo foi testado separadamente.
+
+## Um teste que elimina o polo
+
+Denote por $c_j$ os coeficientes em $v$ e tome
+
+$$
+Q_k=c_k-4c_{k+1}+4c_{k+2}.
+$$
+
+Trata-se da forma de Hankel do polinômio $1-2X$ com deslocamento $k$. Para momentos positivos vale $Q_k\ge0$. A parcela $1/(2-v)$ desaparece exatamente. Sob RH temos uma soma positiva de pesos $(z_0+\gamma^2)^{-k-1}$ multiplicados por $(1-2/(z_0+\gamma^2))^2$.
+
+**Proposição para revisão.** Substitua a soma por $2\le n\le N$, preservando as demais parcelas. Para todo $N$ fixo, $Q_k$ fica estritamente negativo para todo $k$ suficientemente grande.
+
+**Demonstração proposta.** Depois de remover o polo, o resto truncado é analítico no plano de $v$ cortado em $[z_0,\infty)$ pela raiz principal. Não há polos da digama nesse domínio. Na extremidade do corte, sua expansão é $-C_N/\sqrt{z_0-v}+O(1)$, com
+
+$$
+C_N=\frac{\log\pi-\psi(1/4)}4+
+\frac12\sum_{2\le n\le N}\Lambda(n)n^{-1/2}>0.
+$$
+
+A positividade usa que a digama cresce no semieixo positivo e $\psi(1)<0$. A expansão é convergente em potências da raiz. Por transferência de singularidades, o coeficiente do resto é assintótico a $-C_N z_0^{-k-1/2}/\sqrt{\pi k}$. Portanto o filtro multiplica o termo líder por $(1-2/z_0)^2=1/81$. A conclusão é para cada corte fixo. Não se pode levar essa estimativa ao limite em $N$ sem uniformidade. Para $F$ verdadeiro a simetria funcional remove o ramo em zero, pois $F(0)\ne0$.
+
+## Medidas com bolas Arb
+
+| Corte em n | Primeiro índice negativo de Q |
+| --- | ---: |
+| 2 | 0 |
+| 10 | 1 |
+| 100 | 5 |
+| 1.000 | 9 |
+| 10.000 | 14 |
+| Função completa | Nenhum de 0 a 29 |
+
+A 1.024 bits o determinante do bloco aritmético positivo antes da subtração vale aproximadamente $-0{,}00398034$. Para a expressão completa é $+1{,}88364\times10^{-9}$. A segunda avaliação pela função completada confirma a sobreposição dos intervalos dos 32 coeficientes. Esses testes finitos não provam RH.
+
+## Próxima pergunta
+
+Que tamanho de corte, em função de $k$, preserva o sinal com erro controlado? A meta é limitar a cauda antes de formar o determinante. As Partes III e IV e os programas de controle estão nos arquivos de pesquisa da sessão SES-0023.
+
+Referências: [NIST DLMF, §27.4](https://dlmf.nist.gov/27.4) e [Flajolet e Odlyzko, Singularity Analysis of Generating Functions](https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf).
+
+## Uma cota para controlar o corte
+
+Para $0<r<2$, ponha $b=\sqrt{9/4-r}$ e $d=b-1/2>0$. Em $|v|=r$ temos $\Re y\ge b$. Como $\Lambda(n)\le\log n$, para $N\ge3$ a cauda omitida tem módulo no máximo $N^{-d}(\log N/d+1/d^2)/(2b)$ por comparação integral. Pela estimativa de Cauchy aplicada a cada coeficiente,
+
+$$
+|Q_k-Q_k^{(N)}|\le
+\frac{(1+2/r)^2}{2b r^k}N^{-d}
+\left(\frac{\log N}{d}+\frac{1}{d^2}\right).
+$$
+
+Se o valor truncado ficar acima da margem, o sinal positivo se transfere à expressão completa. A estimativa não fornece uma margem positiva uniforme em todos os índices e pode ser muito conservadora.

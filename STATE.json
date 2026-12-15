@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-13T22:49:00-03:00",
-  "lastSessionId": "SES-0012",
+  "updatedAt": "2026-12-15T00:12:00-03:00",
+  "lastSessionId": "SES-0023",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -36,7 +36,20 @@
     "THM-0016",
     "THM-0017",
     "QST-0006",
-    "EXP-0006"
+    "EXP-0006",
+    "INV-0006",
+    "INV-0007",
+    "INV-0008",
+    "DEF-0011",
+    "DEF-0012",
+    "LEM-0012",
+    "LEM-0013",
+    "THM-0018",
+    "THM-0019",
+    "THM-0020",
+    "QST-0007",
+    "EXP-0008",
+    "INV-0009"
   ],
   "queue": [
     {
@@ -160,8 +173,10 @@
   "nextSteps": [
     "Revisar #15 e #26 sem promover estados científicos.",
     "Revisão independente de THM-0010 a THM-0017.",
-    "Avaliar protocolo v1.1 e proteção administrativa de main."
+    "Avaliar protocolo v1.1 e proteção administrativa de main.",
+    "Revisão independente de INV-0006 a INV-0009 e dos módulos Lean antes de promover qualquer resultado.",
+    "Revisar o erro de truncagem de INV-0009."
   ],
-  "activeBranch": "feat/task-dispatcher-ops",
-  "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
+  "activeBranch": "research/consolidacao-inv-0009",
+  "mainHeadCommit": "b9c49ec240e3f867bca3165eb1285e9719b150da"
 }

@@ -1,0 +1,78 @@
+---
+title: "INV-0008: Geometria Intrínseca do Espectro Aritmético Infinito"
+description: Dossiê científico da métrica de Fubini–Study de Ψ_n(s,t) = n^(-s/2) exp(it ln n)/√ζ(s), curvatura gaussiana K(s), problema inverso, inversão racional livre de π, erro de Gauss e questão aberta da linha crítica (QST-0007 / Stieltjes–Hankel).
+---
+
+import ResearchStatus from '../../../components/research/ResearchStatus.astro';
+import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import Definition from '../../../components/mathematics/Definition.astro';
+import Theorem from '../../../components/mathematics/Theorem.astro';
+import Lemma from '../../../components/mathematics/Lemma.astro';
+import Counterexample from '../../../components/mathematics/Counterexample.astro';
+import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
+import LeanProof from '../../../components/lean/LeanProof.astro';
+
+<ResearchStatus id="INV-0008" />
+
+## Síntese e Conexão com o Programa do Laboratório
+
+Esta investigação (`INV-0008`) revisa criticamente, reproduz e amplia as Partes I e II recebidas em `INB-0015` (*Curvatura e primos* e *Geometria e erro de Gauss*), integrando-as rigorosamente às frentes anteriores:
+
+- **`INV-0005` (Gás de Riemann):** $\Psi(s,t) = e^{-(s/2-it)H}\mathbf{1}/\sqrt{\zeta(s)}$ é o estado coerente térmico–fase associado exatamente ao Hamiltoniano diagonal $H|n\rangle = (\ln n)|n\rangle$, com entropia $H(s) = \ln\zeta(s) - s(\ln\zeta)'(s)$ e $H'(s) = -sV(s)$.
+- **Issue #37 / `REV-0009` / `INV-0006`–`INV-0007`:** A métrica $V(s) = (\ln\zeta)''(s) = \sum_{n \ge 1} \Lambda(n)\ln(n)\,n^{-s}$ relaciona-se ao observável discreto $B(n) = \Lambda(n)^2$ pela identidade exata $V(s) = \sum_{n \ge 1}\sqrt{B(n)}\ln(n)\,n^{-s} = \sum_{k \ge 1} k P''(ks)$, com o fator $k$ indispensável em potências $p^k$ ($k \ge 2$).
+
+---
+
+## 1. Construção de Fubini–Study e Curvatura Gaussiana (`DEF-0011`, `THM-0018`)
+
+<Definition id="DEF-0011" />
+
+<Theorem id="THM-0018" />
+
+Achados independentes confirmados na revisão adversarial (`REV-0010`):
+1. **Singularidade removível de $K(s)$ em $s = 1$:** Embora $V(s)$ tenha polo duplo em $s = 1$ (raio de convergência $R_V = 1$ em $s = 2$), $K(s) = -4 + O((s-1)^2)$ estende-se holomorficamente a $s = 1$, ampliando o raio de convergência em $s = 2$ para $R_K \approx 2{,}30$ ($|V_{60}| = 61{,}0$ vs $|K_{60}| = 4{,}63 \times 10^{-21}$).
+2. **Limiar exato de mergulho isométrico de revolução em $\mathbb{R}^3$:** Para $d\ell^2 = V(s)(ds^2/4 + dt^2)$, existe imersão isométrica local de revolução se e somente se $|V'(s)| \le V(s)$ (`rev_embed_cond` em Lean 4), satisfeita para $s \ge s_{\mathrm{crit}} \approx 4{,}009364$ e **violada** em $(1, s_{\mathrm{crit}})$.
+3. **Curvatura geodésica vs. gaussiana:** As linhas $t = t_0$ são geodésicas ($\kappa_g = 0$); os meridianos $s = s_0$ têm $\kappa_g(s_0) = V'(s_0)/V(s_0)^{3/2} \to -2$ em $s \to 1^+$ (horociclos de $\mathbb{H}^2$ de curvatura $-4$).
+
+---
+
+## 2. Problema Inverso da Curvatura e Inversão Racional (`LEM-0012`, `LEM-0013`, `THM-0019`)
+
+<Lemma id="LEM-0012" />
+
+<Theorem id="THM-0019" />
+
+<Lemma id="LEM-0013" />
+
+---
+
+## 3. Linha Crítica: Simetria, Momentos de Stieltjes–Hankel e Operadores (`DEF-0012`, `THM-0020`, `QST-0007`)
+
+<Definition id="DEF-0012" />
+
+<Theorem id="THM-0020" />
+
+<OpenProblem id="QST-0007" />
+
+<Counterexample
+  title="Contraexemplos de Simetria Funcional, Degenerescências e Falsos Positivos Numéricos"
+  witness="K_{p}(s) ≡ −4 (|P|=1); K_2(s) ≡ +4 em ζ_2(s)=1+2^(-s); f(s)=ξ(s)·Q_{σ,τ}(s−1/2) simétrica positiva em ℝ com det(H_5) < 0 em σ=0.05; compostos 150 e 192 em s=80,120"
+  recordPath="research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+>
+  1. **Degenerescências da curvatura:** Todo conjunto unitário $\{p\}$ dá $K_{\{p\}} \equiv -4$; deslocar $s$ por $+0{,}05$ corrompe a recuperação já no 3º primo; para $P = \{2,5,7,11,13\}$, $K_P(s) \to -4^-$ sem divergir para $-\infty$.
+  2. **Limites de simetria funcional:** Tanto $f(s) = \xi(s)\cdot Q_{\sigma,\tau}(s - 1/2)$ (estritamente positiva em $\mathbb{R}$) quanto a função de Davenport–Heilbronn (1936) satisfazem simetria funcional exata e possuem zeros fora da linha crítica.
+  3. **Suficiência finita falsa:** Para $\sigma = 0{,}05, \tau = 14{,}1347$, os determinantes de Hankel permanecem positivos para $r = 1, 2, 3, 4$ e só se tornam negativos em $r = 5$ — confirmando que nenhuma verificação finita $r \le R$ demonstra RH.
+</Counterexample>
+
+---
+
+## 4. Evidência Experimental (`EXP-0008`) e Formalização Lean 4
+
+- **Reprodução verbatim:** `curvatura_primos.py`, `gauss_curvatura.py` e `estabilidade.py` reproduzidos integralmente (`gauss_601.csv` com diferença máxima $1{,}82 \times 10^{-12}$).
+- **Escalamento e estresse (`adversarial_inverse_exp.py`):** Recuperação exata de **50 primos até 229** (`s=500, dps=1300`, erro máx. $0{,}0238$) e **100 primos até 541** (`s=1200, dps=3200`, erro máx. $0{,}0197$), mais **50 primos via Bernoulli racional exato** (`s=2048`), confirmando a lei de separação de primos gêmeos $s \gtrsim \frac{q}{2}\ln(2q)$ e o mal-condicionamento $\kappa(A) \approx 3{,}04 \times 10^{40}$ em Prony.
+- **Momentos de Stieltjes–Hankel sem zeros (`critical_line_hankel_exp.py`, 160 dígitos):** Concordância de até **36 dígitos** com 250 zeros de referência, $\det H_r > 0$ e $\det H'_r > 0$ para todo $r = 1 \dots 10$, coeficientes de Li $\lambda_1 \dots \lambda_{12} > 0$, e quebra explícita de positividade nos contraexemplos com quarteto fora da linha crítica.
+- **Formalização Lean 4 (`formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean`):** 18 teoremas algébricos e de matrizes de momentos finitas compilados sem `sorry` nem axiomas artificiais (mantidos em `IN_PROGRESS` até aprovação do CI no PR; não alegam formalização analítica completa).
+
+<LeanProof id="THM-0018" />
+
+<ResearchHistory id="INV-0008" />

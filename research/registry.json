@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-12T23:35:00-03:00",
+  "updatedAt": "2026-12-15T00:12:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -3559,6 +3559,845 @@
         "Confirmar aprovação de ci-lean.yml para ArithmeticSpectrum.lean antes de qualquer promoção formal.",
         "Após merge do PR #12, conectar explicitamente DEF-0008, THM-0006 e THM-0007 nas dependências de THM-0015.",
         "Avançar QST-0006 (polos de F_k*(s) e resíduos de C*(s) em ρ/2)."
+      ]
+    },
+    {
+      "id": "INV-0006",
+      "type": "investigation",
+      "title": "Ondas dos divisores, reconstrução e deslocamento acumulado",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Estudar a reconstrução de n por zeros de W_n numa janela fixa, a média do deslocamento geométrico e a estrutura residual de QST-0005.",
+      "assumptions": [
+        "n inteiro positivo, n ≥ 2 para o deslocamento",
+        "Zeros exatos na reconstrução teórica"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0008",
+        "THM-0001"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0005",
+        "QST-0004",
+        "QST-0005",
+        "OPN-0001"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-13-INB-0011.md",
+        "src/content/docs/investigations/inv-0006-ondas.mdx",
+        "https://dlmf.nist.gov/27.11",
+        "https://arxiv.org/abs/2612.09198"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "Mateus Nunes e ChatGPT, propostas sem revisão independente",
+        "inboxPath": "research/inbox/2026-12-13-INB-0011.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0006-ondas.mdx",
+      "docSlug": "investigations/inv-0006-ondas",
+      "proofPath": "src/content/docs/investigations/inv-0006-ondas.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/wave_residual.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-13T23:56:00-03:00",
+      "updatedAt": "2026-12-13T23:56:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#15",
+        "#26"
+      ],
+      "relatedPRs": [
+        "#29"
+      ],
+      "nextSteps": [
+        "Revisar a assíntota e a precisão da reconstrução.",
+        "Formalizar a obstrução módulo 7 e estudar outras famílias."
+      ]
+    },
+    {
+      "id": "INV-0007",
+      "type": "investigation",
+      "title": "Harmônicos dos momentos geométricos dos divisores",
+      "domain": "analytic-number-theory",
+      "researchLine": 9,
+      "statement": "Investigar a separação entre primos, potências próprias de primos e inteiros com fatores primos distintos pelas médias de Fourier do deslocamento logarítmico. Reconstruir um deslocamento desconhecido pela fase dos períodos sobreviventes.",
+      "assumptions": [
+        "n, k inteiros positivos e q inteiro ≥ 2",
+        "Janela triangular finita somente para k = 2",
+        "Para o ensaio de fase, 1 ≤ h ≤ H e origem relativa conhecida."
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0006",
+        "THM-0001",
+        "DEF-0002"
+      ],
+      "thematicLinks": [
+        "INV-0006",
+        "INV-0003"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0012.md",
+        "src/content/docs/investigations/inv-0007-harmonics.mdx",
+        "https://arxiv.org/abs/2509.24456",
+        "research/inbox/2026-12-14-INB-0013.md",
+        "https://www.pdmi.ras.ru/EIMI/2014/EG/presentations/Valery%20Liskovets.pdf"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "Mateus Nunes e ChatGPT, propostas sem revisão independente",
+        "inboxPath": "research/inbox/2026-12-14-INB-0012.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0007-harmonics.mdx",
+      "docSlug": "investigations/inv-0007-harmonics",
+      "proofPath": "src/content/docs/investigations/inv-0007-harmonics.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/harmonic_bounds.py",
+        "experiments/python/phase_recovery.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-14T00:35:45-03:00",
+      "updatedAt": "2026-12-14T00:42:13-03:00",
+      "revision": 2,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#33"
+      ],
+      "nextSteps": [
+        "Revisar a margem, a diagonal e a janela triangular.",
+        "Investigar cotas com o máximo divisor comum.",
+        "Revisar a recuperação por fase e a tolerância a ruído."
+      ]
+    },
+    {
+      "id": "DEF-0011",
+      "type": "definition",
+      "title": "Estado Coerente Aritmético Ψ(s,t) e Métrica de Fubini–Study dℓ² = V(s)(ds²/4 + dt²)",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Para s > 1 e t ∈ ℝ, define-se o estado unitário Ψ(s,t) ∈ ℓ²(ℤ_{>0}; ℂ) por Ψ_n(s,t) := n^{−s/2} exp(it ln n) / √ζ(s), induzindo na convenção dℓ² = ‖dΨ‖² − |⟨Ψ, dΨ⟩|² a métrica riemanniana dℓ² = V(s)(ds²/4 + dt²) com V(s) = Var_{p(s)}(ln n) = (ln ζ)''(s), curvatura gaussiana K(s) = −2(VV'' − V'²)/V³ e entropia de Shannon H(s) = ln ζ(s) − s(ln ζ)'(s).",
+      "assumptions": [
+        "s > 1",
+        "t ∈ ℝ",
+        "Convenção projetiva dℓ² = ‖dΨ‖² − |⟨Ψ, dΨ⟩|²"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0006",
+        "DEF-0009"
+      ],
+      "thematicLinks": [
+        "INV-0005",
+        "INV-0008",
+        "THM-0018",
+        "LEM-0012"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0015.md",
+        "research/reviews/2026-12-14-REV-0010.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0015), auditada independentemente em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "papers/intrinsic-arithmetic-geometry/main.tex",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.weighted_var_identity",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "Núcleo finito da variância ponderada e negatividade de curvatura formalizado sem sorry em IntrinsicArithmeticGeometry.lean; parte analítica em ℓ² permanece informal."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Confirmar ci-lean.yml e revisão humana antes de qualquer promoção formal."
+      ]
+    },
+    {
+      "id": "DEF-0012",
+      "type": "definition",
+      "title": "Função Inteira F(z) = ξ(1/2 + √z), Derivada Logarítmica G(z) e Matrizes de Stieltjes–Hankel H_r, H'_r",
+      "domain": "analytic-number-theory",
+      "researchLine": 12,
+      "statement": "Com ξ(s) = (1/2)s(s−1)π^{−s/2}Γ(s/2)ζ(s) = ξ(1−s), define-se a função inteira de ordem 1/2 dada por F(z) := ξ(1/2 + √z) (independente do ramo pela paridade de ξ(1/2+w)), sua derivada logarítmica G(z) := F'(z)/F(z) = ∑_{k≥0} (−1)^k m_k z^k em |z| < R_0, e as matrizes de Hankel H_r := (m_{i+j})_{0≤i,j<r} e H'_r := (m_{i+j+1})_{0≤i,j<r}.",
+      "assumptions": [
+        "ξ(1/2) ≠ 0",
+        "Expansão local em |z| < R_0 = min |ρ − 1/2|²"
+      ],
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0006",
+        "OPN-0001"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "THM-0020",
+        "QST-0007",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "research/reviews/2026-12-14-REV-0010.md",
+        "research/reviews/2026-12-14-REV-0010-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Questão proposta por Mateus Nunes e ChatGPT, formulada e auditada em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "papers/intrinsic-arithmetic-geometry/main.tex",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.finiteMoment",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "Definição finita de momentos de Stieltjes e formas quadráticas de Hankel formalizadas em IntrinsicArithmeticGeometry.lean; parte inteira/analítica de F(z) permanece informal."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/critical_line_hankel_exp.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Relacionar formalmente os momentos m_k com coeficientes de Li e polinômios de Jensen em QST-0007."
+      ]
+    },
+    {
+      "id": "THM-0018",
+      "type": "theorem",
+      "title": "Geometria Intrínseca de Fubini–Study de Ψ(s,t): Negatividade, Singularidade Removível em s=1 e Limiar Isométrico",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Para s > 1, a métrica de Fubini–Study de Ψ(s,t) é dℓ² = V(s)(ds²/4 + dt²) com V(s) = (ln ζ)''(s) = ∑_{n≥1} Λ(n)ln(n)n^{−s} > 0, curvatura gaussiana estritamente negativa K(s) = −2(VV'' − V'²)/V³ = −2 Var_w(k ln p)/V(s) < 0, entropia H'(s) = −sV(s) e curvatura geodésica meridiana κ_g(s) = V'(s)/V(s)^{3/2}. Ademais: (1) K(s) tem singularidade removível em s = 1 com K(1) = −4; (2) um único fator de Euler (1 − p^{−s})^{−1} tem K_{p}(s) ≡ −4; (3) imersão isométrica local de revolução em ℝ³ existe se e somente se |V'(s)| ≤ V(s), isto é, s ≥ s_crit ≈ 4,009364.",
+      "assumptions": [
+        "s > 1",
+        "Convenção dℓ² = ‖dΨ‖² − |⟨Ψ, dΨ⟩|²"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0011",
+        "THM-0005",
+        "THM-0013"
+      ],
+      "thematicLinks": [
+        "INV-0005",
+        "INV-0008",
+        "LEM-0012",
+        "THM-0019"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0015.md",
+        "research/reviews/2026-12-14-REV-0010.md",
+        "papers/intrinsic-arithmetic-geometry/main.tex"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "ChatGPT via Mateus (INB-0015), verificado e estendido (singularidade removível e limiar isométrico) em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "research/reviews/2026-12-14-REV-0010.md",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.weighted_var_pos_of_two",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "Núcleo algébrico finito (weighted_var_pos_of_two, weighted_curv_neg, single_euler_curv_const, rev_embed_cond) compilado e auditado em Lean 4; parte analítica infinita não formalizada."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Sinal positivo em soma finita de 2 estados, limite −4/α em densidade α e obstrução de imersão isométrica em 1 < s < s_crit.",
+          "witness": "ζ_2(s) = 1 + 2^{−s} dá K_2 ≡ +4 > 0; |V'(s)| > V(s) para 1 < s < 4,009364.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Submeter revisão independente externa para eventual promoção de PROOF_PROPOSED para VERIFIED_INFORMALLY."
+      ]
+    },
+    {
+      "id": "LEM-0012",
+      "type": "lemma",
+      "title": "Lema da Primeira Contribuição Ausente na Curvatura Gaussiana K_P(s) − K_A(s)",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Para qualquer subconjunto de primos P ⊆ ℙ com |P| ≥ 2 e prefixo finito não vazio A ⊂neq P, escrevendo a = ln(min P), q = min(P \\ A), b = ln q, r = b/a > 1, U = V_A e w = (V_P − U)/U, vale a identidade exata K_P − K_A = −2[(ln(1+w))'' − w(ln U)'']/[U(1+w)] e o assintótico K_P(s) − K_A(s) ∼ −2 r²(r−1)² exp((2a − b)s) quando s → +∞.",
+      "assumptions": [
+        "P ⊆ ℙ com |P| ≥ 2",
+        "A ⊂neq P prefixo finito não vazio",
+        "s suficientemente grande"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0011",
+        "THM-0018"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "THM-0019",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0015.md",
+        "research/reviews/2026-12-14-REV-0010.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (Curvatura_e_primos.pdf / INB-0015), auditado em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "research/reviews/2026-12-14-REV-0010.md",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.curvature_sub_identity",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "Identidade exata de subtração (curvature_sub_identity) e recuperação quadrática de r (quadratic_r_recovery) formalizadas em Lean 4; parte assintótica permanece informal."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Subconjunto sem divergência para −∞ e degenerescência unitária.",
+          "witness": "P = {2,5,7,11,13} tem 2a − b = ln(4/5) < 0 e K_P(s) → −4⁻; |P| = 1 tem K_P ≡ −4.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Ampliar busca bibliográfica antes de qualquer avaliação de originalidade."
+      ]
+    },
+    {
+      "id": "THM-0019",
+      "type": "theorem",
+      "title": "Identificabilidade Assintótica de P por K_P(s), Equação Integral de Liouville e Limite de Post–Widder",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Com a coordenada s fixada e |P| ≥ 2, o perfil assintótico K_P(s) determina univocamente o conjunto de primos P por indução (recuperando p_1, p_2 da taxa λ e amplitude C de K_P+4 e o próximo primo por q = e^{2a} lim_{s→∞} [D_A(s)/D_A(s+h)]^{1/h}). Ademais, u = ln V satisfaz u(s) = 2 ln a − as − (1/2) ∫_s^∞ (v−s)K(v)e^{u(v)} dv (unicidade em cauda por contração com δ = min(a, b−a) > 0), e Post–Widder recupera π(N) no limite teórico a partir de P(s)/s.",
+      "assumptions": [
+        "P ⊆ ℙ com |P| ≥ 2",
+        "Coordenada s (origem e escala) conhecida",
+        "Dados assintóticos exatos (não garante estabilidade com ruído fixo)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "LEM-0012",
+        "THM-0018"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "LEM-0013",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0015.md",
+        "research/reviews/2026-12-14-REV-0010.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (INB-0015), auditado em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "research/reviews/2026-12-14-REV-0010.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Quebra por deslocamento de coordenada s, degenerescência unitária e inviabilidade prática de Post–Widder.",
+          "witness": "K(s + 0,05) interrompe recuperação em [2, 3]; Post–Widder exige j ≫ (N ln N)² derivadas.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Derivar cotas explícitas de erro finito para a inversão por K em função de s, N e precisão decimal."
+      ]
+    },
+    {
+      "id": "LEM-0013",
+      "type": "lemma",
+      "title": "Inversão Racional Livre de π via D(s) = ζ(s−2)ζ(s+2)/ζ(s)² e Cota Explícita para q ≤ 100",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Para s ≥ 4 par, D(s) = ζ(s−2)ζ(s+2)/ζ(s)² = R(s−2)R(s+2)/R(s)² ∈ ℚ cancela exatamente π e satisfaz ln D(s) = ∫_{−2}^{2} (2−|u|)V(s+u) du. Após remover um prefixo A, ln D_A(s) = ∑_{m=p^k, p∉A} (m−1/m)² m^{−s}/k; para q ≤ 100 e s ≥ 1024 par, 0 ≤ L_s/T_s − 1 < 7,49 × 10^{−5}, garantindo arredondamento racional exato de √((D_A(s)−1)/(D_A(s+2)−1)) ao primo q.",
+      "assumptions": [
+        "s ≥ 4 par (cota explícita para s ≥ 1024 par e q ≤ 100)"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0011",
+        "THM-0005"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "THM-0019",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-14-INB-0015.md",
+        "research/reviews/2026-12-14-REV-0010.md"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "ChatGPT via Mateus (Curvatura_e_primos.pdf p. 4 / INB-0015), verificado em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "research/reviews/2026-12-14-REV-0010.md",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.rational_diff_sq_identity",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "Núcleos algébricos e de arredondamento racional exato (rational_diff_sq_identity, floor_sqrt_rat_iff, half_round_sq_iff) formalizados em Lean 4."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Não transferência automática da cota racional para a inversão por curvatura K(s).",
+          "witness": "D(s) mede média integral de V(s), não K(s) diretamente.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Estender a cota explícita para q ≤ 229 e s = 2048 (já reproduzido em EXP-0008)."
+      ]
+    },
+    {
+      "id": "THM-0020",
+      "type": "theorem",
+      "title": "Equivalência Condicional entre a Hipótese de Riemann e a Positividade das Matrizes de Stieltjes–Hankel H_r, H'_r",
+      "domain": "analytic-number-theory",
+      "researchLine": 12,
+      "statement": "Com F(z) = ξ(1/2+√z) e G(z) = F'(z)/F(z) = ∑_{k≥0} (−1)^k m_k z^k, a Hipótese de Riemann equivale à positividade simultânea H_r ≻ 0 e H'_r ≻ 0 para todo r ≥ 1 (equivalentemente, G é função de Stieltjes). A simetria funcional ξ(s)=ξ(1−s) isoladamente não implica RH (contraexemplos: f(s)=ξ(s)·Q_{σ,τ}(s−1/2) positiva em ℝ e Davenport–Heilbronn 1936). Atenção: trata-se de equivalência clássica conhecida, NÃO de demonstração da RH.",
+      "assumptions": [
+        "Fatoração de Hadamard de F(z) de ordem 1/2",
+        "Teorema clássico dos momentos de Stieltjes (1894) e princípio da identidade"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0012",
+        "OPN-0001"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "QST-0007",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "research/reviews/2026-12-14-REV-0010.md",
+        "research/reviews/2026-12-14-REV-0010-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Investigação da Fase 6 (Mateus Nunes, ChatGPT e revisão adversarial Antigravity REV-0010)",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "research/reviews/2026-12-14-REV-0010.md",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.shifted_hankel_quadForm_nonneg",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "Formalizados em Lean 4 os núcleos finitos de positividade de matrizes de Gram, Hankel H_r, Hankel deslocada H'_r e desigualdade 2×2 de Turán–Hankel para medidas finitas positivas (NÃO formaliza RH)."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/critical_line_hankel_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Contraexemplo simétrico positivo em ℝ com zeros fora da linha crítica quebra positividade de Hankel apenas em r = 5.",
+          "witness": "f(s) = ξ(s)·Q_{0.05, 14.1347}(s−1/2): det H_r, det H'_r > 0 para r=1..4, mas det H_5 = −9,31e−67 < 0.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Preservar estritamente como equivalência condicional e encaminhar obstáculos abertos em QST-0007."
+      ]
+    },
+    {
+      "id": "QST-0007",
+      "type": "research_question",
+      "title": "Propriedade Geométrica Intrínseca que Force Re(ρ) = 1/2 sem Pressupor a Hipótese de Riemann",
+      "domain": "analytic-number-theory",
+      "researchLine": 12,
+      "statement": "Existe alguma propriedade geométrica intrínseca da superfície de Fubini–Study de Ψ(s,t) (ou do produto de Euler em K(s) e V(s)) capaz de demonstrar a positividade de Stieltjes–Hankel H_r, H'_r ≻ 0 para todo r ≥ 1 — ou construir um operador autoadjunto independente dos zeros — sem já pressupor a Hipótese de Riemann?",
+      "assumptions": [
+        "Simetria funcional isolada é insuficiente (refutada por contraexemplos)",
+        "Operador de Jacobi dos momentos só é real/autoadjunto após provar H_r, H'_r ≻ 0 (= RH)"
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0011",
+        "DEF-0012",
+        "THM-0020",
+        "OPN-0001"
+      ],
+      "thematicLinks": [
+        "INV-0005",
+        "INV-0008",
+        "QST-0006",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "research/reviews/2026-12-14-REV-0010.md",
+        "research/reviews/2026-12-14-REV-0010-bibliography.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Proposta por Mateus Nunes e ChatGPT, estruturada em REV-0010",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/intrinsic_geometry/critical_line_hankel_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Funções simétricas com zeros fora da linha crítica demonstram a insuficiência da simetria funcional isolada.",
+          "witness": "f(s) = ξ(s)·Q_{σ,τ}(s−1/2) e função de Davenport–Heilbronn (1936).",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Investigar se a equação integral de Liouville ou a estrutura multiplicativa de Euler impõe obstruções quantitativas aos menores de Hankel de G(z) sem invocar zeros."
+      ]
+    },
+    {
+      "id": "EXP-0008",
+      "type": "experiment",
+      "title": "Reprodução Verbatim, Estresse Inverso (50–100 Primos), Prony e Momentos de Stieltjes–Hankel sem Zeros",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Reprodução verbatim de curvatura_primos.py, gauss_curvatura.py (601 pontos, max_abs_diff = 1,82e−12) e estabilidade.py, ampliada por baterias adversariais: recuperação exata de 50 primos (s=500, dps=1300) e 100 primos (s=1200, dps=3200) via K(s) e 50 primos via Bernoulli racional (s=2048); falsos positivos compostos em s=80,120; condicionamento κ(A) ≈ 3,04e40 em Prony; momentos de Stieltjes m_0..m_{21} sem zeros em 160 dígitos (36 dígitos de concordância com 250 zeros), det H_r, det H'_r > 0 para r=1..10, Li λ_1..λ_{12} > 0 e quebra de positividade em contraexemplos com quarteto fora da linha crítica.",
+      "assumptions": [
+        "Python 3.13.14 + mpmath 1.3.0 + numpy 2.3.4 + scipy 1.16.3",
+        "Zero uso de zeros de referência como entrada oculta dos estimadores"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0011",
+        "DEF-0012",
+        "THM-0018",
+        "THM-0019",
+        "THM-0020"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "LEM-0012",
+        "LEM-0013",
+        "QST-0007"
+      ],
+      "sourceRefs": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py",
+        "experiments/python/intrinsic_geometry/critical_line_hankel_exp.py",
+        "experiments/results/exp-0008-adversarial-inverse.json",
+        "experiments/results/exp-0008-calibrated-scaling.json",
+        "experiments/results/exp-0008-critical-line-hankel.json"
+      ],
+      "origin": {
+        "kind": "agent",
+        "attribution": "Experimentalist / Antigravity (reprodução verbatim + baterias adversariais de INB-0015 / REV-0010)",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py",
+        "experiments/python/intrinsic_geometry/critical_line_hankel_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Falsos positivos compostos em s insuficiente e subfluxo aparente de autovalores em float64 para H_9, H_{10}.",
+          "witness": "Compostos 150 (s=80) e 192 (s=120); float64 dá −5,47e−17 em H'_9 apesar de det H'_9 = +1,545e−268 em 160 dps.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Integrar dados reais verificados no módulo visual interativo da Fase 8 (branch de engenharia separada)."
+      ]
+    },
+    {
+      "id": "INV-0008",
+      "type": "investigation",
+      "title": "Investigação H: Geometria Intrínseca do Espectro Aritmético Infinito (Fubini–Study, Problema Inverso e Stieltjes–Hankel)",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Estudar a superfície riemanniana induzida por Ψ_n(s,t) = n^{−s/2} exp(it ln n)/√ζ(s) em ℙ(ℓ²), sua curvatura gaussiana K(s) = −2(VV''−V'²)/V³, a reconstrução inversa de subconjuntos de primos P (|P| ≥ 2) via K_P(s) e via inversão racional livre de π, a extração local de frequências por Prony comparada ao erro de Gauss, e a questão aberta da linha crítica (QST-0007) sob simetria funcional, positividade de Stieltjes–Hankel e operadores autoadjuntos.",
+      "assumptions": [
+        "Nenhuma alegação de prova da Hipótese de Riemann",
+        "Separação estrita entre núcleo algébrico formalizado em Lean 4 e resultados analíticos/abertos"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0011",
+        "DEF-0012",
+        "LEM-0012",
+        "LEM-0013",
+        "THM-0018",
+        "THM-0019",
+        "THM-0020"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "INV-0005",
+        "LEM-0008",
+        "OPN-0001",
+        "QST-0007",
+        "EXP-0008"
+      ],
+      "sourceRefs": [
+        "papers/intrinsic-arithmetic-geometry/main.tex",
+        "research/inbox/2026-12-14-INB-0015.md",
+        "research/reviews/2026-12-14-REV-0010.md",
+        "research/reviews/2026-12-14-REV-0010-bibliography.md",
+        "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Contribuições ChatGPT via Mateus (INB-0015) + revisão adversarial, experimentos ampliados e formalização algébrica Antigravity (REV-0010)",
+        "inboxPath": "research/inbox/2026-12-14-INB-0015.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx",
+      "docSlug": "investigations/inv-0008-intrinsic-arithmetic-geometry",
+      "proofPath": "papers/intrinsic-arithmetic-geometry/main.tex",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/IntrinsicArithmeticGeometry.lean",
+        "declaration": "PrimeLab.Geometry.hankel_quadForm_nonneg",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-14-REV-0010.md",
+        "notes": "18 teoremas algébricos/finitos compilados sem sorry e auditados em 82/82 declarações locais; mantidos em IN_PROGRESS até CI Lean no PR."
+      },
+      "experiments": [
+        "experiments/python/intrinsic_geometry/adversarial_inverse_exp.py",
+        "experiments/python/intrinsic_geometry/critical_line_hankel_exp.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Degenerescências da curvatura, falsos positivos numéricos e contraexemplos de simetria funcional preservados.",
+          "witness": "Catálogo completo em research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md.",
+          "recordPath": "research/refuted/2026-12-14-counterexamples-intrinsic-geometry.md"
+        }
+      ],
+      "createdAt": "2026-12-14T23:20:00-03:00",
+      "updatedAt": "2026-12-14T23:20:00-03:00",
+      "revision": 1,
+      "reviewStatus": "IN_REVIEW",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão externa pelo ChatGPT e aprovação humana de REV-0010 e dos 18 teoremas finitos em Lean 4.",
+        "Integrar o Observatório Geométrico interativo (branch de engenharia separada feat/intrinsic-geometry-observatory).",
+        "Avançar QST-0007 investigando restrições multiplicativas sobre os menores de Hankel de G(z)."
+      ]
+    },
+    {
+      "id": "INV-0009",
+      "type": "investigation",
+      "title": "Transporte de positividade entre primos e zeros",
+      "domain": "analytic-number-theory",
+      "researchLine": 10,
+      "statement": "Separar a positividade de Gram aritmética dos momentos centrados de ξ. Investigar a obstrução causada por todo corte fixo da soma de von Mangoldt e controlar o erro para cada ordem.",
+      "assumptions": [
+        "Centro z = 9/4 e corte n ≤ N nas potências primas",
+        "Propostas em revisão, sem hipótese de localização dos zeros para o teste de truncagem"
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0012"
+      ],
+      "thematicLinks": [
+        "INV-0008",
+        "QST-0007",
+        "THM-0020"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-15-INB-0016.md",
+        "src/content/docs/investigations/inv-0009-positividade.mdx",
+        "research/inbox/2026-12-15-parte-III.txt",
+        "research/inbox/2026-12-15-parte-IV.txt",
+        "https://dlmf.nist.gov/27.4",
+        "https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf"
+      ],
+      "origin": {
+        "kind": "chatgpt_via_mateus",
+        "attribution": "Mateus Nunes e ChatGPT, para revisão independente",
+        "inboxPath": "research/inbox/2026-12-15-INB-0016.md"
+      },
+      "originalityAssessment": "nao_avaliado",
+      "docPath": "src/content/docs/investigations/inv-0009-positividade.mdx",
+      "docSlug": "investigations/inv-0009-positividade",
+      "proofPath": "src/content/docs/investigations/inv-0009-positividade.mdx",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/positivity/ponte.py",
+        "experiments/python/positivity/certificado.py",
+        "experiments/python/positivity/nucleo.py",
+        "experiments/python/positivity/euler.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-15T00:12:00-03:00",
+      "updatedAt": "2026-12-15T00:12:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar a transferência no plano cortado e a estimativa de Cauchy.",
+        "Buscar uma cota inferior para a forma completa em todas as ordens."
       ]
     }
   ]
