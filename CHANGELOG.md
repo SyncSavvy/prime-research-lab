@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0024 · 15/12/2026 · INV-0009, Parte VI
+
+INB-0017 propõe positividade em todos os deslocamentos para matrizes até ordem 128. Usa Platt–Trudgian e interpolação intervalar. Ordem arbitrária e QST-0007 continuam em aberto. Sem promoção de status ou merge.
+
 ## SES-0023 · 15/12/2026 · Consolidação em revisão
 
 Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 59 itens da base e reúne 71 IDs anteriores. INV-0009 é o 72º item, em investigação. Não há aprovação científica ou prova de RH.

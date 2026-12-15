@@ -1,0 +1,3 @@
+128 intervalos disjuntos. B, M, eps, M eps: [3.169266e+9 +/- 1.24e+2] [3.169266e+9 +/- 1.24e+2] [8.497250488947e-11 +/- 4.53e-24] [0.2693005 +/- 3.19e-8]
+erro normalizado, cota inicial e razao: [0.5374446802 +/- 4.73e-11] [0.3690798463 +/- 3.65e-11]
+Norma de avaliacao ao quadrado, cota no centro 9/4: [65.2268967218246 +/- 5.07e-15]

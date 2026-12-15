@@ -89,3 +89,18 @@ $$
 
 O programa `certificado_q0.py` usa bolas Arb a 256 bits, a função gama e a soma até mil. Sem avaliar a zeta nem importar seus zeros, resulta
 $0{,}00459<Q_0<0{,}02538$. Essa verificação vale para um único polinômio e deslocamento. Não implica positividade da matriz inteira.
+
+
+## Parte VI · Positividade em todos os deslocamentos
+
+**Proposta em revisão.** A ordem $r$ conta linhas. O deslocamento $k$ escolhe o primeiro momento. Para $0\le a\le9/4$, escreva $c_j(a)=[v^j]G(a-v)$, sem o fator 200 da Parte III. Propomos que, para $1\le r\le128$ e todo inteiro $k\ge0$,
+
+$$
+(c_{i+j+k}(a))_{0\le i,j<r}\succ0.
+$$
+
+Usamos a verificação publicada de [Platt e Trudgian](https://arxiv.org/abs/2004.09765) até a altura de três trilhões. Com 128 intervalos disjuntos contendo zeros sobre a linha, interpolamos polinômios de grau até 127. A contribuição acima de dois trilhões consome menos de 29% da margem fornecida pelos nós.
+
+Para $a=9/4$, a estimativa $Q_k>1/(250\cdot228^k)$ fornece um corte suficiente $N\ge10^{6+4k}$ para preservar o sinal. O corte varia com $k$. A prova não cobre ordem arbitrária nem amplia a altura verificada.
+
+[Prova e constantes](https://github.com/SyncSavvy/prime-research-lab/blob/research/consolidacao-inv-0009/research/inbox/2026-12-15-INB-0017.md) · [Certificado](https://github.com/SyncSavvy/prime-research-lab/blob/research/consolidacao-inv-0009/experiments/python/positivity/deslocamentos.py)

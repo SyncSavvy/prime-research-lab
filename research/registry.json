@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T00:12:00-03:00",
+  "updatedAt": "2026-12-15T00:32:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -4370,7 +4370,9 @@
         "research/inbox/2026-12-15-parte-III.txt",
         "research/inbox/2026-12-15-parte-IV.txt",
         "https://dlmf.nist.gov/27.4",
-        "https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf"
+        "https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf",
+        "research/inbox/2026-12-15-INB-0017.md",
+        "https://arxiv.org/abs/2004.09765"
       ],
       "origin": {
         "kind": "chatgpt_via_mateus",
@@ -4387,18 +4389,19 @@
         "experiments/python/positivity/certificado.py",
         "experiments/python/positivity/nucleo.py",
         "experiments/python/positivity/euler.py",
-        "experiments/python/positivity/certificado_q0.py"
+        "experiments/python/positivity/certificado_q0.py",
+        "experiments/python/positivity/deslocamentos.py"
       ],
       "counterexamples": [],
       "createdAt": "2026-12-15T00:12:00-03:00",
-      "updatedAt": "2026-12-15T00:12:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-15T00:32:00-03:00",
+      "revision": 2,
       "reviewStatus": "PENDING",
       "relatedIssues": [],
       "relatedPRs": [],
       "nextSteps": [
-        "Revisar a transferência no plano cortado e a estimativa de Cauchy.",
-        "Buscar uma cota inferior para a forma completa em todas as ordens."
+        "Auditar INB-0017 com intervalos e nós independentes.",
+        "Investigar a dependência da ordem da matriz e da altura externa verificada."
       ]
     }
   ]
