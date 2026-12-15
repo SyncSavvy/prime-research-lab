@@ -9,8 +9,8 @@ hero:
       link: /investigations/
       icon: right-arrow
       variant: primary
-    - text: Explorar Espaço de Expoentes (A/B)
-      link: /multiplicative-geometry/exponent-space/
+    - text: Explorar Geometria Multiplicativa
+      link: /multiplicative-geometry/exponent-space/#simulador
       icon: open-book
       variant: secondary
     - text: Como Ler Este Laboratório
@@ -26,6 +26,12 @@ import ScientificDiary from '../../components/research/ScientificDiary.astro';
 import HowToReadLab from '../../components/research/HowToReadLab.astro';
 
 <LabStatePanel />
+
+<nav class="prl-direct-links" aria-label="Acessos rápidos do laboratório">
+  <a href="/library/">Biblioteca Canônica ↗</a>
+  <a href="/multiplicative-geometry/exponent-space/#simulador">Simulador multiplicativo ↗</a>
+  <a href="/analytic-number-theory/intrinsic-geometry-observatory/">Observatório Geométrico ↗</a>
+</nav>
 
 <RecentDiscoveries />
 

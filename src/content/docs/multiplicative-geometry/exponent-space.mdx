@@ -1,6 +1,8 @@
 ---
 title: "3–4. Geometria Multiplicativa e Espaço de Expoentes Primos (A/B)"
-description: Representação de inteiros positivos como pontos no monoide comutativo livre de expoentes primos N^(P) com visualização 2D/3D interativa.
+description: Simulador interativo 2D/3D do monoide comutativo livre de expoentes primos N^(P) com acesso direto, controles laterais e teoria completa em seções recolhíveis.
+template: splash
+tableOfContents: false
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -11,7 +13,17 @@ import LeanProof from '../../../components/lean/LeanProof.astro';
 import ResearchHistory from '../../../components/research/ResearchHistory.astro';
 import { MultiplicativeSpace } from '../../../components/visualizations/MultiplicativeSpace';
 
-## A. Inteiros Positivos como Monoide Comutativo Livre
+<div class="prl-geometry-lab" id="simulador">
+
+<LinkButton href="https://github.com/SyncSavvy/zeta-lab" variant="secondary" icon="github" iconPlacement="start">Abrir Zeta Lab no GitHub</LinkButton>
+
+## Laboratório Interativo A/B: Projeções 2D/3D, Translações e Coordenadas
+
+<MultiplicativeSpace client:load />
+
+<details class="prl-theory-drawer">
+  <summary>Teoria e Demonstrações — A. Inteiros Positivos como Monoide Comutativo Livre (`DEF-0002`, `THM-0002`)</summary>
+  <div class="prl-theory-drawer-body">
 
 <Definition id="DEF-0002">
   Seja $M := \mathbb{N}^{(\mathbb{P})}$ o conjunto das funções $a : \mathbb{P} \to \mathbb{N}$ de **suporte finito**, isto é, tais que $\operatorname{supp}(a) := \{p \in \mathbb{P} : a_p > 0\}$ é finito, munido da soma coordenada a coordenada $(a + b)_p = a_p + b_p$ e do elemento neutro $0$ (sequência identicamente nula).
@@ -39,15 +51,14 @@ import { MultiplicativeSpace } from '../../../components/visualizations/Multipli
   Pela unicidade da fatoração, $\nu_p(mn) = \nu_p(m) + \nu_p(n)$ para todo $p \in \mathbb{P}$, isto é, $v(mn) = v(m) + v(n)$. A identidade $\Phi(v(n)) = n$ é o próprio enunciado do TFA, e $v(\Phi(a)) = a$ decorre da unicidade dos expoentes.
 </Proof>
 
-<LinkButton href="https://github.com/SyncSavvy/zeta-lab" variant="secondary" icon="github" iconPlacement="start">Abrir Zeta Lab no GitHub</LinkButton>
+  </div>
+</details>
 
-## Laboratório Interativo A/B: Projeções 2D/3D, Translações e Coordenadas
+<details class="prl-theory-drawer">
+  <summary>Exemplos Canônicos de Referência, Formalização em Lean 4 e Documentação Relacionada</summary>
+  <div class="prl-theory-drawer-body">
 
-Explore abaixo os exemplos de referência ($2 \times 2 = 4$, $6 \times 5 = 30$, $20 = 2^2 \cdot 5$, $100 = 2^2 \cdot 5^2$), selecione eixos primos arbitrários, aplique translações elementares $T_p(a) = a + e_p$ e inspecione a tabela completa de coordenadas de suporte finito:
-
-<MultiplicativeSpace client:load />
-
-## Exemplos Canônicos de Referência
+### Exemplos Canônicos de Referência
 
 | Inteiro $n$ | Fatoração | Coordenadas nos eixos $(2, 3, 5)$ | Sequência de translações a partir de $1$ |
 | :--- | :--- | :--- | :--- |
@@ -57,8 +68,21 @@ Explore abaixo os exemplos de referência ($2 \times 2 = 4$, $6 \times 5 = 30$, 
 | $30 = 6 \times 5$ | $2 \cdot 3 \cdot 5$ | $(1, 1, 1)$ | $T_5(T_3(T_2(0)))$ |
 | $100$ | $2^2 \cdot 5^2$ | $(2, 0, 2)$ | $T_5^2(T_2^2(0))$ |
 
-## Formalização em Lean 4
+### Formalização em Lean 4 (`THM-0002`)
 
 <LeanProof id="THM-0002" />
 
+### Documentação Relacionada
+
+- [1. Naturais e Inteiros Positivos](/fundamentals/natural-numbers/)
+- [2. Teorema Fundamental da Aritmética (`THM-0001`)](/fundamentals/fundamental-theorem/)
+- [5. Operadores de Translação Elementar (`T_p` e `S_p`)](/multiplicative-geometry/translation-operators/)
+- [6. Adição Transportada e Multiplicação (`⊕`)](/multiplicative-geometry/addition-vs-multiplication/)
+- [Dossiê Completo `INV-0001`](/investigations/inv-0001-exponent-monoid/)
+
 <ResearchHistory id="DEF-0002" />
+
+  </div>
+</details>
+
+</div>
