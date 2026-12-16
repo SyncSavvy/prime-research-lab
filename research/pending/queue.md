@@ -1,9 +1,10 @@
 # Fila de Pendências Científicas e Técnicas (`research/pending`)
 
-Fila após integração do catálogo e da geometria espectral (59 registros).
+Fila de revisão da consolidação.
 
 | Prioridade | ID | Tarefa | Estado / Pré-requisito |
 | :--- | :--- | :--- | :--- |
+| P1 | `INV-0009` | Revisar o filtro de Hankel e a cauda aritmética | `OPEN` |
 | P0 | `CI-LEAN-PR` | CI Lean na main do PR #4: run 49038362059, 26 declarações auditadas | `CONCLUÍDO` |
 | P0 | `LEAN-PROMOTION` | THM-0001 e THM-0002: promoção integrada (PR #6, evidência REV-0004) | `INTEGRADO` |
 | P0 | `PR-CONSOLIDATION` | PR #12 (`SES-0008` — Momentos Geométricos dos Divisores) integrado na `main` (`a5231dc`) | `INTEGRADO` |

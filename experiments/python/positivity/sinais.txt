@@ -1,0 +1,7 @@
+100 primeiro s inteiro positivo 8 cota 16 valores nesse primeiro s [-0.00289016830805 +/- 3.25e-15] [9.29958757907e-5 +/- 2.17e-17]
+200 primeiro s inteiro positivo 10 cota 18 valores nesse primeiro s [-0.000696340445284 +/- 2.05e-17] [0.000251516522679 +/- 4.35e-16]
+1000 primeiro s inteiro positivo 14 cota 22 valores nesse primeiro s [-4.25388879542e-5 +/- 2.62e-17] [1.14512622202e-5 +/- 1.01e-17]
+3000 primeiro s inteiro positivo 17 cota 26 valores nesse primeiro s [-5.29684290449e-6 +/- 3.60e-18] [2.03626844945e-6 +/- 4.29e-18]
+10000 primeiro s inteiro positivo 20 cota 29 valores nesse primeiro s [-6.61352389832e-7 +/- 3.61e-19] [1.18644642767e-7 +/- 1.57e-19]
+1000000 primeiro s inteiro positivo 33 cota 42 valores nesse primeiro s [-8.06931497333e-11 +/- 4.42e-23] [4.93068501294e-11 +/- 7.26e-24]
+1000000000000 primeiro s inteiro positivo 72 cota 82 valores nesse primeiro s [-1.46779624808e-22 +/- 2.77e-34] [1.39220375192e-22 +/- 2.77e-34]

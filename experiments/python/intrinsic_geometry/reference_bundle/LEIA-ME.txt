@@ -1,0 +1,10 @@
+Prime Research Lab | Geometria e erro de Gauss
+Python 3 com numpy scipy mpmath matplotlib. Execute neste diretório
+python gauss_curvatura.py
+python estabilidade.py
+python grafico.py
+
+O primeiro comando gera gauss_601.csv e imprime a comparação com o crivo.
+local5 usa espectro_local.py. Z1 a Z300 usam pares de referência de mpmath.
+O segundo imprime dígitos significativos de entrada, quantidade de candidatos no semiplano superior e distância de cada um dos seis zeros de referência ao candidato mais próximo. Não exige correspondência bijetiva.
+O terceiro gera o gráfico da página 1. A nota explica hipóteses e limitações.

@@ -1,0 +1,7 @@
+inferior grau 6 minimo finito 1089/20000 minimo cauda 101/100
+superior grau 6 minimo finito 3167978283/320000000 minimo cauda 363/1600000000
+derivada grau 6 minimo finito 537939/20000 minimo cauda 4
+inclinacao grau 6 minimo finito 179271/5000 minimo cauda 10
+curvatura grau 13 minimo finito 1790734718684259/6400000000000 minimo cauda 2
+U2, razao e soma, cotas arredondadas para exibicao 1.31904319098 1.44982725918e-5 1.31906231511
+OK 1.14.0

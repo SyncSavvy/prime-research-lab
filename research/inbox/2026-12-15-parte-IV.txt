@@ -1,0 +1,254 @@
+PRIME RESEARCH LAB        /   NOTA DE INVESTIGAÇÃO                               14 DEZ 2026   /   01
+
+
+
+
+PARTE IV      /   UMA CONDIÇÃO QUE NÃO BASTA
+
+
+O núcleo e os zeros fora da linha
+Podemos deformar o núcleo de Riemann, preservar sua positividade e sua log-concavidade
+estrita, e ainda assim introduzir quatro zeros fora da linha crítica? A construção abaixo dá uma
+resposta afirmativa com parâmetros explícitos. A deformação deixa de obedecer à estrutura de
+série de Dirichlet da zeta.
+
+Um controle construído a partir da própria função ξ
+Escreva Ξ(t) = ξ(½+it), onde ξ(s) = s(s−1) π^(−s/2) Γ(s/2) ζ(s)/2. Escolha T ≥ 100, 0 < δ < ½
+e multiplique Ξ pelo polinômio real e par
+
+ R(t) = (1−t²/(T+iδ)²)(1−t²/(T−iδ)²) = 1−a t²+b t⁴.
+
+Aqui a = 2(T²−δ²)/(T²+δ²)² e b = 1/(T²+δ²)². Os novos zeros em s são ½ ± δ ± iT. Para t real, R
+é o quadrado de um módulo não nulo. Logo a modificação preserva exatamente os zeros de Ξ
+sobre o eixo real de t e suas multiplicidades.
+
+O que os testes veem no exemplo T = 3.000 e δ = ¼
+ Propriedade                                              Resultado da modificação
+
+ Simetrias de conjugação e reflexão                       Preservadas
+
+ Positividade do núcleo                                   Preservada
+
+ Log-concavidade estrita do núcleo                        Preservada
+
+ Hankel comum e deslocada até 128                         Ambas passam
+
+ Monotonia da série no eixo s > 1                         Falha em s = 17
+
+ Localização de todos os zeros na linha                   Falsa por construção
+
+
+Conclusão e limite
+A positividade de um núcleo produz uma matriz de Gram para suas próprias integrais de
+momentos. Os momentos da Parte III vêm da derivada logarítmica de outra função. Transferir a
+positividade entre essas duas construções exigiria uma propriedade adicional.
+
+A página 4 propõe uma cota que relaciona uma diferença aritmética à quantidade de zeros
+divergentes entre duas funções. Ela não compara a zeta a uma segunda função já conhecida
+com todos os zeros na linha. Não há demonstração de RH.
+
+
+
+
+Matemática experimental   •   Proposta para revisão independente
+
+PRIME RESEARCH LAB         /    NOTA DE INVESTIGAÇÃO                         14 DEZ 2026    /      02
+
+
+
+
+02    /   PROVA PROPOSTA COM CÁLCULO RACIONAL
+
+
+A deformação no domínio de Fourier
+Use a convenção Ξ(t) = ∫ Φ(u) exp(itu) du sobre a reta. Para u ≥ 0, ponha x = π exp(2u) e xₙ =
+n²x. A fórmula clássica do núcleo, reescalada para essa convenção, é
+
+ Φ(u) = 2 exp(u/2) Σₙ exp(−xₙ) p(xₙ),              p(x) = 2x²−3x.
+
+A identidade vem da integral de Mellin da theta, com duas integrações por partes inicialmente
+em Re s > 1. A transformação modular dá a extensão par e suave. O decaimento duplamente
+exponencial permite diferenciar a série localmente e integrar por partes. A multiplicação por R
+corresponde a Φ + aΦ′′ + bΦ⁽⁴⁾.
+
+Redução algébrica
+Na fórmula do núcleo, substitua p por P = p + a E²p + b E⁴p, onde Df = x f′ e Ef = 2Df +
+(½−2x) f. Cada E representa uma derivada em u, incluindo o peso exp(u/2−xₙ). A verificação
+em nucleo.py cobre o retângulo 0 ≤ a ≤ 2/100², 0 ≤ b ≤ 1/100⁴ inteiro, inclusive a função
+original.
+
+ 0,99 x² ≤ P(x) ≤ 2,1 x² exp((x−3)/20),              x ≥ 3.
+
+ 0 ≤ DP ≤ 7P,             xP²/2 − P D²P + (DP)² ≥ 0.
+
+Para a cota superior, troque a exponencial pelo polinômio de Taylor até grau quatro, que a
+minoriza. As cinco diferenças a verificar tornam-se polinômios com coeficientes racionais em x,
+a e b. Para 3 ≤ x < 40, substitua x = (3+40y)/(1+y) e multiplique por (1+y) elevado ao grau
+em x. Para x ≥ 40 use x = 40+y.
+
+Em cada coeficiente de y, conserve a constante, despreze monômios paramétricos positivos e
+avalie os negativos nos máximos de a e b. Para quatro das caudas todos os monômios já são
+positivos. Os limites inferiores obtidos são não negativos. A verificação utiliza somente
+operações racionais, sem amostrar uma grade.
+
+Consequência para cada parcela
+Na variável v = log x, a derivada logarítmica da parcela exp(−xₙ)P(xₙ) é dₙ = DP(xₙ)/P(xₙ) − xₙ.
+Sua segunda derivada logarítmica é ≤ −xₙ/2. Para concluir sobre a soma precisamos ainda
+controlar a variância das inclinações.
+
+
+
+
+Matemática experimental     •   Proposta para revisão independente
+
+PRIME RESEARCH LAB        /   NOTA DE INVESTIGAÇÃO                         14 DEZ 2026      /   03
+
+
+
+
+03    /   O TERMO DE VARIÂNCIA
+
+
+Log-concavidade da soma
+Escreva fₙ = exp(−xₙ)P(xₙ), S = Σ fₙ e use pesos fₙ/S. Duas derivações em v = log x dão a
+identidade exata
+
+ (log S)′′ = média de (log fₙ)′′ + Var(dₙ) ≤ −x/2 + Var(dₙ).
+
+O fator exp(u/2) acrescenta só uma função afim ao logaritmo. Como v = log π + 2u, a segunda
+derivada em u é quatro vezes a derivada em v de segunda ordem. Para controlar a variância,
+compare todas as inclinações com a primeira.
+
+ Var(dₙ) ≤ Σₙ≥₂ (fₙ/f₁)(dₙ−d₁)² ≤ Σₙ≥₂ Uₙ(x).
+
+Com k = n²−1, as desigualdades da página anterior dão a majorante
+
+ Uₙ(x) = (210/99) n⁴ exp(−19kx/20 + (x−3)/20) (kx+7)².
+
+Para x ≥ 3,1 e k ≥ 3, a derivada logarítmica em x é −19k/20 + 1/20 + 2k/(kx+7) < 0. Portanto
+basta usar x = 3,1. A razão Uₙ₊₁/Uₙ para n ≥ 2 é limitada por (3/2)⁴ (8/3)² exp(−19·5·3,1/20).
+De fato (n+1)/n ≤ 3/2 e a razão dos dois k consecutivos é no máximo 8/3.
+
+Minorando as exponenciais positivas dos denominadores pela série até grau 40, a conta
+racional dá U₂(3,1) < 1,32 e razão < 0,001. Assim a soma é menor que 1,33. Como π > 3,1,
+segue a cota em toda a semirreta e, por paridade e suavidade, na reta inteira.
+
+ d² log(Φ + aΦ′′ + bΦ⁽⁴⁾)/du² < 4(−1,55+1,33) = −0,88.
+
+
+Ligação com o teste de Hankel
+A Parte III estimou a perda de positividade após inserir esse mesmo quarteto. O cálculo foi
+repetido com 7.168 bits. Para T ≥ 3.000 e |δ| ≤ ½, a redução máxima relativa da forma
+quadrática é inferior a 0,027063 na família comum e a 0,037196 na deslocada, em ordem 128.
+As ordens menores são submatrizes principais. O programa certificado.py reproduz essas cotas
+usando Arb.
+
+
+
+
+Matemática experimental   •   Proposta para revisão independente
+
+PRIME RESEARCH LAB        /   NOTA DE INVESTIGAÇÃO                          14 DEZ 2026      /   04
+
+
+
+
+04    /   RIGIDEZ ARITMÉTICA
+
+
+Um coeficiente e muitos zeros
+Proposição para revisão. Sejam L₁ e L₂ séries de Dirichlet ordinárias normalizadas, com
+logaritmos dados por séries de Dirichlet absolutamente convergentes em Re s > 1. Suponha
+que o mesmo fator de completamento torne ambas inteiras de ordem no máximo 1, com zeros
+em 0 ≤ Re ρ ≤ 1. Escreva cₙ para o coeficiente de n⁻ˢ em log L₁ − log L₂. Conte as diferenças
+de multiplicidade em módulo, incluindo alturas positivas e negativas.
+
+ D(X) = Σ |m₁(ρ)−m₂(ρ)|,         |Im ρ| ≤ X.
+
+Para todo n ≥ 2, propomos a seguinte cota. O e no denominador é a base do logaritmo natural.
+
+ lim inf D(X)/X ≥ 2 |cₙ| log n / (π e n),        X → ∞.
+
+
+Demonstração
+Ponha W = (log L₁ − log L₂)′′. Os fatores de completamento se cancelam. Por Hadamard, W(s)
+= −Σ (m₁(ρ)−m₂(ρ))/(s−ρ)². O termo em ρ = 0, se houver, entra na mesma soma. Fixe σ > 1. A
+média de W(σ+it) exp(it log n) entre −Y e Y tende a cₙ (log n)² n⁻σ por convergência absoluta e
+ortogonalidade das frequências distintas.
+
+Fixe ε > 0 e separe os zeros em |Im ρ| ≤ (1+ε)Y e na cauda. Para cada termo interno, a
+integral do módulo na reta é π/(σ−Re ρ) ≤ π/(σ−1), antes da multiplicidade. Nos externos,
+|t−Im ρ| ≥ ε|Im ρ|/(1+ε). A cauda da média é o(1), pois a soma das multiplicidades divididas
+por |Im ρ|² converge fora de qualquer faixa central.
+
+ |cₙ| (log n)² n^(−σ) ≤ π D((1+ε)Y) / [2Y(σ−1)] + o(1).
+
+Passe ao limite inferior com X = (1+ε)Y e depois faça ε tender a zero. O máximo de
+(σ−1)n^(−σ) ocorre em σ = 1 + 1/log n, o que dá a cota. Portanto diferenças em apenas
+finitos zeros, ou mesmo em o(X) zeros, são impossíveis para séries distintas nesta classe.
+
+Controle de normalização
+Para L₁ = 1−2⁻ˢ e L₂ = 1, com completamento 1, a densidade exata é log 2/π. A cota com n =
+2 dá log 2/(πe). Não se pressupõe equação funcional nesta proposição. Não demonstramos que
+a projeção dos zeros da zeta sobre a linha crítica forneça outra série de Dirichlet.
+
+
+
+
+Matemática experimental   •   Proposta para revisão independente
+
+PRIME RESEARCH LAB        /        NOTA DE INVESTIGAÇÃO                      14 DEZ 2026    /   05
+
+
+
+
+05      /   CONTROLE E REPRODUÇÃO
+
+
+Onde a imitação falha
+Na variável s, a função modificada depois de remover o fator de completamento é Z(s) = ζ(s)
+Q(s−½), com Q(y) = 1+ay²+by⁴. Na semirreta real s > 1, ζ′ é estritamente negativa. Para Z
+acontece o contrário em algum ponto explícito.
+
+  S = ⌈2 log₂ T⌉ + 2,          Z′(S)/Z(S) > 0.
+
+Para T ≥ 100 temos a ≥ 1/T² e 1 < y = S−½ ≤ T. Logo Q(y) ≤ 4 e Q′(y)/Q(y) ≥ y/(2T²). Para s ≥
+10, por comparação da série de log n · n⁻ˢ com sua integral a partir de 2, temos
+
+  −ζ′/ζ ≤ 2^(−s) [log 2 + 2 log 2/(s−1) + 2/(s−1)²] < 2^(−s).
+
+Como 2^(−S) ≤ 1/(4T²), segue o sinal positivo para a deformação. A detecção usa apenas
+monotonia da série de coeficientes positivos. A proposição da página 4 é mais geral. Nem toda
+função com zeros fora da linha precisa falhar neste teste de sinal.
+
+ T   com δ = ¼                 Primeiro inteiro s ≥ 2 com Z′ > 0                   Cota S
+
+ 100                           8                                                   16
+
+ 200                           10                                                  18
+
+ 3.000                         17                                                  26
+
+ 1.000.000                     33                                                  42
+
+ 10¹²                          72                                                  82
+
+
+Reprodução e literatura
+O arquivo LEIA_ME.txt descreve as execuções. O argumento de log-concavidade combina
+álgebra racional e estimativas analíticas. O teste de Hankel e as avaliações numéricas de Z
+usam intervalos Arb. Nenhum desses resultados foi formalizado em Lean ou submetido a
+revisão independente.
+
+Csordas. Propriedades de convexidade do núcleo da função ξ.
+NIST DLMF, § 27.4. Séries de Dirichlet e produtos de Euler.
+Bombieri e Perelli. Zeros distintos de funções L sob hipóteses adicionais.
+
+Não há alegação de originalidade. A busca bibliográfica foi preliminar. Fica em aberto deduzir a
+positividade de Hankel em todas as ordens para a função original.
+
+
+
+
+Matemática experimental    •       Proposta para revisão independente
+
