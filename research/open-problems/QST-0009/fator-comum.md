@@ -66,6 +66,8 @@ O mesmo raciocínio não identifica sem definições as grandezas chamadas F_add
 
 **Próxima questão única.** Para o campo aditivo acima, vale $E_{\rm resto}+S_\cap=o(1/L)$ na escala crítica? Isso testaria a primeira ordem de cancelamento, ainda sem identificar o coeficiente de segunda ordem. A [nota de transferência](QST-0009-transferencia.md) explica por que mesmo uma cota uniforme mais fraca requer cautela.
 
+A [continuação da SES-0033](inversao-pares.md) inverte o termo compartilhado e explicita o erro de pares que precisa entrar nesse cancelamento.
+
 ## Fontes
 
 - [Goldston, Pintz e Yıldırım, Primes in Tuples IV, Teorema 2, (3.26)](https://arxiv.org/pdf/1103.5886). A formulação diádica é essencial.

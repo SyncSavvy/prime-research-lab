@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:15:35-03:00",
+  "updatedAt": "2026-12-15T22:21:30-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -4174,7 +4174,8 @@
         "research/open-problems/QST-0009/QST-0009-residual.md",
         "research/open-problems/QST-0009/QST-0009-transferencia.md",
         "research/open-problems/QST-0009/QST-0009-transicoes-auditoria.md",
-        "research/open-problems/QST-0009/fator-comum.md"
+        "research/open-problems/QST-0009/fator-comum.md",
+        "research/open-problems/QST-0009/inversao-pares.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -4193,15 +4194,15 @@
       "supersedes": null,
       "supersededBy": null,
       "createdAt": "2026-12-15T15:55:00-03:00",
-      "updatedAt": "2026-12-15T22:15:35-03:00",
-      "revision": 2,
+      "updatedAt": "2026-12-15T22:21:30-03:00",
+      "revision": 3,
       "reviewStatus": "PENDING",
       "relatedIssues": [
         "#42"
       ],
       "relatedPRs": [],
       "nextSteps": [
-        "Revisar a prova para S_cap e investigar se E_resto + S_cap = o(1/ln X) no campo aditivo. Separar esta questão da predição HL_full."
+        "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo."
       ]
     },
     {
