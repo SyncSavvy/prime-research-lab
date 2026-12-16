@@ -1,5 +1,42 @@
 # CHANGELOG.md
 
+## SES-0034 · 15/12/2026 · Integração e retificação
+
+[Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.
+
+
+## SES-0033 · 15/12/2026 · QST-0009
+
+[Inversão da contribuição dos pares com fator comum](research/open-problems/QST-0009/inversao-pares.md). Proposta de equivalência entre a constante crítica para todo c positivo e uma lei de segunda ordem dos pares de primos em escala logarítmica. O erro aritmético continua explícito. Sem promoção de resultado. [Verificações e limites](research/sessions/2026-12-15-SES-0033.md).
+
+## SES-0032 · 15/12/2026 · QST-0009 em revisão
+
+- [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
+- Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
+
+
+## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
+
+- Ingerida a demonstração do ChatGPT em `#issuecomment-7753543496` (`INB-0021`) e publicada a revisão analítica completa `research/reviews/2026-12-15-REV-0015.md` (decisão `DEC-0028`, registro 70 → 71 itens com `THM-0024` em `PROOF_PROPOSED`/`PENDING` e atualização de `QST-0009` em `OPEN`, sem nova `INV` e sem alterações de UI/Lean/CI).
+- Provados incondicionalmente (`THM-0024`): auditoria e nitidez da obstrução global $R_{\text{global}} \to \infty$ em $H = c X^\alpha \log X$; teoria do destendenciamento por blocos (fração removida $1 - 1/(24 V K^2)$, falha de $K$ fixo, diluição de denominador de $R_{\text{blk}}$, perda de flutuações via $[\Pi_K, T_H]$, largura ótima $W^* \asymp X^{2/3} L$) vs. destendenciamento contínuo sem perda ($F_{\text{add}}, F^\star, F_{\text{loc}}$); e decaimento incondicional exato $\operatorname{HL\_tail}(X, \alpha, \lfloor c X^\alpha \log X\rfloor) = \frac{1+k}{2\alpha k}(\frac{\log\log X}{\log X})^2 + \frac{(1+k)(\log c + \gamma + \log(2\pi) - 1)}{\alpha k}\frac{\log\log X}{(\log X)^2} + O(L^{-2}) \to 0$.
+- Derivada a estimativa condicional (sob $\text{HL}_{\text{unif}}$) de $R_{\text{res}}$ via fatores locais de dois canais $\mathcal{F}_{UV}(\ell; d)$ (incluindo inversão de sinal em $\alpha_0 \approx 0{,}361896$ e escala de transição $\Theta(1)$ em $H = X^\theta$), corrigidos os IDs arXiv em `REV-0014-bibliography.md` (Gorodetsky `arXiv:2111.00853`, Evans `arXiv:2102.12297`) e incluída verificação reproduzível enxuta em `experiments/python/qst0009_detrending_asymptotics.py`.
+
+## SES-0028 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0014`): Energia de Contraste Espectral Primo–Semiprimo
+
+- Ingerido o comentário #7738362107 da Issue #42 (`INB-0020`) mantendo foco exclusivo dentro de `INV-0010` (66 → 70 registros: `DEF-0014`, `THM-0023`, `EXP-0010`, `QST-0009`), acompanhado de `REV-0014`, bibliografia verificada (`REV-0014-bibliography.md`), catálogo de contraexemplos (`prime-semiprime-contrast-counterexamples.md`), decisão `DEC-0026` e Seção 5 em `inv-0010-sieve-energy-correlations.mdx`.
+- Executado `experiments/python/prime_semiprime_contrast.py` até $X = 10^8$ (`exp-0010-prime-semiprime-contrast.json` + gráfico `exp-0010-contrast-R-Delta.png`, erro sliding vs. FFT $\le 1{,}67\times 10^{-12}$): demonstrada inversão de sinal por deriva espacial dos semiprimos em $\alpha = 0{,}40 / 0{,}45$ ($R_{\text{global}} = 1{,}1514 \to R_{\text{block100}} = 0{,}9657$ em $X=10^8, H=3000$; contraexemplo sintético $14{,}4354 \to 0{,}9965$), efeito desprezível de `mod 12` ($< 2\times 10^{-4}$), e decomposição exata provando que 52%–72% da supressão residual vêm da cauda de congruências $p > y$ (`HL_tail`).
+- Formalizados **15 novos teoremas públicos** sem `sorry` em `formal/PrimeLab/Geometry/PrimeSemiprimeContrast.lean` (`lake build` + `AuditAxioms.lean` 91/91 sem violações; mantidos em `IN_PROGRESS` sem merge).
+
+## SES-0027 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0013`): Energia do Crivo, Correlações CRT e Transferência Global–Local
+
+- Ingerida a Issue #42 (`INB-0019`) e registrada `INV-0010` (`DEF-0013`, `THM-0021`, `LEM-0014`, `THM-0022`, `QST-0008`, `EXP-0009`) sem colisões com `PR #41` (59 → 66 itens), acompanhada de `REV-0013`, bibliografia (Gorodetsky 2024, Montgomery–Soundararajan 2004, Goldston–Montgomery 1987, Buchstab 1937), catálogo de obstruções e página MDX `inv-0010-sieve-energy-correlations.mdx`.
+- Implementado `experiments/python/sieve_energy.py` (`EXP-A`, `EXP-B` até $X=10^8$ com $H=1$, `EXP-C` com controles i.i.d., paridade e roda mod 30) e formalizados 12 teoremas finitos sem `sorry` em `formal/PrimeLab/Geometry/SieveEnergyCRT.lean`. Sem merge nem promoção prematura.
+
+## SES-0029 · 15/12/2026 · ENG: `ArithmeticPhaseObservatory` + Camada Geométrica Euler–Maclaurin e Correções do PR #43 (`feat/arithmetic-phase-observatory`)
+- Criado e aperfeiçoado o motor `src/lib/arithmeticPhase.ts`: continuação Euler–Maclaurin com cota analítica rigorosa (NIST DLMF §25.2.9) separada da estimativa heurística de arredondamento IEEE-754, tratamento exato do polo $s = 1$, avaliação Laurent–Stieltjes na vizinhança perfurada $0 < |s - 1| < 10^{-4}$ com cota rigorosa de Cauchy $|R_3(w)| \le 4(2|w|)^4/(1-2|w|)$ sem cancelamento $0/0$, singularidades removíveis $s_k = 1 + i\frac{2\pi k}{\ln 2}$, camada geométrica da espiral logarítmica assintótica $S_N(s) - \zeta(s) = N^{1-s}/(1-s) + O_s(N^{-\sigma})$ com fator radial por volta $k = \exp(2\pi(1-\sigma)/|t|)$ e classificação exata (`s.re === 1`, `s.im === 0`), composição multiplicativa de rotações primas e decomposição primos/semiprimos explicitamente distinguida de `INV-0010`.
+- Ampliado `src/components/visualizations/ArithmeticPhaseObservatory.tsx` com sobreposição da espiral na mesma escala/coordenadas, alternância escala fixa vs. escala automática, centragem em $0$ ou $\zeta(s)$, painel de referência geométrica e explicação dinâmica dos regimes ($\sigma > 1$, $\sigma = 1$, $\sigma < 1$, $t = 0$, $s = 1$).
+- Integrada e atualizada `src/content/docs/analytic-number-theory/arithmetic-phase-observatory.mdx` (documentando a relação geométrica como consequência clássica de NIST DLMF §25.2 sem alegação de originalidade), sidebar `9D`, links na home e em `euler-product-zeta.mdx`, estilos responsivos em `src/styles/custom.css` e suíte `tests/arithmetic_phase.test.ts` (malha multiprecisão de 12 pontos, 6 regimes geométricos e renderização SSR). Preservados integralmente os 59 registros canônicos e todas as visualizações existentes (`DEC-0027`).
+
 ## SES-0025 · 15/12/2026 · INV-0009, Parte VII
 
 INB-0018 propõe detectar um par não real por uma restrição bidimensional uniforme em centro e deslocamento. O modelo sintético passa até ordem 128 e falha na ordem 130. A equivalência proposta requer ordens ilimitadas e não prova RH. Revisão independente pendente.

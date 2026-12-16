@@ -1,0 +1,51 @@
+---
+title: "9D. Observatório de Fases Aritméticas"
+description: Observatório interativo de engenharia visual com três painéis sincronizados (plano complexo s = σ + it, grade de osciladores individuais e soma vetorial encadeada), camada geométrica clássica de Euler–Maclaurin (NIST DLMF §25.2), escala fixa/automática e composição multiplicativa de rotações.
+template: splash
+tableOfContents: false
+---
+
+import { ArithmeticPhaseObservatory } from '../../../components/visualizations/ArithmeticPhaseObservatory';
+
+<div class="prl-phase-page">
+
+<ArithmeticPhaseObservatory client:only="react">
+  <p slot="fallback" role="status">Carregando o plano complexo e os osciladores. O observatório interativo requer JavaScript.</p>
+</ArithmeticPhaseObservatory>
+
+<details class="prl-theory-drawer">
+  <summary>Referência geométrica clássica de Euler–Maclaurin (NIST DLMF §25.2) e controle numérico</summary>
+  <div class="prl-theory-drawer-body">
+
+### 1. Consequência clássica de Euler–Maclaurin (sem reivindicação de originalidade)
+
+Pela fórmula somatória clássica de Euler–Maclaurin para a função zeta de Riemann ([NIST DLMF §25.2](https://dlmf.nist.gov/25.2)), para todo $s = \sigma + it \in \mathbb{C} \setminus \{1\}$ e inteiro $N \ge 1$:
+
+$$
+S_N(s) - \zeta(s) \;=\; \sum_{n=1}^N n^{-s} - \zeta(s) \;=\; \frac{N^{1-s}}{1 - s} + \frac{1}{2} N^{-s} + O_s\!\left(N^{-\sigma - 1}\right) \;=\; \frac{N^{1-s}}{1 - s} + O_s\!\left(N^{-\sigma}\right).
+$$
+
+Assim, a trajetória discreta $S_N(s)$ acompanha a **espiral logarítmica assintótica** $u \mapsto \zeta(s) + \frac{u^{1-s}}{1-s}$ ($u \in [1, N]$), centrada exatamente em $\zeta(s)$ com raio teórico $R_{\text{th}}(N) = \frac{N^{1-\sigma}}{|1-s|}$ e desvio discreto de ordem $\frac{1}{2} N^{-\sigma}$. Quando $t \neq 0$, completar uma volta de $2\pi$ radianos exige $u \mapsto u\,e^{2\pi/|t|}$, multiplicando o raio teórico pelo **fator radial por volta**:
+
+$$
+k(\sigma, t) \;=\; \exp\!\left(\frac{2\pi(1 - \sigma)}{|t|}\right).
+$$
+
+- **$\sigma > 1$ ($t \neq 0$):** $0 < k < 1$ — espiral logarítmica **contrativa**, convergindo para o centro $\zeta(s)$.
+- **$\sigma = 1$ ($t \neq 0$):** $k = 1$ — **circunferência assintótica** de raio constante $R_{\text{th}} = 1/|t|$ centrada em $\zeta(1 + it)$, com oscilação perpétua de erro $O(N^{-1})$.
+- **$\sigma < 1$ ($t \neq 0$, incluindo a reta crítica $\sigma = 1/2$):** $k > 1$ — espiral logarítmica **expansiva** de raio $N^{1-\sigma}/|1-s|$ ($\propto \sqrt{N}$ em $\sigma = 1/2$), ainda centrada em $\zeta(s)$ (em particular, nos zeros não triviais $\rho_k = \frac{1}{2} + i\gamma_k$, o centro coincide com a origem $0$).
+- **Eixo real ($t = 0, \sigma \neq 1$):** não há rotação e o fator $k$ não se aplica; a soma parcial move-se puramente sobre $\mathbb{R}$, convergindo a $\zeta(\sigma)$ para $\sigma > 1$ e divergindo como $N^{1-\sigma}/(1-\sigma)$ para $\sigma < 1$.
+- **Polo simples ($s = 1$, isto é, $\sigma = 1, t = 0$):** não existe centro finito $\zeta(1)$; Euler–Maclaurin fornece a assintótica harmônica clássica $S_N(1) = H_N = \ln N + \gamma + \frac{1}{2N} + O(N^{-2})$.
+
+### 2. Controle numérico, pontos singulares e separação de cotas
+
+1. **Polo vs. vizinhança perfurada:** apenas $s = 1$ exato é polo (`zeta = null`, $\eta(1) = \ln 2$ exata). Em toda a vizinhança perfurada $0 < |s - 1| < 10^{-4}$, $\zeta(s)$ é **finita** e avaliada pela expansão de Laurent–Stieltjes $\frac{1}{w} + \gamma_0 - \gamma_1 w + \frac{\gamma_2}{2}w^2 - \frac{\gamma_3}{6}w^3$ ($w = s - 1$), cuja parte regular $g(w) = 1 - (1+w)\int_1^\infty \{x\}x^{-2-w}\,dx$ satisfaz $|g(w)| \le 4$ em $|w| = 1/2$ e fornece a cota rigorosa de Cauchy $|R_3(w)| \le \frac{4(2|w|)^4}{1 - 2|w|}$ ($|w| < 1/2$); $\eta(1 + w)$ é computada por série livre de cancelamento $0/0$ (distinta do valor constante $\ln 2$).
+2. **Singularidades removíveis de $(1 - 2^{1-s})^{-1}$:** nos pontos $s_k = 1 + i\frac{2\pi k}{\ln 2}$ ($k \in \mathbb{Z} \setminus \{0\}$), a avaliação por Euler–Maclaurin nunca divide por $1 - 2^{1-s}$, permanecendo estável e precisa.
+3. **Cota analítica rigorosa vs. estimativa heurística de arredondamento:** para $\sigma + 2M + 1 > 0$, o resto de truncamento de Euler–Maclaurin (DLMF §25.2.9) satisfaz o teorema analítico exato $|R_{N,M}(s)| \le \bigl(1 + \frac{|s+2M+1|}{\sigma+2M+1}\bigr)|T_{M+1}(s)|$; na vizinhança perfurada de $s = 1$, vale a cota rigorosa de Cauchy acima; em ambos os casos, a estimativa de arredondamento IEEE-754 é estritamente heurística e exibida separadamente.
+4. **Classificação exata dos regimes geométricos:** as fronteiras $\sigma = 1$ e $t = 0$ são verificadas por igualdade exata (`s.re === 1`, `s.im === 0`), evitando que pontos com $t$ pequeno não nulo (como $s = 1 + 10^{-10}i$) ou $\sigma$ próximo de $1$ recebam rótulos de fronteira incorretos.
+5. **Distinção frente à `INV-0010`:** no modo *Primos e semiprimos*, as somas $S_P(s)$ e $S_B(s)$ (e a diferença bruta $S_P - S_B$) operam em frequência logarítmica $\ln n$ sem normalização de densidade, sendo conceitualmente distintas do campo de contraste aditivo normalizado $F(n) = P(n)/a - B(n)/b$ estudado na `INV-0010`.
+
+  </div>
+</details>
+
+</div>

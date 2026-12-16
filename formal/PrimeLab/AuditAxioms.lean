@@ -79,6 +79,36 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Spectral.specMoment_zero_eq_cFun
 #print axioms PrimeLab.Spectral.specMoment_decomp
 #print axioms PrimeLab.Spectral.sym_card_decomp
+
+#print axioms PrimeLab.Geometry.local_energy_bias_variance
+#print axioms PrimeLab.Geometry.sieve_law_of_total_variance
+#print axioms PrimeLab.Geometry.sieve_increment_cs_nonneg
+#print axioms PrimeLab.Geometry.crt_coprime_indicator_mul
+#print axioms PrimeLab.Geometry.crt_zmod_sum_factor
+#print axioms PrimeLab.Geometry.sieve_mean_conservation
+#print axioms PrimeLab.Geometry.sieve_recurrence_p_ge_H
+#print axioms PrimeLab.Geometry.sieve_energy_H_one
+#print axioms PrimeLab.Geometry.sieve_energy_corr_expansion
+#print axioms PrimeLab.Geometry.corr_single_prime_dvd
+#print axioms PrimeLab.Geometry.corr_single_prime_not_dvd
+#print axioms PrimeLab.Geometry.norm_corr_single_prime_factors
+
+#print axioms PrimeLab.Geometry.contrast_sigma_sq_eq
+#print axioms PrimeLab.Geometry.contrast_sum_eq_zero
+#print axioms PrimeLab.Geometry.contrast_sq_sum_eq
+#print axioms PrimeLab.Geometry.contrast_eq_liouville
+#print axioms PrimeLab.Geometry.zero_ext_window_energy_eq_autocorr
+#print axioms PrimeLab.Geometry.card_powersetCard_mem
+#print axioms PrimeLab.Geometry.card_powersetCard_pair_mem
+#print axioms PrimeLab.Geometry.hypergeom_window_expectation_algebra
+#print axioms PrimeLab.Geometry.powersetCard_window_sq_avg
+#print axioms PrimeLab.Geometry.contrast_defect_diagonal_cancel
+#print axioms PrimeLab.Geometry.contrast_defect_at_one
+#print axioms PrimeLab.Geometry.stratum_variance_eq
+#print axioms PrimeLab.Geometry.stratified_reduces_to_global
+#print axioms PrimeLab.Geometry.contrast_polarization_identity
+#print axioms PrimeLab.Geometry.contrast_defect_at_two_of_no_adj
+
 #print axioms PrimeLab.Geometry.collision_unit_residue
 #print axioms PrimeLab.Geometry.moment_two_mod_three
 #print axioms PrimeLab.Geometry.variance_gap_sum
