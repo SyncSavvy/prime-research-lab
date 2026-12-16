@@ -4142,22 +4142,78 @@
       ]
     },
     {
-      "id": "QST-0009",
-      "type": "research_question",
-      "title": "Lei de Escala Assintótica do Resíduo de Contraste Além da Cauda CRT (p > y) no Regime Crítico H ≍ y ln y",
+      "id": "THM-0024",
+      "type": "theorem",
+      "title": "Obstrução Macroscópica Global, Teoria do Destendenciamento Espacial (Blocos e Perfil Contínuo) e Decaimento Incondicional de HL_tail em H = c X^α log X",
       "domain": "analytic-number-theory",
       "researchLine": 11,
-      "statement": "Após remover exatamente a deriva espacial (blocos) e a cauda de congruências dos primos não crivados HL_tail = (a/(1−w))(2/H)∑_{d<H}(H−d)(G_{Q_y}(d) − S(d)), qual é o comportamento assintótico exato do resíduo remanescente R_res(X, α, H) := (1 − R_det(H)) − HL_tail = P_resid + A_resid + PA_resid no regime crítico H = c · X^α ln X (onde HL_tail é Θ(1))? Em particular, R_res(X, α, c X^α ln X) converge para uma função positiva universal de (α, c) governada pelas variâncias finito-X de primos, semiprimos e y-rugosos (Montgomery–Soundararajan 2004, Evans 2023, Gorodetsky 2024) e pelas correlações promediadas de Liouville (Matomäki–Radziwiłł–Tao 2015), ou anula-se como O(1/ln X) quando X → ∞?",
+      "statement": "Para α ∈ (1/3, 1/2) e c > 0 fixos, L = log X, y = floor(X^α), k = log((1−α)/α), m = 2 log 2 − 1 e V = 1 − 2(log 2)² > 0, valem incondicionalmente (sem RH nem Hardy–Littlewood): (1) o perfil de deriva suave ψ(z) = f_P(Xz)/a − f_B(Xz)/b satisfaz ψ(z) = −(log z − m)/((1−α)kL) + O_α(L⁻²) uniformemente em [1, 2], donde (1/X) ∑_{n∈I} F(n) log(n/X) = −V/((1−α)kL) + O_α(L⁻²) e, para todo 1 ≤ H = o(X/L), J(H) ≥ (1+o(1)) H² V/((1−α)² k² L²) (cota assintoticamente exata para J_drift(H)) e liminf R_global(H) L³/H ≥ V/((1−α)² k(1+k)) > 0, implicando R_global → ∞ na escala H = floor(c X^α log X); (2) K blocos uniformes de largura W = X/K removem exatamente fração 1 − 1/(24 V K²) + O(K⁻⁴) da deriva, logo todo K = O(1) ainda diverge como X^α/(K² L²) e R_blk = J/(J_het + J_fluct) sofre diluição de denominador L²/X^α → 0, enquanto a subtração empírica de médias por bloco remove fração (H/W) R_cont(W) das flutuações (equilíbrio ótimo único em W* ≍ X^{2/3} L, erro O_α(X^{α−2/3})), ao passo que o destendenciamento contínuo por perfil suave F_add, F* = (ρ/(ab))(P − w(n)A) e F_loc = P/f_P − B/f_B remove 100% da deriva até O_α(exp(−c_α √L)) com 0% de perda de flutuações e identidade pontual exata F* − F_add ≡ −μ(A − f_A); (3) na escala H = floor(c X^α log X), a cauda de congruências HL_tail(X, α, H) = (a/(1−w))(2/H) ∑_{d<H}(H−d)(G_{Q_y}(d) − S(d)) sofre duplo cancelamento dos termos M₀/log y e −M₀/log² y e anula-se exatamente como ((1+k)/(2αk))(log log X / log X)² + ((1+k)(log c + γ + log(2π) − 1)/(αk))(log log X / (log X)²) + O_{α,c}((log X)⁻²) → 0.",
       "assumptions": [
-        "Regime cúbico 1/3 < α < 1/2, y = floor(X^α), destendenciamento espacial exato",
-        "Não assume a Hipótese de Riemann nem a Conjectura de Hardy–Littlewood"
+        "α ∈ (1/3, 1/2) e c > 0 fixos, X suficientemente grande (regime cúbico A = P + B disjunto)",
+        "Teorema dos Números Primos clássico com erro de de la Vallée Poussin e Lema 2 incondicional de Montgomery–Soundararajan (2004) para a série singular S(d); não assume RH nem a Conjectura de Hardy–Littlewood"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0022",
+        "THM-0023"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0009",
+        "EXP-0010"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7753543496",
+        "research/inbox/2026-12-15-INB-0021.md",
+        "research/reviews/2026-12-15-REV-0015.md",
+        "H. L. Montgomery & K. Soundararajan (2004), Lemma 2 (unconditional singular series average)"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Parte (1) proposta pelo ChatGPT (Issue #42 #7753543496 / INB-0021) e auditada/reforçada por Antigravity; partes (2) e (3) demonstradas independentemente em REV-0015 (SES-0030)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0021.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": "research/reviews/2026-12-15-REV-0015.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/qst0009_detrending_asymptotics.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-15T21:15:00-03:00",
+      "updatedAt": "2026-12-15T21:15:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Submeter as demonstrações de THM-0024 (partes 1–3 em REV-0015) à revisão independente do ChatGPT antes de qualquer promoção de status."
+      ]
+    },
+    {
+      "id": "QST-0009",
+      "type": "research_question",
+      "title": "Lei de Escala Assintótica do Resíduo Destendenciado de Contraste (Escala H = c X^α log X vs. Escala de Potência H = X^θ)",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Após destendenciamento contínuo sem perda de flutuações (F_add, F* ou F_loc; THM-0024), provou-se incondicionalmente que HL_tail(X, α, floor(c X^α log X)) ~ ((1+k)/(2αk)) (log log X / log X)² → 0 (não Θ(1)), enquanto sob Hardy–Littlewood quantitativo uniforme o resíduo destendenciado satisfaz R_res(X, α, floor(c X^α log X)) ~ ((1+k)/(2αk))(1/((1+k)²(1−α)²) − 1)(log log X / log X)² → 0 (com inversão de sinal em α₀ ≈ 0,361896) e a verdadeira transição Θ(1) ocorre em janelas de potência H = X^θ (α < θ < 1), com 1 − R_cont(X, α, X^θ) → (1/(k(1+k))) ∫_α^θ ((θ−u)/(u(1−u)²)) du para α < θ ≤ 1/2. Questão aberta incondicional: demonstrar (ou estabelecer cota não trivial / equivalência via fórmula explícita de Goldston–Montgomery com o polinômio de Dirichlet D_B(ρ)) o comportamento assintótico de R_cont e R_res sem assumir Hardy–Littlewood, superando o fato de que todos os fatores primos de B excedem X^α ≍ H/log X (fora das hipóteses de Evans 2023 e Gorodetsky 2024).",
+      "assumptions": [
+        "Regime cúbico 1/3 < α < 1/2, y = floor(X^α), destendenciamento contínuo por perfil suave (ou blocos com largura ótima W* ≍ X^{2/3} L)",
+        "Separação rigorosa entre resultados incondicionais (THM-0024) e estimativas condicionais sob Hardy–Littlewood quantitativo uniforme (REV-0015 Seção 4)"
       ],
       "status": "OPEN",
       "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
         "THM-0022",
-        "THM-0023"
+        "THM-0023",
+        "THM-0024"
       ],
       "thematicLinks": [
         "INV-0010",
@@ -4166,13 +4222,15 @@
       ],
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7753543496",
         "research/reviews/2026-12-15-REV-0014.md",
-        "research/reviews/2026-12-15-REV-0014-bibliography.md"
+        "research/reviews/2026-12-15-REV-0014-bibliography.md",
+        "research/reviews/2026-12-15-REV-0015.md"
       ],
       "origin": {
         "kind": "hybrid",
-        "attribution": "Questão única recomendada para continuidade científica derivada da decomposição de 4 termos em REV-0014 / EXP-0010 (SES-0028)",
-        "inboxPath": "research/inbox/2026-12-15-INB-0020.md"
+        "attribution": "Questão única de continuidade derivada em REV-0014 (SES-0028) e refinada rigorosamente após auditoria de #7753543496 e provas de THM-0024 em REV-0015 (SES-0030)",
+        "inboxPath": "research/inbox/2026-12-15-INB-0021.md"
       },
       "originalityAssessment": "nao_avaliado",
       "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
@@ -4180,21 +4238,22 @@
       "proofPath": null,
       "formalization": null,
       "experiments": [
-        "experiments/python/prime_semiprime_contrast.py"
+        "experiments/python/prime_semiprime_contrast.py",
+        "experiments/python/qst0009_detrending_asymptotics.py"
       ],
       "counterexamples": [],
       "supersedes": null,
       "supersededBy": null,
       "createdAt": "2026-12-15T15:55:00-03:00",
-      "updatedAt": "2026-12-15T15:55:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-15T21:15:00-03:00",
+      "revision": 2,
       "reviewStatus": "APPROVED",
       "relatedIssues": [
         "#42"
       ],
       "relatedPRs": [],
       "nextSteps": [
-        "Medir R_res ao longo de janelas escaladas H = c · y ln y (c ∈ {0,25, 0,5, 1, 2, 4}) para X = 10^6, 10^7, 10^8 e derivar a previsão de Gorodetsky (2024) + Evans (2023) para A_resid e PA_resid."
+        "Investigar sob RH + Correlação de Pares a equivalência explícita entre a integral de 1 − R_cont(X, α, X^θ) e o polinômio de Dirichlet D_B(ρ) via fórmula explícita de Goldston–Montgomery (1987), e testar se existe cota superior incondicional não trivial para J_add(H)."
       ]
     },
     {
@@ -4203,9 +4262,9 @@
       "title": "Investigação I: Propagação da Energia do Crivo por Eixos Primos, Correlações CRT e Contraste Espectral Primo–Semiprimo",
       "domain": "analytic-number-theory",
       "researchLine": 11,
-      "statement": "Investigar a propagação ortogonal da energia periódica do crivo E_Q(H) por eixos primos (Issue #42), a fatoração CRT e convergência das correlações normalizadas G_Q(d) para a série singular de Hardy–Littlewood S(d), a transferência global–local até X = 10⁸, e a energia de contraste espectral J(H) entre primos e semiprimos no regime cúbico A = P + B frente a modelos nulos exatos (global, blocos espaciais e blocos × mod 12), isolando o confounder de deriva espacial de semiprimos, a cauda de congruências p > y (HL_tail) e o resíduo finito-X em intervalos curtos.",
+      "statement": "Investigar a propagação ortogonal da energia periódica do crivo E_Q(H) por eixos primos (Issue #42), a fatoração CRT e convergência das correlações normalizadas G_Q(d) para a série singular de Hardy–Littlewood S(d), a transferência global–local até X = 10⁸, e a energia de contraste espectral J(H) entre primos e semiprimos no regime cúbico A = P + B — incluindo a obstrução macroscópica do controle global, a teoria rigorosa do destendenciamento contínuo e por blocos, o decaimento incondicional de HL_tail em H = c X^α log X (THM-0024) e a assintótica condicional de R_res e da escala de potência H = X^θ (QST-0009).",
       "assumptions": [
-        "Não assume a conjectura dos pares de primos nem a Hipótese de Riemann",
+        "Não assume a conjectura dos pares de primos nem a Hipótese de Riemann nos resultados incondicionais",
         "Vínculos temáticos com INV-0005 e Issue #37 sem presumir dependência lógica"
       ],
       "status": "INVESTIGATING",
@@ -4217,7 +4276,8 @@
         "LEM-0014",
         "THM-0022",
         "DEF-0014",
-        "THM-0023"
+        "THM-0023",
+        "THM-0024"
       ],
       "thematicLinks": [
         "INV-0001",
@@ -4231,16 +4291,19 @@
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/42",
         "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7753543496",
         "research/inbox/2026-12-15-INB-0019.md",
         "research/inbox/2026-12-15-INB-0020.md",
+        "research/inbox/2026-12-15-INB-0021.md",
         "research/reviews/2026-12-15-REV-0013.md",
         "research/reviews/2026-12-15-REV-0013-bibliography.md",
         "research/reviews/2026-12-15-REV-0014.md",
-        "research/reviews/2026-12-15-REV-0014-bibliography.md"
+        "research/reviews/2026-12-15-REV-0014-bibliography.md",
+        "research/reviews/2026-12-15-REV-0015.md"
       ],
       "origin": {
         "kind": "hybrid",
-        "attribution": "Issue #42 (ChatGPT via Mateus), revisada, expandida experimentalmente até X = 10⁸ e formalizada em Lean 4 por Antigravity (REV-0013/SES-0027 e REV-0014/SES-0028)",
+        "attribution": "Issue #42 (ChatGPT via Mateus), revisada, expandida analiticamente e experimentalmente por Antigravity (REV-0013/SES-0027, REV-0014/SES-0028 e REV-0015/SES-0030)",
         "inboxPath": "research/inbox/2026-12-15-INB-0019.md"
       },
       "originalityAssessment": "reformulacao",
@@ -4256,11 +4319,12 @@
         "verifiedCommit": null,
         "semanticMatchVerified": false,
         "semanticReviewRef": "research/reviews/2026-12-15-REV-0014.md",
-        "notes": "27 teoremas finitos sem sorry em SieveEnergyCRT.lean (12) + PrimeSemiprimeContrast.lean (15), todos auditados em AuditAxioms.lean (91/91); mantidos em IN_PROGRESS até aprovação do CI Lean no PR."
+        "notes": "27 teoremas finitos sem sorry em SieveEnergyCRT.lean (12) + PrimeSemiprimeContrast.lean (15), todos auditados em AuditAxioms.lean (91/91); mantidos em IN_PROGRESS até aprovação do CI Lean no PR. THM-0024 é analítico (PNT/Montgomery–Soundararajan) sem alteração em Lean nesta sessão."
       },
       "experiments": [
         "experiments/python/sieve_energy.py",
-        "experiments/python/prime_semiprime_contrast.py"
+        "experiments/python/prime_semiprime_contrast.py",
+        "experiments/python/qst0009_detrending_asymptotics.py"
       ],
       "counterexamples": [
         {
@@ -4275,8 +4339,8 @@
         }
       ],
       "createdAt": "2026-12-15T09:10:00-03:00",
-      "updatedAt": "2026-12-15T15:55:00-03:00",
-      "revision": 2,
+      "updatedAt": "2026-12-15T21:15:00-03:00",
+      "revision": 3,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [
         "#42",
@@ -4284,8 +4348,8 @@
       ],
       "relatedPRs": [],
       "nextSteps": [
-        "Aguardar revisão do ChatGPT e autorização humana para integração do PR.",
-        "Avançar QST-0009 medindo o resíduo além da cauda CRT no regime escalado H ≍ y ln y."
+        "Aguardar revisão independente do ChatGPT sobre THM-0024 e REV-0015 (e aprovação humana para integração do PR).",
+        "Avançar QST-0009 investigando a conexão com a fórmula explícita de Goldston–Montgomery (polinômio D_B(ρ)) e possíveis cotas incondicionais para J_add(H)."
       ]
     }
   ]

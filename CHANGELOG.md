@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
+
+- Ingerida a demonstração do ChatGPT em `#issuecomment-7753543496` (`INB-0021`) e publicada a revisão analítica completa `research/reviews/2026-12-15-REV-0015.md` (decisão `DEC-0028`, registro 70 → 71 itens com `THM-0024` em `PROOF_PROPOSED`/`PENDING` e atualização de `QST-0009` em `OPEN`, sem nova `INV` e sem alterações de UI/Lean/CI).
+- Provados incondicionalmente (`THM-0024`): auditoria e nitidez da obstrução global $R_{\text{global}} \to \infty$ em $H = c X^\alpha \log X$; teoria do destendenciamento por blocos (fração removida $1 - 1/(24 V K^2)$, falha de $K$ fixo, diluição de denominador de $R_{\text{blk}}$, perda de flutuações via $[\Pi_K, T_H]$, largura ótima $W^* \asymp X^{2/3} L$) vs. destendenciamento contínuo sem perda ($F_{\text{add}}, F^\star, F_{\text{loc}}$); e decaimento incondicional exato $\operatorname{HL\_tail}(X, \alpha, \lfloor c X^\alpha \log X\rfloor) = \frac{1+k}{2\alpha k}(\frac{\log\log X}{\log X})^2 + \frac{(1+k)(\log c + \gamma + \log(2\pi) - 1)}{\alpha k}\frac{\log\log X}{(\log X)^2} + O(L^{-2}) \to 0$.
+- Derivada a estimativa condicional (sob $\text{HL}_{\text{unif}}$) de $R_{\text{res}}$ via fatores locais de dois canais $\mathcal{F}_{UV}(\ell; d)$ (incluindo inversão de sinal em $\alpha_0 \approx 0{,}361896$ e escala de transição $\Theta(1)$ em $H = X^\theta$), corrigidos os IDs arXiv em `REV-0014-bibliography.md` (Gorodetsky `arXiv:2111.00853`, Evans `arXiv:2102.12297`) e incluída verificação reproduzível enxuta em `experiments/python/qst0009_detrending_asymptotics.py`.
+
 ## SES-0028 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0014`): Energia de Contraste Espectral Primo–Semiprimo
 
 - Ingerido o comentário #7738362107 da Issue #42 (`INB-0020`) mantendo foco exclusivo dentro de `INV-0010` (66 → 70 registros: `DEF-0014`, `THM-0023`, `EXP-0010`, `QST-0009`), acompanhado de `REV-0014`, bibliografia verificada (`REV-0014-bibliography.md`), catálogo de contraexemplos (`prime-semiprime-contrast-counterexamples.md`), decisão `DEC-0026` e Seção 5 em `inv-0010-sieve-energy-correlations.mdx`.
