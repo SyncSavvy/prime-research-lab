@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T15:55:00-03:00",
-  "lastSessionId": "SES-0028",
+  "updatedAt": "2026-12-15T22:21:30-03:00",
+  "lastSessionId": "SES-0033",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -164,9 +164,9 @@
   ],
   "nextSteps": [
     "Revisão pelo ChatGPT e autorização humana para integração do PR da branch research/issue-42-prime-semiprime-contrast (INV-0010 / REV-0014 / EXP-0010).",
-    "Investigar QST-0009: lei de escala assintótica do resíduo de contraste além de HL_tail no regime crítico H ≍ y ln y.",
+    "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
     "Revisar #15 e #26 sem promover estados científicos e avaliar protocolo v1.1 + proteção administrativa de main."
   ],
-  "activeBranch": "research/issue-42-prime-semiprime-contrast",
+  "activeBranch": "research/qst-0009-auditoria-transferencia",
   "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
 }

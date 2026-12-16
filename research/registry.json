@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T09:10:00-03:00",
+  "updatedAt": "2026-12-15T22:21:30-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -4147,9 +4147,9 @@
       "title": "Lei de Escala Assintótica do Resíduo de Contraste Além da Cauda CRT (p > y) no Regime Crítico H ≍ y ln y",
       "domain": "analytic-number-theory",
       "researchLine": 11,
-      "statement": "Após remover exatamente a deriva espacial (blocos) e a cauda de congruências dos primos não crivados HL_tail = (a/(1−w))(2/H)∑_{d<H}(H−d)(G_{Q_y}(d) − S(d)), qual é o comportamento assintótico exato do resíduo remanescente R_res(X, α, H) := (1 − R_det(H)) − HL_tail = P_resid + A_resid + PA_resid no regime crítico H = c · X^α ln X (onde HL_tail é Θ(1))? Em particular, R_res(X, α, c X^α ln X) converge para uma função positiva universal de (α, c) governada pelas variâncias finito-X de primos, semiprimos e y-rugosos (Montgomery–Soundararajan 2004, Evans 2023, Gorodetsky 2024) e pelas correlações promediadas de Liouville (Matomäki–Radziwiłł–Tao 2015), ou anula-se como O(1/ln X) quando X → ∞?",
+      "statement": "Para y = ⌊X^α⌋ e H ∼ cy ln X, qual é a ordem de R_res,K = 1 − J(F − Q_K F)/(HD) − HL_tail, com K = 20 no EXP-0010, e como difere da versão analítica 1 − J(Z)/(HD) − HL_tail? Aqui D = 1/a + 1/b e Z = (P − p₀)/a − (B − b_y)/b usa os perfis contínuos completos. A soma dos três resíduos fora da diagonal requer a correção +‖Q_K F‖²/D no caso por blocos. A referência HL_tail não determina a correlação real.",
       "assumptions": [
-        "Regime cúbico 1/3 < α < 1/2, y = floor(X^α), destendenciamento espacial exato",
+        "1/3 < α < 1/2 e c > 0 fixos, extensão por zero, janelas sobre todos os inteiros. Distinguir projeção por blocos, perfil aditivo e controles de permutação.",
         "Não assume a Hipótese de Riemann nem a Conjectura de Hardy–Littlewood"
       ],
       "status": "OPEN",
@@ -4167,7 +4167,15 @@
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
         "research/reviews/2026-12-15-REV-0014.md",
-        "research/reviews/2026-12-15-REV-0014-bibliography.md"
+        "research/reviews/2026-12-15-REV-0014-bibliography.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7742229353",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7747640153",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7753543496",
+        "research/open-problems/QST-0009/QST-0009-residual.md",
+        "research/open-problems/QST-0009/QST-0009-transferencia.md",
+        "research/open-problems/QST-0009/QST-0009-transicoes-auditoria.md",
+        "research/open-problems/QST-0009/fator-comum.md",
+        "research/open-problems/QST-0009/inversao-pares.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -4186,15 +4194,15 @@
       "supersedes": null,
       "supersededBy": null,
       "createdAt": "2026-12-15T15:55:00-03:00",
-      "updatedAt": "2026-12-15T15:55:00-03:00",
-      "revision": 1,
-      "reviewStatus": "APPROVED",
+      "updatedAt": "2026-12-15T22:21:30-03:00",
+      "revision": 3,
+      "reviewStatus": "PENDING",
       "relatedIssues": [
         "#42"
       ],
       "relatedPRs": [],
       "nextSteps": [
-        "Medir R_res ao longo de janelas escaladas H = c · y ln y (c ∈ {0,25, 0,5, 1, 2, 4}) para X = 10^6, 10^7, 10^8 e derivar a previsão de Gorodetsky (2024) + Evans (2023) para A_resid e PA_resid."
+        "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo."
       ]
     },
     {
