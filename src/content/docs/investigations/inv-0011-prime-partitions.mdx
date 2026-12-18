@@ -1,0 +1,91 @@
+---
+title: "INV-0011 · Quando o maior primo perde?"
+description: "Produtos extremos nas partições primas, localização do mínimo e teste de previsão."
+---
+
+**Prova proposta (LEM-0015) e experimento em revisão (EXP-0011).** A pergunta de Mateus Nunes é como a chegada de cada primo muda as somas futuras. Para 211, tomar 199 deixa 12, cujo melhor produto é 35. Tomar 197 deixa 14, cujo melhor produto é 33. Recuar duas unidades melhora os dois fatores. Vamos provar quando esse mecanismo decide a disputa.
+
+## Duas leituras do mesmo vetor
+
+Para o vetor de multiplicidades de DEF-0002, fixe $\sum_p p a_p=n$ e observe $\prod_p p^{a_p}$. Cada vetor é uma partição sem ordem, com repetição. Pela fatoração única, produtos distintos correspondem a vetores distintos. A soma dos fatores primos do produto, com multiplicidades, recupera $n$. Aqui $1$ não é parcela. A expressão $2^2+1$ pertence a outro modelo.
+
+Seja $F(n)$ o mínimo com parcela única permitida, $F(0)=1$ e $F(1)=+\infty$. Seja $M(n)$ o mínimo com pelo menos duas parcelas, definido para $n\ge4$. Remover uma parcela dá
+
+$$
+M(n)=\min_{p\le n-2,\ p\ {\rm primo}}p F(n-p).
+$$
+
+A desigualdade $ab\ge a+b$ para inteiros a partir de 2 dá $F(n)\ge n$ para $n\ge2$. Logo $F(n)=n$ para primos e para 4, e $F(n)=M(n)$ para compostos. A recorrência exige apenas dados anteriores ao alvo. Para $n\ge7$, $M(n)\ge2(n-2)$ com igualdade precisamente se $n-2$ é primo. Separe uma parcela mínima $a$ e use $a(n-a)-2(n-2)=(a-2)(n-a-2)$. Quando $a=2$, o resto é pelo menos 5 e só tem produto igual à soma se for primo, pois a igualdade em $ab\ge a+b$ exige dois 2.
+
+O máximo para $n\ge4$ é $2^r3^{(n-2r)/3}$ com $r$ o resto de $2n$ módulo 3. Uma parcela prima $p\ge5$ pode virar 2 e uma partição de $p-2$, com produto pelo menos $2(p-2)>p$. Três parcelas 2 perdem para duas parcelas 3. Restam no máximo dois 2, determinando $r$. Assim, a partir do 5, nenhum novo primo melhora o máximo.
+
+## A chegada de um eixo
+
+Se $S_p(n)$ é o conjunto dos produtos usando primos até $p$, e $S_{<p}$ usa apenas os anteriores, então
+
+$$
+S_p(n)=\bigsqcup_{j=0}^{\lfloor n/p\rfloor}p^j S_{<p}(n-jp).
+$$
+
+A união é disjunta pela valoração em $p$. Use o conjunto unitário com produto 1 na soma zero e o vazio na soma 1. A fórmula dá contagens por soma e extremos por comparação. Para $p\ge5$ e $p<n<2p$, o acréscimo tem exatamente tantas configurações quanto as partições primas de $n-p$. Em $p+1$ nada muda. Em $p+2$ o novo mínimo é $2p$.
+
+## LEM-0015 · Uma janela finita para cada resto
+
+Ponha $q$ igual ao maior primo até $n-2$, $g=n-q$ e $C=F(g)$. A estratégia gulosa aqui otimiza o resto inteiro após escolher $q$. Seu custo é $G=qC$. Falha significa $G>M(n)$.
+
+**Localização.** Para $n\ge8$, se nenhuma parcela ultrapassa $n/2$, o produto é pelo menos $n^2/4$. De fato, em $[2,n/2]$ a função $\log(x)/x$ cresce até $e$ e depois decresce. O mínimo está no extremo direito pois $\log(4)/4=\log(2)/2$. Some $\log(x)\ge x\log(n/2)/(n/2)$ sobre as parcelas.
+
+Se $4G<n^2$, todo vencedor contém uma parcela $n-h>n/2$. Seu custo é $(n-h)F(h)$, onde $h\ge g$. Como $h(n-h)$ cresce até $n/2$, pode-se parar a busca assim que esse limite inferior alcançar o melhor custo. Se $g$ é primo ou 4, o guloso vence mesmo sem a hipótese estrita, pois $G=g(n-g)\le n^2/4$ e os concorrentes com parcela grande respeitam o mesmo limite inferior crescente.
+
+**Estabilização.** Para $n>4C^2$, o guloso falha se e somente se existe $g<h<C$ com $n-h$ primo e $F(h)<C$. De fato $4G<n^2$, e qualquer rival vencedor satisfaz $h<2C$ por $(n-h)h<G<nC$. Não há empate $F(h)=C$ para $h\ne g$, pois a soma dos fatores primos recupera o índice. Se $F(h)\ge C+1$, então $(n-h)F(h)>(n-2C)(C+1)>nC$ para $C\ge2$ e $n>4C^2$. Resta $h\le F(h)<C$, que também basta por diminuir ambos os fatores. O limiar é suficiente e pode ser reduzido caso a caso.
+
+## Por que 12 é a primeira ruptura entre restos pares
+
+Para $n\ge141$ e $g$ par até 12 temos $G\le35n<n^2/4$. Todo rival relevante tem $h$ par, pois $n$ é ímpar e a parcela grande é um primo ímpar. Pela recorrência finita,
+
+| $h$ | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $F(h)$ | 2 | 4 | 8 | 15 | 21 | 35 | 33 | 39 | 65 | 51 |
+
+Para $22\le h<n/2$, como $h$ é composto, o custo é pelo menos $2(h-2)(n-h)\ge40(n-22)>35(n-12)$ para $n\ge141$. A primeira desigualdade de comparação usa a monotonicidade da parábola até $n/2$. Na tabela, compare os custos lineares em $n$ no ponto 141 e suas inclinações. Para $g=2,4,6,8,10$ todos os rivais posteriores custam mais. Para $g=12$ só $h=14$ ganha, sempre que disponível. Portanto
+
+$$
+M(n)=\begin{cases}
+33(n-14)&\text{se }n-14\text{ é primo},\\
+35(n-12)&\text{caso contrário}
+\end{cases}
+\qquad (n\ge141,\ g=12).
+$$
+
+Aqui a economia é $2n+42$ quando há troca. O primeiro caso primo, 211, já consta na OEIS. O recorte local é uma derivação para revisão, sem reivindicação de prioridade.
+
+## EXP-0011 · O que isso prevê?
+
+Execute **python experiments/python/prime_frontiers.py** na raiz. A busca exata usa a localização acima e recorre à varredura completa quando necessário. Uma segunda implementação por mochila ilimitada com primalidade por divisão confere mínimos e máximos até 3.000. A fórmula de resto 12 foi conferida em 35.987 casos de 141 a um milhão, com 4.009 trocas. A verificação da regra usa o mínimo calculado sem essa regra.
+
+| Intervalo desde 5 | Falhas | Alvos primos | Falhas em primos |
+| --- | ---: | ---: | ---: |
+| até 3.000 | 126 | 428 | 7 |
+| até 100.000 | 6.814 | 9.590 | 634 |
+| até 1.000.000 | 81.779 | 78.496 | 6.353 |
+
+211 e 535 dão troca com resto 12, mas $535=5\cdot107$. Já 223 e 305 mantêm a escolha com resto 12, e $305=5\cdot61$. A mesma decisão admite os dois rótulos.
+
+Um critério exato existe no conjunto completo. Para $n\ge2$, as partições de ao menos duas parcelas todas iguais correspondem aos divisores primos próprios de $n$. Sua ausência caracteriza os primos, mas isso equivale ao teste por divisibilidade. Já o mínimo pode ser avaliado antes de conhecer a primalidade do alvo. Testamos se a troca acrescenta informação à previsão de um passo.
+
+Treino de 301 a 500.000 e teste de 500.001 a 1.000.000, restritos aos coprimos com 30. Cada previsão usa o histórico primo já revelado até o passo anterior e frequências fixas de treino. Em cada nível a estimativa é $(s+20b)/(k+20)$ para $s$ primos em $k$ casos, com $b$ a previsão anterior, iniciada em 0,5. O crivo fornece rótulos e histórico, sem usar a primalidade do alvo na chave.
+
+| Chaves acumuladas | Erro quadrático médio de probabilidade em 133.332 casos |
+| --- | ---: |
+| Resíduo módulo 30 | 0,201539777 |
+| Mais o resto $g$ | 0,201467594 |
+| Mais a falha gulosa | 0,201565143 |
+
+Menor é melhor. O ganho descritivo de incluir $g$ é pequeno e desapareceu com a falha. Um corte e um estimador não estabelecem ausência de informação nem significância estatística. Próximo teste sugerido: congelar o modelo e repetir em blocos posteriores, controlando também a escala de $n$ e mais resíduos. Em paralelo, classificar restos com janela vazia.
+
+## Antecedentes e revisão
+
+- [OEIS A000607](https://oeis.org/A000607) e [A001414](https://oeis.org/A001414) para partições e soma de fatores.
+- [A300334](https://oeis.org/A300334), [A293652](https://oeis.org/A293652) e [A321983](https://oeis.org/A321983) para exceções primas e o caso 211.
+
+Pendente revisão independente e formalização. A irrelevância dos primos grandes para o máximo e o limite por logaritmos são candidatos a lemas Lean.

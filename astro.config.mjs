@@ -56,6 +56,7 @@ export default defineConfig({
             { label: 'INV-0008: Geometria Intrínseca do Espectro', slug: 'investigations/inv-0008-intrinsic-arithmetic-geometry' },
             { label: 'INV-0009: Positividade entre primos e zeros', slug: 'investigations/inv-0009-positividade' },
             { label: 'INV-0010: Crivo, primos e semiprimos', slug: 'investigations/inv-0010-sieve-energy-correlations' },
+            { label: 'INV-0011: Partições primas', slug: 'investigations/inv-0011-prime-partitions' },
           ],
         },
         {

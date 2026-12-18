@@ -46,3 +46,5 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [ ] Revisar independentemente `THM-0013`–`THM-0017`, `LEM-0009` e `EXP-0006`; conectar `THM-0015` a `DEF-0008`/`THM-0007` após merge do PR #12; investigar `QST-0006` (polos de $F_k^*(s)$ e resíduos em $\rho/2$).
 - [x] Abrir Investigação H (`INV-0008`): Geometria Intrínseca do Espectro Aritmético Infinito (`DEF-0011`–`0012`, `LEM-0012`–`0013`, `THM-0018`–`0020`, `QST-0007`, `EXP-0008`), revisão adversarial `REV-0010`, bibliografia verificável, catálogo de contraexemplos, manuscrito LaTeX `papers/intrinsic-arithmetic-geometry/main.tex` e 18 teoremas finitos em `IntrinsicArithmeticGeometry.lean` (`SES-0021`).
 - [ ] Avançar `QST-0007` (obstruções estruturais à positividade de Stieltjes–Hankel $H_r, H'_r \succ 0$ sem assumir RH) e derivar cotas explícitas de erro finito para a inversão por curvatura $K(s)$.
+
+- [ ] INV-0011 · Revisar a janela de competição e replicar o teste cronológico.

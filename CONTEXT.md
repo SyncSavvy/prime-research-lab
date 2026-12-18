@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0035 · 17/12/2026 · Partições primas
+
+[INV-0011](research/sessions/2026-12-17-SES-0035.md) propõe uma janela finita para a troca de primo e testa a previsão até um milhão. LEM-0015 e EXP-0011 aguardam revisão.
+
 ## SES-0034 · 15/12/2026 · Integração e retificação
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.

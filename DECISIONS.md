@@ -140,3 +140,7 @@
 - **Data:** 2026-12-14 (`SES-0021`, branch `research/intrinsic-arithmetic-geometry`, base `origin/main` `57c6a0f`)
 - **Decisão:** Registrar a frente `INV-0008` com alocação livre de colisões em relação a `main` e a todos os PRs/branches abertos (`PR #29`, `PR #33` `INV-0006`, `PR #34`, `PR #35`, `PR #36` `INV-0007`, `feat/ui-observatory-polish` `SES-0019`, `research/issue-37-divisor-wave-review` `INB-0014`/`REV-0009`/`SES-0020`), atribuindo `INV-0008`, `INB-0015`, `REV-0010`, `DEF-0011`–`DEF-0012`, `LEM-0012`–`LEM-0013`, `THM-0018`–`THM-0020`, `QST-0007`, `EXP-0008`, `SES-0021` (ciência) e `SES-0022` (engenharia do Observatório). Manter todos os novos teoremas em `PROOF_PROPOSED` (`IN_REVIEW`), `QST-0007` em `OPEN`, todos os 18 lemas algébricos finitos em `IntrinsicArithmeticGeometry.lean` em `IN_PROGRESS` até aprovação do CI Lean no PR (sem alegar formalização analítica completa nem prova da Hipótese de Riemann), e separar a camada visual interativa (Fase 8) na branch independente `feat/intrinsic-geometry-observatory`.
 - **Justificativa:** Cumpre integralmente a separação ciência/engenharia, impede colisões de IDs com PRs concorrentes, preserva todos os resultados negativos/contraexemplos e mantém rigor epistêmico máximo sobre a linha crítica.
+
+## DEC-0023 · 17/12/2026 · Partições em primos anteriores
+
+Em INV-0011, separar a otimização sem parcela única da previsão de primalidade. Comparar a troca gulosa com o histórico do resto e dos resíduos. Tratar A300334 e o exemplo de 211 como antecedentes.
