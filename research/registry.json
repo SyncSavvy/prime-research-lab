@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:34:21-03:00",
+  "updatedAt": "2026-12-17T23:36:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5204,6 +5204,151 @@
       "nextSteps": [
         "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
         "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais."
+      ]
+    },
+    {
+      "id": "INV-0011",
+      "type": "investigation",
+      "title": "Produtos extremos de partições primas",
+      "domain": "number-theory",
+      "researchLine": 3,
+      "statement": "Como a entrada de um primo altera os extremos e o que as trocas revelam sobre a primalidade do alvo?",
+      "assumptions": [
+        "Partições sem ordem, com repetição e pelo menos duas parcelas primas para o alvo n ≥ 4."
+      ],
+      "status": "INVESTIGATING",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0002"
+      ],
+      "thematicLinks": [
+        "LEM-0015",
+        "EXP-0011"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-17-INB-0025.md",
+        "https://oeis.org/A300334",
+        "https://oeis.org/A321983"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Pergunta de Mateus Nunes, derivações e testes de ChatGPT, antecedentes na OEIS.",
+        "inboxPath": "research/inbox/2026-12-17-INB-0025.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0011-prime-partitions.mdx",
+      "docSlug": "investigations/inv-0011-prime-partitions",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_frontiers.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-17T23:36:00-03:00",
+      "updatedAt": "2026-12-17T23:36:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar a localização do mínimo e reproduzir o experimento."
+      ]
+    },
+    {
+      "id": "LEM-0015",
+      "type": "lemma",
+      "title": "Janela finita de competição entre primos",
+      "domain": "number-theory",
+      "researchLine": 3,
+      "statement": "Para g=n−q, q maior primo até n−2 e C=F(g) mínimo irrestrito, se n>4C² a escolha de q falha exatamente quando algum g<h<C tem n−h primo e F(h)<C. Para g=12 e n≥141 basta verificar n−14.",
+      "assumptions": [
+        "Partições sem ordem, com repetição e pelo menos duas parcelas primas para o alvo n ≥ 4."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "DEF-0002"
+      ],
+      "thematicLinks": [
+        "INV-0011"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-17-INB-0025.md",
+        "https://oeis.org/A300334",
+        "https://oeis.org/A321983"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Pergunta de Mateus Nunes, derivações e testes de ChatGPT, antecedentes na OEIS.",
+        "inboxPath": "research/inbox/2026-12-17-INB-0025.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0011-prime-partitions.mdx",
+      "docSlug": "investigations/inv-0011-prime-partitions",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_frontiers.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-17T23:36:00-03:00",
+      "updatedAt": "2026-12-17T23:36:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar a localização do mínimo e reproduzir o experimento."
+      ]
+    },
+    {
+      "id": "EXP-0011",
+      "type": "experiment",
+      "title": "Trocas gulosas e previsão de primalidade",
+      "domain": "number-theory",
+      "researchLine": 3,
+      "statement": "Entre 5 e 10⁶ ocorreram 81.779 trocas. Incluir a troca após o resíduo módulo 30 e g piorou o Brier no corte testado.",
+      "assumptions": [
+        "Partições sem ordem, com repetição e pelo menos duas parcelas primas para o alvo n ≥ 4."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "LEM-0015"
+      ],
+      "thematicLinks": [
+        "INV-0011"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-17-INB-0025.md",
+        "https://oeis.org/A300334",
+        "https://oeis.org/A321983"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Pergunta de Mateus Nunes, derivações e testes de ChatGPT, antecedentes na OEIS.",
+        "inboxPath": "research/inbox/2026-12-17-INB-0025.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0011-prime-partitions.mdx",
+      "docSlug": "investigations/inv-0011-prime-partitions",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/prime_frontiers.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-17T23:36:00-03:00",
+      "updatedAt": "2026-12-17T23:36:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar a localização do mínimo e reproduzir o experimento."
       ]
     }
   ]

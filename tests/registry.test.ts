@@ -49,9 +49,9 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
     const snap = getObservatorySnapshot();
     const state = getLabState();
     expect(snap.total).toBe(getAllItems().length);
-    expect(snap.investigating.length).toBe(10);
+    expect(snap.investigating.length).toBe(11);
     expect(snap.investigating.map((inv) => inv.id)).toEqual(
-      expect.arrayContaining(['INV-0001', 'INV-0002', 'INV-0003', 'INV-0004', 'INV-0005', 'INV-0006', 'INV-0007', 'INV-0008', 'INV-0009', 'INV-0010'])
+      expect.arrayContaining(['INV-0001', 'INV-0002', 'INV-0003', 'INV-0004', 'INV-0005', 'INV-0006', 'INV-0007', 'INV-0008', 'INV-0009', 'INV-0010', 'INV-0011'])
     );
     expect(snap.reviewedInformally.length).toBeGreaterThanOrEqual(10);
     expect(snap.formallyVerified.map((item) => item.id).sort()).toEqual(
