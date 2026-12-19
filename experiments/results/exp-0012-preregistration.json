@@ -1,0 +1,54 @@
+{
+  "experimentId": "EXP-0012",
+  "investigationId": "INV-0010",
+  "questionId": "QST-0009",
+  "preregisteredAt": "2026-12-19T18:15:00-03:00",
+  "status": "LOCKED_BEFORE_EXECUTION_OF_160M_320M",
+  "purpose": "Preregistered out-of-sample generalization protocol for slow-wave prime-semiprime spectral suppression on (160_000_000, 320_000_000], locked strictly prior to executing the unseen range.",
+  "primarySpecification": {
+    "description": "Exact continuation of the formula used across 10M, 20M, 40M, and 80M in Issue #42 #7860948303",
+    "X": 160000000,
+    "interval": "(160000000, 320000000]",
+    "alpha": 0.4,
+    "yFormula": "exact integer floor(X^(2/5)) satisfying y^5 <= X^2 < (y+1)^5",
+    "y": 1912,
+    "cubicConditionCheck": "(1912 + 1)^3 = 6999946097 > 320000000 = 2X",
+    "zFormula": "2 * y",
+    "z": 3824,
+    "HFormula": "floor(y * ln(X))",
+    "H": 36118,
+    "blockWidthFormula": "64 * H",
+    "blockWidth": 2311552,
+    "numBlocks": 70,
+    "gridLengthFormula": "scipy.fft.next_fast_len(X + H - 1, real=True)",
+    "N": 161243136,
+    "slowWaveCutoff": "u(j) = H * min(j, N - j) / N < 1/2 (periods strictly > 2H)",
+    "b": 2232,
+    "w": 4465
+  },
+  "preSpecifiedSensitivityCheck": {
+    "description": "Pre-specified check of H = floor(X^0.4 * ln(X)) vs H = floor(y * ln(X)) to verify insensitivity to rounding of y inside H",
+    "X": 160000000,
+    "y": 1912,
+    "z": 3824,
+    "HFormula": "floor(X^0.4 * ln(X))",
+    "H": 36131,
+    "blockWidth": 2312384,
+    "N": 161243136,
+    "b": 2231,
+    "w": 4463
+  },
+  "reproductionScales": [
+    { "X": 10000000, "y": 630, "z": 1260, "H": 10154, "blockWidth": 649856, "N": 10077696, "b": 496, "w": 993 },
+    { "X": 20000000, "y": 832, "z": 1664, "H": 13986, "blockWidth": 895104, "N": 20155392, "b": 720, "w": 1441 },
+    { "X": 40000000, "y": 1098, "z": 2196, "H": 19219, "blockWidth": 1230016, "N": 40310784, "b": 1048, "w": 2097 },
+    { "X": 80000000, "y": 1449, "z": 2898, "H": 26368, "blockWidth": 1687552, "N": 80621568, "b": 1528, "w": 3057 }
+  ],
+  "preregisteredHypotheses": [
+    "H1 (Ordering persistence): Q_obs < E_div < E_matched holds on (160M, 320M] under the locked parameters.",
+    "H2 (Conditional Cantelli separation): Delta = E_matched - E_div > 0 with Cantelli upper bound V / (V + Delta^2) < 0.01.",
+    "H3 (Error reduction persistence): (E_matched - E_div) / (E_matched - Q_obs) remains quantitatively consistent with the 10M-80M trend (~25%-40%).",
+    "H4 (Mechanism stability): The dominant component in the exact spectral decomposition E[|Z_j|^2] = |E[Z_j]|^2 + Var(Z_j) identified on (10M, 80M] remains dominant with the same sign and comparable relative share on (160M, 320M]."
+  ],
+  "exploratoryRule": "Any subsequent variation of alpha, z/y, block width ell/H, frequency sub-bands, or synthetic counterexample models is explicitly separated and tagged as EXPLORATORY."
+}

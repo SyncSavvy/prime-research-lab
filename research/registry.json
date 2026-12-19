@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:34:21-03:00",
+  "updatedAt": "2026-12-19T19:40:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5057,12 +5057,14 @@
       "dependencies": [
         "THM-0022",
         "THM-0023",
-        "THM-0024"
+        "THM-0024",
+        "THM-0025"
       ],
       "thematicLinks": [
         "INV-0010",
         "QST-0008",
-        "EXP-0010"
+        "EXP-0010",
+        "EXP-0012"
       ],
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7738362107",
@@ -5077,7 +5079,12 @@
         "research/open-problems/QST-0009/QST-0009-transicoes-auditoria.md",
         "research/open-problems/QST-0009/fator-comum.md",
         "research/open-problems/QST-0009/inversao-pares.md",
-        "research/reviews/2026-12-15-SES-0034-auditoria.md"
+        "research/reviews/2026-12-15-SES-0034-auditoria.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860777375",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860948303",
+        "research/inbox/2026-12-19-INB-0026.md",
+        "research/reviews/2026-12-19-REV-0016.md",
+        "research/refuted/2026-12-19-qst0009-slow-wave-counterexamples.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5091,22 +5098,24 @@
       "formalization": null,
       "experiments": [
         "experiments/python/prime_semiprime_contrast.py",
-        "experiments/python/qst0009_detrending_asymptotics.py"
+        "experiments/python/qst0009_detrending_asymptotics.py",
+        "experiments/python/qst0009_slow_wave_audit.py",
+        "experiments/python/qst0009_counterexamples_and_bridge.py"
       ],
       "counterexamples": [],
       "supersedes": null,
       "supersededBy": null,
       "createdAt": "2026-12-15T15:55:00-03:00",
-      "updatedAt": "2026-12-15T22:34:21-03:00",
-      "revision": 4,
+      "updatedAt": "2026-12-19T19:40:00-03:00",
+      "revision": 5,
       "reviewStatus": "PENDING",
       "relatedIssues": [
         "#42"
       ],
       "relatedPRs": [],
       "nextSteps": [
-        "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-        "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais."
+        "Atacar KL*E_resto + lambda + Delta = o(1) na formulação suavizada (corte suave psi(p/y) ou média sobre X) para contornar a barreira de HR de QST-0009-transferencia.md para corte duro.",
+        "Revisão independente externa (ChatGPT + Mateus) de THM-0025, EXP-0012 e REV-0016, preservando QST-0009 estritamente OPEN."
       ]
     },
     {
@@ -5130,7 +5139,8 @@
         "THM-0022",
         "DEF-0014",
         "THM-0023",
-        "THM-0024"
+        "THM-0024",
+        "THM-0025"
       ],
       "thematicLinks": [
         "INV-0001",
@@ -5139,7 +5149,8 @@
         "QST-0008",
         "EXP-0009",
         "QST-0009",
-        "EXP-0010"
+        "EXP-0010",
+        "EXP-0012"
       ],
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/42",
@@ -5153,7 +5164,11 @@
         "research/reviews/2026-12-15-REV-0014.md",
         "research/reviews/2026-12-15-REV-0014-bibliography.md",
         "research/reviews/2026-12-15-REV-0015.md",
-        "research/reviews/2026-12-15-SES-0034-auditoria.md"
+        "research/reviews/2026-12-15-SES-0034-auditoria.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860777375",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860948303",
+        "research/inbox/2026-12-19-INB-0026.md",
+        "research/reviews/2026-12-19-REV-0016.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5178,7 +5193,9 @@
       "experiments": [
         "experiments/python/sieve_energy.py",
         "experiments/python/prime_semiprime_contrast.py",
-        "experiments/python/qst0009_detrending_asymptotics.py"
+        "experiments/python/qst0009_detrending_asymptotics.py",
+        "experiments/python/qst0009_slow_wave_audit.py",
+        "experiments/python/qst0009_counterexamples_and_bridge.py"
       ],
       "counterexamples": [
         {
@@ -5190,11 +5207,16 @@
           "witness": "X=10^8, alpha=0.45, H=3000: R_global=1.1514 (z=+40.77) -> R_block100=0.9657 (z=-6.84); contraexemplo sintético R_global=14.4354 -> R_block10=0.9965",
           "summary": "Catálogo de contraexemplos e refutações do contraste espectral primo–semiprimo (REV-0014): inversão de sinal por deriva espacial de semiprimos, contraexemplo sintético de heterogeneidade pura, decomposição pela cauda CRT p > y e degenerescência H = 2.",
           "ref": "research/refuted/2026-12-15-prime-semiprime-contrast-counterexamples.md"
+        },
+        {
+          "witness": "CE-1 (X=10M): primos embaralhados em U_div -> Delta_fake=+2.154 vs real +1.779; CE-2: colapso em 2H_cut=z (ratio 0.514 -> 0.943); CE-3: E_cluster=1033.61 >> E_matched=17.22",
+          "summary": "Catálogo de contraexemplos e resultados negativos das ondas lentas (REV-0016 / SES-0036): invariância de E_div < E_matched sob embaralhamento total dos primos em A_{Q_z}, colapso multiperíodo em 2H_cut < z com inversão por Parseval, inversão determinística agrupada e obstrução de transferência para KL*E_resto + lambda + Delta.",
+          "recordPath": "research/refuted/2026-12-19-qst0009-slow-wave-counterexamples.md"
         }
       ],
       "createdAt": "2026-12-15T09:10:00-03:00",
-      "updatedAt": "2026-12-15T22:34:21-03:00",
-      "revision": 4,
+      "updatedAt": "2026-12-19T19:40:00-03:00",
+      "revision": 5,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [
         "#42",
@@ -5204,6 +5226,147 @@
       "nextSteps": [
         "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
         "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais."
+      ]
+    },
+    {
+      "id": "THM-0025",
+      "type": "theorem",
+      "title": "Decomposição Espectral Exata das Ondas Lentas do Contraste Primo–Semiprimo, Identidade do Incremento de Crivo e Ponte com a Inversão de Pares",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Para o operador de ondas lentas Q = Y^T K Y (u = H min(j, N-j)/N < 1/2) sobre blocos de sobreviventes S_s de largura 64H com f_s semiprimos fixados: (1) auditam-se e confirmam-se a identidade ortogonal de perda sob projeção P_B em S (0 <= [E0 J(F)-E0 J(DF)]/E0 J(F) <= min(1, H(K-1)/(M-H))), a esperança condicional T(U), a variância exata de quarto momento Var(xi^T C xi) = 2 a4 ||C||_F^2 + (t-6 a4) sum C_ii^2, a covariância linear-quadrática e a cota unilateral de Cantelli; (2) na decomposição exata por frequência E[|Z_j|^2|U] = |E[Z_j|U]|^2 + Var(Z_j|U), o vetor médio por divisibilidade reduz-se identicamente ao incremento de crivo a_s^{div} = q_s(A_{Q_z,s} - (n_s/m_s) A_{Q_y,s}) independente das posições individuais de P, e T(U_div) - E[T(U_rand)] = ell^T xi^{div} + [(xi^{div})^T A xi^{div} - E[xi_{rand}^T A xi_{rand}]], com ell_M^T xi^{div} = 2 lambda ||a^{div}||_K^2 - 2 lambda^2 Q_obs + 2 lambda <a^{div}, eta>_K; (3) para z = 2y fixo, |B_{(y,2y]}|/|B| ~ log 2 / [alpha(1-alpha) k log X] -> 0, isolando a primeira fatia diádica t in [1,2] da integral A(M, lambda) de inversao-pares.md; (4) no Modelo I aditivo, vale a polarização exata 1 - R_Z = (1 - f_P) + (1 - f_B) - (1 - f_A), e a cota pontual KL E_resto + lambda + Delta = o(1) para todo X com corte duro y = floor(X^alpha) esbarra na barreira condicional de QST-0009-transferencia.md (implicaria HR).",
+      "assumptions": [
+        "Regime cúbico 1/3 < alpha < 1/2, (y+1)^3 > 2X, blocos com k_s >= 2, b_s >= 4 e f_s <= b_s; sem pressupor HR, Hardy-Littlewood ou distribuição de Poisson",
+        "Parte (4) distingue rigorosamente Modelo I (Fejér + perfil contínuo Z) de Modelo II (Dirichlet + blocos em S) e usa a equivalência proposta em QST-0009-transferencia.md como barreira condicional explícita"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0021",
+        "THM-0022",
+        "THM-0023",
+        "THM-0024"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0009",
+        "EXP-0012"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860777375",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860948303",
+        "research/inbox/2026-12-19-INB-0026.md",
+        "research/reviews/2026-12-19-REV-0016.md",
+        "research/open-problems/QST-0009/inversao-pares.md",
+        "research/open-problems/QST-0009/QST-0009-transferencia.md",
+        "A. D. Cliff & J. K. Ord (1981), Spatial Processes (4th-moment randomization variance)",
+        "H. L. Montgomery & K. Soundararajan (2004), Primes in short intervals"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Auditoria das notas #7860777375 e #7860948303 (ChatGPT via Mateus) e derivações independentes da decomposição espectral, identidade de crivo e ponte com inversao-pares.md por Antigravity em REV-0016 (SES-0036)",
+        "inboxPath": "research/inbox/2026-12-19-INB-0026.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": "research/reviews/2026-12-19-REV-0016.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/qst0009_slow_wave_audit.py",
+        "experiments/python/qst0009_counterexamples_and_bridge.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "CE-1 (X=10M): primos embaralhados em U_div dão Delta_fake=+2.154 > +1.779 real; CE-2: colapso em 2H_cut=z (ratio 0.943) e inversão em u>=20; CE-3: E_cluster=1033.61 >> E_matched=17.22",
+          "summary": "Contraexemplos falsificando causalidade direta sobre posições primas em A_{Q_z}, generalidade fora de p << 2H e suficiência de contagens por bloco.",
+          "recordPath": "research/refuted/2026-12-19-qst0009-slow-wave-counterexamples.md"
+        }
+      ],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-19T19:40:00-03:00",
+      "updatedAt": "2026-12-19T19:40:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisão independente externa (ChatGPT + Mateus) das provas em REV-0016 e eventual formalização Lean 4 das identidades algébricas finitas (projeção P_B, identidade a_s^{div} e variância de quarto momento)."
+      ]
+    },
+    {
+      "id": "EXP-0012",
+      "type": "experiment",
+      "title": "Reprodução Segmentada (10M–80M), Decomposição Espectral Exata, Generalização Pré-Registrada (160M, 320M] e Contraexemplos CE-1..CE-5 (QST-0009)",
+      "domain": "analytic-number-theory",
+      "researchLine": 11,
+      "statement": "Execução reproduzível e segmentada em memória limitada (pico 529,4 MB em 80M e 830,0 MB em 160M, Python 3.13 / NumPy 2.3.4 / SciPy 1.16.3): (1) reprodução exata de (80M, 160M] em todos os dígitos publicados (Q_obs=33,55523, E_div=43,05505, E_pareado=47,57922, redução 32,26%, Delta=4,52417546, V=0,11257277, Cantelli<=0,54698%, erro espectral vs espacial <=7,3e-12); (2) decomposição espectral exata em 10M–80M provando que 99,2%–110,7% da redução provém da auto-supressão quadrática intrabloco de xi^{div}, com variância livre ~0,00%, interferência inter-blocos <0,9% e alinhamento linear com primos ~0% ou sinal oposto; (3) generalização pré-registrada (exp-0012-preregistration.json) em (160M, 320M] confirmando H1–H4 (Q_obs=48,78170 < E_div=61,87204 < E_pareado=67,02459, redução 28,24%, Delta=5,15256, Cantelli<=0,52782%, quad_intra=+105,39%, lin=-5,83%); (4) bateria exploratória CE-1..CE-5 (primos embaralhados em U_div com Delta_fake=2,154, transição de corte em 2H_cut=z e conservação de Parseval, inversão agrupada E_cluster=1033,61, ponte quantitativa com inversao-pares.md e aperto MC 1,15x da cota de Frobenius).",
+      "assumptions": [
+        "Parâmetros de (160M, 320M] registrados previamente em experiments/results/exp-0012-preregistration.json antes da execução; análises CE-1..CE-5 explicitamente rotuladas como exploratórias",
+        "Avaliações em precisão dupla IEEE-754 com checagem dupla Cooley-Tukey / Bluestein modular / autocorrelação espacial (sem aritmética intervalar)"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0023",
+        "THM-0024",
+        "THM-0025"
+      ],
+      "thematicLinks": [
+        "INV-0010",
+        "QST-0009",
+        "EXP-0010"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/42#issuecomment-7860948303",
+        "experiments/python/qst0009_slow_wave_audit.py",
+        "experiments/python/qst0009_counterexamples_and_bridge.py",
+        "experiments/results/exp-0012-preregistration.json",
+        "experiments/results/exp-0012-reproduction-10M-80M.json",
+        "experiments/results/exp-0012-preregistered-160M.json",
+        "experiments/results/exp-0012-counterexamples-and-bridge.json",
+        "experiments/results/exp-0012-scaling-and-decomposition.png",
+        "experiments/results/exp-0012-frequency-resolved-mechanism.png",
+        "research/reviews/2026-12-19-REV-0016.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Reprodução independente, decomposição espectral, generalização pré-registrada em (160M, 320M] e bateria de contraexemplos executados por Antigravity em SES-0036",
+        "inboxPath": "research/inbox/2026-12-19-INB-0026.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
+      "docSlug": "investigations/inv-0010-sieve-energy-correlations",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/qst0009_slow_wave_audit.py",
+        "experiments/python/qst0009_counterexamples_and_bridge.py"
+      ],
+      "counterexamples": [
+        {
+          "witness": "CE-1: Delta_fake=+2.154 vs real +1.779 em 10M; CE-2: colapso em 2H_cut=z (0.943) e inversão em u>=20 (-2.10, -5.65); CE-3: E_cluster=1033.61",
+          "summary": "Evidências experimentais falsificando interpretações ingênuas sobre causalidade direta de primos e independência de banda.",
+          "recordPath": "research/refuted/2026-12-19-qst0009-slow-wave-counterexamples.md"
+        }
+      ],
+      "supersedes": null,
+      "supersededBy": null,
+      "createdAt": "2026-12-19T19:40:00-03:00",
+      "updatedAt": "2026-12-19T19:40:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#42"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Reprodução independente pelo ChatGPT dos resultados pré-registrados em (160M, 320M] e da bateria CE-1..CE-5."
       ]
     }
   ]

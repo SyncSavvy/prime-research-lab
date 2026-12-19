@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## SES-0036 · 19/12/2026 · QST-0009: Decomposição Espectral das Ondas Lentas, Generalização Pré-Registrada `(160M, 320M]` e Auditoria de `inversao-pares.md` (`REV-0016` / `THM-0025` / `EXP-0012`)
+
+- Ingeridas as notas de 19/12/2026 da Issue #42 (`#7860777375` e `#7860948303` em `research/inbox/2026-12-19-INB-0026.md`) e publicada a revisão independente `research/reviews/2026-12-19-REV-0016.md` + catálogo de contraexemplos `research/refuted/2026-12-19-qst0009-slow-wave-counterexamples.md` + decisão `DEC-0029`, sem nova `INV-XXXX`, sem alteração de interface visual e sem merge automático (reservando `SES-0035`, `INB-0025`, `INV-0011`, `LEM-0015`, `EXP-0011` ao PR #46 concorrente).
+- Registro canônico ampliado de 84 → **86 itens** (`THM-0025` em `PROOF_PROPOSED`/`PENDING`, `EXP-0012` em `UNDER_REVIEW`/`PENDING`, `QST-0009` mantida `OPEN`).
+- Reproduzida integralmente a faixa `(80M, 160M]` (e `10M–40M`) via implementação segmentada (`experiments/python/qst0009_slow_wave_audit.py`, Cooley–Tukey + Bluestein modular, pico 529,4 MB em `80M`), comprovando que **$99{,}16\%$–$110{,}67\%$** da redução de erro provém da auto-supressão quadrática intrabloco de $\xi^{\text{div}}$ (incremento puro de crivo $A_{Q_z} - \frac{n}{m}A_{Q_y}$), com $\Delta V_{\text{livre}} = 0{,}00\%$, $\Delta M_{\text{inter}} < 0{,}9\%$ e alinhamento linear $\ell^T\xi^{\text{div}}$ nulo ou de sinal oposto.
+- Executada generalização pré-registrada (`exp-0012-preregistration.json`) na faixa inédita `(160M, 320M]` (pico 830,0 MB): $Q_{\text{obs}} = 48{,}78170 < E_{\text{div}} = 61{,}87204 < E_{\text{pareado}} = 67{,}02459$, redução $28{,}24\%$, Cantelli $\le 0{,}52782\%$ (sensibilidade $H = \lfloor X^{0,4}\ln X\rfloor$: $28{,}37\%$, Cantelli $\le 0{,}52716\%$).
+- Executada bateria exploratória `CE-1`–`CE-5` (`experiments/python/qst0009_counterexamples_and_bridge.py`) e gerados gráficos em `experiments/results/exp-0012-*.png`; auditada `inversao-pares.md` com diferenciação rigorosa entre Modelo I e Modelo II e identificação da barreira condicional de HR para o corte duro em $KLE_{\text{resto}} + \lambda + \Delta = o(1)$.
+
 ## SES-0034 · 15/12/2026 · Integração e retificação
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.

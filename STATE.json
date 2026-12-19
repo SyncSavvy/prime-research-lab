@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:34:21-03:00",
-  "lastSessionId": "SES-0034",
+  "updatedAt": "2026-12-19T19:40:00-03:00",
+  "lastSessionId": "SES-0036",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -55,7 +55,9 @@
     "THM-0023",
     "THM-0024",
     "EXP-0010",
-    "QST-0009"
+    "QST-0009",
+    "THM-0025",
+    "EXP-0012"
   ],
   "queue": [
     {
@@ -177,15 +179,12 @@
     }
   ],
   "nextSteps": [
-    "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais.",
-    "Revisar #15 e #26 sem promover estados científicos.",
-    "Revisão independente de THM-0010 a THM-0017.",
-    "Avaliar protocolo v1.1 e proteção administrativa de main.",
-    "Revisão independente de INV-0006 a INV-0009 e dos módulos Lean antes de promover qualquer resultado.",
-    "Revisar o erro de truncagem de INV-0009.",
-    "Auditar INB-0017 e INB-0018, incluindo a uniformidade em centro e deslocamento."
+    "Revisão independente (ChatGPT + Mateus) de REV-0016, THM-0025 e EXP-0012 (reprodução 10M–80M, decomposição espectral exata, generalização pré-registrada em (160M, 320M] e CE-1..CE-5).",
+    "Atacar KL*E_resto + lambda + Delta = o(1) na versão com corte suave psi(p/y) ou média sobre X, evitando a barreira condicional de HR para corte duro y = floor(X^alpha) (QST-0009-transferencia.md).",
+    "Avaliar formalização Lean 4 das identidades finitas auditadas em REV-0016 (projeção P_B sobre sobreviventes, identidade de crivo a_s^{div} e quarto momento de Cliff–Ord) em ciclo dedicado.",
+    "Manter QST-0009 estritamente OPEN e preservar reserva de IDs do PR #46 (INB-0025, SES-0035, INV-0011, LEM-0015, EXP-0011).",
+    "Revisar #15, #26, THM-0010 a THM-0017 e INV-0006 a INV-0009 sem promoção prematura; ativar proteção administrativa da main."
   ],
-  "activeBranch": "research/integracao-ses-0034",
-  "mainHeadCommit": "b9c49ec240e3f867bca3165eb1285e9719b150da"
+  "activeBranch": "research/qst-0009-slow-wave-spectral-suppression",
+  "mainHeadCommit": "9da6634"
 }
