@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0037 · 19/12/2026 · QST-0004
+
+[Interseções e fases](research/sessions/2026-12-19-SES-0037.md). Proposta de reconstrução, exemplo interativo e teste espectral exato. Revisão pendente.
+
 ## SES-0036 · 19/12/2026 · GitHub Pages
 
 [Publicação do portal](research/sessions/2026-12-19-SES-0036.md). O build do Pages usa o prefixo do projeto. O servidor local continua na raiz.
