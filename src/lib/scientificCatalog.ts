@@ -267,7 +267,7 @@ export function buildScientificCatalog(
       reviewLabel: REVIEW_LABELS[item.reviewStatus],
       formalLabel: FORMAL_LABELS[item.formalizationStatus],
       originalityLabel: ORIGINALITY_LABELS[item.originalityAssessment],
-      dossierHref: item.docSlug ? `/${item.docSlug}/#${item.id}` : null,
+      dossierHref: item.docSlug ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${item.docSlug}/#${item.id}` : null,
       proofUrl: item.proofPath ? `${GITHUB_BLOB_BASE}${item.proofPath}` : null,
       leanFileUrl: item.formalization?.file ? `${GITHUB_BLOB_BASE}${item.formalization.file}` : null,
       summaryStatus,

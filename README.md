@@ -1,5 +1,7 @@
 # Prime Research Lab
 
+**[Abrir o Prime Research Lab no navegador](https://syncsavvy.github.io/prime-research-lab/)** · [Biblioteca canônica](https://syncsavvy.github.io/prime-research-lab/library/) · [Investigações](https://syncsavvy.github.io/prime-research-lab/investigations/)
+
 Laboratório científico aberto dedicado à investigação dos **números primos**, integrando documentação matemática interativa (**Astro Starlight + React + TypeScript + MDX + KaTeX**), registro canônico auditável, experimentação computacional exata, artigos científicos em **LaTeX**, formalização em **Lean 4 + Mathlib** e pesquisa assistida por inteligência artificial.
 
 - **Repositório oficial:** https://github.com/SyncSavvy/prime-research-lab
