@@ -4,6 +4,10 @@
 
 [Conferência do parecer](research/sessions/2026-12-19-SES-0041.md). Corrigidos o meio argumento hiperbólico e a distinção entre E e o caso 10 na auditoria do PR #47.
 
+## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
+
+[Atalhos para o Zeta Lab](research/sessions/2026-12-19-SES-0040.md) na abertura do portal e acima do simulador multiplicativo.
+
 ## SES-0038 · 19/12/2026 · Revisão Independente e Formalização Lean 4 do PR #49 (`QST-0004` / `INV-0003`) + Auditoria Separada do PR #47
 
 - Publicada a revisão matemática independente [`REV-0017`](research/reviews/2026-12-19-REV-0017.md) e a sessão [`SES-0038`](research/sessions/2026-12-19-SES-0038.md) (decisão `DEC-0030`, registro 84 → **86 itens** com `THM-0026` em `PROOF_PROPOSED`/`PENDING`/`IN_PROGRESS` e `EXP-0013` em `UNDER_REVIEW`/`PENDING`, preservando `QST-0004` em `OPEN` e 10 investigações ativas).
