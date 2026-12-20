@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0039 · 19/12/2026 · QST-0004 e QST-0009
+
+[Distâncias pares e seus dobros](research/sessions/2026-12-19-SES-0039.md). Proposta de controle das obstruções locais e teste até 100 milhões. Revisão independente pendente.
+
 ## SES-0036 · 19/12/2026 · GitHub Pages
 
 [Publicação do portal](research/sessions/2026-12-19-SES-0036.md). O build do Pages usa o prefixo do projeto. O servidor local continua na raiz.
