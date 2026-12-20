@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0038 · 19/12/2026 · QST-0004
+
+[Independência, energia e deslocamentos](research/sessions/2026-12-19-SES-0038.md). Extensão do modelo da SES-0037 em revisão. Nenhum resultado promovido.
+
 ## SES-0036 · 19/12/2026 · GitHub Pages
 
 [Publicação do portal](research/sessions/2026-12-19-SES-0036.md). O build do Pages usa o prefixo do projeto. O servidor local continua na raiz.
