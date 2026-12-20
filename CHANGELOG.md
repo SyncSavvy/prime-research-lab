@@ -4,6 +4,10 @@
 
 [Independência, energia e deslocamentos](research/sessions/2026-12-19-SES-0042.md). Renumerada a sessão do PR #50 para evitar colisão com o PR #49. Inclui energia individual e cotas focais pela curvatura. Nenhum resultado promovido.
 
+## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
+
+[Atalhos para o Zeta Lab](research/sessions/2026-12-19-SES-0040.md) na abertura do portal e acima do simulador multiplicativo.
+
 ## SES-0036 · 19/12/2026 · GitHub Pages
 
 [Publicação do portal](research/sessions/2026-12-19-SES-0036.md). O build do Pages usa o prefixo do projeto. O servidor local continua na raiz.
