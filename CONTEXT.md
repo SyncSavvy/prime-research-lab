@@ -1,8 +1,8 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
-## SES-0038 · 19/12/2026 · QST-0004
+## SES-0042 · 19/12/2026 · QST-0004
 
-[Independência, energia e deslocamentos](research/sessions/2026-12-19-SES-0038.md). Extensão do modelo da SES-0037 em revisão. Nenhum resultado promovido.
+[Independência, energia e deslocamentos](research/sessions/2026-12-19-SES-0042.md). Renumerada a sessão do PR #50 para evitar colisão com o PR #49. Inclui energia individual e cotas focais pela curvatura. Nenhum resultado promovido.
 
 ## SES-0036 · 19/12/2026 · GitHub Pages
 

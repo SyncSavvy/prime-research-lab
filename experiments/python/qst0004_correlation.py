@@ -1,4 +1,4 @@
-"""SES-0038. Integer checks, then finite samples. Requires NumPy and mpmath."""
+"""SES-0042. Integer checks, then finite samples. Requires NumPy and mpmath."""
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
