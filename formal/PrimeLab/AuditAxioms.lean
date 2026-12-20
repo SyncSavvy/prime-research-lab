@@ -145,3 +145,26 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.floor_sqrt_rat_iff
 #print axioms PrimeLab.Geometry.half_round_sq_iff
 #print axioms PrimeLab.Geometry.rev_embed_cond
+
+#print axioms PrimeLab.Geometry.onDiagonalCircle_iff_center_radius
+#print axioms PrimeLab.Geometry.onDiagonalCircle_of_sum_prod_left
+#print axioms PrimeLab.Geometry.onDiagonalCircle_of_sum_prod_right
+#print axioms PrimeLab.Geometry.onDiagonalCircle_symm_xy
+#print axioms PrimeLab.Geometry.diagonalCircle_radius_sq_pos
+#print axioms PrimeLab.Geometry.diagonalCircle_common_index_inter
+#print axioms PrimeLab.Geometry.fundamental_not_on_disjoint_circle
+#print axioms PrimeLab.Geometry.diagonalCircle_unique_of_center_radius
+#print axioms PrimeLab.Geometry.diagonalCircle_tangency_at_diag
+#print axioms PrimeLab.Geometry.matching_card_le_half
+#print axioms PrimeLab.Geometry.fundamental_mult_gt_spurious_bound
+#print axioms PrimeLab.Geometry.mult_tie_at_two
+#print axioms PrimeLab.Geometry.offDiag_sum_add
+#print axioms PrimeLab.Geometry.offDiag_sum_add_sq
+#print axioms PrimeLab.Geometry.offDiag_sum_radius_sq
+#print axioms PrimeLab.Geometry.reconstruct_pair_diff_sq
+#print axioms PrimeLab.Geometry.reconstruct_m2_identity
+#print axioms PrimeLab.Geometry.spurious_counterexample_66
+#print axioms PrimeLab.Geometry.spurious_mult3_counterexample_360
+#print axioms PrimeLab.Geometry.spectral_W_algebraic_identity
+#print axioms PrimeLab.Geometry.four_cos_sq_eq
+#print axioms PrimeLab.Geometry.coprime_factorization_phase_identity
