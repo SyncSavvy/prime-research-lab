@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:34:21-03:00",
-  "lastSessionId": "SES-0034",
+  "updatedAt": "2026-12-19T21:28:35-03:00",
+  "lastSessionId": "SES-0036",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -186,6 +186,6 @@
     "Revisar o erro de truncagem de INV-0009.",
     "Auditar INB-0017 e INB-0018, incluindo a uniformidade em centro e deslocamento."
   ],
-  "activeBranch": "research/integracao-ses-0034",
-  "mainHeadCommit": "b9c49ec240e3f867bca3165eb1285e9719b150da"
+  "activeBranch": "feat/github-pages",
+  "mainHeadCommit": "9da6634a8062e8c9002e2826805f34a3300ad499"
 }
