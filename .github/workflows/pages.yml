@@ -1,7 +1,7 @@
 name: Publicar Prime Research Lab
 on:
   push:
-    branches: [main, feat/github-pages]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/github-pages'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

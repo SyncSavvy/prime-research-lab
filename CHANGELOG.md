@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0036 · 19/12/2026 · GitHub Pages
+
+[Publicação do portal](research/sessions/2026-12-19-SES-0036.md). O build do Pages usa o prefixo do projeto. O servidor local continua na raiz.
+
 ## SES-0034 · 15/12/2026 · Integração e retificação
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.
