@@ -1,8 +1,23 @@
 # CHANGELOG.md
 
+## SES-0041 · 19/12/2026 · Retificação focal
+
+[Conferência do parecer](research/sessions/2026-12-19-SES-0041.md). Corrigidos o meio argumento hiperbólico e a distinção entre E e o caso 10 na auditoria do PR #47.
+
 ## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
 
 [Atalhos para o Zeta Lab](research/sessions/2026-12-19-SES-0040.md) na abertura do portal e acima do simulador multiplicativo.
+
+## SES-0038 · 19/12/2026 · Revisão Independente e Formalização Lean 4 do PR #49 (`QST-0004` / `INV-0003`) + Auditoria Separada do PR #47
+
+- Publicada a revisão matemática independente [`REV-0017`](research/reviews/2026-12-19-REV-0017.md) e a sessão [`SES-0038`](research/sessions/2026-12-19-SES-0038.md) (decisão `DEC-0030`, registro 84 → **86 itens** com `THM-0026` em `PROOF_PROPOSED`/`PENDING`/`IN_PROGRESS` e `EXP-0013` em `UNDER_REVIEW`/`PENDING`, preservando `QST-0004` em `OPEN` e 10 investigações ativas).
+- Formalizados **22 teoremas públicos** em `formal/PrimeLab/Geometry/DiagonalCircles.lean` (`lake build` + `AuditAxioms.lean` aprovados localmente: **149 / 149 declarações**, 0 violações, zero `sorry`).
+- Adicionada suíte adversarial `experiments/python/qst0004_diagonal_audit.py` (`EXP-0013`): reconstrução inteira exata para $m = 2$ (23.392 inteiros até $100\,000$, 0 colisões), contraexemplo espúrio de multiplicidade 3 em $n = 360$ no ponto $(12, 50)$ (registrado em `research/refuted/2026-12-19-qst0004-intersecoes.md`), média de Parseval de $W_n(u)$ e paridade exata com `SyncSavvy/zeta-lab/src/math/diagonalCircles.ts`.
+- Auditado separadamente o PR #47 (`research/qst-0004-desvio-focal`, `9698c0e`): demonstrações e `qst0004_foco.py` validados, pendente apenas rebase sobre `main` pós-PR #48.
+
+## SES-0037 · 19/12/2026 · QST-0004
+
+[Interseções e fases](research/sessions/2026-12-19-SES-0037.md). Proposta de reconstrução, exemplo interativo e teste espectral exato. Revisão pendente.
 
 ## SES-0036 · 19/12/2026 · GitHub Pages
 

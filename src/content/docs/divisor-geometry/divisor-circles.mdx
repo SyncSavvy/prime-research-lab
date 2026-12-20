@@ -40,3 +40,103 @@ A função $g(t) = t^2 + n^2/t^2$ satisfaz $g'(t) = 2t - 2n^2/t^3 < 0$ para todo
 <LeanProof id="DEF-0005" />
 
 <ResearchHistory id="DEF-0005" />
+
+import { DiagonalPhases } from '../../../components/visualizations/DiagonalPhases';
+
+## Dos círculos diagonais aos osciladores
+
+**Proposta em revisão · QST-0004 · SES-0037.** Escolha 36 e mova o controle. A geometria permanece fixa enquanto os dois sinais de cada círculo mudam. Depois escolha 66 e procure a interseção marcada em laranja.
+
+<DiagonalPhases client:load />
+
+### Quais cruzamentos recuperam os divisores?
+
+Agora os centros estão na reta $y=x$. Para cada um dos $m=c(n)$ pares $a_i b_i=n$, com $a_i\le b_i$, escreva $s_i=a_i+b_i$. Essas somas são distintas, pois soma e produto determinam as raízes de uma quadrática. Para cada $i<j$ desenhe o círculo
+
+$$
+(x+y-s_i)(x+y-s_j)=2(xy-n).
+$$
+
+Ao expandir, obtemos centro $(h,h)$ e raio $R$ com
+$2h=s_i+s_j$ e $2R^2=s_i^2+s_j^2-4n$.
+Em coordenadas complexas, $z=x+iy$ satisfaz $|z-h(1+i)|=R$. A hipérbole corresponde a $\operatorname{Im}(z^2)=2n$.
+
+Dois círculos com um índice comum se cruzam apenas no par correspondente e no seu reflexo. Subtraindo as equações, sobra $(x+y-s_i)(s_k-s_j)=0$, logo $x+y=s_i$ e $xy=n$. Na diagonal, os reflexos coincidem.
+
+Cada ponto fundamental pertence a exatamente $m-1$ círculos. Fora desses pontos os índices precisam ser disjuntos, portanto passam no máximo $\lfloor m/2\rfloor$ círculos. Para $m\ge3$, os pontos de multiplicidade máxima recuperam exatamente todos os pares ordenados. Para $m=1$ não há círculo e para $m=2$ há apenas um.
+
+### Como ouvir a geometria
+
+O ângulo de cada ponto fundamental fornece $t_i=\log(\tan(\arg(a_i+ib_i)))=\log(b_i/a_i)$. Ele determina a frequência adotada no modelo. O parâmetro $u$ controla a fase $u t_i$. A rotação física de uma seta ao redor de $(h,h)$ exigiria uma escolha adicional de dinâmica.
+
+Com $e=1$ para quadrados perfeitos e $e=0$ nos demais casos, defina
+
+$$
+H_n(u)=\sum_{ab=n}(b/a)^{iu},\qquad
+\Psi_n(u)=\sum_i\cos(ut_i)=\frac{H_n(u)+e}{2}.
+$$
+
+Os pares invertidos dão fases opostas. O par diagonal aparece uma única vez. Assim, para $u$ real e $\Re s>1$,
+
+$$
+\sum_{n\ge1}\frac{\Psi_n(u)}{n^s}
+=\frac{\zeta(s+iu)\zeta(s-iu)+\zeta(2s)}2.
+$$
+
+Em $u=0$ voltamos à série de $c(n)$. Para ouvir os próprios círculos, atribuímos peso $w_i=1$ fora da diagonal e $w_i=1/2$ nela, de modo que $H_n=2\sum_i w_i\cos(ut_i)$. Cada círculo combina os sinais de seus dois pares.
+
+$$
+W_n(u)=\sum_{i<j}w_iw_j\cos(ut_i)\cos(ut_j).
+$$
+
+Expandindo o quadrado de $H_n$ e usando $2\cos^2 v=1+\cos(2v)$ nos termos individuais, obtemos
+
+$$
+\boxed{8W_n(u)=H_n(u)^2-\tau(n)-H_n(2u)+e}.
+$$
+
+Em 36 há dez círculos. Em $u=0$, seis têm peso 1 e quatro têm peso meio. Assim $W_{36}(0)=8$. A ponderação é uma escolha do modelo.
+
+### A série das contribuições circulares
+
+Escreva $Z_s(v)=\zeta(s+iv)\zeta(s-iv)$. A identidade de Ramanujan para produtos de somas de divisores, aplicada a $H_n(u)=n^{-iu}\sigma_{2iu}(n)$, dá
+
+$$
+8\sum_{n\ge1}\frac{W_n(u)}{n^s}
+=\frac{\zeta(s)^2 Z_s(2u)}{\zeta(2s)}
+-\zeta(s)^2-Z_s(2u)+\zeta(2s).
+$$
+
+A expressão vale por convergência absoluta para $\Re s>1$. O fator $1/\zeta(2s)$ isolado não garante polos na expressão completa. A identidade não demonstra a hipótese de Riemann.
+
+[Referência matemática · Teorema 3.7](https://math.berkeley.edu/~ltomczak/notes/Mich2022/AnaNT_Notes.pdf#page=16) · [Demonstração de reconstrução e testes](https://github.com/SyncSavvy/prime-research-lab/blob/main/research/sessions/2026-12-19-SES-0037.md)
+
+### Dois fatores, duas exclusões
+
+A expressão anterior se fatora. O primeiro termo conta pares coprimos, exceto $(1,1)$. O segundo soma os osciladores de pares fora da diagonal.
+
+$$
+\boxed{8\sum_{n\ge1}\frac{W_n(u)}{n^s}
+=\left(\frac{\zeta(s)^2}{\zeta(2s)}-1\right)
+\left(Z_s(2u)-\zeta(2s)\right)}
+$$
+
+Há uma explicação puramente aritmética. Em $H_n(u)^2$, escolha dois pares ordenados $(a,b)$ e $(c,d)$ com produto $n$. Escreva $a=gx$, $c=gy$ com $g=\gcd(a,c)$. Como $x,y$ são coprimos, existe um único $h$ tal que $b=hy$ e $d=hx$.
+
+* $xy=1$ equivale a escolher o mesmo par ordenado duas vezes.
+* $g=h$ equivale a escolher o par e seu reflexo.
+* Excluindo os dois casos, sobram exatamente as contribuições entre pares fundamentais distintos. O produto das fases é $(h/g)^{2iu}$.
+
+Por exemplo, em 12 os pares $(1,12)$ e $(3,4)$ dão $g=1$, $h=4$, $x=1$, $y=3$. O produto das razões é $12\cdot(4/3)=16$. O par coprimo desaparece da frequência, mas permanece na contagem. Essa é a razão aritmética da separação.
+
+### A amplitude de cada frequência
+
+Fixe uma razão irredutível $r/q>1$. A frequência $2\log(r/q)$ aparece em $W_n$ se e somente se $rq$ é divisor próprio de $n$. Para $N=n/(rq)$, sua amplitude de cosseno é
+
+$$
+\boxed{A_n(r,q)=\frac{\tau(N)-\mathbf 1_{N\text{ quadrado}}}{4}}.
+$$
+
+De fato, $h/g=r/q$ implica $h=dr$, $g=dq$ e $N=d^2xy$. As escolhas de $(d,x,y)$ correspondem aos pares ordenados $(dx,dy)$ de produto $N$, pois $d$ é o máximo divisor comum. A exclusão $xy=1$ retira a diagonal. A razão inversa fornece o conjugado, daí o fator $2/8$. Para $N=1$ a amplitude é zero.
+
+Em 36, a frequência $2\log 2$ tem amplitude $6/4=1{,}5$, pois $N=18$. A frequência $2\log 6$ tem amplitude $4/4=1$, pois $N=6$. Assim podemos prever quanto cada frequência contribui antes de desenhar os círculos.
