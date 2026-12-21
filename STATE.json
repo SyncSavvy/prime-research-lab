@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-21T00:25:00-03:00",
-  "lastSessionId": "SES-0046",
+  "updatedAt": "2026-12-21T01:05:00-03:00",
+  "lastSessionId": "SES-0047",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -186,6 +186,6 @@
     "Revisar o erro de truncagem de INV-0009.",
     "Auditar INB-0017 e INB-0018, incluindo a uniformidade em centro e deslocamento."
   ],
-  "activeBranch": "research/qst-0004-fusoes",
+  "activeBranch": "research/qst-0004-limite-diagonal",
   "mainHeadCommit": "96c7eaafc038858496a98f75a25b4b3d955e8d00"
 }

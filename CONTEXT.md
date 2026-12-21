@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0047 · 21/12/2026 · Unidade diagonal e isolamento
+
+[INB-0033](research/inbox/2026-12-21-INB-0033.md) e [verificação](research/sessions/2026-12-21-SES-0047.md) em QST-0004. Malha diagonal em duas classes e extensão finita do isolamento até q ≤ 1.587.401 com dados externos. Revisão pendente.
+
 ## SES-0046 · 21/12/2026 · Fusão de lacunas
 
 [INB-0032](research/inbox/2026-12-21-INB-0032.md) e [auditoria](research/sessions/2026-12-21-SES-0046.md) em QST-0004. Isolamento observado em 33 camadas e comparação de dois controles, sem extrapolação. Pendente de revisão.
