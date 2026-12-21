@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0048 · 21/12/2026 · Famílias de norma positiva
+
+[THM-0025](research/inbox/2026-12-21-INB-0034.md) e [verificação](research/sessions/2026-12-21-SES-0048.md). Demonstração por fatoração e pesos de divisores, enumeração até 10.000 e lemas Lean auxiliares. Revisão independente pendente.
+
 ## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
 
 [Atalhos para o Zeta Lab](research/sessions/2026-12-19-SES-0040.md) na abertura do portal e acima do simulador multiplicativo.
