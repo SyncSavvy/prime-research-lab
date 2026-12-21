@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 365" font-family="sans-serif" font-size="16" fill="#16334d">
+<title>Reflexão para 8 e construção de raiz de 7</title>
+<rect width="840" height="365" fill="#f6f9fc"/>
+<path d="M394 20V345" stroke="#cad8e6"/>
+<g font-size="19" font-weight="bold"><text x="24" y="32">Pares de 8</text><text x="423" y="32">Construção de √7</text></g>
+<g fill="none" stroke="#8296a9" stroke-width="1.5"><path d="M45 53V312H330M437 275H797"/><path d="M45 312L303 54M615 275L480 156" stroke-dasharray="5 4"/></g>
+<path d="M73 88L269 284M101 200L157 256" stroke="#077c79" stroke-width="3"/>
+<g fill="#077c79"><circle cx="73" cy="88" r="5"/><circle cx="269" cy="284" r="5"/><circle cx="101" cy="200" r="5"/><circle cx="157" cy="256" r="5"/></g>
+<g fill="#bd4a19"><circle cx="171" cy="186" r="5"/><circle cx="129" cy="228" r="5"/></g>
+<text x="83" y="85">(1, 8)</text><text x="278" y="285">(8, 1)</text><text x="51" y="193">(2, 4)</text><text x="165" y="254">(4, 2)</text><text x="295" y="80">y = x</text>
+<path d="M435 275A180 180 0 0 1 795 275" fill="none" stroke="#077c79" stroke-width="3"/>
+<path d="M480 156V275" stroke="#bd4a19" stroke-width="3"/><path d="M480 262H493V275" fill="none" stroke="#16334d"/>
+<circle cx="615" cy="275" r="4"/><circle cx="480" cy="156" r="4" fill="#bd4a19"/>
+<text x="444" y="217" fill="#bd4a19">√7</text><text x="549" y="203">4</text><text x="452" y="297">1</text><text x="636" y="297">7</text><text x="608" y="265">C</text>
+<text x="23" y="345">Em laranja, os pontos médios.</text><text x="423" y="345">Altura² = 4² − 3² = 7</text></svg>
