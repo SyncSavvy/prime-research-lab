@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0046 · 21/12/2026 · Fusão de lacunas
+
+[INB-0032](research/inbox/2026-12-21-INB-0032.md) e [auditoria](research/sessions/2026-12-21-SES-0046.md) em QST-0004. Isolamento observado em 33 camadas e comparação de dois controles, sem extrapolação. Pendente de revisão.
+
 ## SES-0045 · 21/12/2026 · Mapa de lacunas
 
 [INB-0031](research/inbox/2026-12-21-INB-0031.md) e [auditoria](research/sessions/2026-12-21-SES-0045.md) em QST-0004. Acrescenta experimento Python com duas janelas, oito cortes e controle de falsos positivos.
