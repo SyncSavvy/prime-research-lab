@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0045 · 21/12/2026 · Mapa de lacunas
+
+[INB-0031](research/inbox/2026-12-21-INB-0031.md) e [auditoria](research/sessions/2026-12-21-SES-0045.md) em QST-0004. Acrescenta experimento Python com duas janelas, oito cortes e controle de falsos positivos.
+
 ## SES-0044 · 20/12/2026 · Cordas e raízes
 
 [Estudo INB-0030](research/inbox/2026-12-20-INB-0030.md) e [verificação](research/sessions/2026-12-20-SES-0044.md) em INV-0003 e QST-0004. Construção da média geométrica e proposta de variância logarítmica por eixo primo, pendente de revisão.
