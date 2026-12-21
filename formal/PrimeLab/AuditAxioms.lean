@@ -145,3 +145,11 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.floor_sqrt_rat_iff
 #print axioms PrimeLab.Geometry.half_round_sq_iff
 #print axioms PrimeLab.Geometry.rev_embed_cond
+#print axioms PrimeLab.Geometry.QuadraticNorm.multiplicative
+#print axioms PrimeLab.Geometry.QuadraticNorm.step_preserves
+#print axioms PrimeLab.Geometry.QuadraticNorm.step_inverse
+#print axioms PrimeLab.Geometry.QuadraticNorm.step_leaves_strip
+#print axioms PrimeLab.Geometry.QuadraticNorm.diagonal
+#print axioms PrimeLab.Geometry.QuadraticNorm.square_reduction
+#print axioms PrimeLab.Geometry.QuadraticNorm.square_residue
+#print axioms PrimeLab.Geometry.QuadraticNorm.odd_norm_residue
