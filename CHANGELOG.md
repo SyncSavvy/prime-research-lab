@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0044 · 20/12/2026 · Cordas e raízes
+
+[Estudo INB-0030](research/inbox/2026-12-20-INB-0030.md) e [verificação](research/sessions/2026-12-20-SES-0044.md) em INV-0003 e QST-0004. Construção da média geométrica e proposta de variância logarítmica por eixo primo, pendente de revisão.
+
 ## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
 
 [Atalhos para o Zeta Lab](research/sessions/2026-12-19-SES-0040.md) na abertura do portal e acima do simulador multiplicativo.
