@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:34:21-03:00",
+  "updatedAt": "2026-12-21T01:19:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5204,6 +5204,50 @@
       "nextSteps": [
         "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
         "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais."
+      ]
+    },
+    {
+      "id": "THM-0025",
+      "type": "theorem",
+      "title": "Contagem de famílias de norma positiva por cordas ponderadas",
+      "domain": "divisor-geometry",
+      "statement": "Para n inteiro positivo, a quantidade de classes de soluções inteiras de a²−2b²=n, identificadas por multiplicação por unidades de norma 1 de Z[√2], é a soma de χ₈(d) sobre os divisores positivos d de n. O peso é 0 para pares, +1 para restos 1 e 7 módulo 8 e −1 para restos 3 e 5. Cada corda contribui com os pesos dos dois fatores, contando o ponto diagonal uma vez.",
+      "assumptions": [
+        "n ≥ 1. A conjugação não é imposta como equivalência adicional.",
+        "Usam-se o suplemento da reciprocidade quadrática para 2 e fatoração única em domínios euclidianos."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-21-INB-0034.md",
+        "https://www.maths.tcd.ie/pub/Maths/Courseware/428/Primes-I.pdf#page=77"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Questão de Mateus Nunes, demonstração expositiva com ChatGPT e classificação clássica dos primos em Z[√2].",
+        "inboxPath": "research/inbox/2026-12-21-INB-0034.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "proofPath": "research/inbox/2026-12-21-INB-0034.md",
+      "formalization": null,
+      "experiments": [
+        "experiments/python/qst0004_normas.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-21T01:19:00-03:00",
+      "updatedAt": "2026-12-21T01:19:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar prova e representante fundamental. O módulo QuadraticNormCore cobre lemas auxiliares, não a contagem geral."
       ]
     }
   ]
