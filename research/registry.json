@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-15T22:34:21-03:00",
+  "updatedAt": "2026-12-23T21:15:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -1211,14 +1211,19 @@
         "QST-0004",
         "QST-0005",
         "EXP-0004",
-        "EXP-0005"
+        "EXP-0005",
+        "THM-0027",
+        "EXP-0014"
       ],
       "sourceRefs": [
         "Protocolo Prime Research Lab (Seção 9D)",
         "papers/divisor-geometry/main.tex",
         "research/inbox/2026-12-12-INB-0005.md",
         "research/inbox/2026-12-12-INB-0006.md",
-        "research/reviews/2026-12-12-REV-0006.md"
+        "research/reviews/2026-12-12-REV-0006.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/58",
+        "research/inbox/2026-12-23-INB-0035.md",
+        "research/reviews/2026-12-23-REV-0018.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -1243,16 +1248,18 @@
       "experiments": [
         "experiments/python/divisor_and_dirichlet_exp.py",
         "experiments/python/divisor_moments_exp.py",
-        "experiments/python/m2_injectivity_exp.py"
+        "experiments/python/m2_injectivity_exp.py",
+        "experiments/python/issue58_phase_cancellations.py"
       ],
       "counterexamples": [],
       "createdAt": "2026-12-12T16:30:00-03:00",
-      "updatedAt": "2026-12-12T23:35:00-03:00",
-      "revision": 3,
+      "updatedAt": "2026-12-23T21:15:00-03:00",
+      "revision": 4,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [
         "#8",
-        "#11"
+        "#11",
+        "#58"
       ],
       "relatedPRs": [
         "#9",
@@ -2239,12 +2246,17 @@
         "INV-0001",
         "INV-0003",
         "INV-0004",
-        "EXP-0004"
+        "EXP-0004",
+        "THM-0027",
+        "EXP-0014"
       ],
       "sourceRefs": [
         "https://github.com/SyncSavvy/prime-research-lab/issues/8",
         "research/inbox/2026-12-12-INB-0005.md",
-        "research/reviews/2026-12-12-REV-0005.md"
+        "research/reviews/2026-12-12-REV-0005.md",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/58",
+        "research/inbox/2026-12-23-INB-0035.md",
+        "research/reviews/2026-12-23-REV-0018.md"
       ],
       "origin": {
         "kind": "chatgpt_via_mateus",
@@ -2257,17 +2269,19 @@
       "proofPath": null,
       "formalization": null,
       "experiments": [
-        "experiments/python/divisor_moments_exp.py"
+        "experiments/python/divisor_moments_exp.py",
+        "experiments/python/issue58_phase_cancellations.py"
       ],
       "counterexamples": [],
       "supersedes": null,
       "supersededBy": null,
       "createdAt": "2026-12-12T22:25:00-03:00",
-      "updatedAt": "2026-12-12T22:25:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-23T21:15:00-03:00",
+      "revision": 2,
       "reviewStatus": "APPROVED",
       "relatedIssues": [
-        "#8"
+        "#8",
+        "#58"
       ],
       "relatedPRs": [],
       "nextSteps": [
@@ -5204,6 +5218,151 @@
       "nextSteps": [
         "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
         "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais."
+      ]
+    },
+    {
+      "id": "THM-0027",
+      "type": "theorem",
+      "title": "Cancelamentos de Fases R(n) = ∑ i^{b−a}: Obstrução 2-Ádica, Fator Primo Dominante e Densidade Assintótica Exata 17/64",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Para n = 2^e m (m ímpar, t = τ(m), c(m) = ⌈t/2⌉), seja R(n) = ∑_{ab=n, 1≤a≤b} i^{b−a}. (1) Decomposição exata: R(m) = χ_4(m)c(m); para e ≥ 1, Re R(n) é 0 (e=1), c(m) (e=2), −t (e=3) e ⌈(e−3)t/2⌉−t (e ≥ 4), enquanto Im R(n) = ε_e S_e(m) com S_e(m) = ∑_{d|m} χ_4(d) sgn(2^e m − d²) (ε_1 = +1, ε_e = −1 para e ≥ 2). (2) Obstrução 2-ádica: R(n) = 0 implica v_2(n) ∈ {1, 5} e m não quadrado (n = 16 dá R(16) = −i ≠ 0). (3) Série de Dirichlet: ∑ Re R(n) n^{−s} = (C(s)² + S(s)² + ζ(2s))/2 (Re s > 1), polo simples único em s = 1/2 de resíduo 1/4. (4) Fator primo dominante: se m = P^r u com P > 2^e u, então S_e(P^{2h}u) = χ_4(P)^h S_e(u) e S_e(P^{2h+1}u) = (1 − χ_4(P))(∑_{j=0}^h χ_4(P)^j) D(u). (5) Densidade assintótica exata (incondicional, REV-0018): para todo primo p ≡ 3 (mod 4) com p ∤ v, S_e(pv) = 2 ∑_{d|v, √(2^e v/p) < d < √(2^e pv)} χ_4(d); combinando com Erdős–Tenenbaum–Ford sobre divisores em intervalos de razão fixa e ∑_{p≡3(4)} 1/p = ∞, segue lim_{X→∞} Z_e(X)/(X/2) = 1 (e ∈ {1, 5}) e lim_{N→∞} Z(N)/N = 17/64 = 0,265625.",
+      "assumptions": [
+        "n ∈ ℤ_{>0}, n = 2^e m com m ímpar",
+        "Re(s) > 1 para a série de Dirichlet",
+        "Teoremas clássicos de Mertens, Fermat, Landau–Ramanujan e Erdős–Tenenbaum–Ford para a densidade assintótica"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0005",
+        "THM-0003"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004",
+        "EXP-0014"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/58",
+        "research/inbox/2026-12-23-INB-0035.md",
+        "research/reviews/2026-12-23-REV-0018.md",
+        "K. Ford (2008), Annals of Mathematics 168(2), 367-433",
+        "R. R. Hall & G. Tenenbaum (1988), Divisors, Cambridge Tracts in Math. 90"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Proposto na Issue #58 (ChatGPT via Mateus, INB-0035); revisado independentemente com identidade de banda para p ≡ 3 (mod 4), teorema da densidade exata 17/64 e formalização Lean finita em REV-0018 / SES-0049",
+        "inboxPath": "research/inbox/2026-12-23-INB-0035.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": "research/reviews/2026-12-23-REV-0018.md",
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/PhaseCancellations.lean",
+        "declaration": "PrimeLab.Geometry.Se_dominant_odd",
+        "state": "IN_PROGRESS",
+        "axioms": [],
+        "lastCheckedAt": null,
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-23-REV-0018.md",
+        "notes": "19 teoremas públicos (fase discreta, χ₄, obstrução 2-ádica, paridade, decomposição em banda, fator primo dominante par e ímpar, banda de cancelamento para p ≡ 3 mod 4 e periodicidade do relógio finito) sem sorry nem axiomas customizados; parte analítica permanece informal. Mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
+      },
+      "experiments": [
+        "experiments/python/issue58_phase_cancellations.py"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Colisão R(12) = R(5) = 1 (refuta |R(n)| = 1 <=> n primo sobre todos os inteiros > 1).",
+          "witness": "n = 12 (e = 2, m = 3): R(12) = 1 = R(5), mas 12 é composto.",
+          "recordPath": "research/reviews/2026-12-23-REV-0018.md"
+        },
+        {
+          "summary": "Caso excepcional e = 4, m = 1 (n = 16): Re R(16) = 0, mas Im R(16) = -1 != 0.",
+          "witness": "n = 16: pares (1,16), (2,8), (4,4) dão -i - 1 + 1 = -i != 0.",
+          "recordPath": "research/reviews/2026-12-23-REV-0018.md"
+        }
+      ],
+      "createdAt": "2026-12-23T21:15:00-03:00",
+      "updatedAt": "2026-12-23T21:15:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#58"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Aguardar aprovação de ci-lean.yml e revisão independente/humana do teorema de densidade exata 17/64 antes de qualquer promoção.",
+        "Investigar a taxa exata do déficit 17/64 − Z(N)/N em termos de (ln N)^{-δ} e (ln N)^{-1/2}."
+      ]
+    },
+    {
+      "id": "EXP-0014",
+      "type": "experiment",
+      "title": "Auditoria Issue #58 até 10^7: Reprodução Exata, Obstrução 2-Ádica e Decomposição do Resíduo Não-Dominante",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Reprodução exata da Issue #58 em N = 200.000 (30.060 em e=1, 1.333 em e=5) e N = 400.000 (60.812 em e=1, 2.740 em e=5) e ampliação até N = 10^7 em aritmética inteira exata (0 discrepâncias nos 10.000.000 inteiros): Z(10^7) = 1.654.309 (16,5431%), com crescimento monotônico em todas as classes (e=1: 63,19%, resíduo m≡1: 46,08%, resíduo m≡3: 8,82%; e=5: 47,68%), consistente com a convergência lenta O((ln N)^{-δ}) + O((ln N)^{-1/2}) para a densidade exata 17/64 = 26,5625%.",
+      "assumptions": [
+        "Aritmética inteira exata (NumPy int32/int64) via crivo de pares (a,b) e crivo de divisores ímpares d | m",
+        "Série de Dirichlet conferida numericamente em s = 2, 3, 4 sobre N = 200.000"
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0005",
+        "THM-0027"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "https://github.com/SyncSavvy/prime-research-lab/issues/58",
+        "experiments/python/issue58_phase_cancellations.py",
+        "experiments/results/exp-0014-issue58-phase-cancellations.json",
+        "research/reviews/2026-12-23-REV-0018.md"
+      ],
+      "origin": {
+        "kind": "agent",
+        "attribution": "Auditoria independente Antigravity (SES-0049 / REV-0018) sobre Issue #58",
+        "inboxPath": "research/inbox/2026-12-23-INB-0035.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-moments.mdx",
+      "docSlug": "divisor-geometry/divisor-moments",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/issue58_phase_cancellations.py",
+        "experiments/results/exp-0014-issue58-phase-cancellations.json"
+      ],
+      "counterexamples": [
+        {
+          "summary": "Colisão R(12) = R(5) = 1 (refuta |R(n)| = 1 <=> n primo sobre todos os inteiros > 1).",
+          "witness": "n = 12 (e = 2, m = 3): R(12) = 1 = R(5), mas 12 é composto.",
+          "recordPath": "research/reviews/2026-12-23-REV-0018.md"
+        },
+        {
+          "summary": "Caso excepcional e = 4, m = 1 (n = 16): Re R(16) = 0, mas Im R(16) = -1 != 0.",
+          "witness": "n = 16: pares (1,16), (2,8), (4,4) dão -i - 1 + 1 = -i != 0.",
+          "recordPath": "research/reviews/2026-12-23-REV-0018.md"
+        }
+      ],
+      "createdAt": "2026-12-23T21:15:00-03:00",
+      "updatedAt": "2026-12-23T21:15:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#58"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Aguardar revisão humana e do ChatGPT no PR da Issue #58."
       ]
     }
   ]
