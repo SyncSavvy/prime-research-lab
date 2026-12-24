@@ -145,3 +145,23 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.floor_sqrt_rat_iff
 #print axioms PrimeLab.Geometry.half_round_sq_iff
 #print axioms PrimeLab.Geometry.rev_embed_cond
+
+#print axioms PrimeLab.Geometry.chi4_mul
+#print axioms PrimeLab.Geometry.chi4_sq_of_odd
+#print axioms PrimeLab.Geometry.chi4_odd_values
+#print axioms PrimeLab.Geometry.chi4_pow
+#print axioms PrimeLab.Geometry.phaseRe_odd_pair
+#print axioms PrimeLab.Geometry.phaseIm_odd_pair
+#print axioms PrimeLab.Geometry.reFormula_pos_of_ge_six
+#print axioms PrimeLab.Geometry.reFormula_eq_zero_iff
+#print axioms PrimeLab.Geometry.two_adic_obstruction_re
+#print axioms PrimeLab.Geometry.parity_obstruction_pm_one
+#print axioms PrimeLab.Geometry.counterexample_n16
+#print axioms PrimeLab.Geometry.first_cancellations_10_96
+#print axioms PrimeLab.Geometry.band_pair_identity
+#print axioms PrimeLab.Geometry.Se_dominant_even
+#print axioms PrimeLab.Geometry.Se_dominant_odd
+#print axioms PrimeLab.Geometry.Se_dominant_r1_iff
+#print axioms PrimeLab.Geometry.Se_prime_mod3_band
+#print axioms PrimeLab.Geometry.Se_prime_mod3_eq_zero_of_empty_band
+#print axioms PrimeLab.Geometry.finite_clock_periodicity

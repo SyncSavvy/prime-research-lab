@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-19T23:20:05-03:00",
-  "lastSessionId": "SES-0040",
+  "updatedAt": "2026-12-23T21:15:00-03:00",
+  "lastSessionId": "SES-0049",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -55,7 +55,9 @@
     "THM-0023",
     "THM-0024",
     "EXP-0010",
-    "QST-0009"
+    "QST-0009",
+    "THM-0027",
+    "EXP-0014"
   ],
   "queue": [
     {

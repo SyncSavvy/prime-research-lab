@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
+
+- Ingerida a Issue #58 (`INB-0035`) e publicada a revisão independente [`REV-0018`](research/reviews/2026-12-23-REV-0018.md) com sessão [`SES-0049`](research/sessions/2026-12-23-SES-0049.md) e decisão `DEC-0031` (registro 84 → **86 itens**: `THM-0027` em `PROOF_PROPOSED`/`PENDING`/`IN_PROGRESS` e `EXP-0014` em `UNDER_REVIEW`/`PENDING`; `QST-0004` permanece `OPEN`).
+- Executado `experiments/python/issue58_phase_cancellations.py` (`EXP-0014`) até $N = 10^7$ com 0 discrepâncias ($Z(10^7) = 1.654.309$, $16{,}5431\%$) e decomposição do resíduo não-dominante.
+- Demonstrado incondicionalmente em `REV-0018` que $\lim_{N\to\infty} Z(N)/N = 17/64 = 26{,}5625\%$ (superando a cota inferior de $18{,}41\%$) via identidade de banda $S_e(pv) = 2\sum_{\sqrt{2^e v/p} < d < \sqrt{2^e pv}} \chi_4(d)$ ($p \equiv 3 \pmod 4$) e teorema de Erdős–Tenenbaum–Ford.
+- Formalizados 19 teoremas públicos sem `sorry` em `formal/PrimeLab/Geometry/PhaseCancellations.lean`.
+
 ## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
 
 [Atalhos para o Zeta Lab](research/sessions/2026-12-19-SES-0040.md) na abertura do portal e acima do simulador multiplicativo.
