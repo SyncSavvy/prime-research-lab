@@ -32,3 +32,4 @@ Fila de revisão da consolidação.
 | P1 | `QST-0006` | Classificar os polos dos momentos primitivos $F_k^*(s) = F_k(s)/\zeta(2s - 2k)$ ($k \ge 1$) e estudar os resíduos de $C^*(s)$ em $\rho/2$ preservando distinção frente a Hilbert–Pólya | `READY` (`OPEN`) |
 | P1 | THM-0030 / THM-0031 | Revisão independente do lema dos giros, níveis baixos, certificado de 44 passos e progressão de Dirichlet (EXP-0016). | PENDING |
 | P1 | QST-0012 | Investigar distribuição assintótica, colisões e infinitude com só uma articulação. | OPEN |
+| P1 | THM-0032 / EXP-0017 | Revisar as 873 classes, checar multiplicidades e estudar o caso de uma articulação. | PENDING |

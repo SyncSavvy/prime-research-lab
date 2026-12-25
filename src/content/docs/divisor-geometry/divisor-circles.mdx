@@ -195,6 +195,57 @@ Ambos chegam a $(0,1)$ na seta 15. Na seta 44 terminam em $(-1,1)$ e cobrem exat
 
 **QST-0012.** A família resolve a infinitude geométrica geral. Ainda há infinitos exemplos com exatamente uma articulação, como 713? Também ficam para revisão a distribuição assintótica de D, as colisões por estrutura multiplicativa e a frequência de cancelamentos da ponta.
 
+## O que a ponta esconde
+
+**THM-0032 · Prova proposta, com enumeração finita.** Usamos a cadeia móvel completa de THM-0030 nos estados finais. Escreva $P(n)=\sum_a v_a(n)$ e $E(n)=|P(n)-iP(n-1)|^2$. O valor E mede a distância ao quadrado entre as extremidades depois do giro de referência.
+
+### Quando o cancelamento é impossível
+
+Para todo $n\ge2$ não quadrado, $E(n)\equiv D(n)\pmod4$. Nos quadrados E é ímpar. Portanto, preservar a ponta exige que D seja múltiplo de quatro. A recíproca falha mesmo para o mesmo D. Em 24 temos $(D,E)=(8,4)$ e em 713 temos $(8,0)$.
+
+**Prova.** Cada diferença entre dois passos cardeais tem as duas coordenadas pares ou as duas ímpares. O produto escalar de duas dessas diferenças é par. Ao expandir a norma quadrada da soma, cada termo cruzado contém ainda um fator dois. Sobram, módulo quatro, as normas quadradas individuais. No quadrado entra um passo novo para a direita, deixando as coordenadas da soma com paridades opostas.
+
+### Uma articulação e a volta ao ponto de partida
+
+Se $n$ é não quadrado e há um único giro interno em $d$, a parte anterior a $d$ permanece igual à referência. Seja $T$ a soma dos passos de referência de $d$ até $m=\lfloor\sqrt n\rfloor$. Toda essa cauda gira um quarto de volta em torno da articulação. Logo
+
+$$
+D=2(m-d+1),\qquad E=|(i-1)T|^2=2|T|^2.
+$$
+
+A ponta coincide exatamente quando a cauda é fechada. Para também preservar os segmentos sem orientação, sejam A os segmentos do prefixo e B os da cauda de referência. Se R gira em torno da articulação, a condição adicional é $B\mathbin{\triangle}R(B)\subseteq A$, por igualdade das uniões com A.
+
+Em $713=23\cdot31$, a cauda de referência é ← → ← → e a atual é ↓ ↑ ↓ ↑. Ambas retornam à articulação. Os dois segmentos já estavam no prefixo de 22 passos. Um perde quatro travessias e o outro ganha quatro. Se exigirmos multiplicidades iguais, a cauda precisa ter contagens constantes nas órbitas de R. Cada segmento unitário tem órbita de tamanho quatro pois seu ponto médio difere da articulação inteira e tem quatro imagens distintas. Assim o comprimento precisa ser múltiplo de quatro.
+
+### Distribuição exata para um fator fixo
+
+Fixe $k\ge2$ e tome $n=kp$ com p primo maior que k. Os divisores internos são os divisores de k maiores que 1. Da posição k em diante, há $\tau(k)-1$ giros extras por vetor. Se esse número é múltiplo de quatro, a cauda inteira coincide em direção por índice. D é constante e E depende só dos primeiros $k-1$ passos. Caso contrário, D cresce linearmente em $\lfloor\sqrt{kp}\rfloor$, com inclinação $|i^{\tau(k)-1}-1|^2$.
+
+No primeiro caso, ponha $L=\operatorname{mmc}(1,\ldots,k-1)$ e $M=4L/\gcd(4L,k)$. Substituir p por $p+M$ acrescenta a cada piso $\lfloor(kp-s)/j\rfloor$, para $s=0,1$ e $j < k$, um múltiplo de quatro. A fórmula de THM-0030 conserva as direções do prefixo. Para avaliar cada classe pode-se usar qualquer representante suficientemente grande, mesmo composto, calculando **só o prefixo**. Pelo [teorema dos números primos em progressões aritméticas](https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf), cada classe reduzida tem frequência limite $1/\varphi(M)$ entre os primos. A distribuição limite de E é a contagem dessas classes por valor de E dividida por $\varphi(M)$.
+
+**Aplicação a 16.** Os giros em 2, 4, 8 e 16 dão $D=2\cdot2+4\cdot4+8\cdot2=36$. O módulo suficiente é 90.090. Das 17.280 classes reduzidas, 873 preservam a ponta. Portanto
+
+$$
+\lim_{x\to\infty}\frac{\#\{16 < p\le x:\ p\text{ primo},\ E(16p)=0\}}{\#\{16 < p\le x:\ p\text{ primo}\}}
+=\frac{873}{17280}=\frac{97}{1920}.
+$$
+
+A contagem é computacional. Para cada resíduo r coprimo ao módulo, use $n=16(r+M)$ e some as diferenças das 15 setas. EXP-0017 confere o vetor obtido por um segundo cálculo, usando os blocos de giros no período seguinte. Há 21 valores de E entre 0 e 180. Com $16 < p\le10^6$ são 3.989 coincidências em 78.492 primos. A proporção limite se refere apenas à ponta nessa família.
+
+### EXP-0017 · Verificação global
+
+Em $2\le n\le10^6$ o programa C++ reconstrói os estados por pisos e testa a congruência ou a paridade em cada transição. Entre 921.501 compostos, 491.738 passam pelo filtro de divisibilidade por quatro, 1.055 preservam a ponta e 273 desses têm uma articulação. Dos 1.055, apenas 23 também preservam o conjunto de segmentos. Nenhum preserva as multiplicidades sem orientação. A ausência é experimental. Continuam abertas a existência de um composto com multiplicidades iguais e a infinitude com uma única articulação e suporte igual.
+
+Reprodução na raiz do projeto com Python 3.10+ e C++17.
+
+~~~sh
+python experiments/python/qst0012_endpoints.py
+g++ -O3 -std=c++17 experiments/cpp/qst0012_scan.cpp -o /tmp/scan
+/tmp/scan
+~~~
+
+Compare as saídas com experiments/results/qst0012_endpoints.json e experiments/results/qst0012_scan.txt.
+
 ## Formalização em Lean 4
 
 <LeanProof id="DEF-0005" />

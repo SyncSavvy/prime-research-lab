@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-24T23:55:00-03:00",
+  "updatedAt": "2026-12-25T00:45:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5621,6 +5621,112 @@
       ],
       "nextSteps": [
         "Estudar caudas fechadas com uma articulação e somas de prefixos módulo quatro."
+      ]
+    },
+    {
+      "id": "THM-0032",
+      "type": "theorem",
+      "title": "Deformação e distribuição da ponta em kp",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Fora dos quadrados E ≡ D mod 4. Com uma articulação a ponta coincide exatamente para cauda fechada. Para k com τ(k) ≡ 1 mod 4 a distribuição de E(kp) reduz-se a classes residuais. Para k=16 a frequência limite de E=0 é 97/1920.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0039.md",
+        "research/theorems/THM-0032.md",
+        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0039.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0032.md",
+      "experiments": [
+        "experiments/python/qst0012_endpoints.py",
+        "experiments/results/qst0012_endpoints.json",
+        "experiments/cpp/qst0012_scan.cpp",
+        "experiments/results/qst0012_scan.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:45:00-03:00",
+      "updatedAt": "2026-12-25T00:45:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar contagem das classes e investigar igualdade das multiplicidades."
+      ]
+    },
+    {
+      "id": "EXP-0017",
+      "type": "experiment",
+      "title": "Ponta, suporte e multiplicidades até um milhão",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "1.055 compostos preservam a ponta, 23 também o suporte, nenhum as multiplicidades. Para 16p, 873 de 17.280 classes reduzidas preservam a ponta.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0039.md",
+        "research/theorems/THM-0032.md",
+        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0039.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0012_endpoints.py",
+        "experiments/results/qst0012_endpoints.json",
+        "experiments/cpp/qst0012_scan.cpp",
+        "experiments/results/qst0012_scan.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:45:00-03:00",
+      "updatedAt": "2026-12-25T00:45:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar contagem das classes e investigar igualdade das multiplicidades."
       ]
     }
   ]
