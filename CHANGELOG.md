@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0051 · 24/12/2026 · Sucessor e rotações simultâneas
+
+[THM-0029](research/theorems/THM-0029.md) em PROOF_PROPOSED, revisão pendente (INV-0003 / QST-0004). A última fase exata e o número de camadas recuperam o natural. [Sessão e reprodução](research/sessions/2026-12-24-SES-0051.md).
+
 ## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
 
 - Ingerida a Issue #58 (`INB-0035`) e publicada a revisão independente [`REV-0018`](research/reviews/2026-12-23-REV-0018.md) com sessão [`SES-0049`](research/sessions/2026-12-23-SES-0049.md) e decisão `DEC-0031` (registro 84 → **86 itens**: `THM-0027` em `PROOF_PROPOSED`/`PENDING`/`IN_PROGRESS` e `EXP-0014` em `UNDER_REVIEW`/`PENDING`; `QST-0004` permanece `OPEN`).

@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0051 · 24/12/2026 · Sucessor e rotações simultâneas
+
+[THM-0029](research/theorems/THM-0029.md) em PROOF_PROPOSED, revisão pendente (INV-0003 / QST-0004). A última fase exata e o número de camadas recuperam o natural. [Sessão e reprodução](research/sessions/2026-12-24-SES-0051.md).
+
 ## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
 
 [Revisão independente REV-0018](research/reviews/2026-12-23-REV-0018.md) e [sessão SES-0049](research/sessions/2026-12-23-SES-0049.md) na branch `research/issue-58-phase-cancellations` (sem nova `INV-XXXX`; IDs sem colisão com PRs abertos: `INB-0035`, `REV-0018`, `SES-0049`, `DEC-0031`, `THM-0027`, `EXP-0014`). Reproduzida a Issue #58 e ampliada a verificação exata até $N = 10^7$ (0 discrepâncias; $Z(10^7) = 1.654.309$, $16{,}5431\%$). Auditadas as cotas $18{,}41\%$ e $26{,}56\%$ e demonstrado **incondicionalmente** — via nova identidade de banda para primos $p \equiv 3 \pmod 4$ e Erdős–Tenenbaum–Ford — que a densidade assintótica exata é $\lim_{N\to\infty} Z(N)/N = 17/64 = 26{,}5625\%$. Formalizados 19 teoremas finitos sem `sorry` em `formal/PrimeLab/Geometry/PhaseCancellations.lean` (`IN_PROGRESS` até CI Lean).
