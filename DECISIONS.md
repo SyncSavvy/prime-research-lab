@@ -151,3 +151,7 @@
 ## DEC-0033 · 24/12/2026 · Critérios de coincidência na cadeia móvel
 
 Em INV-0003 / QST-0004, comparar estados finais com todas as camadas nascidas e fases locais retidas. D mede desvios de vetores por índice. Os giros próprios das articulações, a igualdade das pontas e a igualdade dos conjuntos de segmentos não orientados são observáveis distintos. A comparação desconta o giro comum. THM-0030 e THM-0031 ficam em prova proposta e revisão pendente.
+
+## DEC-0034 · 25/12/2026 · Referenciais e instante de observação
+
+Na QST-0004, registrar a fase exata, a seta retida e a seta herdada em colunas distintas. O índice de partida é $n$ e o custo $D$ é indexado pela chegada. A comparação da seta antiga conserva o mesmo índice nos dois instantes. Um nascimento altera o tamanho da cadeia, mesmo quando todas as antigas giram juntas. A previsão por esperas se restringe a $1\le h<B$ e o próprio quadrado é avaliado separadamente. Ver THM-0034 e REV-0019.

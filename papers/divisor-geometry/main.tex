@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[brazilian]{babel}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{url}
@@ -13,13 +14,14 @@
 
 \title{Geometria dos Divisores: Hip\'erbole $xy = n$, Circunfer\^encias Conc\^entricas e a Equa\c{c}\~ao $k^2 - h^2 = 4n$}
 \author{Prime Research Lab -- IDs can\^onicos: \texttt{INV-0003}, \texttt{DEF-0005}, \texttt{THM-0003}, \texttt{LEM-0003}}
-\date{12 de dezembro de 2026 -- Rascunho Estruturado v0.1}
+\date{25 de dezembro de 2026 -- Rascunho v0.2}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Estudamos a contagem $c(n) = \lceil \tau(n)/2 \rceil$ dos pares positivos n\~ao ordenados de divisores $\{d, n/d\}$ de $n \in \mathbb{Z}_{>0}$, sua realiza\c{c}\~ao geom\'etrica como interse\c{c}\~oes da hip\'erbole $xy = n$ com a fam\'ilia de circunfer\^encias $x^2 + y^2 = d^2 + (n/d)^2$, o caso de fronteira $n = 1$ no filtro $\lfloor 1/c(n) \rfloor$ e a bije\c{c}\~ao com solu\c{c}\~oes de $k^2 - h^2 = 4n$.
+ A partir do mesmo intervalo de índices, descrevemos o sucessor, a rigidez das setas e a distância ao quadrado seguinte.
 \end{abstract}
 
 \section{Defini\c{c}\~ao e Propriedades Fundamentais}
@@ -36,7 +38,8 @@ Para todo $n \in \mathbb{Z}_{>0}$: $c(n) = (\tau(n) + \mathbf{1}_{n=m^2})/2$, $c
 Os pares $(d, n/d)$ com $1 \le d \le \sqrt{n}$ est\~ao em bije\c{c}\~ao com $(k, h) \in \mathbb{Z}^2$ satisfazendo $k^2 - h^2 = 4n$, $k > 0$, $h \ge 0$ e $k \equiv h \pmod{2}$, via $k = n/d + d$ e $h = n/d - d$, valendo $k^2 + h^2 = 2 R_d^2$.
 \end{lemma}
 
-\section{Momentos Geom\'etricos dos Divisores (\texttt{DEF-0008}, \texttt{THM-0006}--\texttt{THM-0012}, \texttt{QST-0005})}
+\section{Momentos Geom\'etricos dos Divisores}
+\noindent\texttt{DEF-0008}, \texttt{THM-0006}--\texttt{THM-0012}, \texttt{QST-0005}
 
 \begin{definition}[\texttt{DEF-0008}]
 Para $n \in \mathbb{Z}_{>0}$ e $k \in \mathbb{N}$, definimos o momento geom\'etrico de ordem $k$ das circunfer\^encias de divisores por
@@ -66,6 +69,74 @@ Para $k \ge 1$ fixo e $X \ge 1$, $\sum_{n \le X} M_k(n) = \frac{\zeta(2k+1)}{2k+
 
 \subsection*{Extens\~oes Anal\'iticas Propostas e Quest\~ao Aberta (\texttt{Issue \#11})}
 Na consolida\c{c}\~ao \texttt{REV-0006}, registraram-se em estado \texttt{PROOF\_PROPOSED} (aguardando revis\~ao independente): a estrutura polar completa de $F_k(s)$ (\texttt{THM-0010}), a n\~ao-melhorabilidade $E_k(X) \neq o_k(X^{2k})$ via saltos em primos (\texttt{THM-0011}) e a expans\~ao suavizada de Mellin $\sum_{n \ge 1} M_1(n)e^{-n/X} = 2\zeta(3)X^3 + \frac{\Gamma(3/2)}{2}X^{3/2} - \frac{X}{12} + \frac{1}{1440X} + O(X^{-5/2})$ (\texttt{THM-0012}). A injetividade de $M_2(n)$ permanece estritamente em aberto (\texttt{QST-0005}): embora \texttt{EXP-0005} confirme $0$ colis\~oes em $1 \le n \le 2{,}000{,}000$ (contrastando com $M_1(6) = M_1(7) = 50$ e $M_1(215) = M_1(217) = 48100$), n\~ao h\'a demonstra\c{c}\~ao global.
+
+\section{Rota\c{c}\~oes no intervalo entre quadrados}
+\label{sec:camadas}
+Em \texttt{QST-0004}, tome $n\ge 1$, $a=\lfloor\sqrt n\rfloor$, $r=n-a^2$,
+$S=(a+1)^2$ e $B=S-n=2a+1-r$. O índice $j$ nasce na coluna $j^2$.
+Cada camada nascida tem uma fase exata em unidades de $\pi/(2j)$,
+uma direção local retida em quartos de volta e uma espera até seu próximo giro próprio,
+\[
+ t_j=(n-j^2)\bmod 4j,\qquad
+ q_j=\lfloor t_j/j\rfloor,\qquad
+ w_j=j-(t_j\bmod j).
+\]
+Como $0\le r\le2a$, temos $t_a=r$ e $n=a^2+t_a$.
+Logo $q_a=2$ se e somente se $B=1$ (\texttt{THM-0029}).
+Assim, a última seta local aponta para a esquerda no passo anterior ao nascimento.
+A extensão da seta retida da camada futura $j=a+1$ para $j^2-j\le n<j^2$
+dá $\lfloor n/j\rfloor-j=-1$ em todas essas $j$ colunas.
+A direção de $270^\circ$ dessa extensão não seleciona a última coluna.
+
+A cadeia móvel liga as setas em ordem, a partir da origem. Cada seta nova
+aponta para a direita e herda os giros seguintes das anteriores. Para $1\le u\le a$,
+a direção móvel é
+\[
+ v_u(n)=i^{\sum_{j=1}^{u}(\lfloor n/j\rfloor-\lfloor u^2/j\rfloor)}.
+\]
+A deformação na chegada a $n+1$ é
+\[
+ D(n+1)=\lfloor\sqrt{n+1}\rfloor-a
+       +\sum_{u=1}^a |v_u(n+1)-i\,v_u(n)|^2.
+\]
+\begin{theorem}[Níveis 0 e 1 de \texttt{THM-0030}, previsão de \texttt{THM-0034}]
+Para $k\ge2$, $D(k)=0$ equivale à primalidade de $k$ e $D(k)=1$ equivale
+a $k$ ser quadrado de primo. Para $1\le h<B$, são equivalentes
+\begin{align*}
+ &D(n+h)=0,\\
+ &h\not\equiv w_j\pmod j \quad\text{para todo }2\le j\le a,\\
+ &B-h\not\equiv S\pmod j \quad\text{para todo }2\le j\le a.
+\end{align*}
+Na fronteira, $D(n+B)>0$.
+\end{theorem}
+\begin{proof}
+Na passagem a $k=n+1$, a diferença de pisos em $j$ é o indicador de $j\mid k$.
+Os giros móveis dos índices $u$ e $u-1$ diferem exatamente pelo indicador
+de $u\mid k$. Se ambos giram um quarto de volta módulo 4, a diferença
+é zero. Reciprocamente, sem divisor entre 2 e $a$, só a base contribui
+e todas as antigas giram um quarto de volta.
+Sem nascimento, $a=\lfloor\sqrt k\rfloor$, logo essa condição caracteriza os primos pelo teste clássico de divisibilidade~\cite{hardywright}.
+Em $k=(a+1)^2$, a contribuição pelo nascimento é 1 e os demais termos valem
+0, 2 ou 4. As antigas acompanham a base exatamente quando $a+1$ é primo,
+pois um divisor próprio maior que 1 da raiz também divide seu quadrado e
+o quadrado de um primo não tem divisor entre 2 e $a$.
+Antes de $S$, a raiz inteira é constante. Como $w_j\equiv-n\pmod j$ e
+$n+h=S-(B-h)$, ambas as listas de congruências excluem precisamente os
+divisores de $n+h$ de 2 até $a$. Na fronteira ocorre o nascimento.
+\end{proof}
+
+Partindo de 10, $w_2=w_3=2$ e $B=6$. As chegadas rígidas antes de 16 são
+11 e 13. O critério reformula a divisibilidade e não implica a existência
+de uma chegada rígida em todo intervalo entre quadrados.
+
+\subsection*{Reprodutibilidade}
+O módulo \texttt{PrimeLab.Geometry.LayerClocks} usa o critério
+\texttt{Nat.prime\_def\_le\_sqrt} da Mathlib 4.14.0 em Lean 4. As declarações
+\texttt{D\_zero\_iff\_prime} e \texttt{D\_one\_iff} tratam dos níveis de $D$.
+As previsões estão em \texttt{forecast\_before\_birth} e
+\texttt{forecast\_from\_last}. A revisão semântica independente está pendente.
+Em \texttt{EXP-0019}, as duas previsões coincidiram com o crivo em
+$20\,996\,790$ pares $(n,n+h)$ com $n+h\le100\,000$ e $1\le h<B$.
 
 \bibliographystyle{plain}
 \bibliography{../bibliography}

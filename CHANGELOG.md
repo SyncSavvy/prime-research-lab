@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
+
+[THM-0034](research/theorems/THM-0034.md) prevê as chegadas rígidas com as esperas ou pela distância ao próximo quadrado. [EXP-0019](experiments/results/qst0004_layer_clocks.json) confere 20.996.790 previsões. O módulo [LayerClocks](formal/PrimeLab/Geometry/LayerClocks.lean) cobre a versão discreta de THM-0029 e os níveis 0 e 1 de THM-0030. A página de geometria ganhou um simulador. [Revisão técnica e roteiro](research/reviews/2026-12-25-REV-0019.md).
+
 ## SES-0054 · 25/12/2026 · QST-0012
 
 [THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.

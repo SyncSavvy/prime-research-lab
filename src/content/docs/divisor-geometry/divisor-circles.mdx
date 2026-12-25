@@ -6,6 +6,7 @@ description: Representação dos pares de divisores (d, n/d) sobre a hipérbole 
 import Definition from '../../../components/mathematics/Definition.astro';
 import LeanProof from '../../../components/lean/LeanProof.astro';
 import ResearchHistory from '../../../components/research/ResearchHistory.astro';
+import { LayerClocks } from '../../../components/visualizations/LayerClocks';
 import { DivisorGeometry } from '../../../components/visualizations/DivisorGeometry';
 
 ## D. Pares de Divisores, Hipérbole e Circunferências Concêntricas
@@ -173,6 +174,83 @@ Em particular $0\le D(n)\le 1+4m$, e a soma é $O(X^{3/2})$. A ordem assintótic
 Sem nascimento, a ponta coincide se a soma dos desvios é zero. Por exemplo, no passo de 13 a 14, o esperado é ↑ ← → e o observado é ↑ ↓ ↑. Ambos terminam em $(0,1)$, com $D(14)=4$. Quando há só uma articulação, a cauda gira 90° em torno dela. A ponta só permanece se a cauda se fecha.
 
 Dos compostos não quadrados testados, 254 imitam a ponta. Apenas 713, 51.664 e 89.104 imitam também o conjunto de segmentos unitários sem orientação, ordem, cor ou multiplicidade. Em $713=23\cdot31$, o giro em 23 afeta quatro setas, com $D=8$. Em 5.301 os cinco giros locais produzem $D=108$.
+
+## Quantos passos faltam para o próximo giro rígido?
+
+**THM-0034 · Prova proposta · INV-0003 / QST-0004.** Parta de uma coluna $n\ge 1$. No modo **Ponta a ponta** móvel com **Todas as nascidas**, compare as setas em ordem, após o fim de cada movimento. Aqui $D(k)$ é a deformação de THM-0030 na **chegada** a $k$. O valor zero exige o mesmo número de setas e um giro de 90° em cada uma.
+
+### O que a última camada informa
+
+Escreva $a=\lfloor\sqrt n\rfloor$, $r=n-a^2$, $S=(a+1)^2$ e $B=S-n=2a+1-r$. A última fase exata vale $90^\circ r/a$ e a seta local retida marca $90^\circ\lfloor r/a\rfloor$. Como $0\le r\le2a$, ambas marcam 180° exatamente em $B=1$. **A camada seguinte nasce no próximo passo**, apontando para a direita.
+
+A seta móvel incorpora os giros anteriores. A tabela mantém o índice da última seta antiga dos dois lados da transição.
+
+| Passo | Local antes | Móvel antes | Mesma móvel depois | Nasce? | $D$ |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 6 → 7 | 90° | 270° | 0° | Não | 0 |
+| 8 → 9 | 180° | 180° | 270° | Sim | 1 |
+| 10 → 11 | 0° | 180° | 270° | Não | 0 |
+| 15 → 16 | 180° | 270° | 90° | Sim | 5 |
+| 24 → 25 | 180° | 90° | 180° | Sim | 1 |
+
+Há uma leitura precisa de $3\pi/2$. Ao prolongar para trás a seta **local retida da camada futura** $j=a+1$, o expoente $\lfloor n/j\rfloor-j$ vale $-1$ de $j^2-j$ até $j^2-1$. A seta hipotética fica em 270° durante essas $j$ colunas. Para $j=3$, ela já indicaria 270° em 6, 7 e 8. No desenho, a camada 3 só aparece em 9. A fase exata prolongada no passo anterior é $2\pi-\pi/(2j)$.
+
+### Relógios e articulações
+
+Para $1\le j\le a$, meça a fase exata em unidades de $\pi/(2j)$. A leitura $t_j$ e a espera $w_j$ até o próximo giro próprio da seta retida são
+
+$$
+t_j=(n-j^2)\bmod 4j,\qquad
+w_j=j-(t_j\bmod j)=j-(n\bmod j).
+$$
+
+Cada espera pertence a $[1,j]$. A cada passo, subtraia um. Se a espera era 1, a seta gira e a espera volta a $j$. Uma nova seta começa com espera igual ao seu índice. A base gira sempre. As fases exatas de todas as camadas avançam em cada passo, inclusive quando suas setas locais ficam paradas.
+
+**Critério para o próximo passo.** A cadeia inteira gira rigidamente se e somente se $B>1$ e $w_j>1$ para todo $2\le j\le a$. Isso equivale a $n+1$ ser primo.
+
+**Prova.** Pela diferença dos pisos de THM-0030, a seta móvel de índice $u$ gira tantos quartos de volta quantos forem os relógios com espera 1 até $u$. A diferença dos giros de duas setas consecutivas vale 0 ou 1 e é 1 exatamente quando a articulação entre elas gira. Para que ambas girem um quarto de volta módulo 4, essa diferença deve ser zero. Isso vale até quando quatro giros se cancelam mais adiante. Reciprocamente, sem giro interno, todas herdam apenas o giro da base.
+
+Se $B>1$, a raiz inteira da chegada ainda é $a$. Um giro interno ocorre precisamente em um divisor de $n+1$ entre 2 e $a$. Todo composto possui um divisor nesse intervalo. Quando $B=1$, a chegada é o quadrado $S$ e há uma seta a mais. Os casos iniciais $1\to2$ e $2\to3$ têm somente a base.
+
+**Se forem observadas só as antigas**, há uma exceção completa. No nascimento em $p^2$, as antigas giram juntas se e somente se $p$ é primo. De fato, se $p$ é composto, um divisor próprio maior que 1 já está entre as camadas antigas e também divide $p^2$. Se $p$ é primo, nenhum inteiro de 2 a $p-1$ divide $p^2$. A contribuição do nascimento é 1, e cada desvio de seta custa 0, 2 ou 4. Portanto $D=1$ caracteriza os quadrados de primos. Em 9 as antigas giram juntas. Em 16 a articulação 2 também gira.
+
+### Todas as chegadas até o próximo quadrado
+
+Para **cada** deslocamento inteiro $1\le h<B$, são equivalentes
+
+$$
+\begin{aligned}
+D(n+h)=0
+&\iff h\not\equiv w_j\pmod j && (2\le j\le a),\\
+&\iff B-h\not\equiv S\pmod j && (2\le j\le a).
+\end{aligned}
+$$
+
+As condições valem para **todo** $j$ indicado. A primeira procura os giros a partir de agora. A segunda conta de trás para frente a partir do quadrado. Basta conhecer $a$ e a fase exata da última camada, que dá $r=t_a$ e, assim, $B$. A direção retida sozinha perde informação.
+
+**Prova.** Antes do quadrado, $\lfloor\sqrt{n+h}\rfloor=a$. A camada $j$ gira ao chegar a $n+h$ se e somente se $j\mid n+h$. Como $n+h=S-(B-h)$, isto equivale tanto a $h\equiv w_j\pmod j$ quanto a $B-h\equiv S\pmod j$. A própria fronteira $h=B$ sempre produz $D>0$. O teste nessa fronteira deve incluir o nascimento.
+
+**Exemplo.** No 10, faltam seis passos para 16. As camadas 2 e 3 têm espera 2. A primeira marca 12 e 14, a segunda marca 12 e 15. Sobram **11 e 13**. O primeiro passo livre dá a próxima chegada rígida dentro do intervalo. Se nenhum passo estiver livre, atualize os relógios no quadrado, inclua a nova camada e repita. A equivalência reformula o crivo por divisibilidade. Ela não garante um primo entre cada par de quadrados consecutivos.
+
+### EXP-0019 · Verificação
+
+De 2 a 100.000, houve 9.592 giros rígidos, 65 quadrados de primos e 315 nascimentos. Os 315 foram precedidos por 180° na última seta local. Procurar 270° na última seta móvel antes do passo acertou 81 nascimentos e gerou 25.084 falsos alarmes. O comparador do Zeta Lab reproduziu as classificações e a soma de $D$ igual a 40.984.643.
+
+Para cada partida, as duas previsões foram comparadas com um crivo independente até o menor limite entre 100.000 e $S-1$. Foram 20.996.790 pares de partida e chegada, sem divergência. Uma mesma chegada pode ocorrer em vários pares.
+
+**Escopo formal.** O módulo Lean 4 <code>PrimeLab.Geometry.LayerClocks</code> usa resíduos inteiros e vetores cartesianos. Inclui os níveis 0 e 1 de THM-0030, as leituras angulares e as duas previsões. O nível 2, a animação entre estados e a certificação do programa TypeScript ficam fora desta prova. A revisão independente da correspondência entre o modelo e o código está pendente.
+
+### Compare as três direções
+
+Escolha 8 e depois 15 para comparar os nascimentos em 9 e 16. Em 10, selecione uma chegada para ver quais camadas giram naquele passo.
+
+<LayerClocks client:visible />
+
+<details>
+<summary>Provas em Lean 4 e estado da revisão</summary>
+
+<LeanProof id="THM-0034" />
+</details>
 
 ## Uma família infinita com a mesma ponta e os mesmos segmentos
 

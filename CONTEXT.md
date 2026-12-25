@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
+
+[THM-0034](research/theorems/THM-0034.md) e EXP-0019 mantêm o foco em INV-0003. A última seta local marca 180° um passo antes do nascimento. Seguir apenas as setas antigas inclui também quadrados de primos. O critério completo exige o mesmo tamanho e compara as setas em ordem. A sessão [SES-0055](research/sessions/2026-12-25-SES-0055.md) registra os testes e a cobertura em Lean. O próximo passo é a [revisão independente](research/reviews/2026-12-25-REV-0019.md) do PR 61. O nível 2 continua informal.
+
 ## SES-0054 · 25/12/2026 · QST-0012
 
 [THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.

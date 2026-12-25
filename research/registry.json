@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-25T00:55:00-03:00",
+  "updatedAt": "2026-12-25T15:56:58-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5378,7 +5378,7 @@
       ],
       "status": "PROOF_PROPOSED",
       "editorialStatus": "DRAFT",
-      "formalizationStatus": "NOT_STARTED",
+      "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
         "DEF-0005"
       ],
@@ -5389,7 +5389,8 @@
       ],
       "sourceRefs": [
         "research/inbox/2026-12-24-INB-0037.md",
-        "research/theorems/THM-0029.md"
+        "research/theorems/THM-0029.md",
+        "research/reviews/2026-12-25-REV-0019.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5405,14 +5406,31 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:06:00-03:00",
-      "updatedAt": "2026-12-24T23:06:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 2,
       "reviewStatus": "PENDING",
       "relatedIssues": [],
-      "relatedPRs": [],
+      "relatedPRs": [
+        "#61"
+      ],
       "nextSteps": [
-        "Revisar a inversão e o caso vazio antes da formalização em Lean."
-      ]
+        "Revisar a tradução para resíduos, a tupla vazia e a interpretação da fase contínua."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.recover_injective",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": null,
+        "notes": "Recuperação, avanço, nascimento e seta local verificados em unidades inteiras. A representação topológica dos toros fica fora do módulo."
+      }
     },
     {
       "id": "THM-0030",
@@ -5426,7 +5444,7 @@
       ],
       "status": "PROOF_PROPOSED",
       "editorialStatus": "DRAFT",
-      "formalizationStatus": "NOT_STARTED",
+      "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
         "DEF-0005"
       ],
@@ -5437,7 +5455,8 @@
       "sourceRefs": [
         "research/inbox/2026-12-24-INB-0038.md",
         "research/theorems/THM-0030.md",
-        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb"
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
+        "research/reviews/2026-12-25-REV-0019.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5455,16 +5474,31 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-24T23:55:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 2,
       "reviewStatus": "PENDING",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar a prova por prefixos e formalizar os níveis baixos."
-      ]
+        "Revisar os níveis 0 e 1 e formalizar separadamente o nível 2."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.D_zero_iff_prime",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": null,
+        "notes": "D_zero_iff_prime e D_one_iff cobrem os níveis 0 e 1 com vetores cartesianos. O nível 2 permanece informal."
+      }
     },
     {
       "id": "THM-0031",
@@ -5827,6 +5861,138 @@
       ],
       "nextSteps": [
         "Revisar os certificados e estudar a minimalidade em n."
+      ]
+    },
+    {
+      "id": "THM-0034",
+      "type": "theorem",
+      "title": "Relógios das camadas e previsão do giro rígido até o próximo quadrado",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Se a = ⌊√n⌋, S = (a+1)², B = S−n e wⱼ = j−(n mod j), então para 1 ≤ h < B, D(n+h)=0 equivale a h ≢ wⱼ (mod j) para todo 2 ≤ j ≤ a. Equivale também a B−h ≢ S (mod j) para os mesmos índices. D(S)>0. A última seta local retida marca 180° exatamente em B=1.",
+      "assumptions": [
+        "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
+        "Para a previsão, 1 ≤ h < B. O quadrado seguinte é tratado à parte."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "THM-0029",
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0041.md",
+        "research/theorems/THM-0034.md",
+        "research/reviews/2026-12-25-REV-0019.md",
+        "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
+        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Observação humana e análise assistida por IA",
+        "inboxPath": "research/inbox/2026-12-25-INB-0041.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0034.md",
+      "experiments": [
+        "experiments/python/qst0004_layer_clocks.py",
+        "experiments/results/qst0004_layer_clocks.json",
+        "experiments/typescript/qst0004-zeta.ts"
+      ],
+      "counterexamples": [
+        {
+          "summary": "A direção de 270° da última seta móvel antes do passo é insuficiente e dispensável para o nascimento.",
+          "witness": "6 → 7 e 8 → 9",
+          "recordPath": "research/refuted/2026-12-25-ultima-seta.md"
+        }
+      ],
+      "createdAt": "2026-12-25T15:56:58-03:00",
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar as duas contagens, o nascimento e a correspondência de D com a cadeia móvel."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.forecast_from_last",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": null,
+        "notes": "As duas previsões, a fronteira e os exemplos móveis foram compilados. Revisão semântica independente pendente. A prova diz respeito aos estados discretos."
+      }
+    },
+    {
+      "id": "EXP-0019",
+      "type": "experiment",
+      "title": "Comparação das esperas, das direções e dos nascimentos com o Zeta Lab",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Em 99.999 passos, 9.592 giros rígidos, 65 quadrados de primos, 315 nascimentos e soma de D igual a 40.984.643. As duas previsões concordam com o crivo em 20.996.790 pares de partida e chegada.",
+      "assumptions": [
+        "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
+        "Chegadas de 2 a 100.000. Previsões limitadas à coluna anterior ao próximo quadrado."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0034"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0041.md",
+        "research/theorems/THM-0034.md",
+        "research/reviews/2026-12-25-REV-0019.md",
+        "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
+        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Observação humana e análise assistida por IA",
+        "inboxPath": "research/inbox/2026-12-25-INB-0041.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0004_layer_clocks.py",
+        "experiments/results/qst0004_layer_clocks.json",
+        "experiments/typescript/qst0004-zeta.ts"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T15:56:58-03:00",
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Reproduzir os dois scripts e conferir os limites das janelas de previsão."
       ]
     }
   ]
