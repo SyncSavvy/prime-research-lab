@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0054 · 25/12/2026 · QST-0012
+
+[THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.
+
 ## SES-0053 · 25/12/2026 · QST-0012
 
 [THM-0032](research/theorems/THM-0032.md) propõe a congruência de E e D e a frequência limite 97/1920 para 16p. EXP-0017 separa suporte e multiplicidades até um milhão. [Sessão](research/sessions/2026-12-25-SES-0053.md) pendente de revisão.

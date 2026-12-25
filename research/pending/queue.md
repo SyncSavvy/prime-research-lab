@@ -33,3 +33,4 @@ Fila de revisão da consolidação.
 | P1 | THM-0030 / THM-0031 | Revisão independente do lema dos giros, níveis baixos, certificado de 44 passos e progressão de Dirichlet (EXP-0016). | PENDING |
 | P1 | QST-0012 | Investigar distribuição assintótica, colisões e infinitude com só uma articulação. | OPEN |
 | P1 | THM-0032 / EXP-0017 | Revisar as 873 classes, checar multiplicidades e estudar o caso de uma articulação. | PENDING |
+| P1 | THM-0033 / EXP-0018 | Revisar os três certificados da cruz e a prova do mínimo de oito passos. | PENDING |

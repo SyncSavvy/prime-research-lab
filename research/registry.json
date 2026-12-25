@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-25T00:45:00-03:00",
+  "updatedAt": "2026-12-25T00:55:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5727,6 +5727,106 @@
       ],
       "nextSteps": [
         "Revisar contagem das classes e investigar igualdade das multiplicidades."
+      ]
+    },
+    {
+      "id": "THM-0033",
+      "type": "theorem",
+      "title": "A mesma cruz em outra ordem",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Há compostos que preservam até as multiplicidades orientadas. Com uma articulação e sem nascimento, o comprimento mínimo da cauda para preservar multiplicidades é oito.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0040.md",
+        "research/theorems/THM-0033.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0040.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0033.md",
+      "experiments": [
+        "experiments/python/qst0012_cross.py",
+        "experiments/results/qst0012_cross.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:55:00-03:00",
+      "updatedAt": "2026-12-25T00:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar os certificados e estudar a minimalidade em n."
+      ]
+    },
+    {
+      "id": "EXP-0018",
+      "type": "experiment",
+      "title": "Três cruzes certificadas por pisos inteiros",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Os produtos de p por p+16 para p em 329587, 759553 e 993121 preservam as contagens orientadas com D=16 e E=0.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0040.md",
+        "research/theorems/THM-0033.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0040.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0012_cross.py",
+        "experiments/results/qst0012_cross.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:55:00-03:00",
+      "updatedAt": "2026-12-25T00:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar os certificados e estudar a minimalidade em n."
       ]
     }
   ]

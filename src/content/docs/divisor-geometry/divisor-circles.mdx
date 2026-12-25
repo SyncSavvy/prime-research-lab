@@ -234,7 +234,7 @@ A contagem é computacional. Para cada resíduo r coprimo ao módulo, use $n=16(
 
 ### EXP-0017 · Verificação global
 
-Em $2\le n\le10^6$ o programa C++ reconstrói os estados por pisos e testa a congruência ou a paridade em cada transição. Entre 921.501 compostos, 491.738 passam pelo filtro de divisibilidade por quatro, 1.055 preservam a ponta e 273 desses têm uma articulação. Dos 1.055, apenas 23 também preservam o conjunto de segmentos. Nenhum preserva as multiplicidades sem orientação. A ausência é experimental. Continuam abertas a existência de um composto com multiplicidades iguais e a infinitude com uma única articulação e suporte igual.
+Em $2\le n\le10^6$ o programa C++ reconstrói os estados por pisos e testa a congruência ou a paridade em cada transição. Entre 921.501 compostos, 491.738 passam pelo filtro de divisibilidade por quatro, 1.055 preservam a ponta e 273 desses têm uma articulação. Dos 1.055, apenas 23 também preservam o conjunto de segmentos. Nenhum preserva as multiplicidades sem orientação. A ausência é experimental. THM-0033 resolve a existência com multiplicidades iguais. A infinitude com uma única articulação e suporte igual segue aberta.
 
 Reprodução na raiz do projeto com Python 3.10+ e C++17.
 
@@ -245,6 +245,47 @@ g++ -O3 -std=c++17 experiments/cpp/qst0012_scan.cpp -o /tmp/scan
 ~~~
 
 Compare as saídas com experiments/results/qst0012_endpoints.json e experiments/results/qst0012_scan.txt.
+
+## A mesma cruz em outra ordem
+
+**THM-0033 · Prova proposta com certificado inteiro.** Há compostos cuja cadeia móvel preserva cada segmento, seu sentido e sua multiplicidade após o giro de referência. Com uma única articulação interna alterada e sem nascimento, oito é o menor comprimento possível da cauda afetada que preserva as multiplicidades, mesmo ignorando sentidos.
+
+### Por que procurar oito setas
+
+Retire o prefixo comum subtraindo suas contagens dos dois multiconjuntos. Por THM-0030 a cauda atual é a anterior de referência girada 90° em torno da articulação. Para as contagens coincidirem, cada segmento da cauda precisa ter o mesmo número de travessias que suas três imagens. São quatro segmentos distintos porque o ponto médio de uma aresta unitária da grade nunca é o centro inteiro da rotação.
+
+Assim o comprimento é múltiplo de quatro. Se fosse quatro, a primeira aresta e suas imagens formariam uma cruz de quatro braços percorridos uma vez cada. Ao terminar o primeiro passo, a única saída pelo suporte seria repetir o mesmo braço. Isso contradiz as contagens. Oito bastam para ir e voltar uma vez em cada braço.
+
+### Certificado da existência na dinâmica aritmética
+
+Tome primos $p>24$ e $q=p+16$. Então $n=pq=(p+8)^2-64$ fica estritamente entre os quadrados de $p+7$ e $p+8$. A única articulação interna que gira é $p$. Até $p-1$ as cadeias coincidem por índice, e de $p$ a $p+7$ há oito setas afetadas. A escolha da diferença 16 fixa o comprimento. Para obter a cruz ainda é preciso conferir as direções.
+
+Para $a=p,\ldots,p+7$ calcule os expoentes de referência e atual em quartos de volta pela fórmula de THM-0030.
+
+$$
+h_a^-=1+\sum_{j=1}^a\left(\left\lfloor\frac{n-1}{j}\right\rfloor-\left\lfloor\frac{a^2}{j}\right\rfloor\right),\qquad h_a^+=h_a^-+1.
+$$
+
+Para $p=329587$ os oito resíduos da referência módulo quatro são $1,3,0,2,3,1,2,0$. Cada par parte da articulação e volta. Os números indicam a ordem das excursões.
+
+| Estado | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Referência girada | ↑ ↓ | → ← | ↓ ↑ | ← → |
+| Atual | ← → | ↑ ↓ | → ← | ↓ ↑ |
+
+Cada braço é percorrido uma vez na ida e uma na volta. Somando de volta o mesmo prefixo, a igualdade vale para toda a cadeia, mesmo se o prefixo visitar a cruz. Todas as oito direções por índice mudam um quarto de volta, logo $D=8\cdot2=16$ e $E=0$. A conservação das multiplicidades não caracteriza os primos.
+
+### EXP-0018 · Três testemunhas
+
+R, U, L e D designam direita, cima, esquerda e baixo.
+
+| p | q | n | Referência | Atual |
+| --- | --- | --- | --- | --- |
+| 329587 | 329603 | 108632863961 | UDRLDULR | LRUDRLDU |
+| 759553 | 759569 | 576932912657 | RLDUUDLR | UDRLLRDU |
+| 993121 | 993137 | 986305210577 | LRUDRLDU | DULRUDRL |
+
+Execute **python experiments/python/qst0012_cross.py** na raiz e compare com **experiments/results/qst0012_cross.txt**. O script verifica os seis primos por divisão até a raiz inteira, os pisos, os expoentes completos, o retorno à articulação e as contagens orientadas em coordenadas relativas. A busca foi dirigida a pares com diferença 16. O mínimo provado é o comprimento da cauda para uma articulação. O menor inteiro com essa propriedade e a infinitude dos exemplos continuam em aberto.
 
 ## Formalização em Lean 4
 
