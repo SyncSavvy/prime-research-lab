@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-24T23:06:00-03:00",
-  "lastSessionId": "SES-0051",
+  "updatedAt": "2026-12-24T23:55:00-03:00",
+  "lastSessionId": "SES-0052",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -58,7 +58,11 @@
     "QST-0009",
     "THM-0027",
     "EXP-0014",
-    "THM-0029"
+    "THM-0029",
+    "THM-0030",
+    "THM-0031",
+    "EXP-0016",
+    "QST-0012"
   ],
   "queue": [
     {
@@ -180,6 +184,7 @@
     }
   ],
   "nextSteps": [
+    "Revisar THM-0030 e THM-0031, reproduzir EXP-0016 e estudar QST-0012.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
     "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais.",
     "Revisar #15 e #26 sem promover estados científicos.",

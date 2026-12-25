@@ -91,6 +91,110 @@ A fase de uma camada nascida marca uma ocupação exatamente quando é múltipla
 
 A regra decorre de aritmética elementar. Ela descreve a sucessão e não implica uma previsão da distribuição dos primos. O teste reproduzível usa resíduos inteiros módulo $4j$ para evitar arredondamentos.
 
+## Rigidez e deformação da cadeia móvel
+
+**THM-0030 · Prova proposta.** No [Zeta Lab](https://syncsavvy.github.io/zeta-lab/#camadas?n=713&mode=arc), use Ponta a ponta, Todas as nascidas e Comparar com n − 1. Compare os estados finais, sem interpolação. Cinza mostra a cadeia anterior girada 90°. Os anéis vermelhos indicam apenas giros locais.
+
+### Definição de D
+
+Ao contrário das fases contínuas de THM-0029, cada roda local mantém sua última direção entre ocupações. No instante $n$, a seta $a$ nasce para a direita se $n=a^2$. A partir daí, herda os giros das camadas anteriores e acrescenta seu próprio giro. Sua direção unitária complexa é
+
+$$
+v_a(n)=i^{\sum_{j=1}^{a}(\lfloor n/j\rfloor-\lfloor a^2/j\rfloor)}.
+$$
+
+Para $n\ge2$, ponha $m=\lfloor\sqrt{n-1}\rfloor$ e $b=\lfloor\sqrt n\rfloor-m$. Compare os vetores por índice, descontando a rotação comum de um quarto de volta.
+
+$$
+\boxed{D(n)=\sum_{a=1}^{\lfloor\sqrt{n-1}\rfloor}
+|v_a(n)-i\,v_a(n-1)|^2+\left(\lfloor\sqrt n\rfloor-\lfloor\sqrt{n-1}\rfloor\right)}
+$$
+
+O último termo conta o nascimento. As direções são relativas ao plano, e os vetores partem da ponta dos anteriores. A soma das diferenças quadráticas distingue mudanças que se cancelam na posição final.
+
+### Lema dos giros locais
+
+Seja $c_a=\#\{j:2\le j\le a,\ j\mid n\}$. Para cada seta antiga, a diferença dos pisos vale 1 exatamente nos índices divisores. O índice 1 produz a rotação comum. Logo
+
+$$
+v_a(n)=i^{1+c_a}v_a(n-1),\qquad
+D(n)=b+\sum_{a=1}^m w(c_a),\quad
+w(k)=2-2\cos(\pi k/2).
+$$
+
+Os pesos se repetem na ordem $0,2,4,2$. O ângulo entre vetores consecutivos muda em $90^\circ$ somente quando a camada que começa nessa articulação divide $n$. Uma única mudança pode afetar muitas setas.
+
+### Teorema dos três primeiros níveis
+
+- $D(n)=0$ exatamente nos primos. Primos não têm giros internos nem nascimento. Um quadrado tem $b=1$. Um composto não quadrado tem um primeiro divisor interno, onde $c_a=1$ e o custo é 2.
+- $D(n)=1$ exatamente nos quadrados de primos. Os pesos são pares, logo é preciso nascer uma camada. Qualquer divisor entre 2 e a raiz exclusiva já acarretaria custo positivo. Isso equivale a a raiz ser prima.
+- $D(n)=2$ exatamente em 6, 8 e nos produtos $p(p+2)$ de primos gêmeos. De fato, $b=0$. Após o primeiro divisor $p$, se existir outra seta antiga, seu contador será 1 ou 2 e ela também terá custo positivo. Assim $p=m$, e $p^2<n<(p+1)^2$ força $n=p(p+1)$ ou $p(p+2)$. Se $p=2$ obtemos 6 e 8. Para $p>2$, o fator $p+1$ é par e $p+2$ composto teria divisor primo no máximo $\sqrt{p+2}<p$. Ambos contradizem a minimalidade de $p$. Reciprocamente, nos casos listados a única articulação interna está na última seta.
+
+A infinitude do nível 2 equivale à dos primos gêmeos. A caracterização não resolve essa questão. O cálculo incorpora a divisibilidade, sem alegação de vantagem computacional.
+
+### Colisões e somas
+
+Ordene os divisores internos $d_1<\cdots<d_J$ com $2\le d_i\le m$ e acrescente o sentinela $d_{J+1}=m+1$. Agrupar trechos de contador constante dá
+
+$$
+D(n)=b+\sum_{\ell=1}^J(d_{\ell+1}-d_\ell)w(\ell).
+$$
+
+Isso classifica colisões por igualdade das somas ponderadas e do indicador de quadrado. Por exemplo, $D(10)=D(14)=4$ e $D(6)=D(8)=D(15)=2$. Para $n=pq$ com primos $p<q$, o único divisor interno é $p$, então $D=2(m-p+1)$.
+
+O número de giros internos é $J(n)=\lfloor\tau(n)/2\rfloor-1$ por emparelhamento dos divisores. Para $X$ inteiro positivo,
+
+$$
+\sum_{n=2}^X J(n)=\frac{\sum_{n=1}^X\tau(n)-\lfloor\sqrt X\rfloor}{2}-(X-1).
+$$
+
+A soma de D depende também das posições. Seja $H_r(X)$ a quantidade de pares $(n,a)$ com $2\le n\le X$, $1\le a\le m(n)$ e $c_a(n)\equiv r\bmod4$. Então
+
+$$
+\sum_{n=2}^X D(n)=\lfloor\sqrt X\rfloor-1+2H_1(X)+4H_2(X)+2H_3(X).
+$$
+
+Em particular $0\le D(n)\le 1+4m$, e a soma é $O(X^{3/2})$. A ordem assintótica precisa segue aberta aqui. O número de giros sozinho não fixa D, como mostram 6 e 10.
+
+### Distribuição observada e cancelamentos
+
+**EXP-0016.** Entre 2 e 100.000, as 9.592 transições rígidas coincidiram com os primos. Nos 90.407 compostos, a média de D foi 453,335 e a moda foi 36 (862 casos). Houve 65 casos de nível 1 e 22 de nível 2. A soma de D foi 40.984.643 e a de J foi 483.218.
+
+| Faixa de D nos compostos | Quantidade |
+| --- | ---: |
+| 1 a 10 | 202 |
+| 11 a 100 | 4.363 |
+| 101 a 250 | 12.357 |
+| 251 a 500 | 36.150 |
+| 501 a 750 | 30.343 |
+| 751 a 1.000 | 5.239 |
+| Acima de 1.000 | 1.753 |
+
+Sem nascimento, a ponta coincide se a soma dos desvios é zero. Por exemplo, no passo de 13 a 14, o esperado é ↑ ← → e o observado é ↑ ↓ ↑. Ambos terminam em $(0,1)$, com $D(14)=4$. Quando há só uma articulação, a cauda gira 90° em torno dela. A ponta só permanece se a cauda se fecha.
+
+Dos compostos não quadrados testados, 254 imitam a ponta. Apenas 713, 51.664 e 89.104 imitam também o conjunto de segmentos unitários sem orientação, ordem, cor ou multiplicidade. Em $713=23\cdot31$, o giro em 23 afeta quatro setas, com $D=8$. Em 5.301 os cinco giros locais produzem $D=108$.
+
+## Uma família infinita com a mesma ponta e os mesmos segmentos
+
+**THM-0031 · Prova proposta.** Há infinitos compostos não quadrados que, após girar a cadeia anterior em 90°, preservam a ponta e o conjunto de segmentos unitários não orientados, mas mudam a cadeia ordenada. Repetições de um segmento contam uma única vez.
+
+**Construção.** Tome $L=\operatorname{mmc}(1,\ldots,44)$ e $n=16p$, com $p\ge3229$ primo e $p\equiv3229\pmod L$. Como 3229 é primo maior que 44, o [teorema de Dirichlet sobre progressões aritméticas](https://math.berkeley.edu/~pkoroteev/numth4.pdf) garante infinitos desses primos.
+
+**Demonstração.** Como $16<4\sqrt p<p$, os divisores internos são exatamente 2, 4, 8 e 16. Assim, a partir da seta 16, os quatro giros extras perfazem uma volta. Toda direção daí em diante coincide com a referência girada. Pela fórmula dos intervalos, $D=2\cdot2+4\cdot4+8\cdot2=36$.
+
+Resta verificar a posição e os segmentos. Para $j\le44$, a diferença $16(p-3229)$ é múltipla de $4j$. Portanto os pisos da fórmula de cada uma das primeiras 44 direções mudam por múltiplos de quatro, tanto no estado atual quanto no anterior. Basta verificar o caso $n=51664$.
+
+A tabela dá um certificado finito. R, U, L, D representam direita, cima, esquerda e baixo. Partindo da origem, registre cada par não ordenado de pontos consecutivos.
+
+| Caminho | Setas 1 a 15 | Setas 16 a 44 |
+| --- | --- | --- |
+| Anterior girado | DURLDURLDUURLRL | RDLLLDUDRRLUULRDULDLRUDRDRUUL |
+| Atual | DLURUDLULRRDUDU | RDLLLDUDRRLUULRDULDLRUDRDRUUL |
+
+Ambos chegam a $(0,1)$ na seta 15. Na seta 44 terminam em $(-1,1)$ e cobrem exatamente o mesmo conjunto de 16 segmentos distintos. A verificação inteira é reproduzível em <code>experiments/python/qst0004_certificate.py</code>. As setas restantes partem do mesmo ponto e têm as mesmas direções por índice. Isso prova as duas coincidências para toda a progressão.
+
+**QST-0012.** A família resolve a infinitude geométrica geral. Ainda há infinitos exemplos com exatamente uma articulação, como 713? Também ficam para revisão a distribuição assintótica de D, as colisões por estrutura multiplicativa e a frequência de cancelamentos da ponta.
+
 ## Formalização em Lean 4
 
 <LeanProof id="DEF-0005" />
