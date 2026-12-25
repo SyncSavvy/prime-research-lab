@@ -147,3 +147,11 @@
 - **Data:** 2026-12-23 (`SES-0049`, branch `research/issue-58-phase-cancellations` sobre `origin/main` `96c7eaa`)
 - **Decisão:** Aprofundar exclusivamente `INV-0003` e `QST-0004` sem abrir nova investigação `INV-XXXX`, reservando IDs estritamente acima de todos os 11 PRs abertos (`INB-0035`, `REV-0018`, `SES-0049`, `DEC-0031`, `THM-0027`, `EXP-0014`). Registrar a demonstração incondicional da densidade assintótica exata $\lim_{N\to\infty} Z(N)/N = 17/64$ (via identidade de banda para $p \equiv 3 \pmod 4$ + Erdős–Tenenbaum–Ford) em `REV-0018` e `THM-0027` (`PROOF_PROPOSED`/`PENDING`), acompanhada da ampliação experimental exata até $N = 10^7$ (`EXP-0014`) e dos 19 teoremas finitos em `formal/PrimeLab/Geometry/PhaseCancellations.lean` (mantidos em `IN_PROGRESS` até aprovação de `ci-lean.yml` e revisão humana).
 - **Justificativa:** Fecha a questão aberta da densidade exata dos cancelamentos de $R(n)$ sem presumir independência estatística ou RH, explica a convergência lenta observada até $10^7$ e preserva rigor total de governança e zero colisões de IDs.
+
+## DEC-0033 · 24/12/2026 · Critérios de coincidência na cadeia móvel
+
+Em INV-0003 / QST-0004, comparar estados finais com todas as camadas nascidas e fases locais retidas. D mede desvios de vetores por índice. Os giros próprios das articulações, a igualdade das pontas e a igualdade dos conjuntos de segmentos não orientados são observáveis distintos. A comparação desconta o giro comum. THM-0030 e THM-0031 ficam em prova proposta e revisão pendente.
+
+## DEC-0034 · 25/12/2026 · Referenciais e instante de observação
+
+Na QST-0004, registrar a fase exata, a seta retida e a seta herdada em colunas distintas. O índice de partida é $n$ e o custo $D$ é indexado pela chegada. A comparação da seta antiga conserva o mesmo índice nos dois instantes. Um nascimento altera o tamanho da cadeia, mesmo quando todas as antigas giram juntas. A previsão por esperas se restringe a $1\le h<B$ e o próprio quadrado é avaliado separadamente. Ver THM-0034 e REV-0019.

@@ -1,5 +1,25 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
+
+[THM-0034](research/theorems/THM-0034.md) e EXP-0019 mantêm o foco em INV-0003. A última seta local marca 180° um passo antes do nascimento. Seguir apenas as setas antigas inclui também quadrados de primos. O critério completo exige o mesmo tamanho e compara as setas em ordem. A sessão [SES-0055](research/sessions/2026-12-25-SES-0055.md) registra os testes e a cobertura em Lean. O próximo passo é a [revisão independente](research/reviews/2026-12-25-REV-0019.md) do PR 61. O nível 2 continua informal.
+
+## SES-0054 · 25/12/2026 · QST-0012
+
+[THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.
+
+## SES-0053 · 25/12/2026 · QST-0012
+
+[THM-0032](research/theorems/THM-0032.md) propõe a congruência de E e D e a frequência limite 97/1920 para 16p. EXP-0017 separa suporte e multiplicidades até um milhão. [Sessão](research/sessions/2026-12-25-SES-0053.md) pendente de revisão.
+
+## SES-0052 · 24/12/2026 · Rigidez da cadeia móvel
+
+[THM-0030](research/theorems/THM-0030.md) caracteriza os níveis 0, 1 e 2 de D. [THM-0031](research/theorems/THM-0031.md) propõe uma família infinita com a mesma ponta e os mesmos segmentos. [EXP-0016](experiments/results/qst0004_rigidity.json) cobre 2 a 100.000. [Sessão](research/sessions/2026-12-24-SES-0052.md) com revisão pendente e QST-0012 aberta em INV-0003.
+
+## SES-0051 · 24/12/2026 · Sucessor e rotações simultâneas
+
+[THM-0029](research/theorems/THM-0029.md) em PROOF_PROPOSED, revisão pendente (INV-0003 / QST-0004). A última fase exata e o número de camadas recuperam o natural. [Sessão e reprodução](research/sessions/2026-12-24-SES-0051.md).
+
 ## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
 
 [Revisão independente REV-0018](research/reviews/2026-12-23-REV-0018.md) e [sessão SES-0049](research/sessions/2026-12-23-SES-0049.md) na branch `research/issue-58-phase-cancellations` (sem nova `INV-XXXX`; IDs sem colisão com PRs abertos: `INB-0035`, `REV-0018`, `SES-0049`, `DEC-0031`, `THM-0027`, `EXP-0014`). Reproduzida a Issue #58 e ampliada a verificação exata até $N = 10^7$ (0 discrepâncias; $Z(10^7) = 1.654.309$, $16{,}5431\%$). Auditadas as cotas $18{,}41\%$ e $26{,}56\%$ e demonstrado **incondicionalmente** — via nova identidade de banda para primos $p \equiv 3 \pmod 4$ e Erdős–Tenenbaum–Ford — que a densidade assintótica exata é $\lim_{N\to\infty} Z(N)/N = 17/64 = 26{,}5625\%$. Formalizados 19 teoremas finitos sem `sorry` em `formal/PrimeLab/Geometry/PhaseCancellations.lean` (`IN_PROGRESS` até CI Lean).

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-23T21:15:00-03:00",
+  "updatedAt": "2026-12-25T15:56:58-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5363,6 +5363,636 @@
       "relatedPRs": [],
       "nextSteps": [
         "Aguardar revisão humana e do ChatGPT no PR da Issue #58."
+      ]
+    },
+    {
+      "id": "THM-0029",
+      "type": "theorem",
+      "title": "Sucessor por rotações simultâneas e nascimento nos quadrados",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Para a=⌊√n⌋, as fases θⱼ=π(n−j²)/(2j) mod 2π, 1≤j≤a, codificam n injetivamente. O sucessor gira cada fase por π/(2j) e acrescenta zero se a última fase anterior é π ou a tupla é vazia.",
+      "assumptions": [
+        "n natural, incluindo zero",
+        "Fases exatas na imagem da codificação"
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004",
+        "THM-0027"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-24-INB-0037.md",
+        "research/theorems/THM-0029.md",
+        "research/reviews/2026-12-25-REV-0019.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Observação de Mateus Nunes e desenvolvimento com ChatGPT",
+        "inboxPath": "research/inbox/2026-12-24-INB-0037.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0029.md",
+      "experiments": [
+        "experiments/python/qst0004_successor.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-24T23:06:00-03:00",
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 2,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar a tradução para resíduos, a tupla vazia e a interpretação da fase contínua."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.recover_injective",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": null,
+        "notes": "Recuperação, avanço, nascimento e seta local verificados em unidades inteiras. A representação topológica dos toros fica fora do módulo."
+      }
+    },
+    {
+      "id": "THM-0030",
+      "type": "theorem",
+      "title": "Rigidez rotacional e níveis de D(n)",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "D mede a soma dos desvios quadráticos após o giro de 90° mais o nascimento. D=0 caracteriza primos, D=1 quadrados de primos e D=2 produtos de primos gêmeos ou 6 e 8.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-24-INB-0038.md",
+        "research/theorems/THM-0030.md",
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
+        "research/reviews/2026-12-25-REV-0019.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-24-INB-0038.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0030.md",
+      "experiments": [
+        "experiments/python/qst0004_rigidity.py",
+        "experiments/results/qst0004_rigidity.json",
+        "experiments/python/qst0004_certificate.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-24T23:55:00-03:00",
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 2,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar os níveis 0 e 1 e formalizar separadamente o nível 2."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.D_zero_iff_prime",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": null,
+        "notes": "D_zero_iff_prime e D_one_iff cobrem os níveis 0 e 1 com vetores cartesianos. O nível 2 permanece informal."
+      }
+    },
+    {
+      "id": "THM-0031",
+      "type": "theorem",
+      "title": "Infinitude de coincidências da ponta e dos segmentos",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Para n=16p com p primo ≥3229 congruente a 3229 módulo mmc(1,…,44), D=36 mas a ponta e os segmentos sem direção nem multiplicidade coincidem com a referência girada.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-24-INB-0038.md",
+        "research/theorems/THM-0031.md",
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
+        "https://math.berkeley.edu/~pkoroteev/numth4.pdf"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-24-INB-0038.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0031.md",
+      "experiments": [
+        "experiments/python/qst0004_rigidity.py",
+        "experiments/results/qst0004_rigidity.json",
+        "experiments/python/qst0004_certificate.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-24T23:55:00-03:00",
+      "updatedAt": "2026-12-24T23:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar certificado finito e aplicação de Dirichlet."
+      ]
+    },
+    {
+      "id": "EXP-0016",
+      "type": "experiment",
+      "title": "Distribuição e colisões de D até 100.000",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "90.407 compostos, 254 coincidências da ponta em compostos não quadrados, três delas com segmentos iguais. Verificação dos níveis 0, 1, 2 e certificado até a seta 44.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-24-INB-0038.md",
+        "research/theorems/THM-0030.md",
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-24-INB-0038.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0004_rigidity.py",
+        "experiments/results/qst0004_rigidity.json",
+        "experiments/python/qst0004_certificate.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-24T23:55:00-03:00",
+      "updatedAt": "2026-12-24T23:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Reproduzir o histograma e o certificado de 51.664."
+      ]
+    },
+    {
+      "id": "QST-0012",
+      "type": "research_question",
+      "title": "Deformação acumulada e coincidências com uma articulação",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Existem infinitas coincidências de ponta e segmentos com apenas uma articulação alterada? Qual a distribuição de D, suas classes de colisão e a ordem da soma acumulada?",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "OPEN",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-24-INB-0038.md",
+        "research/theorems/THM-0030.md",
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-24-INB-0038.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0004_rigidity.py",
+        "experiments/results/qst0004_rigidity.json",
+        "experiments/python/qst0004_certificate.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-24T23:55:00-03:00",
+      "updatedAt": "2026-12-24T23:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Estudar caudas fechadas com uma articulação e somas de prefixos módulo quatro."
+      ]
+    },
+    {
+      "id": "THM-0032",
+      "type": "theorem",
+      "title": "Deformação e distribuição da ponta em kp",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Fora dos quadrados E ≡ D mod 4. Com uma articulação a ponta coincide exatamente para cauda fechada. Para k com τ(k) ≡ 1 mod 4 a distribuição de E(kp) reduz-se a classes residuais. Para k=16 a frequência limite de E=0 é 97/1920.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0039.md",
+        "research/theorems/THM-0032.md",
+        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0039.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0032.md",
+      "experiments": [
+        "experiments/python/qst0012_endpoints.py",
+        "experiments/results/qst0012_endpoints.json",
+        "experiments/cpp/qst0012_scan.cpp",
+        "experiments/results/qst0012_scan.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:45:00-03:00",
+      "updatedAt": "2026-12-25T00:45:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar contagem das classes e investigar igualdade das multiplicidades."
+      ]
+    },
+    {
+      "id": "EXP-0017",
+      "type": "experiment",
+      "title": "Ponta, suporte e multiplicidades até um milhão",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "1.055 compostos preservam a ponta, 23 também o suporte, nenhum as multiplicidades. Para 16p, 873 de 17.280 classes reduzidas preservam a ponta.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0039.md",
+        "research/theorems/THM-0032.md",
+        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0039.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0012_endpoints.py",
+        "experiments/results/qst0012_endpoints.json",
+        "experiments/cpp/qst0012_scan.cpp",
+        "experiments/results/qst0012_scan.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:45:00-03:00",
+      "updatedAt": "2026-12-25T00:45:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar contagem das classes e investigar igualdade das multiplicidades."
+      ]
+    },
+    {
+      "id": "THM-0033",
+      "type": "theorem",
+      "title": "A mesma cruz em outra ordem",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Há compostos que preservam até as multiplicidades orientadas. Com uma articulação e sem nascimento, o comprimento mínimo da cauda para preservar multiplicidades é oito.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0040.md",
+        "research/theorems/THM-0033.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0040.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0033.md",
+      "experiments": [
+        "experiments/python/qst0012_cross.py",
+        "experiments/results/qst0012_cross.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:55:00-03:00",
+      "updatedAt": "2026-12-25T00:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar os certificados e estudar a minimalidade em n."
+      ]
+    },
+    {
+      "id": "EXP-0018",
+      "type": "experiment",
+      "title": "Três cruzes certificadas por pisos inteiros",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Os produtos de p por p+16 para p em 329587, 759553 e 993121 preservam as contagens orientadas com D=16 e E=0.",
+      "assumptions": [
+        "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0040.md",
+        "research/theorems/THM-0033.md"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Mateus Nunes e ChatGPT, observação e análise do Zeta Lab",
+        "inboxPath": "research/inbox/2026-12-25-INB-0040.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0012_cross.py",
+        "experiments/results/qst0012_cross.txt"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T00:55:00-03:00",
+      "updatedAt": "2026-12-25T00:55:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar os certificados e estudar a minimalidade em n."
+      ]
+    },
+    {
+      "id": "THM-0034",
+      "type": "theorem",
+      "title": "Relógios das camadas e previsão do giro rígido até o próximo quadrado",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Se a = ⌊√n⌋, S = (a+1)², B = S−n e wⱼ = j−(n mod j), então para 1 ≤ h < B, D(n+h)=0 equivale a h ≢ wⱼ (mod j) para todo 2 ≤ j ≤ a. Equivale também a B−h ≢ S (mod j) para os mesmos índices. D(S)>0. A última seta local retida marca 180° exatamente em B=1.",
+      "assumptions": [
+        "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
+        "Para a previsão, 1 ≤ h < B. O quadrado seguinte é tratado à parte."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "IN_PROGRESS",
+      "dependencies": [
+        "THM-0029",
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0041.md",
+        "research/theorems/THM-0034.md",
+        "research/reviews/2026-12-25-REV-0019.md",
+        "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
+        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Observação humana e análise assistida por IA",
+        "inboxPath": "research/inbox/2026-12-25-INB-0041.md"
+      },
+      "originalityAssessment": "reformulacao",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0034.md",
+      "experiments": [
+        "experiments/python/qst0004_layer_clocks.py",
+        "experiments/results/qst0004_layer_clocks.json",
+        "experiments/typescript/qst0004-zeta.ts"
+      ],
+      "counterexamples": [
+        {
+          "summary": "A direção de 270° da última seta móvel antes do passo é insuficiente e dispensável para o nascimento.",
+          "witness": "6 → 7 e 8 → 9",
+          "recordPath": "research/refuted/2026-12-25-ultima-seta.md"
+        }
+      ],
+      "createdAt": "2026-12-25T15:56:58-03:00",
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Revisar as duas contagens, o nascimento e a correspondência de D com a cadeia móvel."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.forecast_from_last",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": null,
+        "notes": "As duas previsões, a fronteira e os exemplos móveis foram compilados. Revisão semântica independente pendente. A prova diz respeito aos estados discretos."
+      }
+    },
+    {
+      "id": "EXP-0019",
+      "type": "experiment",
+      "title": "Comparação das esperas, das direções e dos nascimentos com o Zeta Lab",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Em 99.999 passos, 9.592 giros rígidos, 65 quadrados de primos, 315 nascimentos e soma de D igual a 40.984.643. As duas previsões concordam com o crivo em 20.996.790 pares de partida e chegada.",
+      "assumptions": [
+        "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
+        "Chegadas de 2 a 100.000. Previsões limitadas à coluna anterior ao próximo quadrado."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0034"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0041.md",
+        "research/theorems/THM-0034.md",
+        "research/reviews/2026-12-25-REV-0019.md",
+        "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
+        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Observação humana e análise assistida por IA",
+        "inboxPath": "research/inbox/2026-12-25-INB-0041.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0004_layer_clocks.py",
+        "experiments/results/qst0004_layer_clocks.json",
+        "experiments/typescript/qst0004-zeta.ts"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-25T15:56:58-03:00",
+      "updatedAt": "2026-12-25T15:56:58-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [
+        "#61"
+      ],
+      "nextSteps": [
+        "Reproduzir os dois scripts e conferir os limites das janelas de previsão."
       ]
     }
   ]

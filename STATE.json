@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-23T21:15:00-03:00",
-  "lastSessionId": "SES-0049",
+  "updatedAt": "2026-12-25T15:56:58-03:00",
+  "lastSessionId": "SES-0055",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -57,7 +57,18 @@
     "EXP-0010",
     "QST-0009",
     "THM-0027",
-    "EXP-0014"
+    "EXP-0014",
+    "THM-0029",
+    "THM-0030",
+    "THM-0031",
+    "EXP-0016",
+    "QST-0012",
+    "THM-0032",
+    "EXP-0017",
+    "THM-0033",
+    "EXP-0018",
+    "THM-0034",
+    "EXP-0019"
   ],
   "queue": [
     {
@@ -164,6 +175,13 @@
       "role": "researcher",
       "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
       "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0034",
+      "role": "reviewer",
+      "task": "Verificar o modelo discreto, os dois critérios por intervalo, a fronteira e EXP-0019.",
+      "status": "WAITING_REVIEW"
     }
   ],
   "blockers": [
@@ -179,6 +197,7 @@
     }
   ],
   "nextSteps": [
+    "Revisão independente dos níveis 0 e 1, espera e nascimento em THM-0029, THM-0030 e THM-0034. Reproduzir EXP-0019. Preservar as pendências de THM-0031 e QST-0012.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
     "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais.",
     "Revisar #15 e #26 sem promover estados científicos.",
@@ -188,6 +207,6 @@
     "Revisar o erro de truncagem de INV-0009.",
     "Auditar INB-0017 e INB-0018, incluindo a uniformidade em centro e deslocamento."
   ],
-  "activeBranch": "feat/zeta-lab-portal",
-  "mainHeadCommit": "4666914546fd55e83f1393493cf0465ab3b0d631"
+  "activeBranch": "research/qst-0004-sucessor",
+  "mainHeadCommit": "1bc0d8592b5736e2b1708b9e0d543b55dcf82162"
 }
