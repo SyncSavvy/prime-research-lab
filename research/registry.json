@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-25T15:56:58-03:00",
+  "updatedAt": "2026-12-25T23:54:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5994,6 +5994,126 @@
       "nextSteps": [
         "Reproduzir os dois scripts e conferir os limites das janelas de previsão."
       ]
+    },
+    {
+      "id": "THM-0035",
+      "type": "theorem",
+      "title": "Distância entre primos dados e deformação total da cadeia",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Para primos ímpares p < q, D(pq) = q − p se e somente se ((q − p)/2 − 1)² ≤ 2p. Para n ≥ 2, D(n) = 4 exatamente em 10, 14 e nos produtos de dois primos com diferença quatro.",
+      "assumptions": [
+        "Cadeia móvel completa de THM-0030, em estados finais."
+      ],
+      "status": "PROOF_PROPOSED",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "dependencies": [
+        "THM-0030"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0042.md",
+        "research/theorems/THM-0035.md",
+        "experiments/python/qst0004_prime_distance.py",
+        "experiments/results/qst0004_prime_distance.json",
+        "https://oeis.org/A037074",
+        "https://oeis.org/A143206",
+        "https://arxiv.org/abs/1812.02762"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Contribuição matemática e análise assistida por IA",
+        "inboxPath": "research/inbox/2026-12-25-INB-0042.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": "research/theorems/THM-0035.md",
+      "experiments": [
+        "experiments/python/qst0004_prime_distance.py",
+        "experiments/results/qst0004_prime_distance.json"
+      ],
+      "counterexamples": [
+        {
+          "summary": "A igualdade sem hipótese falha.",
+          "witness": "D(33) = 6 e 11 − 3 = 8.",
+          "recordPath": "research/refuted/2026-12-25-distancia-universal.md"
+        }
+      ],
+      "createdAt": "2026-12-25T23:54:00-03:00",
+      "updatedAt": "2026-12-25T23:54:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar a prova, as exceções e reproduzir EXP-0020."
+      ],
+      "formalization": null
+    },
+    {
+      "id": "EXP-0020",
+      "type": "experiment",
+      "title": "Deformação em 4.371 pares ímpares e auditoria do nível 4",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "statement": "Entre os 4.371 pares de primos ímpares distintos até 500 houve 598 igualdades e 3.773 desigualdades estritas. O nível 4 foi comparado à classificação até 100.000.",
+      "assumptions": [
+        "Cadeia móvel completa de THM-0030, em estados finais."
+      ],
+      "status": "UNDER_REVIEW",
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [
+        "THM-0035"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004"
+      ],
+      "sourceRefs": [
+        "research/inbox/2026-12-25-INB-0042.md",
+        "research/theorems/THM-0035.md",
+        "experiments/python/qst0004_prime_distance.py",
+        "experiments/results/qst0004_prime_distance.json",
+        "https://oeis.org/A037074",
+        "https://oeis.org/A143206",
+        "https://arxiv.org/abs/1812.02762"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Contribuição matemática e análise assistida por IA",
+        "inboxPath": "research/inbox/2026-12-25-INB-0042.md"
+      },
+      "originalityAssessment": "derivado",
+      "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
+      "docSlug": "divisor-geometry/divisor-circles",
+      "proofPath": null,
+      "experiments": [
+        "experiments/python/qst0004_prime_distance.py",
+        "experiments/results/qst0004_prime_distance.json"
+      ],
+      "counterexamples": [
+        {
+          "summary": "A igualdade sem hipótese falha.",
+          "witness": "D(33) = 6 e 11 − 3 = 8.",
+          "recordPath": "research/refuted/2026-12-25-distancia-universal.md"
+        }
+      ],
+      "createdAt": "2026-12-25T23:54:00-03:00",
+      "updatedAt": "2026-12-25T23:54:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Revisar a prova, as exceções e reproduzir EXP-0020."
+      ],
+      "formalization": null
     }
   ]
 }

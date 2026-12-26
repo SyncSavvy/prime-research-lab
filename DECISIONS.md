@@ -155,3 +155,7 @@ Em INV-0003 / QST-0004, comparar estados finais com todas as camadas nascidas e 
 ## DEC-0034 · 25/12/2026 · Referenciais e instante de observação
 
 Na QST-0004, registrar a fase exata, a seta retida e a seta herdada em colunas distintas. O índice de partida é $n$ e o custo $D$ é indexado pela chegada. A comparação da seta antiga conserva o mesmo índice nos dois instantes. Um nascimento altera o tamanho da cadeia, mesmo quando todas as antigas giram juntas. A previsão por esperas se restringe a $1\le h<B$ e o próprio quadrado é avaliado separadamente. Ver THM-0034 e REV-0019.
+
+## DEC-0035 · 25/12/2026 · Notação da deformação
+
+Em QST-0004, manter D para o custo da cadeia completa, chamado de energia E na interface. Reservar E na pesquisa para a ponta de THM-0032. THM-0035 é uma derivação de THM-0030, sem nova investigação ou alegação de prioridade.
