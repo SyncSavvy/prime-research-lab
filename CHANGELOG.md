@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0056 · 25/12/2026 · Deformação e distância entre primos
+
+[THM-0035](research/theorems/THM-0035.md) deriva de THM-0030 o critério exato de igualdade e a classificação do nível 4. [EXP-0020](experiments/results/qst0004_prime_distance.json) e [sessão](research/sessions/2026-12-25-SES-0056.md) aguardam revisão independente. Sem alegação de prioridade.
+
 ## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
 
 [THM-0034](research/theorems/THM-0034.md) prevê as chegadas rígidas com as esperas ou pela distância ao próximo quadrado. [EXP-0019](experiments/results/qst0004_layer_clocks.json) confere 20.996.790 previsões. O módulo [LayerClocks](formal/PrimeLab/Geometry/LayerClocks.lean) cobre a versão discreta de THM-0029 e os níveis 0 e 1 de THM-0030. A página de geometria ganhou um simulador. [Revisão técnica e roteiro](research/reviews/2026-12-25-REV-0019.md).

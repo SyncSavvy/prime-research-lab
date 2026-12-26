@@ -175,6 +175,46 @@ Sem nascimento, a ponta coincide se a soma dos desvios é zero. Por exemplo, no 
 
 Dos compostos não quadrados testados, 254 imitam a ponta. Apenas 713, 51.664 e 89.104 imitam também o conjunto de segmentos unitários sem orientação, ordem, cor ou multiplicidade. Em $713=23\cdot31$, o giro em 23 afeta quatro setas, com $D=8$. Em 5.301 os cinco giros locais produzem $D=108$.
 
+## Quando a deformação mede a distância entre dois primos?
+
+**THM-0035 · Prova proposta.** A energia da [Dinâmica dos Naturais](https://syncsavvy.github.io/zeta-lab/#camadas?n=35&mode=rotation&path=natural) mede a deformação total $D$ de THM-0030. A notação $E$ em THM-0032 mede só a ponta.
+
+### Distância entre primos dados
+
+Sejam $p<q$ primos ímpares, sem exigir que sejam consecutivos. Escreva $h=(q-p)/2$ e $A=p+h$. Então
+
+$$
+D(pq)=q-p
+\iff (h-1)^2\le 2p
+\iff \sqrt q-\sqrt p\le\sqrt2.
+$$
+
+**Demonstração.** Não há nascimento no produto de dois primos distintos. Só a articulação $p$ gira localmente além da base. Cada uma das setas de $p$ até $\lfloor\sqrt{pq}\rfloor$ muda em um quarto de volta. A corda unitária correspondente tem comprimento $\sqrt2$ e quadrado 2. Assim vale a fórmula já registrada em THM-0030,
+
+$$
+D(pq)=2(\lfloor\sqrt{pq}\rfloor-p+1).
+$$
+
+Como $pq=A^2-h^2<A^2$ e $A$ é inteiro, a igualdade pedida equivale a $\lfloor\sqrt{pq}\rfloor=A-1$. Em particular $D(pq)\le q-p$. Basta testar $pq\ge(A-1)^2$, ou seja, $h^2\le 2(p+h)-1$. Isso dá a primeira condição. A segunda segue de $A-\sqrt{pq}=(\sqrt q-\sqrt p)^2/2$. Para $p=2$ a distância é ímpar e $D$ é par.
+
+O par $(3,11)$ dá $D(33)=6<8$. O par $(5,11)$ dá $D(55)=6$. A energia 6, sozinha, não distingue essas distâncias. A órbita de índice $p$ tem fase $q-p$ em quartos de volta, portanto indica apenas a classe módulo 4 pela direção. Ela aponta à direita no primeiro exemplo e à esquerda no segundo.
+
+### Classificação adicional do nível quatro
+
+Para todo $n\ge2$, $D(n)=4$ exatamente em 10, 14 e nos produtos $p(p+4)$ de primos que diferem por quatro.
+
+**Demonstração.** Um quadrado teria custo ímpar. Seja $m=\lfloor\sqrt n\rfloor$. O primeiro divisor interno $p$ é primo e custa 2. Os contadores das duas setas seguintes, quando existem, ficam respectivamente em $\{1,2\}$ e $\{1,2,3\}$. Cada uma custaria pelo menos 2. Logo deve existir exatamente uma seta seguinte, $m=p+1$, sem novo giro local. Para $p=2$, os pares candidatos entre 9 e 16 são 10, 12 e 14. O 12 tem outro giro e custa 6.
+
+Para $p\ge3$, o inteiro $n/p$ é ímpar e satisfaz
+
+$$
+p+2+1/p<n/p<p+4+4/p.
+$$
+
+Para $p\ge5$ só cabe $p+4$. Para $p=3$ o único ímpar é 7. Se $p+4$ fosse composto, teria divisor primo no máximo $\sqrt{p+4}<p$, absurdo. Reciprocamente, para esses pares primos o produto fica entre $(p+1)^2$ e $(p+2)^2$ e apenas as duas últimas setas mudam, cada uma com custo 2.
+
+**EXP-0020.** Em 4.371 pares de primos ímpares até 500, houve 598 igualdades e 3.773 desigualdades estritas. Para primos consecutivos, a [conjectura de Andrica](https://mathworld.wolfram.com/AndricasConjecture.html) implicaria o critério. As famílias de produtos já constam na OEIS em [A037074](https://oeis.org/A037074) e [A143206](https://oeis.org/A143206). A interpretação pelo custo é derivada e permanece em revisão.
+
 ## Quantos passos faltam para o próximo giro rígido?
 
 **THM-0034 · Prova proposta · INV-0003 / QST-0004.** Parta de uma coluna $n\ge 1$. No modo **Ponta a ponta** móvel com **Todas as nascidas**, compare as setas em ordem, após o fim de cada movimento. Aqui $D(k)$ é a deformação de THM-0030 na **chegada** a $k$. O valor zero exige o mesmo número de setas e um giro de 90° em cada uma.

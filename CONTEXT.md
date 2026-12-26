@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0056 · 25/12/2026 · Deformação e distância entre primos
+
+[THM-0035](research/theorems/THM-0035.md) deriva de THM-0030 o critério exato de igualdade e a classificação do nível 4. [EXP-0020](experiments/results/qst0004_prime_distance.json) e [sessão](research/sessions/2026-12-25-SES-0056.md) aguardam revisão independente. Sem alegação de prioridade.
+
 ## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
 
 [THM-0034](research/theorems/THM-0034.md) e EXP-0019 mantêm o foco em INV-0003. A última seta local marca 180° um passo antes do nascimento. Seguir apenas as setas antigas inclui também quadrados de primos. O critério completo exige o mesmo tamanho e compara as setas em ordem. A sessão [SES-0055](research/sessions/2026-12-25-SES-0055.md) registra os testes e a cobertura em Lean. O próximo passo é a [revisão independente](research/reviews/2026-12-25-REV-0019.md) do PR 61. O nível 2 continua informal.

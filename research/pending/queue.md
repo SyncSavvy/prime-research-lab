@@ -35,3 +35,4 @@ Fila de revisão da consolidação.
 | P1 | THM-0032 / EXP-0017 | Revisar as 873 classes, checar multiplicidades e estudar o caso de uma articulação. | PENDING |
 | P1 | THM-0033 / EXP-0018 | Revisar os três certificados da cruz e a prova do mínimo de oito passos. | PENDING |
 | P1 | THM-0034 / EXP-0019 | Revisão independente de REV-0019, níveis 0 e 1, passos até o quadrado e concordância com o Zeta Lab. | PENDING |
+| P1 | `THM-0035` | Revisar critério, nível 4 e EXP-0020 | `WAITING_REVIEW` |
