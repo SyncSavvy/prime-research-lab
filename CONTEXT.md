@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0062 · 27/12/2026 · Promoção Formal Exclusiva (`THM-0030`, `THM-0034`, `THM-0035` / `REV-0023`)
+
+PR exclusivo (`research/formal-promotion-qst0004`, reconciliado sobre `main` pós-PR #69 `31514dc`, preservando integralmente `SES-0063` e a Biblioteca de Provas) promovendo apenas `THM-0030`, `THM-0034` e `THM-0035` a `FORMALLY_VERIFIED` após auditoria semântica independente [`REV-0023`](research/reviews/2026-12-27-REV-0023.md) de `REV-0021` e `D_mul_two_prime_ne_gap` (PR #65), com `verifiedCommit = b6b964b3d44af518ef4213164ca9371b85ea4db0` (ajuste exclusivo de 1 linha de comentário `/-!` em `LayerDeformation.lean:23` sem tocar em provas nem em `validate-registry.mjs`), CI Lean remoto verde na `main` (`52058879272`, `52055096942`, `52053745681`) e reprodução local de `lake build` + `AuditAxioms.lean` (**232 / 232 declarações**, somente `[propext, Classical.choice, Quot.sound]`). Mantidos explicitamente fora da promoção: `THM-0029`, `THM-0027`, `THM-0031`–`THM-0033`. Alocação livre de colisões com `SES-0063` (PR #69), PR #68 (`REV-0022`/`SES-0060`) e PR #47 (`INB-0045`/`SES-0061`). Aguardando revisão humana para integração na `main`.
+
 ## SES-0063 · 27/12/2026 · Provas e Demonstrações
 
 A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.

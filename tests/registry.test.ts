@@ -64,6 +64,19 @@ describe('Canonical Scientific Registry & Governance Gates', () => {
       expect(item?.formalization?.semanticMatchVerified).toBe(true);
       expect(item?.formalization?.axioms.slice().sort()).toEqual(['Classical.choice', 'Quot.sound', 'propext']);
     }
+    for (const id of ['THM-0030', 'THM-0034', 'THM-0035']) {
+      const item = getItemById(id);
+      expect(item?.status).toBe('FORMALLY_VERIFIED');
+      expect(item?.formalizationStatus).toBe('VERIFIED');
+      expect(item?.formalization?.verifiedCommit).toBe('b6b964b3d44af518ef4213164ca9371b85ea4db0');
+      expect(item?.formalization?.semanticMatchVerified).toBe(true);
+      expect(item?.formalization?.semanticReviewRef).toBe('research/reviews/2026-12-27-REV-0023.md');
+      expect(item?.formalization?.axioms.slice().sort()).toEqual(['Classical.choice', 'Quot.sound', 'propext']);
+    }
+    for (const id of ['THM-0027', 'THM-0029', 'THM-0031', 'THM-0032', 'THM-0033']) {
+      const item = getItemById(id);
+      expect(item?.status).not.toBe('FORMALLY_VERIFIED');
+    }
     expect(snap.leanInProgress.length).toBeGreaterThan(0);
     expect(snap.openAndQuestions.map((q) => q.id)).toEqual(
       expect.arrayContaining(['QST-0001', 'QST-0002', 'QST-0004', 'QST-0005', 'QST-0006', 'OPN-0001', 'OPN-0002'])

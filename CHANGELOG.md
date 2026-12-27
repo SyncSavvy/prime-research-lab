@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## SES-0062 · 27/12/2026 · Promoção Formal Exclusiva (`THM-0030`, `THM-0034`, `THM-0035` / `REV-0023`)
+
+- Auditoria semântica independente [`REV-0023`](research/reviews/2026-12-27-REV-0023.md) sobre `REV-0021`, PR #65 (`D_mul_two_prime_ne_gap`) e commit auditado `b6b964b3d44af518ef4213164ca9371b85ea4db0` (reconciliado sobre `main` pós-PR #69 `31514dc`, ajustando apenas 1 linha de comentário `/-!` em `LayerDeformation.lean:23` sem enfraquecer `validate-registry.mjs`), combinando CI Lean remoto (`52058879272` / `52055096942` / `52053745681`) e reprodução local de `lake build` + `AuditAxioms.lean` (**232 / 232 declarações**, 0 violações, apenas `[propext, Classical.choice, Quot.sound]`).
+- Proposta em PR exclusivo (`research/formal-promotion-qst0004`, `DEC-0037`) a promoção a `FORMALLY_VERIFIED` apenas de `THM-0030`, `THM-0034` e `THM-0035`, preservando integralmente a Biblioteca de Provas (`SES-0063`) e mantendo `THM-0029`, `THM-0027` e `THM-0031`–`THM-0033` fora da promoção. Integração aguarda revisão humana.
+
 ## SES-0063 · 27/12/2026 · Provas e Demonstrações
 
 A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.
