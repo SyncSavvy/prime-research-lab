@@ -678,4 +678,13 @@ theorem D_semiprime_witnesses :
     rw [hsq] at h; exact h
   omega
 
+/-- THM-0035, fronteira par. O custo é par e a diferença entre os primos é ímpar. -/
+theorem D_mul_two_prime_ne_gap {q : ℕ} (hq : Nat.Prime q) (hlt : 2 < q) :
+    D (2 * q) ≠ q - 2 := by
+  rw [D_mul_primes Nat.prime_two hq hlt]
+  have hodd : q % 2 = 1 := by
+    have := hq.eq_two_or_odd
+    omega
+  omega
+
 end PrimeLab.Geometry.LayerClocks
