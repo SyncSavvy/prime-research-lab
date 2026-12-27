@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0059 · 27/12/2026 · Legendre e Andrica
+
+OPN-0003 e OPN-0004 entram como problemas clássicos abertos vinculados à geometria das camadas. Experimento finito em 1.000 intervalos. Sem promoção científica.
+
 ## SES-0058 · 27/12/2026 · QST-0004
 
 Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura comparativa de 4 e 6 e avaliação [REV-0021](research/reviews/2026-12-27-REV-0021.md). Explicitado o domínio positivo de THM-0034 e acrescentada a prova Lean do caso par de THM-0035. Nenhuma promoção automática.
