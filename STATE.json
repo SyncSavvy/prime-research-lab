@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T01:45:00-03:00",
-  "lastSessionId": "SES-0063",
+  "updatedAt": "2026-12-27T02:05:00-03:00",
+  "lastSessionId": "SES-0062",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -184,21 +184,21 @@
       "priority": "P1",
       "id": "THM-0034",
       "role": "reviewer",
-      "task": "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
+      "task": "Promoção formal a FORMALLY_VERIFIED preparada em PR exclusivo (REV-0023 / commit b6b964b sobre 31514dc, 232 declarações auditadas); aguardando revisão humana e merge na main.",
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
       "priority": "P1",
       "id": "THM-0035",
       "role": "reviewer",
-      "task": "Revisar a nova prova para p = 2 e auditar a versão ampliada. Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
+      "task": "Complemento D_mul_two_prime_ne_gap auditado e promoção formal a FORMALLY_VERIFIED preparada em PR exclusivo (REV-0023 / commit b6b964b sobre 31514dc, 232 declarações auditadas); aguardando revisão humana e merge na main.",
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
       "priority": "P1",
       "id": "THM-0030",
       "role": "reviewer",
-      "task": "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
+      "task": "Promoção formal a FORMALLY_VERIFIED preparada em PR exclusivo (REV-0023 / commit b6b964b sobre 31514dc, 232 declarações auditadas); aguardando revisão humana e merge na main.",
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
@@ -222,12 +222,12 @@
     }
   ],
   "nextSteps": [
-    "Conferir a CI da SES-0058 e deliberar sobre THM-0030, THM-0034 e THM-0035 segundo REV-0021. O PR #64 foi integrado. Manter separados o núcleo discreto de THM-0029 e a densidade analítica de THM-0027.",
+    "Revisão humana de Mateus Nunes para integrar o PR exclusivo de promoção formal (research/formal-promotion-qst0004, REV-0023 / SES-0062 sobre 31514dc) de THM-0030, THM-0034 e THM-0035, mantendo fora THM-0029 (toros) e THM-0027 (densidade analítica 17/64).",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
-  "activeBranch": "feat/biblioteca-provas",
-  "mainHeadCommit": "01e8d4324d04e57b487d9ed0625caab527a96d96"
+  "activeBranch": "research/formal-promotion-qst0004",
+  "mainHeadCommit": "31514dc98b34975b0f2eebcca4f92cc211c337aa"
 }
