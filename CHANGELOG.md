@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0063 · 27/12/2026 · Provas e Demonstrações
+
+A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.
+
 ## SES-0059 · 27/12/2026 · Legendre e Andrica
 
 OPN-0003 e OPN-0004 entram como problemas clássicos abertos vinculados à geometria das camadas. Experimento finito em 1.000 intervalos. Sem promoção científica.
@@ -62,6 +66,7 @@ Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura com
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.
 
+
 ## SES-0033 · 15/12/2026 · QST-0009
 
 [Inversão da contribuição dos pares com fator comum](research/open-problems/QST-0009/inversao-pares.md). Proposta de equivalência entre a constante crítica para todo c positivo e uma lei de segunda ordem dos pares de primos em escala logarítmica. O erro aritmético continua explícito. Sem promoção de resultado. [Verificações e limites](research/sessions/2026-12-15-SES-0033.md).
@@ -70,6 +75,7 @@ Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura com
 
 - [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
 - Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
+
 
 ## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
 
@@ -114,10 +120,8 @@ Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 5
 
 ## SES-0014 · INV-0006 · 13/12/2026
 Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
-
 ## SES-0017 · INV-0007 · 14/12/2026
 Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
-
 ## SES-0018 · INV-0007 · 14/12/2026
 Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.
 
@@ -130,7 +134,6 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 ## [0.1.9] — 2026-12-13 (`feat/task-dispatcher-ops` / `SES-0010` + reconciliação PR #23 — Dispatcher de Tarefas Issue #21)
 - **Dispatcher de Tarefas (`agents/dispatcher/`, `npm run dispatch`, `agents/prompts/dispatcher.md`, `DEC-0020`):** Suporte completo aos modos `SCI`, `ENG`, `PUB`, `ENG_PUB` (ciclos exclusivamente de engenharia e publicação) e `AUTO` com 1 tarefa/ciclo, classificação de issues (`[SCI]`/`[ENG]`/`[PUB]`/`[OPS]`, `P0`–`P3`, `ready`/`in-progress`/`blocked`/`review`/`done`), alternância `SCI`↔`ENG` em empate, deduplicação contra PRs abertos, detecção de conflito de arquivos (`CONCURRENT_PR_FILE_CONFLICT`), orçamento de passos/tempo, checkpoint e recuperação após interrupção, `--dry-run` por padrão e suíte dedicada em `tests/dispatcher.test.ts`.
 - **Reconciliação com `main` (`0911a4f`):** Preservados integralmente os 48 registros canônicos, `SES-0011`, `REV-0008`, `EXP-0007`, `LEM-0010`/`LEM-0011`, `QST-0005` (`OPEN`), `ScientificDiary.astro` (PR #14) e `DependencyGraph.tsx` (PR #24 / Issue #19).
-
 ## [SES-0009] — 2026-12-13 (`research/inv-0005-spectral-arithmetic` / `SES-0009` — Geometria Espectral da Aritmética, PR independente)
 - **Nova Investigação (`INV-0005`, `INB-0007`, `REV-0007`, `DEC-0019`):** Conecta `INV-0001`, `INV-0003` e `INV-0004` em PR independente sem colisões com o PR #12 (31 → 42 registros: `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006`, `EXP-0006`).
 - **Revisão Matemática & Fronteiras:** Enquadramento na literatura do gás de Riemann (Julia 1990, Spector 1990, Bakas–Bowick 1991, Bost–Connes 1995), isometrias $T_p$, prova functorial de $C(s)$ e $F_k(s)$, fatoração unitária $W$ dando $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s)+1)$, cancelamento em $s = -2j$ pares, polos em $s = -(2j-1)$, equivalência estritamente condicional com a RH (sem validar provas recentes) e distinção frente a Hilbert–Pólya.
@@ -162,6 +165,7 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 ## [0.1.5] — 2026-12-12 (SES-0006, proposta)
 - Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
 - EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.
+
 
 ## [0.1.4] — 2026-12-12 (SES-0005, proposta)
 - Evidência real do CI Lean no commit `219e565c3ba9482beec37252c90f24d006c398e9` (run 49038362059); promoção proposta de THM-0001 e THM-0002 com REV-0003, SHA e axiomas auditados.

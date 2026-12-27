@@ -1,0 +1,52 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import { readFile } from 'node:fs/promises';
+import { getAllItems, STATUS_LABELS, REVIEW_LABELS, type RegistryItem } from '../../lib/registry';
+import { isProof, root, sourceRoot } from '../../lib/proofLibrary';
+import { ReviewTrail } from '../../components/research/ReviewTrail';
+
+export function getStaticPaths() {
+  return getAllItems().filter(i => isProof(i) && i.proofPath?.endsWith('.md'))
+    .map(item => ({params: {id:item.id.toLowerCase()}, props: {item}}));
+}
+interface Props { item: RegistryItem }
+const {item} = Astro.props;
+const path = item.proofPath!;
+if (!/^research\/(reviews|theorems|inbox)\/[\w.-]+\.md$/.test(path)) throw new Error('Fonte inesperada: ' + path);
+const markdown = await readFile(path, 'utf8');
+const processor = await createMarkdownProcessor({
+  remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex], syntaxHighlight: false,
+  remarkRehype: {allowDangerousHtml: false}
+});
+const output = await processor.render(markdown);
+// Resolve evidence links against the original source instead of the reader route.
+const body = output.code.replace(/href="(\.{1,2}\/[^"]+|[\w-]+\.md)"/g,
+  (_, rel) => 'href="' + new URL(rel, sourceRoot + path).href + '"');
+const shared = getAllItems().filter(i => isProof(i) && i.proofPath === path);
+---
+<StarlightPage frontmatter={{title: item.id + ' · ' + item.title, tableOfContents:false}}>
+  <nav class="proof-links" aria-label="Navegação da demonstração">
+    <a href={root+'/provas/'}>← Provas e Demonstrações</a>
+    <a href={root+'/library/?record='+item.id}>Ficha canônica</a>
+    <a href={sourceRoot+path}>Fonte no GitHub ↗</a>
+  </nav>
+  <aside>
+    <strong>{STATUS_LABELS[item.status]}</strong> · Revisão {REVIEW_LABELS[item.reviewStatus]}
+    {item.reviewStatus==='CHANGES_REQUESTED' && <p>Há alterações solicitadas. Consulte a retificação antes de usar o argumento.</p>}
+    {shared.length>1 && <p>Documento compartilhado por {shared.map(i=>i.id).join(', ')}. Procure a seção referente ao enunciado abaixo.</p>}
+    <p>{item.statement}</p>
+  </aside>
+  <article class="proof-body" set:html={body} />
+  <h2>Histórico de revisões independentes</h2>
+  <ReviewTrail item={item} />
+  {item.formalization?.file && <a href={sourceRoot+item.formalization.file}>Consultar o arquivo Lean ↗</a>}
+</StarlightPage>
+<style>
+  .proof-links { display:flex; gap:.6rem 1rem; flex-wrap:wrap; font-size:.95rem }
+  aside { border-inline-start:3px solid var(--sl-color-text-accent); background:var(--sl-color-gray-6);padding:1rem; overflow-wrap:anywhere }
+  .proof-body { overflow-wrap:anywhere; min-width:0 }
+  .proof-body :global(.katex-display),.proof-body :global(table) { display:block; overflow-x:auto; padding:.5rem 0 }
+</style>
