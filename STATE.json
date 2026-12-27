@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T00:45:00-03:00",
-  "lastSessionId": "SES-0058",
+  "updatedAt": "2026-12-27T01:02:00-03:00",
+  "lastSessionId": "SES-0059",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -71,6 +71,8 @@
     "EXP-0019",
     "THM-0035",
     "EXP-0020",
+    "OPN-0003",
+    "OPN-0004",
     "INV-0011",
     "LEM-0015",
     "EXP-0011"
@@ -231,5 +233,5 @@
     "Revisar LEM-0015 e EXP-0011."
   ],
   "activeBranch": "research/inv-0011-prime-partitions",
-  "mainHeadCommit": "59fbfe1a1647a1bd9c71ecff0f8046ac275256f4"
+  "mainHeadCommit": "01e8d4324d04e57b487d9ed0625caab527a96d96"
 }
