@@ -61,6 +61,13 @@ jobs:
           working_directory: papers/intrinsic-arithmetic-geometry
           args: -pdf -interaction=nonstopmode -halt-on-error
 
+      - name: Compile arithmetic-rotations consolidated paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: papers/arithmetic-rotations
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:
