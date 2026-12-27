@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0060 · 27/12/2026 · Complemento de reprodução e revisão adversarial (#68)
+
+Reprodução dos três controles Python; parecer independente registrado em `research/reviews/2026-12-27-pr-68-independent-audit.md`. Correções: Lema C e ramo 3∤n do Lema D já formalizados; Teste B restrito à valuação um; intervalos primitivos distinguíveis da escala inteira. Nenhuma promoção ou nova investigação; escopo analítico e QST permanecem abertos.
+
 ## SES-0064 · 27/12/2026 · Protocolo v1.1 e reconciliação de governança
 
 Autorização humana obtida para aplicar as emendas A/B de DEC-0017; o PR de governança preserva todos os gates e não altera resultados científicos. Ruleset [29389691](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) ativo, com três checks obrigatórios em modo estrito, PR, resolução de conversas, sem bypass, bloqueio de force push e exclusão. Adoção de 1 aprovação humana e descarte de aprovações antigas continua pendente (0/false observados). O PR [#70](https://github.com/SyncSavvy/prime-research-lab/pull/70) foi integrado pelo mantenedor; promoção formal restrita confirmada na main (`a3a871a`). Detalhes em [SES-0064](research/sessions/2026-12-27-SES-0064.md).

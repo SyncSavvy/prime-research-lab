@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:32:25.751Z",
+  "updatedAt": "2026-12-27T20:36:56.117Z",
   "lastSessionId": "SES-0064",
   "activeIds": [
     "INV-0001",
@@ -198,8 +198,9 @@
     "Reconciliar os PRs revisados em sequência, por autorização humana explícita, com checks obrigatórios e sem auto-merge ou mudança de proteção.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
+    "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009.",
+    "Reproduções REV-0022 e parecer adversarial reconciliados no PR #68; manter QST-0004/0005/0009 abertos e a taxa analítica de THM-0027 fora de certificação."
   ],
-  "activeBranch": "feat/protocol-v1.1-governance",
-  "mainHeadCommit": "a3a871a6fa0a4842f40ea2b2c37735222a33efa1"
+  "activeBranch": "research/reproducao-issues-26-58",
+  "mainHeadCommit": "1850083ded8b95ea294dd4cabadc6da08fb864b7"
 }
