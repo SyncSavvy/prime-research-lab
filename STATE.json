@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T02:05:00-03:00",
-  "lastSessionId": "SES-0062",
+  "updatedAt": "2026-12-27T20:32:25.751Z",
+  "lastSessionId": "SES-0064",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -79,15 +79,8 @@
       "priority": "P0",
       "id": "MAIN-PROTECTION",
       "role": "publisher",
-      "task": "Aplicar configuração administrativa de Branch Protection / Rulesets na branch main (documentada em CONTRIBUTING.md e DEC-0011) para impedir merges com workflows obrigatórios reprovados.",
+      "task": "Ruleset Main Protection #29389691 ativo para a branch padrão; três checks estritos, PR e resolução de conversas obrigatórios, bloqueio de force push/exclusão e sem bypass. Ativação confirmada. Pendência residual: configurar 1 aprovação humana e descarte de aprovações antigas (atualmente 0 e false); assegurar revisor distinto da autoria. DEC-0038.",
       "status": "WAITING_HUMAN_ADMIN"
-    },
-    {
-      "priority": "P0",
-      "id": "PROTOCOL-V1.1",
-      "role": "publisher",
-      "task": "Revisão humana de Mateus Nunes sobre a proposta research/pending/protocol-v1.1-proposal.md (DEC-0017) para incorporar comunicação via GitHub Issues e experimentos Wolfram opcionais em prompt.txt e AGENTS.md em PR dedicado.",
-      "status": "WAITING_HUMAN_APPROVAL"
     },
     {
       "priority": "P1",
@@ -182,27 +175,6 @@
     },
     {
       "priority": "P1",
-      "id": "THM-0034",
-      "role": "reviewer",
-      "task": "Promoção formal a FORMALLY_VERIFIED preparada em PR exclusivo (REV-0023 / commit b6b964b sobre 31514dc, 232 declarações auditadas); aguardando revisão humana e merge na main.",
-      "status": "WAITING_HUMAN_APPROVAL"
-    },
-    {
-      "priority": "P1",
-      "id": "THM-0035",
-      "role": "reviewer",
-      "task": "Complemento D_mul_two_prime_ne_gap auditado e promoção formal a FORMALLY_VERIFIED preparada em PR exclusivo (REV-0023 / commit b6b964b sobre 31514dc, 232 declarações auditadas); aguardando revisão humana e merge na main.",
-      "status": "WAITING_HUMAN_APPROVAL"
-    },
-    {
-      "priority": "P1",
-      "id": "THM-0030",
-      "role": "reviewer",
-      "task": "Promoção formal a FORMALLY_VERIFIED preparada em PR exclusivo (REV-0023 / commit b6b964b sobre 31514dc, 232 declarações auditadas); aguardando revisão humana e merge na main.",
-      "status": "WAITING_HUMAN_APPROVAL"
-    },
-    {
-      "priority": "P1",
       "id": "THM-0027",
       "role": "reviewer",
       "task": "Revisado independentemente (REV-0020 / SES-0057) com núcleo finito 100% formalizado (PhaseCancellations.lean + PhaseCancellationsBridge.lean); parte analítica 17/64 permanece informal pois Mertens/Landau–Ramanujan/Ford não existem no Mathlib v4.14.0.",
@@ -213,7 +185,7 @@
     {
       "id": "BLK-0001",
       "area": "github-admin",
-      "description": "Rulesets retornou lista vazia; leitura da proteção clássica retornou HTTP 403 para a integração. Ativação administrativa continua pendente, após CI dos três jobs sem filtros de paths."
+      "description": "Ruleset #29389691 ativo e lido em 27/12/2026; main protegida e os três checks exigidos em modo estrito sem bypass. Falta configurar uma aprovação humana e descarte de aprovações antigas; leitura de proteção clássica retorna 403, sem impedir evidência do Ruleset. Nenhuma alteração administrativa executada."
     },
     {
       "id": "BLK-0002",
@@ -222,12 +194,12 @@
     }
   ],
   "nextSteps": [
-    "Revisão humana de Mateus Nunes para integrar o PR exclusivo de promoção formal (research/formal-promotion-qst0004, REV-0023 / SES-0062 sobre 31514dc) de THM-0030, THM-0034 e THM-0035, mantendo fora THM-0029 (toros) e THM-0027 (densidade analítica 17/64).",
+    "Promoção restrita integrada na main via PR #70; não promover THM-0029, THM-0027 ou THM-0031–0033 fora de escopo.",
+    "Reconciliar os PRs revisados em sequência, por autorização humana explícita, com checks obrigatórios e sem auto-merge ou mudança de proteção.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Avaliar protocolo v1.1 e proteção administrativa de main.",
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
-  "activeBranch": "research/formal-promotion-qst0004",
-  "mainHeadCommit": "31514dc98b34975b0f2eebcca4f92cc211c337aa"
+  "activeBranch": "feat/protocol-v1.1-governance",
+  "mainHeadCommit": "a3a871a6fa0a4842f40ea2b2c37735222a33efa1"
 }

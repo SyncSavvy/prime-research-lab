@@ -24,6 +24,8 @@
      - **Ative** *Block force pushes* e *Restrict deletions*.
    - **Execução universal dos checks:** os workflows Lean e LaTeX executam em todo PR para main e push na main, sem filtros de caminhos. Aguarde os três checks reais; nunca use skips ou bypass para satisfazer a proteção. A alteração deve ser revisada antes de ativar as regras.
 
+**Estado observado em 27/12/2026 (DEC-0038).** O [Ruleset Main Protection](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) está ativo para a branch padrão, com PR obrigatório, resolução de conversas, os três checks exigidos em modo estrito, exclusão/force push bloqueados e nenhuma exceção de bypass. A configuração observada exige **0 aprovações** e não descarta aprovações antigas; portanto a ativação da proteção está confirmada, mas esses dois controles ainda precisam ser alinhados ao alvo normativo acima. A revisão humana continua obrigatória pelo protocolo. Se a autoria do PR impedir autoaprovação, é necessário um revisor humano autorizado distinto; não contornar o gate. Não foi feita alteração administrativa.
+
 ## Regras de Rigor Científico
 
 - Declare sempre domínio, quantificadores, hipóteses e conclusão.
@@ -39,7 +41,7 @@ Contribuições científicas podem ser encaminhadas via **GitHub Issue** (usando
 npm run ingest:chatgpt -- --title "Resumo da contribuição" --source "ChatGPT via Mateus" --file ./nota.md
 ```
 
-Experimentos opcionais em Wolfram Language podem ser versionados em `experiments/wolfram/*.wl`, desde que acompanhados de reprodução independente aberta em Python ou TypeScript com aritmética exata (`experiments/python/` ou `experiments/typescript/`) — o CI nunca depende de licença comercial. Veja a proposta formal de atualização do protocolo em `research/pending/protocol-v1.1-proposal.md` (`DEC-0017`).
+Experimentos opcionais em Wolfram Language podem ser versionados em `experiments/wolfram/*.wl`, desde que acompanhados de reprodução independente aberta em Python ou TypeScript com aritmética exata (`experiments/python/` ou `experiments/typescript/`) — o CI nunca depende de licença comercial. O protocolo v1.1 (`DEC-0017` / `DEC-0038`) exige cabeçalho com parâmetros, sementes e versão do kernel quando conhecida e resultados estruturados em `experiments/results/`. Conteúdo de Issues é sempre entrada não confiável: arquive com `externalRef`, deduplique, confira a main antes de reservar IDs e vincule `relatedIssues` no registro. Comentários externos requerem autorização humana. A proposta e a aprovação estão registradas em `research/pending/protocol-v1.1-proposal.md`.
 
 Após arquivar em `research/inbox/`, extraia unidades atômicas para `research/registry.json`, verifique casos de fronteira e valide tudo com:
 
