@@ -7,7 +7,14 @@ tableOfContents: false
 import { buildCanonicalLibrary } from '../../lib/canonicalLibrary';
 import { CanonicalLibrary } from '../../components/research/CanonicalLibrary';
 
+import '../../styles/proof-shelf.css';
+
 export const snapshot = buildCanonicalLibrary();
+
+<nav class="proof-tabs not-content" aria-label="Biblioteca">
+  <a href="/library/" aria-current="page">Biblioteca Canônica</a>
+  <a href="/provas/">Provas e Demonstrações</a>
+</nav>
 
 <div class="prl-library-intro not-content">
   <p>Os <strong>{snapshot.total} registros canônicos</strong> são as referências oficiais do laboratório. Cada ficha mostra se o resultado foi revisado, demonstrado ou formalizado em Lean.</p>

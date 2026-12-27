@@ -1,6 +1,6 @@
 ---
 title: "12. Problemas em Aberto da Teoria dos Números"
-description: Registro honesto de problemas abertos clássicos relacionados às investigações do laboratório (OPN-0001, OPN-0002).
+description: Registro honesto de problemas abertos clássicos relacionados às investigações do laboratório (OPN-0001 a OPN-0004).
 ---
 
 import OpenProblem from '../../../components/mathematics/OpenProblem.astro';
@@ -19,6 +19,51 @@ import ResearchHistory from '../../../components/research/ResearchHistory.astro'
   $$
   Em termos da adição transportada (`DEF-0004`, `INV-0002`), controla a impossibilidade de $a$, $b$ e $a \oplus b$ terem simultaneamente suportes primos excessivamente pequenos face ao tamanho de $\Phi(a \oplus b)$.
 </OpenProblem>
+
+## Legendre e as camadas entre quadrados
+
+<OpenProblem id="OPN-0003">
+
+  Para cada inteiro $a\ge 1$, existe um primo $p$ com $a^2 < p < (a+1)^2$?
+
+</OpenProblem>
+
+Entre os quadrados há $2a$ posições, $n=a^2+k$ com $1\le k\le2a$. Para cada primo $r\le a$, risque os índices $k\equiv-a^2\pmod r$. Todo composto do intervalo tem divisor primo menor que $a+1$. Cada posição riscada representa um múltiplo de $r$ maior que $r$. Assim, sobrevivem exatamente os primos.
+
+| $a$ | Intervalo aberto | Sobreviventes |
+| --- | --- | --- |
+| 1 | $(1,4)$ | 2, 3 |
+| 2 | $(4,9)$ | 5, 7 |
+| 3 | $(9,16)$ | 11, 13 |
+| 4 | $(16,25)$ | 17, 19, 23 |
+
+A contagem é $F(a)=\pi((a+1)^2-1)-\pi(a^2)$, onde $\pi(x)$ conta os primos até $x$. Aqui o desafio é provar $F(a)\ge1$ para **todo** $a$. A previsão de THM-0034 identifica as posições livres antes do próximo quadrado. A existência de uma posição livre permanece em aberto.
+
+[Legendre no MathWorld](https://mathworld.wolfram.com/LegendresConjecture.html) · [Issue #60](https://github.com/SyncSavvy/prime-research-lab/issues/60)
+
+## Andrica e a distância entre primos
+
+<OpenProblem id="OPN-0004">
+
+  Para quaisquer primos consecutivos $p < q$, vale $\sqrt q-\sqrt p < 1$?
+
+</OpenProblem>
+
+Para primos ímpares distintos em ordem crescente, THM-0035 dá o critério
+
+$
+ D(pq)=q-p \quad\Longleftrightarrow\quad \sqrt q-\sqrt p\le\sqrt2.
+$
+
+Como $1<\sqrt2$, Andrica implicaria a igualdade para todos os pares consecutivos ímpares. Essa conclusão é **condicional**. Para $(2,3)$ a desigualdade de Andrica vale, mas $D(6)=2$ e a distância é 1. Para o par **não consecutivo** $(5,11)$ temos $D(55)=6$ e $\sqrt{11}-\sqrt5>1$. Ele distingue as condições e não refuta a conjectura.
+
+[Andrica no MathWorld](https://mathworld.wolfram.com/AndricasConjecture.html) · [Issue #66](https://github.com/SyncSavvy/prime-research-lab/issues/66)
+
+### Verificação finita
+
+O [experimento reproduzível](https://github.com/SyncSavvy/prime-research-lab/blob/main/experiments/python/qst0004_legendre_andrica.py) comparou as camadas ao crivo de Eratóstenes para $1\le a\le1000$ e à divisão direta até $a=100$. O mínimo observado foi de dois primos por intervalo. Dos 78.650 primos até 1.002.000 obtivemos 78.649 pares consecutivos. Todos passaram no teste inteiro $(q-p-1)^2<4p$. Os 78.648 pares ímpares satisfizeram a igualdade de deformação pela fórmula de THM-0035.
+
+[Geometria dos divisores e camadas](/divisor-geometry/divisor-circles/) · [INV-0003 e QST-0004 na biblioteca](/library/)
 
 ## Outros Problemas Clássicos Monitorados
 
