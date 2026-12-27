@@ -76,7 +76,13 @@ describe('Issue #30 — Interactive Canonical Scientific Library', () => {
       status: 'FORMALLY_VERIFIED',
       formalization: 'VERIFIED',
     });
-    expect(combined.map((r) => r.item.id).sort()).toEqual(['THM-0001', 'THM-0002']);
+    expect(combined.map((r) => r.item.id).sort()).toEqual([
+      'THM-0001',
+      'THM-0002',
+      'THM-0030',
+      'THM-0034',
+      'THM-0035',
+    ]);
   });
 
   it('round-trips URL query parameters preserving search, filters, and selected record', () => {

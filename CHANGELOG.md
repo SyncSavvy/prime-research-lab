@@ -1,5 +1,44 @@
 # CHANGELOG.md
 
+## Consolidação QST-0004 · 27/12/2026 · PR #56
+
+Consolidação por ancestralidade dos PRs #47, #53, #54, #55 e #56 após reprodução dos controles existentes e conferência bibliográfica da Tabela 8 (p. 2050). Desvio focal revisado em REV-0017 §8; mapa, fusões e certificado finito preservados como propostas/observações com escopo delimitado. Não altera registry, Lean nem estados científicos. Todas as questões permanecem abertas; pontos não certificados não são tratados como teoremas formais.
+
+## SES-0061 · 19/12/2026 · QST-0004
+
+[Desvio focal médio](research/sessions/2026-12-19-SES-0061.md). Prova proposta e teste exato até 1 milhão. Apenas n = 10 fica a menos de 1% do foco. Revisão independente pendente. QST-0004 continua aberta.
+
+## SES-0047 · 21/12/2026 · Unidade diagonal e isolamento
+
+[INB-0033](research/inbox/2026-12-21-INB-0033.md) e [verificação](research/sessions/2026-12-21-SES-0047.md) em QST-0004. Malha diagonal em duas classes e extensão finita do isolamento até q ≤ 1.587.401 com dados externos. Revisão pendente.
+
+## SES-0046 · 21/12/2026 · Fusão de lacunas
+
+[INB-0032](research/inbox/2026-12-21-INB-0032.md) e [auditoria](research/sessions/2026-12-21-SES-0046.md) em QST-0004. Isolamento observado em 33 camadas e comparação de dois controles, sem extrapolação. Pendente de revisão.
+
+## SES-0045 · 21/12/2026 · Mapa de lacunas
+
+[INB-0031](research/inbox/2026-12-21-INB-0031.md) e [auditoria](research/sessions/2026-12-21-SES-0045.md) em QST-0004. Acrescenta experimento Python com duas janelas, oito cortes e controle de falsos positivos.
+
+## SES-0044 · 20/12/2026 · Cordas e raízes
+
+[Estudo INB-0030](research/inbox/2026-12-20-INB-0030.md) e [verificação](research/sessions/2026-12-20-SES-0044.md) em INV-0003 e QST-0004. Construção da média geométrica e proposta de variância logarítmica por eixo primo, pendente de revisão.
+
+## SES-0060 · 27/12/2026 · Complemento de reprodução e revisão adversarial (#68)
+
+Reprodução dos três controles Python; parecer independente registrado em `research/reviews/2026-12-27-pr-68-independent-audit.md`. Correções: Lema C e ramo 3∤n do Lema D já formalizados; Teste B restrito à valuação um; intervalos primitivos distinguíveis da escala inteira. Nenhuma promoção ou nova investigação; escopo analítico e QST permanecem abertos.
+
+## SES-0064 · 27/12/2026 · Protocolo v1.1 e reconciliação de governança
+
+Autorização humana obtida para aplicar as emendas A/B de DEC-0017; o PR de governança preserva todos os gates e não altera resultados científicos. Ruleset [29389691](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) ativo, com três checks obrigatórios em modo estrito, PR, resolução de conversas, sem bypass, bloqueio de force push e exclusão. Adoção de 1 aprovação humana e descarte de aprovações antigas continua pendente (0/false observados). O PR [#70](https://github.com/SyncSavvy/prime-research-lab/pull/70) foi integrado pelo mantenedor; promoção formal restrita confirmada na main (`a3a871a`). Detalhes em [SES-0064](research/sessions/2026-12-27-SES-0064.md).
+
+A promoção restrita foi integrada pelo mantenedor no PR #70 (`a3a871a`); autorização explícita posterior permite executar, em seu nome, merges pontuais de PRs já revisados e com todos os checks aprovados, um por vez, sem auto-merge habilitado, sem gasto, sem modificar proteções ou ampliar escopo científico.
+
+## SES-0062 · 27/12/2026 · Promoção Formal Exclusiva (`THM-0030`, `THM-0034`, `THM-0035` / `REV-0023`)
+
+- Auditoria semântica independente [`REV-0023`](research/reviews/2026-12-27-REV-0023.md) sobre `REV-0021`, PR #65 (`D_mul_two_prime_ne_gap`) e commit auditado `b6b964b3d44af518ef4213164ca9371b85ea4db0` (reconciliado sobre `main` pós-PR #69 `31514dc`, ajustando apenas 1 linha de comentário `/-!` em `LayerDeformation.lean:23` sem enfraquecer `validate-registry.mjs`), combinando CI Lean remoto (`52058879272` / `52055096942` / `52053745681`) e reprodução local de `lake build` + `AuditAxioms.lean` (**232 / 232 declarações**, 0 violações, apenas `[propext, Classical.choice, Quot.sound]`).
+- Proposta em PR exclusivo (`research/formal-promotion-qst0004`, `DEC-0037`) a promoção a `FORMALLY_VERIFIED` apenas de `THM-0030`, `THM-0034` e `THM-0035`, preservando integralmente a Biblioteca de Provas (`SES-0063`) e mantendo `THM-0029`, `THM-0027` e `THM-0031`–`THM-0033` fora da promoção. Integração aguarda revisão humana.
+
 ## SES-0063 · 27/12/2026 · Provas e Demonstrações
 
 A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.
@@ -49,22 +88,6 @@ Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura com
 - Executado `experiments/python/issue58_phase_cancellations.py` (`EXP-0014`) até $N = 10^7$ com 0 discrepâncias ($Z(10^7) = 1.654.309$, $16{,}5431\%$) e decomposição do resíduo não-dominante.
 - Demonstrado incondicionalmente em `REV-0018` que $\lim_{N\to\infty} Z(N)/N = 17/64 = 26{,}5625\%$ (superando a cota inferior de $18{,}41\%$) via identidade de banda $S_e(pv) = 2\sum_{\sqrt{2^e v/p} < d < \sqrt{2^e pv}} \chi_4(d)$ ($p \equiv 3 \pmod 4$) e teorema de Erdős–Tenenbaum–Ford.
 - Formalizados 19 teoremas públicos sem `sorry` em `formal/PrimeLab/Geometry/PhaseCancellations.lean`.
-
-## SES-0047 · 21/12/2026 · Unidade diagonal e isolamento
-
-[INB-0033](research/inbox/2026-12-21-INB-0033.md) e [verificação](research/sessions/2026-12-21-SES-0047.md) em QST-0004. Malha diagonal em duas classes e extensão finita do isolamento até q ≤ 1.587.401 com dados externos. Revisão pendente.
-
-## SES-0046 · 21/12/2026 · Fusão de lacunas
-
-[INB-0032](research/inbox/2026-12-21-INB-0032.md) e [auditoria](research/sessions/2026-12-21-SES-0046.md) em QST-0004. Isolamento observado em 33 camadas e comparação de dois controles, sem extrapolação. Pendente de revisão.
-
-## SES-0045 · 21/12/2026 · Mapa de lacunas
-
-[INB-0031](research/inbox/2026-12-21-INB-0031.md) e [auditoria](research/sessions/2026-12-21-SES-0045.md) em QST-0004. Acrescenta experimento Python com duas janelas, oito cortes e controle de falsos positivos.
-
-## SES-0044 · 20/12/2026 · Cordas e raízes
-
-[Estudo INB-0030](research/inbox/2026-12-20-INB-0030.md) e [verificação](research/sessions/2026-12-20-SES-0044.md) em INV-0003 e QST-0004. Construção da média geométrica e proposta de variância logarítmica por eixo primo, pendente de revisão.
 
 ## SES-0040 · 19/12/2026 · Acesso ao Zeta Lab
 
