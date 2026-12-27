@@ -1,0 +1,82 @@
+.prl-clocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  background: var(--prl-surface);
+  border: 1px solid var(--prl-border);
+  border-radius: 1rem;
+  color: var(--prl-text-soft);
+  padding: clamp(0.65rem, 3vw, 1.25rem);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.prl-clocks :where(form, .lc-pages, .lc-intro, .lc-examples, .lc-waits) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.prl-clocks :is(.lc-pages, .lc-intro) { justify-content: space-between; }
+.prl-clocks :is(button, input) {
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  border: 1px solid var(--prl-border);
+  font: inherit;
+  background: var(--prl-surface-elevated);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.55rem;
+  text-align: center;
+}
+.prl-clocks input { flex: 1; width: 6rem; font-size: 1rem; }
+.prl-clocks :is(button, summary) { cursor: pointer; }
+.prl-clocks label { font-weight: 600; }
+.prl-clocks button:disabled { opacity: 0.45; cursor: default; }
+.prl-clocks button:not(:disabled):is(:hover, [aria-pressed="true"]) {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.prl-clocks button:focus-visible { outline: 3px solid var(--prl-def); outline-offset: 2px; }
+.prl-clocks :where(.lc-examples button) { flex: 1; }
+.prl-clocks .lc-intro { border-top: 1px solid var(--prl-border); padding-top: 0.8rem; }
+.prl-clocks .lc-dials, .prl-clocks .lc-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.prl-clocks .lc-strip { grid-template-columns: repeat(auto-fit,minmax(4.7rem,1fr)); }
+.prl-clocks :is(.lc-dial, .lc-strip button) {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  background: var(--prl-surface-alt);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.1rem;
+}
+.prl-clocks :is(.lc-dial, .lc-strip) span { font-size: 0.8rem; }
+.prl-clocks .lc-dial svg { width: min(90%, 6.25rem); color: var(--prl-def); }
+.prl-clocks .lc-dial strong { font-size: 1.06rem; }
+.prl-clocks :is(.lc-dial:nth-child(2) svg, .lc-strip .lc-birth) { color: var(--prl-con); }
+.prl-clocks :is(.lc-dial:nth-child(3) svg, .lc-strip .lc-rigid) { color: var(--prl-inv); }
+.prl-clocks .lc-strip .lc-rigid { background: color-mix(in srgb, var(--prl-inv) 10%, var(--prl-surface)); }
+.prl-clocks summary { min-height: 44px; padding-block: 0.65rem; }
+.prl-clocks .lc-waits { max-height: 11rem; overflow: auto; }
+.prl-clocks .lc-waits span { padding: 0.35rem 0.6rem; background: var(--prl-surface-alt); border-radius: 0.4rem; }
+.prl-clocks .lc-result {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  background: var(--prl-surface-alt);
+  border-inline-start: 3px solid var(--prl-def);
+  padding: 0.85rem;
+  border-radius: 0.45rem;
+}
+.prl-clocks .lc-result button { margin-top: 0.35rem; }
+.prl-clocks small { color: var(--prl-text-muted); }
+@container (max-width: 23rem) {
+  .prl-clocks form label { width: 100%; }
+  .prl-clocks .lc-examples { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .prl-clocks .lc-dial span { font-size: 0.75rem; }
+}
