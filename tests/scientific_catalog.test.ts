@@ -100,7 +100,13 @@ describe('Issue #16 / PR #17 — Live Scientific Results Catalog', () => {
       originality: 'all',
       query: '',
     });
-    expect(formalOnly.map((e) => e.item.id).sort()).toEqual(['THM-0001', 'THM-0002']);
+    expect(formalOnly.map((e) => e.item.id).sort()).toEqual([
+      'THM-0001',
+      'THM-0002',
+      'THM-0030',
+      'THM-0034',
+      'THM-0035',
+    ]);
 
     const divGeomDerived = filterCatalogEntries(snapshot.reviewedResults, {
       domain: 'divisor-geometry',

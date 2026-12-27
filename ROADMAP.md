@@ -39,7 +39,7 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Revisar independentemente a Issue #22 (`QST-0005` — obstruções congruenciais primo–composto de $M_2$, `SES-0011` / `REV-0008`): registrar `LEM-0010` (Lema A, ajuste `$q$ primo`), `LEM-0011` (Lema B), reproduzir `EXP-0007` ($N = 100.000$ e $500.000$, 0 colisões) e formalizar ambos em Lean 4 (`DivisorMomentCongruences.lean`, 51/51 declarações auditadas).
 - [ ] Avançar Etapa 2 de `QST-0005` (módulos ímpares e análise diofantina de $M_2(n) = (p^2+1)^2$, mantendo `QST-0005` estritamente `OPEN`) e revisar independentemente `THM-0010`, `THM-0011` e `THM-0012` (`PROOF_PROPOSED`).
 - [x] Obter aprovação humana da proposta de protocolo v1.1 (`DEC-0017` / `DEC-0038`); emendas aplicadas na branch dedicada de governança.
-- [ ] Integrar o PR de governança após aprovação dos três workflows e revisão/merge humano.
+- [x] Preparar integração do PR #71 de governança; a presença destas emendas na main registra sua integração após CI e autorização humana explícita.
 - [ ] Investigar distribuição hiperbólica $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade da reconstrução via Newton (`QST-0004`).
 - [x] Implementar Dispatcher de Tarefas (`SCI`, `ENG`, `PUB`, `AUTO` — `Issue #21`, `DEC-0020`, `SES-0010`) e executar 1 ciclo `AUTO` priorizando engenharia → selecionada e entregue **Issue #19** (`DependencyGraph` ampliado e navegável em PR independente).
 - [x] Integrar correção dos cards (#27) e exploração A/B ampliada (#28).
@@ -53,5 +53,5 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Conduzir revisão independente multi-agente (`REV-0020`, Agentes A–E) sobre `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` (PRs `#59`, `#61`, `#63`; Issues `#58`, `#62`), reproduzindo todos os 6 experimentos com 0 discrepâncias.
 - [x] Formalizar integralmente em Lean 4 `THM-0030` (níveis 0–2) e `THM-0035` (`LayerDeformation.lean`, 27 teoremas) e fechar 100% do núcleo finito/algébrico de `THM-0027` (`PhaseCancellationsBridge.lean`, 16 teoremas), alcançando 231 declarações auditadas sem `sorry` nem axiomas customizados.
 - [x] Produzir e compilar o artigo científico consolidado `papers/arithmetic-rotations/main.tex` (16 páginas, TikZ, bibliografia verificada) e integrá-lo a `.github/workflows/ci-latex.yml`.
-- [ ] Aguardar aprovação de `ci-lean.yml` remoto e revisão humana de Mateus Nunes / ChatGPT no PR consolidado para avaliar promoção formal (`FORMALLY_VERIFIED`) de `THM-0030`, `THM-0034`, `THM-0035` (e modelo discreto de `THM-0029`).
+- [x] Preparar PR exclusivo de promoção formal (`FORMALLY_VERIFIED`) para `THM-0030`, `THM-0034` e `THM-0035` (`REV-0023` / `SES-0062`, commit auditado `b6b964b` sobre `31514dc`, 232/232 declarações, preservando a Biblioteca de Provas do PR #69 e mantendo `THM-0029` e `THM-0027` fora da promoção; integrado pelo mantenedor no PR #70 (`a3a871a`).
 - [ ] Avançar `QST-0012` (ordem assintótica de $\sum_{n\le X} D(n)$ e infinitude de coincidências com uma articulação) e taxa do déficit $17/64 - Z(N)/N$.

@@ -2,7 +2,14 @@
 
 ## SES-0064 · 27/12/2026 · Protocolo v1.1 e reconciliação de governança
 
-Autorização humana obtida para aplicar as emendas A/B de DEC-0017; o PR de governança preserva todos os gates e não altera resultados científicos. Ruleset [29389691](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) ativo, com três checks obrigatórios em modo estrito, PR, resolução de conversas, sem bypass, bloqueio de force push e exclusão. Adoção de 1 aprovação humana e descarte de aprovações antigas continua pendente (0/false observados). O PR [#70](https://github.com/SyncSavvy/prime-research-lab/pull/70) é candidato separado de promoção formal, sem merge. Detalhes em [SES-0064](research/sessions/2026-12-27-SES-0064.md).
+Autorização humana obtida para aplicar as emendas A/B de DEC-0017; o PR de governança preserva todos os gates e não altera resultados científicos. Ruleset [29389691](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) ativo, com três checks obrigatórios em modo estrito, PR, resolução de conversas, sem bypass, bloqueio de force push e exclusão. Adoção de 1 aprovação humana e descarte de aprovações antigas continua pendente (0/false observados). O PR [#70](https://github.com/SyncSavvy/prime-research-lab/pull/70) foi integrado pelo mantenedor; promoção formal restrita confirmada na main (`a3a871a`). Detalhes em [SES-0064](research/sessions/2026-12-27-SES-0064.md).
+
+A promoção restrita foi integrada pelo mantenedor no PR #70 (`a3a871a`); autorização explícita posterior permite executar, em seu nome, merges pontuais de PRs já revisados e com todos os checks aprovados, um por vez, sem auto-merge habilitado, sem gasto, sem modificar proteções ou ampliar escopo científico.
+
+## SES-0062 · 27/12/2026 · Promoção Formal Exclusiva (`THM-0030`, `THM-0034`, `THM-0035` / `REV-0023`)
+
+- Auditoria semântica independente [`REV-0023`](research/reviews/2026-12-27-REV-0023.md) sobre `REV-0021`, PR #65 (`D_mul_two_prime_ne_gap`) e commit auditado `b6b964b3d44af518ef4213164ca9371b85ea4db0` (reconciliado sobre `main` pós-PR #69 `31514dc`, ajustando apenas 1 linha de comentário `/-!` em `LayerDeformation.lean:23` sem enfraquecer `validate-registry.mjs`), combinando CI Lean remoto (`52058879272` / `52055096942` / `52053745681`) e reprodução local de `lake build` + `AuditAxioms.lean` (**232 / 232 declarações**, 0 violações, apenas `[propext, Classical.choice, Quot.sound]`).
+- Proposta em PR exclusivo (`research/formal-promotion-qst0004`, `DEC-0037`) a promoção a `FORMALLY_VERIFIED` apenas de `THM-0030`, `THM-0034` e `THM-0035`, preservando integralmente a Biblioteca de Provas (`SES-0063`) e mantendo `THM-0029`, `THM-0027` e `THM-0031`–`THM-0033` fora da promoção. Integração aguarda revisão humana.
 
 ## SES-0063 · 27/12/2026 · Provas e Demonstrações
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:15:10.988Z",
+  "updatedAt": "2026-12-27T20:32:25.751Z",
   "lastSessionId": "SES-0064",
   "activeIds": [
     "INV-0001",
@@ -81,13 +81,6 @@
       "role": "publisher",
       "task": "Ruleset Main Protection #29389691 ativo para a branch padrão; três checks estritos, PR e resolução de conversas obrigatórios, bloqueio de force push/exclusão e sem bypass. Ativação confirmada. Pendência residual: configurar 1 aprovação humana e descarte de aprovações antigas (atualmente 0 e false); assegurar revisor distinto da autoria. DEC-0038.",
       "status": "WAITING_HUMAN_ADMIN"
-    },
-    {
-      "priority": "P0",
-      "id": "PROTOCOL-V1.1",
-      "role": "publisher",
-      "task": "Autorização humana explícita obtida em 27/12/2026; emendas A/B aplicadas nesta árvore (DEC-0017/DEC-0038). Vigência na main condicionada a CI e integração manual do PR de governança.",
-      "status": "WAITING_REVIEW"
     },
     {
       "priority": "P1",
@@ -182,27 +175,6 @@
     },
     {
       "priority": "P1",
-      "id": "THM-0034",
-      "role": "reviewer",
-      "task": "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
-      "status": "WAITING_HUMAN_APPROVAL"
-    },
-    {
-      "priority": "P1",
-      "id": "THM-0035",
-      "role": "reviewer",
-      "task": "Revisar a nova prova para p = 2 e auditar a versão ampliada. Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
-      "status": "WAITING_HUMAN_APPROVAL"
-    },
-    {
-      "priority": "P1",
-      "id": "THM-0030",
-      "role": "reviewer",
-      "task": "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
-      "status": "WAITING_HUMAN_APPROVAL"
-    },
-    {
-      "priority": "P1",
       "id": "THM-0027",
       "role": "reviewer",
       "task": "Revisado independentemente (REV-0020 / SES-0057) com núcleo finito 100% formalizado (PhaseCancellations.lean + PhaseCancellationsBridge.lean); parte analítica 17/64 permanece informal pois Mertens/Landau–Ramanujan/Ford não existem no Mathlib v4.14.0.",
@@ -222,12 +194,12 @@
     }
   ],
   "nextSteps": [
-    "Conferir a CI da SES-0058 e deliberar sobre THM-0030, THM-0034 e THM-0035 segundo REV-0021. O PR #64 foi integrado. Manter separados o núcleo discreto de THM-0029 e a densidade analítica de THM-0027.",
+    "Promoção restrita integrada na main via PR #70; não promover THM-0029, THM-0027 ou THM-0031–0033 fora de escopo.",
+    "Reconciliar os PRs revisados em sequência, por autorização humana explícita, com checks obrigatórios e sem auto-merge ou mudança de proteção.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Integrar manualmente o PR de governança após CI; alinhar os dois controles humanos residuais do Ruleset #29389691.",
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
   "activeBranch": "feat/protocol-v1.1-governance",
-  "mainHeadCommit": "31514dc98b34975b0f2eebcca4f92cc211c337aa"
+  "mainHeadCommit": "a3a871a6fa0a4842f40ea2b2c37735222a33efa1"
 }
