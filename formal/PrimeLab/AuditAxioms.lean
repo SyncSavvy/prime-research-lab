@@ -253,3 +253,4 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.Dfun_mul_coprime
 #print axioms PrimeLab.Geometry.Dfun_prime_pow
 #print axioms PrimeLab.Geometry.Dfun_eq_zero_iff_not_sum_two_sq
+#print axioms PrimeLab.Geometry.LayerClocks.D_mul_two_prime_ne_gap

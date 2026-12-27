@@ -36,9 +36,62 @@ A função $g(t) = t^2 + n^2/t^2$ satisfaz $g'(t) = 2t - 2n^2/t^3 < 0$ para todo
 
 > **Extensão para momentos de ordem arbitrária $k \in \mathbb{N}$:** consulte a página dedicada [8B. Teoria dos Momentos Geométricos dos Divisores](/divisor-geometry/divisor-moments/) (`DEF-0008`, `THM-0006`–`THM-0009`, `LEM-0007`, `LEM-0008`, `QST-0004`).
 
+## Escada diagonal, quartos de volta e hélice
+
+**Proposta de Mateus Nunes · INB-0043 · QST-0004.** Que relação existe entre a distância de $(1,n)$ a $(n,1)$ e o ângulo da primeira camada? Desça uma unidade, avance uma à direita e repita até o segundo ponto. Cada degrau desenha dois catetos de um triângulo retângulo isósceles.
+
+![Escadas de 4 e 6. Em 4 o ponto (2,2) toca a borda inferior. Em 6 os pares internos ficam abaixo da faixa.](../../../assets/escada-diagonal.svg)
+
+### A diagonal e os dois alinhamentos
+
+Para $n\ge 1$ e $1\le j<n$, o degrau vai de $(j,n+1-j)$ a $(j,n-j)$ e termina em $(j+1,n-j)$. Os cantos inferiores satisfazem $x+y=n$ e os superiores, $x+y=n+1$. A distância entre essas retas é $1/\sqrt 2$.
+
+As $n-1$ hipotenusas alinhadas medem juntas $L=(n-1)\sqrt2$. O caminho vermelho mede $2(n-1)$. Para $n=1$, os extremos coincidem. A letra $L$ distingue o comprimento da energia de deformação $D$.
+
+### Quatro ângulos em torno de um ponto
+
+Transporte o ângulo reto de cada **canto inferior** para um mesmo centro e escolha o sentido anti-horário. Essa escolha reproduz a fase acumulada da primeira camada. Quem percorre a escada inteira alterna curvas à esquerda e à direita.
+
+$
+\Theta=(n-1)\frac{\pi}{2}=\frac{\pi}{2\sqrt2}L.
+$
+
+| $n$ | Diagonal $L$ | Fase $\Theta$ | Direção | Voltas |
+| --- | --- | --- | --- | --- |
+| 1 | $0$ | $0$ | → | 0 |
+| 2 | $\sqrt2$ | $\pi/2$ | ↑ | 1/4 |
+| 3 | $2\sqrt2$ | $\pi$ | ← | 1/2 |
+| 4 | $3\sqrt2$ | $3\pi/2$ | ↓ | 3/4 |
+| 5 | $4\sqrt2$ | $2\pi$ | → | 1 |
+| 9 | $8\sqrt2$ | $4\pi$ | → | 2 |
+
+O expoente em $i^{n-1}$ é par quando $n$ é ímpar. Por isso os ímpares terminam no eixo horizontal e os pares no vertical. Em 5, quatro ângulos retos completam uma volta. Para que cada quarto de arco também meça $\sqrt2$, escolha o raio auxiliar $r=2\sqrt2/\pi$. Assim $r\Theta=L$. A circunferência de centro na origem que passa por $(1,n)$ tem outro raio, $\sqrt{1+n^2}$.
+
+### Uma altura para cada volta
+
+Com $t=n-1$ e uma unidade de altura por volta, a hélice
+
+$
+H(t)=\left(r\cos(\pi t/2),r\sin(\pi t/2),t/4\right)
+$
+
+separa 1, 5 e 9 nas alturas 0, 1 e 2. A projeção percorre $\sqrt2$ por passo e a curva espacial percorre $\sqrt{2+1/16}$. Para obter uma escada poligonal com ângulos retos, faça o deslocamento horizontal até a projeção seguinte e só então suba $1/4$.
+
+A interpolação contínua a velocidade constante dá $L(x)=\int_1^x\sqrt2\,du$ e $\Theta(x)=\int_1^x(\pi/2)\,du$. Para $V$ voltas acumuladas, incluindo a fração de volta, e altura $z$, recuperamos
+
+$
+n-1=\frac{L}{\sqrt2}=\frac{2\Theta}{\pi}=4V=4z.
+$
+
+### Por que 4 é excepcional?
+
+Para inteiros positivos $a,b$ com $ab=n$, vale $n+1-(a+b)=(a-1)(b-1)$. Na borda superior o produto à direita vale zero. Na inferior vale um, o que força $a=b=2$. Em 6, os pares $(2,3)$ e $(3,2)$ ficam abaixo da faixa. **Questão aberta:** como transportar os pares interiores para a hélice preservando sua informação multiplicativa?
+
+[Nota completa, coordenadas e comandos do GeoGebra](https://github.com/SyncSavvy/prime-research-lab/blob/main/research/inbox/2026-12-27-INB-0043.md)
+
 ## O sucessor como rotação simultânea
 
-**THM-0029 · Prova proposta · INV-0003 / QST-0004.** Para passar de 15 a 16, as três primeiras rodas giram mais um passo e uma quarta começa em zero. Como determinar essa transição a partir das próprias rodas?
+**THM-0029 · Verificado informalmente · INV-0003 / QST-0004.** Para passar de 15 a 16, as três primeiras rodas giram mais um passo e uma quarta começa em zero. Como determinar essa transição a partir das próprias rodas?
 
 ### A camada mais recente e o canto do quadrado
 
@@ -94,7 +147,7 @@ A regra decorre de aritmética elementar. Ela descreve a sucessão e não implic
 
 ## Rigidez e deformação da cadeia móvel
 
-**THM-0030 · Prova proposta.** No [Zeta Lab](https://syncsavvy.github.io/zeta-lab/#camadas?n=713&mode=arc), use Ponta a ponta, Todas as nascidas e Comparar com n − 1. Compare os estados finais, sem interpolação. Cinza mostra a cadeia anterior girada 90°. Os anéis vermelhos indicam apenas giros locais.
+**THM-0030 · Verificado informalmente.** No [Zeta Lab](https://syncsavvy.github.io/zeta-lab/#camadas?n=713&mode=arc), use Ponta a ponta, Todas as nascidas e Comparar com n − 1. Compare os estados finais, sem interpolação. Cinza mostra a cadeia anterior girada 90°. Os anéis vermelhos indicam apenas giros locais.
 
 ### Definição de D
 
@@ -177,7 +230,7 @@ Dos compostos não quadrados testados, 254 imitam a ponta. Apenas 713, 51.664 e 
 
 ## Quando a deformação mede a distância entre dois primos?
 
-**THM-0035 · Prova proposta.** A energia da [Dinâmica dos Naturais](https://syncsavvy.github.io/zeta-lab/#camadas?n=35&mode=rotation&path=natural) mede a deformação total $D$ de THM-0030. A notação $E$ em THM-0032 mede só a ponta.
+**THM-0035 · Verificado informalmente.** A energia da [Dinâmica dos Naturais](https://syncsavvy.github.io/zeta-lab/#camadas?n=35&mode=rotation&path=natural) mede a deformação total $D$ de THM-0030. A notação $E$ em THM-0032 mede só a ponta.
 
 ### Distância entre primos dados
 
@@ -217,7 +270,7 @@ Para $p\ge5$ só cabe $p+4$. Para $p=3$ o único ímpar é 7. Se $p+4$ fosse com
 
 ## Quantos passos faltam para o próximo giro rígido?
 
-**THM-0034 · Prova proposta · INV-0003 / QST-0004.** Parta de uma coluna $n\ge 1$. No modo **Ponta a ponta** móvel com **Todas as nascidas**, compare as setas em ordem, após o fim de cada movimento. Aqui $D(k)$ é a deformação de THM-0030 na **chegada** a $k$. O valor zero exige o mesmo número de setas e um giro de 90° em cada uma.
+**THM-0034 · Verificado informalmente · INV-0003 / QST-0004.** Parta de uma coluna $n\ge 1$. No modo **Ponta a ponta** móvel com **Todas as nascidas**, compare as setas em ordem, após o fim de cada movimento. Aqui $D(k)$ é a deformação de THM-0030 na **chegada** a $k$. O valor zero exige o mesmo número de setas e um giro de 90° em cada uma.
 
 ### O que a última camada informa
 
@@ -294,7 +347,7 @@ Escolha 8 e depois 15 para comparar os nascimentos em 9 e 16. Em 10, selecione u
 
 ## Uma família infinita com a mesma ponta e os mesmos segmentos
 
-**THM-0031 · Prova proposta.** Há infinitos compostos não quadrados que, após girar a cadeia anterior em 90°, preservam a ponta e o conjunto de segmentos unitários não orientados, mas mudam a cadeia ordenada. Repetições de um segmento contam uma única vez.
+**THM-0031 · Verificado informalmente.** Há infinitos compostos não quadrados que, após girar a cadeia anterior em 90°, preservam a ponta e o conjunto de segmentos unitários não orientados, mas mudam a cadeia ordenada. Repetições de um segmento contam uma única vez.
 
 **Construção.** Tome $L=\operatorname{mmc}(1,\ldots,44)$ e $n=16p$, com $p\ge3229$ primo e $p\equiv3229\pmod L$. Como 3229 é primo maior que 44, o [teorema de Dirichlet sobre progressões aritméticas](https://math.berkeley.edu/~pkoroteev/numth4.pdf) garante infinitos desses primos.
 
@@ -315,7 +368,7 @@ Ambos chegam a $(0,1)$ na seta 15. Na seta 44 terminam em $(-1,1)$ e cobrem exat
 
 ## O que a ponta esconde
 
-**THM-0032 · Prova proposta, com enumeração finita.** Usamos a cadeia móvel completa de THM-0030 nos estados finais. Escreva $P(n)=\sum_a v_a(n)$ e $E(n)=|P(n)-iP(n-1)|^2$. O valor E mede a distância ao quadrado entre as extremidades depois do giro de referência.
+**THM-0032 · Verificado informalmente, com enumeração finita.** Usamos a cadeia móvel completa de THM-0030 nos estados finais. Escreva $P(n)=\sum_a v_a(n)$ e $E(n)=|P(n)-iP(n-1)|^2$. O valor E mede a distância ao quadrado entre as extremidades depois do giro de referência.
 
 ### Quando o cancelamento é impossível
 
@@ -366,7 +419,7 @@ Compare as saídas com experiments/results/qst0012_endpoints.json e experiments/
 
 ## A mesma cruz em outra ordem
 
-**THM-0033 · Prova proposta com certificado inteiro.** Há compostos cuja cadeia móvel preserva cada segmento, seu sentido e sua multiplicidade após o giro de referência. Com uma única articulação interna alterada e sem nascimento, oito é o menor comprimento possível da cauda afetada que preserva as multiplicidades, mesmo ignorando sentidos.
+**THM-0033 · Verificado informalmente com certificado inteiro.** Há compostos cuja cadeia móvel preserva cada segmento, seu sentido e sua multiplicidade após o giro de referência. Com uma única articulação interna alterada e sem nascimento, oito é o menor comprimento possível da cauda afetada que preserva as multiplicidades, mesmo ignorando sentidos.
 
 ### Por que procurar oito setas
 

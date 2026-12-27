@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-26T23:50:00-03:00",
-  "lastSessionId": "SES-0057",
+  "updatedAt": "2026-12-27T00:45:00-03:00",
+  "lastSessionId": "SES-0058",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -182,21 +182,21 @@
       "priority": "P1",
       "id": "THM-0034",
       "role": "reviewer",
-      "task": "Revisado independentemente (REV-0020 / SES-0057) e formalizado integralmente em LayerClocks.lean; aguarda aprovação de ci-lean.yml no PR consolidado e revisão humana para eventual promoção a FORMALLY_VERIFIED.",
+      "task": "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
       "priority": "P1",
       "id": "THM-0035",
       "role": "reviewer",
-      "task": "Revisado independentemente (REV-0020 / SES-0057) e formalizado integralmente em LayerDeformation.lean; aguarda aprovação de ci-lean.yml no PR consolidado e revisão humana para eventual promoção a FORMALLY_VERIFIED.",
+      "task": "Revisar a nova prova para p = 2 e auditar a versão ampliada. Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
       "priority": "P1",
       "id": "THM-0030",
       "role": "reviewer",
-      "task": "Revisado independentemente (REV-0020 / SES-0057) e formalizado integralmente nos níveis 0, 1 e 2 em LayerClocks.lean + LayerDeformation.lean; aguarda aprovação de ci-lean.yml e revisão humana.",
+      "task": "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado.",
       "status": "WAITING_HUMAN_APPROVAL"
     },
     {
@@ -220,13 +220,12 @@
     }
   ],
   "nextSteps": [
-    "Revisão humana de Mateus Nunes e revisão externa (ChatGPT) sobre o PR consolidado da branch research/consolidacao-provas-qst0004 (REV-0020, SES-0057, 231 declarações Lean auditadas, artigo papers/arithmetic-rotations/main.tex).",
-    "Após aprovação de ci-lean.yml no PR consolidado e autorização humana, promover THM-0030, THM-0034 e THM-0035 (e núcleo discreto de THM-0029) a FORMALLY_VERIFIED com verifiedCommit; manter THM-0027 em VERIFIED_INFORMALLY (limite 17/64 fora do Mathlib v4.14.0).",
+    "Conferir a CI da SES-0058 e deliberar sobre THM-0030, THM-0034 e THM-0035 segundo REV-0021. O PR #64 foi integrado. Manter separados o núcleo discreto de THM-0029 e a densidade analítica de THM-0027.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
-  "activeBranch": "research/consolidacao-provas-qst0004",
-  "mainHeadCommit": "1bc0d8592b5736e2b1708b9e0d543b55dcf82162"
+  "activeBranch": "research/qst-0004-escada-e-revisao-formal",
+  "mainHeadCommit": "9a10415b033847d32cf2db0a54e2686e0ee3d7fd"
 }

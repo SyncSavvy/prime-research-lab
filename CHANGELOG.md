@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0058 · 27/12/2026 · QST-0004
+
+Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura comparativa de 4 e 6 e avaliação [REV-0021](research/reviews/2026-12-27-REV-0021.md). Explicitado o domínio positivo de THM-0034 e acrescentada a prova Lean do caso par de THM-0035. Nenhuma promoção automática.
+
 ## SES-0057 · 26/12/2026 · Consolidação das Provas, Lean 4 Integral (`231` declarações) e Artigo LaTeX (`REV-0020`)
 
 - Executada auditoria independente multi-agente [`REV-0020`](research/reviews/2026-12-26-REV-0020.md) (5 contextos isolados: Agentes A–E) sobre `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` (SHAs `1bc0d85`, `b69b7b4`, `52eca46`, Issues `#58` e `#62`): 0 refutações fatais, 6/6 experimentos reproduzidos independentemente com 0 discrepâncias (incluindo `layerRotation.ts` do Zeta Lab).
