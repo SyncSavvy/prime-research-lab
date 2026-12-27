@@ -1,5 +1,44 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0058 · 27/12/2026 · QST-0004
+
+Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura comparativa de 4 e 6 e avaliação [REV-0021](research/reviews/2026-12-27-REV-0021.md). Explicitado o domínio positivo de THM-0034 e acrescentada a prova Lean do caso par de THM-0035. Nenhuma promoção automática.
+
+## SES-0057 · 26/12/2026 · Consolidação Científica, Auditoria Multi-Agente (`REV-0020`), Lean 4 Integral e Artigo LaTeX (`research/consolidacao-provas-qst0004`)
+
+- Missão de consolidação (zero nova `INV-XXXX`; foco em `THM-0027`, `THM-0029`–`THM-0035`, `EXP-0014`, `EXP-0016`–`EXP-0020`, `QST-0004`, `QST-0012`, PRs `#59`/`#61`/`#63` e Issues `#58`/`#62`), conduzida em worktree isolado sobre `origin/research/qst-0004-distancia` (`52eca46`), preservando intacto `stash@{0}` no repositório principal.
+- **Revisão independente multi-agente (`REV-0020`):** cinco subagentes em contextos isolados (Matemático, Adversarial, Especialista Lean 4, Auditor Experimental e Auditor Bibliográfico) auditaram os SHAs fixos `1bc0d85`, `b69b7b4` e `52eca46`. Zero refutações matemáticas fatais; corrigidos o intervalo diádico único $(\frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}]$ e o módulo CRT $2M_Y$ em `REV-0018` §2.2, a terminologia seta local vs. móvel em `THM-0035`, a colisão tripla de $D(\cdot)$, a publicação de `THM-0027`/`EXP-0014` em `divisor-moments.mdx`, os 7 defeitos de metadados/DAG em `registry.json` e os 8 resumos editoriais versionados em `src/lib/scientificCatalog.ts`.
+- **Formalização Lean 4 (`231` declarações auditadas):** criados `LayerDeformation.lean` (27 teoremas públicos fechando integralmente `THM-0030` nível 2 e `THM-0035`, inclusive `Real.sqrt` e nível 4) e `PhaseCancellationsBridge.lean` (16 teoremas públicos fechando 100% do núcleo finito/algébrico de `THM-0027` desde `R_re`/`R_im` até o critério de Fermat via `Nat.eq_sq_add_sq_iff`). Zero `sorry`/`admit`/axiomas customizados; parte analítica de `THM-0027` ($17/64$) mantida fora de `FORMALLY_VERIFIED` pela ausência de Mertens, Landau–Ramanujan e Ford no Mathlib v4.14.0. Todos os 8 teoremas promovidos a `VERIFIED_INFORMALLY` (`reviewStatus: "APPROVED"`) e mantidos em `IN_PROGRESS` (ou `NOT_STARTED`) quanto a `FORMALLY_VERIFIED` até CI remoto e aprovação humana.
+- **Artigo científico consolidado:** `papers/arithmetic-rotations/main.tex` (*Geometria Aritmética dos Naturais: Rotações Discretas, Rigidez e Deformação Multiplicativa*, 16 páginas, figuras TikZ exatas, bibliografia verificada em `papers/bibliography.bib` incluindo OEIS `A001248`, `A037074`, `A143206`, `A023200`, `A046132`), integrado em `.github/workflows/ci-latex.yml` e compilado com MiKTeX (`0` erros). Sessão detalhada em [SES-0057](research/sessions/2026-12-26-SES-0057.md) e decisão em `DEC-0036`.
+
+## SES-0056 · 25/12/2026 · Deformação e distância entre primos
+
+[THM-0035](research/theorems/THM-0035.md) deriva de THM-0030 o critério exato de igualdade e a classificação do nível 4. [EXP-0020](experiments/results/qst0004_prime_distance.json) e [sessão](research/sessions/2026-12-25-SES-0056.md) aguardam revisão independente. Sem alegação de prioridade.
+
+## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
+
+[THM-0034](research/theorems/THM-0034.md) e EXP-0019 mantêm o foco em INV-0003. A última seta local marca 180° um passo antes do nascimento. Seguir apenas as setas antigas inclui também quadrados de primos. O critério completo exige o mesmo tamanho e compara as setas em ordem. A sessão [SES-0055](research/sessions/2026-12-25-SES-0055.md) registra os testes e a cobertura em Lean. O próximo passo é a [revisão independente](research/reviews/2026-12-25-REV-0019.md) do PR 61. O nível 2 continua informal.
+
+## SES-0054 · 25/12/2026 · QST-0012
+
+[THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.
+
+## SES-0053 · 25/12/2026 · QST-0012
+
+[THM-0032](research/theorems/THM-0032.md) propõe a congruência de E e D e a frequência limite 97/1920 para 16p. EXP-0017 separa suporte e multiplicidades até um milhão. [Sessão](research/sessions/2026-12-25-SES-0053.md) pendente de revisão.
+
+## SES-0052 · 24/12/2026 · Rigidez da cadeia móvel
+
+[THM-0030](research/theorems/THM-0030.md) caracteriza os níveis 0, 1 e 2 de D. [THM-0031](research/theorems/THM-0031.md) propõe uma família infinita com a mesma ponta e os mesmos segmentos. [EXP-0016](experiments/results/qst0004_rigidity.json) cobre 2 a 100.000. [Sessão](research/sessions/2026-12-24-SES-0052.md) com revisão pendente e QST-0012 aberta em INV-0003.
+
+## SES-0051 · 24/12/2026 · Sucessor e rotações simultâneas
+
+[THM-0029](research/theorems/THM-0029.md) em PROOF_PROPOSED, revisão pendente (INV-0003 / QST-0004). A última fase exata e o número de camadas recuperam o natural. [Sessão e reprodução](research/sessions/2026-12-24-SES-0051.md).
+
+## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
+
+[Revisão independente REV-0018](research/reviews/2026-12-23-REV-0018.md) e [sessão SES-0049](research/sessions/2026-12-23-SES-0049.md) na branch `research/issue-58-phase-cancellations` (sem nova `INV-XXXX`; IDs sem colisão com PRs abertos: `INB-0035`, `REV-0018`, `SES-0049`, `DEC-0031`, `THM-0027`, `EXP-0014`). Reproduzida a Issue #58 e ampliada a verificação exata até $N = 10^7$ (0 discrepâncias; $Z(10^7) = 1.654.309$, $16{,}5431\%$). Auditadas as cotas $18{,}41\%$ e $26{,}56\%$ e demonstrado **incondicionalmente** — via nova identidade de banda para primos $p \equiv 3 \pmod 4$ e Erdős–Tenenbaum–Ford — que a densidade assintótica exata é $\lim_{N\to\infty} Z(N)/N = 17/64 = 26{,}5625\%$. Formalizados 19 teoremas finitos sem `sorry` em `formal/PrimeLab/Geometry/PhaseCancellations.lean` (`IN_PROGRESS` até CI Lean).
+
 ## SES-0046 · 21/12/2026 · Fusão de lacunas
 
 [INB-0032](research/inbox/2026-12-21-INB-0032.md) e [auditoria](research/sessions/2026-12-21-SES-0046.md) em QST-0004. Isolamento observado em 33 camadas e comparação de dois controles, sem extrapolação. Pendente de revisão.
@@ -24,7 +63,6 @@
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.
 
-
 ## SES-0033 · 15/12/2026 · QST-0009
 
 [Inversão da contribuição dos pares com fator comum](research/open-problems/QST-0009/inversao-pares.md). Proposta de equivalência entre a constante crítica para todo c positivo e uma lei de segunda ordem dos pares de primos em escala logarítmica. O erro aritmético continua explícito. Sem promoção de resultado. [Verificações e limites](research/sessions/2026-12-15-SES-0033.md).
@@ -33,7 +71,6 @@
 
 - [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
 - Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
-
 
 ## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
 
@@ -82,8 +119,10 @@ Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 5
 
 ## SES-0014 · INV-0006 · 13/12/2026
 Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
+
 ## SES-0017 · INV-0007 · 14/12/2026
 Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
+
 ## SES-0018 · INV-0007 · 14/12/2026
 Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.
 
@@ -95,6 +134,7 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 
 ## Reconciliação de INV-0005 com SES-0011
 - Preservados os 48 registros da main e 11 novos IDs de SES-0009 (59 no total), sem alterar estados científicos. CI combinado pendente.
+
 ## SES-0009 — Geometria Espectral da Aritmética (`INV-0005`, `research/inv-0005-spectral-arithmetic`, PR independente)
 - Branch independente criada via Git worktree a partir de `origin/main` (`d18adda`) sem interferir no PR consolidado #12 (`1691ee6`, 3 checks verdes, aberto) nem no worktree de redesign visual.
 - **Alocação sem colisões com PR #12 (`DEC-0019`):** reservadas todas as faixas do PR #12 (`DEF-0008`, `THM-0006`–`0012`, `LEM-0007`–`0008`, `QST-0004`–`0005`, `EXP-0004`–`0005`, `SES-0007`–`0008`, `DEC-0016`–`0018`); criados `INB-0007`, `REV-0007` e 11 novos registros canônicos (31 → **42 itens** nesta branch): `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006` e `EXP-0006`.
@@ -141,7 +181,6 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 - INB-0004 introduz DEF-0007, LEM-0004/0005/0006 (provas propostas), QST-0003 e EXP-0003 (executado localmente, revisão pendente).
 - Reticulado L_r e classe χ_r⁻¹(−1); densidade local de saltos via ordem de H_r; custo mínimo B_S(p). S={2,3,5,7}, 1026 acessíveis dentre 1061 primos entre 1000 e 10000, todos alcançados com B≤11.
 - Nenhuma alegação de originalidade ou certificação nova; próxima etapa revisão independente e literatura.
-
 
 ## SES-0005 — Evidência formal e governança (proposta em PR)
 - Base main observada: `544221fb94ad59a11c38f50e9e7fe8e8f658da29` (PR #5 integrado); seu CI web 49044615674 foi aprovado.
