@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T01:02:00-03:00",
-  "lastSessionId": "SES-0059",
+  "updatedAt": "2026-12-27T01:45:00-03:00",
+  "lastSessionId": "SES-0063",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -228,6 +228,6 @@
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
-  "activeBranch": "research/qst-0004-legendre-andrica",
-  "mainHeadCommit": "59fbfe1a1647a1bd9c71ecff0f8046ac275256f4"
+  "activeBranch": "feat/biblioteca-provas",
+  "mainHeadCommit": "01e8d4324d04e57b487d9ed0625caab527a96d96"
 }

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0063 · 27/12/2026 · Provas e Demonstrações
+
+A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.
+
 ## SES-0059 · 27/12/2026 · Legendre e Andrica
 
 OPN-0003 e OPN-0004 entram como problemas clássicos abertos vinculados à geometria das camadas. Experimento finito em 1.000 intervalos. Sem promoção científica.
