@@ -244,4 +244,36 @@ Para $n \ge 4$ composto e $p$ primo, $M_2(n) = M_2(p) = (1 + p^2)^2$ implica $M_
   Para $k = 1$, $M_1(n)$ **não é injetivo**: já em $n \in \{6, 7\}$ ocorre a colisão mínima global $M_1(6) = (1^2+6^2)+(2^2+3^2) = 37 + 13 = 50 = 1^2 + 7^2 = M_1(7)$. Entre semiprimos, destaca-se a testemunha $M_1(215) = 46226 + 1874 = 48100 = 47090 + 1010 = M_1(217)$, imediatamente separada pelo segundo momento: $M_2(215) = 2.140.354.952 \neq 2.218.488.200 = M_2(217)$. Em `EXP-0005` foram contabilizados $330$ buckets de colisão para $M_1$ em $1 \le n \le 5000$.
 </Counterexample>
 
+## 9. Cancelamentos de Fases $R(n) = \sum_{ab=n,\, a\le b} \mathrm{i}^{b-a}$ e Densidade Exata $17/64$ (`THM-0027`, `EXP-0014`)
+
+A soma de fases discretas $R(n) := \sum_{ab=n,\, 1 \le a \le b} \mathrm{i}^{b-a}$ vincula os pares de divisores de `DEF-0005` às fases de quarto de volta de `QST-0004` (submetida via [Issue #58](https://github.com/SyncSavvy/prime-research-lab/issues/58), revisada em `REV-0018` e auditada independentemente em `REV-0020`). Note-se que o resultado analítico da densidade exata $17/64$ é **independente** da dinâmica de deformação $D(n)$ da cadeia móvel (`THM-0030`–`THM-0035`), conectando-se a ela apenas pela fase comum $\mathrm{i}^{b-a}$ nas células ocupadas. Para evitar colisão de notação com a deformação $D(n)$, denotamos abaixo $D_{\chi_4}(u) := \sum_{d \mid u} \chi_4(d)$.
+
+<Theorem id="THM-0027">
+  Escreva $n = 2^e m$ ($e \ge 0$, $m \ge 1$ ímpar), $t = \tau(m)$, $c(m) = \lceil t/2 \rceil$, $\chi_4(d) = (-1)^{(d-1)/2}$ ($d$ ímpar) e $S_e(m) := \sum_{d \mid m} \chi_4(d)\operatorname{sgn}(2^e m - d^2)$. Então:
+  1. **Decomposição exata (Proposições A–C):** para $e = 0$, $R(m) = \chi_4(m) c(m)$ (em particular, nos ímpares $n \ge 3$, $|R(n)| = 1 \iff n \in \mathbb{P}$). Para $e \ge 1$, $\operatorname{Re} R(2^e m)$ vale $0$ ($e = 1$), $c(m)$ ($e = 2$), $-t$ ($e = 3$) e $\lceil (e-3)t/2 \rceil - t$ ($e \ge 4$), enquanto $\operatorname{Im} R(2^e m) = \varepsilon_e S_e(m)$ com $\varepsilon_1 = +1$ e $\varepsilon_e = -1$ ($e \ge 2$).
+  2. **Obstrução 2-ádica e de paridade:** $R(n) = 0 \implies v_2(n) \in \{1, 5\}$ e $m$ não quadrado perfeito.
+  3. **Série de Dirichlet ($\operatorname{Re} s > 1$):** $\sum_{n \ge 1} \operatorname{Re} R(n) n^{-s} = \frac{1}{2}(C(s)^2 + S(s)^2 + \zeta(2s))$, com $C(s) = -2^{-s}(1 - 2^{1-s})\zeta(s)$ e $S(s) = L(s, \chi_4)$ inteiras, possuindo único polo simples em $s = 1/2$ de resíduo $1/4$.
+  4. **Fator primo dominante:** se $e \ge 1$ e $m = P^r u$ com $P$ primo ímpar e $P > 2^e u$, então $S_e(P^{2h} u) = \chi_4(P)^h S_e(u)$ e $S_e(P^{2h+1} u) = (1 - \chi_4(P))\bigl(\sum_{j=0}^h \chi_4(P)^j\bigr) D_{\chi_4}(u)$, onde $D_{\chi_4}(u) = 0 \iff u$ não é soma de dois quadrados (Fermat/Jacobi).
+  5. **Densidade assintótica exata (incondicional):** para todo $e \ge 1$, primo $p \equiv 3 \pmod 4$ e ímpar $v \ge 1$ com $p \nmid v$, vale a identidade de banda
+     $$S_e(pv) = 2 \sum_{\substack{d \mid v \\ \sqrt{2^e v / p} < d < \sqrt{2^e p v}}} \chi_4(d).$$
+     Combinando com o teorema de Erdős (1960) / Tenenbaum (1984) / Ford (2008) sobre divisores em intervalos de razão fixa e CRT módulo $2\prod_{p \le Y,\, p \equiv 3 (4)} p^2$ com $\sum_{p \equiv 3 (4)} (p-1)/p^2 = \infty$, segue para $Z(N) := \#\{1 \le n \le N : R(n) = 0\}$:
+     $$\lim_{N \to \infty} \frac{Z(N)}{N} = \frac{1}{4} + \frac{1}{64} = \frac{17}{64} = 0{,}265625.$$
+</Theorem>
+
+<Proof title="Síntese da Prova, Reprodução até 10⁷ (EXP-0014) e Fronteira Formal" status="Revisado Independentemente (REV-0018 / REV-0020) — Núcleo Finito em Lean 4, Parte Analítica Informal">
+  A prova integral consta em `research/reviews/2026-12-23-REV-0018.md` e foi auditada linha a linha em `REV-0020` (incluindo a unificação do intervalo diádico em $(\frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}]$ de razão fixa $2\sqrt{qp} > 4$, garantindo aplicação direta de Ford 2008, *Annals of Math.* **168**(2), Thm. 1(v), e a tomada de $\limsup_{X \to \infty}$ antes de $Y \to \infty$ sem troca indevida de limites). Em `EXP-0014` (`experiments/python/issue58_phase_cancellations.py`), zero discrepâncias ocorreram em $1 \le n \le 10^7$, com $Z(10^7) = 1.654.309$ ($16{,}5431\%$, convergência logarítmica lenta governada por $(\ln N)^{-1/2}$ e $(\ln N)^{-\delta}$, $\delta \approx 0{,}086071$).
+
+  Todo o núcleo finito e algébrico (incluindo a definição direta `R_re`/`R_im` sobre `divisorPairsLe`, Proposições A–C, obstrução 2-ádica + paridade ponta a ponta, banda global, fator primo dominante, banda $p \equiv 3 \pmod 4$ e o critério de Fermat `Dfun_eq_zero_iff_not_sum_two_sq`) está formalizado sem `sorry` em `PhaseCancellations.lean` e `PhaseCancellationsBridge.lean`. Os teoremas analíticos externos (Mertens, Landau–Ramanujan e Erdős–Tenenbaum–Ford) estão ausentes no Mathlib v4.14.0, razão pela qual `THM-0027` **não** é classificado como `FORMALLY_VERIFIED`.
+</Proof>
+
+<Counterexample
+  title="Colisão R(12) = R(5) = 1 e Exceção 2-Ádica n = 16 em THM-0027"
+  witness="R(12) = 1 = R(5) (refuta |R(n)| = 1 ⇔ n primo em ℤ_{>1}); R(16) = -i ≠ 0 apesar de Re R(16) = 0 (v_2(16) = 4)"
+  recordPath="research/reviews/2026-12-23-REV-0018.md"
+>
+  Embora $|R(n)| = 1 \iff n \in \mathbb{P}$ valha nos **ímpares** $n \ge 3$, a caracterização falha nos pares já em $n = 12$: os pares $(1,12), (2,6), (3,4)$ produzem $\mathrm{i}^{11} + \mathrm{i}^4 + \mathrm{i}^1 = -\mathrm{i} + 1 + \mathrm{i} = 1 = R(5)$. Além disso, em $e = 4$ com $m = 1$ ($n = 16$), $\operatorname{Re} R(16) = 0$ mas $\operatorname{Im} R(16) = -1 \neq 0$, de modo que os cancelamentos $R(n) = 0$ ocorrem exclusivamente em $v_2(n) \in \{1, 5\}$ (começando em $n = 10$ e $n = 96$).
+</Counterexample>
+
+<LeanProof id="THM-0027" />
+
 <ResearchHistory id="THM-0006" />
