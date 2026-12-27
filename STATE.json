@@ -72,7 +72,10 @@
     "THM-0035",
     "EXP-0020",
     "OPN-0003",
-    "OPN-0004"
+    "OPN-0004",
+    "INV-0011",
+    "LEM-0015",
+    "EXP-0011"
   ],
   "queue": [
     {
@@ -226,8 +229,9 @@
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
-    "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
+    "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009.",
+    "Revisar LEM-0015 e EXP-0011."
   ],
-  "activeBranch": "research/qst-0004-legendre-andrica",
-  "mainHeadCommit": "59fbfe1a1647a1bd9c71ecff0f8046ac275256f4"
+  "activeBranch": "research/inv-0011-prime-partitions",
+  "mainHeadCommit": "01e8d4324d04e57b487d9ed0625caab527a96d96"
 }

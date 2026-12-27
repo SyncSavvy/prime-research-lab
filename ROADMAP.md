@@ -53,3 +53,4 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Produzir e compilar o artigo científico consolidado `papers/arithmetic-rotations/main.tex` (16 páginas, TikZ, bibliografia verificada) e integrá-lo a `.github/workflows/ci-latex.yml`.
 - [ ] Aguardar aprovação de `ci-lean.yml` remoto e revisão humana de Mateus Nunes / ChatGPT no PR consolidado para avaliar promoção formal (`FORMALLY_VERIFIED`) de `THM-0030`, `THM-0034`, `THM-0035` (e modelo discreto de `THM-0029`).
 - [ ] Avançar `QST-0012` (ordem assintótica de $\sum_{n\le X} D(n)$ e infinitude de coincidências com uma articulação) e taxa do déficit $17/64 - Z(N)/N$.
+- [ ] INV-0011 · Revisar a janela de competição e replicar o teste cronológico.
