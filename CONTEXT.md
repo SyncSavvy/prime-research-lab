@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0063 · 27/12/2026 · Provas e Demonstrações
+
+A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.
+
 ## SES-0059 · 27/12/2026 · Legendre e Andrica
 
 OPN-0003 e OPN-0004 entram como problemas clássicos abertos vinculados à geometria das camadas. Experimento finito em 1.000 intervalos. Sem promoção científica.
@@ -63,6 +67,7 @@ Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura com
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.
 
+
 ## SES-0033 · 15/12/2026 · QST-0009
 
 [Inversão da contribuição dos pares com fator comum](research/open-problems/QST-0009/inversao-pares.md). Proposta de equivalência entre a constante crítica para todo c positivo e uma lei de segunda ordem dos pares de primos em escala logarítmica. O erro aritmético continua explícito. Sem promoção de resultado. [Verificações e limites](research/sessions/2026-12-15-SES-0033.md).
@@ -71,6 +76,7 @@ Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura com
 
 - [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
 - Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
+
 
 ## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
 
@@ -119,10 +125,8 @@ Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 5
 
 ## SES-0014 · INV-0006 · 13/12/2026
 Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
-
 ## SES-0017 · INV-0007 · 14/12/2026
 Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
-
 ## SES-0018 · INV-0007 · 14/12/2026
 Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.
 
@@ -134,7 +138,6 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 
 ## Reconciliação de INV-0005 com SES-0011
 - Preservados os 48 registros da main e 11 novos IDs de SES-0009 (59 no total), sem alterar estados científicos. CI combinado pendente.
-
 ## SES-0009 — Geometria Espectral da Aritmética (`INV-0005`, `research/inv-0005-spectral-arithmetic`, PR independente)
 - Branch independente criada via Git worktree a partir de `origin/main` (`d18adda`) sem interferir no PR consolidado #12 (`1691ee6`, 3 checks verdes, aberto) nem no worktree de redesign visual.
 - **Alocação sem colisões com PR #12 (`DEC-0019`):** reservadas todas as faixas do PR #12 (`DEF-0008`, `THM-0006`–`0012`, `LEM-0007`–`0008`, `QST-0004`–`0005`, `EXP-0004`–`0005`, `SES-0007`–`0008`, `DEC-0016`–`0018`); criados `INB-0007`, `REV-0007` e 11 novos registros canônicos (31 → **42 itens** nesta branch): `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006` e `EXP-0006`.
@@ -181,6 +184,7 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 - INB-0004 introduz DEF-0007, LEM-0004/0005/0006 (provas propostas), QST-0003 e EXP-0003 (executado localmente, revisão pendente).
 - Reticulado L_r e classe χ_r⁻¹(−1); densidade local de saltos via ordem de H_r; custo mínimo B_S(p). S={2,3,5,7}, 1026 acessíveis dentre 1061 primos entre 1000 e 10000, todos alcançados com B≤11.
 - Nenhuma alegação de originalidade ou certificação nova; próxima etapa revisão independente e literatura.
+
 
 ## SES-0005 — Evidência formal e governança (proposta em PR)
 - Base main observada: `544221fb94ad59a11c38f50e9e7fe8e8f658da29` (PR #5 integrado); seu CI web 49044615674 foi aprovado.

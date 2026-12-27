@@ -29,6 +29,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^6.3.11",
     "@astrojs/react": "^4.2.0",
     "@astrojs/starlight": "^0.32.0",
     "astro": "^5.5.0",
