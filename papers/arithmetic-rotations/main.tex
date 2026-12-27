@@ -62,7 +62,7 @@ A divisibilidade de um inteiro positivo $n$ por inteiros $1 \le j \le \lfloor\sq
 Este artigo consolida, revisa criticamente e formaliza os resultados produzidos no Prime Research Lab sob a investiga\c{c}\~ao \texttt{INV-0003} (quest\~oes \texttt{QST-0004} e \texttt{QST-0012}), separando com rigor tr\^es camadas distintas:
 \begin{enumerate}
   \item \textbf{Din\^amica exata de fases e rel\'ogios} (\texttt{THM-0029}, \texttt{THM-0034}): representa\c{c}\~ao injetiva dos naturais em $\bigsqcup_{a \ge 0} \T^a$, regra aut\^onoma do sucessor, sinaliza\c{c}\~ao do nascimento nos quadrados e previs\~ao das chegadas r\'igidas antes do quadrado seguinte.
-  \item \textbf{Rigidez, deforma\c{c}\~ao multiplicativa e coincid\^encias geom\'etricas} (\texttt{THM-0030}--\texttt{THM-0033}, \texttt{THM-0035}): an\'alise da cadeia m\'ovel de setas unit\'arias com giros herdados, classifica\c{c}\~ao dos n\'iveis $D(n) \in \{0, 1, 2, 4\}$, rela\c{c}\~ao com dist\^ancias entre primos \'impares e refuta\c{c}\~ao de crit\'erios de primalidade baseados apenas na ponta, no suporte ou nas multiplicidades de arestas.
+  \item \textbf{Rigidez, deforma\c{c}\~ao e coincid\^encias} (\texttt{THM-0030}--\texttt{THM-0033}, \texttt{THM-0035}): an\'alise da cadeia m\'ovel de setas unit\'arias com giros herdados, classifica\c{c}\~ao dos n\'iveis $D(n) \in \{0, 1, 2, 4\}$, rela\c{c}\~ao com dist\^ancias entre primos \'impares e refuta\c{c}\~ao de crit\'erios de primalidade baseados apenas na ponta, no suporte ou nas multiplicidades de arestas.
   \item \textbf{Resultado complementar de cancelamentos de fases} (\texttt{THM-0027}): an\'alise 2-\'adica e anal\'itica da soma $R(n) = \sum_{ab=n,\, 1 \le a \le b} \ii^{b-a}$, culminando na demonstra\c{c}\~ao incondicional da densidade assint\'otica exata $\lim_{N\to\infty} Z(N)/N = 17/64$. Como essa densidade n\~ao decorre da energia $D(n)$ da cadeia m\'ovel, ela \'e apresentada em se\c{c}\~ao dedicada (Se\c{c}\~ao~\ref{sec:cancelamentos}), preservando a clareza l\'ogica entre as duas teorias.
 \end{enumerate}
 
@@ -259,7 +259,8 @@ Observemos que $c_1(n) = 0$ e $c_a(n) - c_{a-1}(n) \in \{0, 1\}$. Logo, se exist
   \item O n\'umero de giros internos satisfaz $J(n) = \lfloor\tau(n)/2\rfloor - 1$ para todo $n \ge 2$, e para todo $X \ge 1$:
   \[
   \sum_{n=2}^{X} J(n) = \frac{\sum_{n=1}^{X} \tau(n) - \lfloor\sqrt{X}\rfloor}{2} - (X - 1),
-  \qquad
+  \]
+  \[
   \sum_{n=2}^{X} D(n) = \lfloor\sqrt{X}\rfloor - 1 + 2H_1(X) + 4H_2(X) + 2H_3(X) = O(X^{3/2}),
   \]
   onde $H_r(X) := \#\{(n, a) : 2 \le n \le X,\; 1 \le a \le \lfloor\sqrt{n-1}\rfloor,\; c_a(n) \equiv r \pmod 4\}$.
@@ -287,11 +288,13 @@ Seja $n \ge 1$, $a = \lfloor\sqrt{n}\rfloor$, $S = (a+1)^2$ e $B = S - n$. Ent\~
   \item \textbf{Pr\'oximo passo:} $D(n+1) = 0 \iff B > 1 \;\land\; \forall j \in \{2, \ldots, a\},\; w_j(n) > 1$.
   \item \textbf{Todo o intervalo antes do quadrado:} para cada inteiro $1 \le h < B$, s\~ao equivalentes:
   \[
-  D(n + h) = 0
-  \;\iff\;
+  \begin{aligned}
+  D(n+h) = 0
+  &\iff
   \forall j \in \{2, \ldots, a\},\; h \not\equiv w_j(n) \pmod j
-  \;\iff\;
+  \\ &\iff
   \forall j \in \{2, \ldots, a\},\; B - h \not\equiv S \pmod j.
+  \end{aligned}
   \]
   \item \textbf{Bloqueio na fronteira:} em $h = B$ tem-se $n + B = S$ e $D(S) \ge 1 > 0$; as setas antigas $1 \le u \le a$ giram juntas em $S$ se, e somente se, $a + 1 \in \PP$ ($D(S) = 1$).
 \end{enumerate}
@@ -308,7 +311,7 @@ O Teorema~\ref{thm:previsao} reformula o crivo por divisibilidade at\'e $a = \lf
 
 \begin{theorem}[Crit\'erio de dist\^ancia entre primos \'impares e n\'ivel $4$, \texttt{THM-0035}]\label{thm:distancia}
 \begin{enumerate}
-  \item Sejam $p < q$ primos \'impares (n\~ao necessariamente consecutivos) e escreva $h := (q - p)/2 \in \Z_{\ge 1}$. Ent\~ao $D(pq) \le q - p$, e s\~ao equivalentes:
+  \item Sejam $p < q$ primos \'impares (consecutivos ou n\~ao) e escreva $h := (q - p)/2 \in \Z_{\ge 1}$. Ent\~ao $D(pq) \le q - p$, e s\~ao equivalentes:
   \[
   D(pq) = q - p
   \;\iff\;
@@ -353,7 +356,7 @@ E(n) := \bigl|P(n) - \ii\, P(n-1)\bigr|^2 \in \Z_{\ge 0}.
 \]
 \end{definition}
 
-\begin{theorem}[Congru\^encia $E \equiv D \pmod 4$, cauda \'unica e frequ\^encia limite $97/1920$, \texttt{THM-0032}]\label{thm:ponta}
+\begin{theorem}[Congru\^encia e cauda \'unica, \texttt{THM-0032}]\label{thm:ponta}
 \begin{enumerate}
   \item Para todo $n \ge 2$ n\~ao quadrado, vale $E(n) \equiv D(n) \pmod 4$; nos quadrados perfeitos, $E(n)$ \'e \'impar. Logo $E(n) = 0$ implica $n$ n\~ao quadrado e $4 \mid D(n)$ (a rec\'iproca falha: $D(24) = 8, E(24) = 4$).
   \item Se $n$ \'e n\~ao quadrado com uma \'unica articula\c{c}\~ao interna $d \in [2, m]$, ent\~ao $D(n) = 2(m - d + 1)$ e $E(n) = 2|T|^2$, onde $T = \sum_{a=d}^{m} \ii\, v_a(n-1)$ \'e o vetor da cauda de refer\^encia. Assim $E(n) = 0 \iff T = 0$ (cauda fechada), e o suporte n\~ao orientado coincide se, e somente se, $B \mathbin{\triangle} R(B) \subseteq A$, onde $A$ e $B$ s\~ao os suportes do prefixo e da cauda e $R$ \'e a rota\c{c}\~ao de $+90^\circ$ em torno da articula\c{c}\~ao.
@@ -427,7 +430,11 @@ Z(N) := \#\{1 \le n \le N : R(n) = 0\}.
 \emph{Nota de separa\c{c}\~ao l\'ogica:} embora cada parcela $\ii^{b-a}$ coincida com a fase $\ii^{n/j - j}$ nas c\'elulas ocupadas $j \mid n$ de \texttt{THM-0029}, a an\'alise de $R(n) = 0$ e de sua densidade assint\'otica $17/64$ \'e \textbf{independente} da din\^amica de deforma\c{c}\~ao $D(n)$ da cadeia m\'ovel.
 
 \begin{theorem}[Decomposi\c{c}\~ao 2-\'adica, fator primo dominante e densidade exata $17/64$, \texttt{THM-0027}]\label{thm:cancelamentos}
-Escreva $n = 2^e m$ ($e \ge 0$, $m \ge 1$ \'impar), $t = \tau(m)$, $c(m) = \lceil t/2 \rceil$, $q = 2^e$ e $S_e(m) := \sum_{d \mid m} \chi_4(d)\operatorname{sgn}(2^e m - d^2)$. Ent\~ao:
+Escreva $n = 2^e m$ ($e \ge 0$, $m \ge 1$ \'impar), $t = \tau(m)$, $c(m) = \lceil t/2 \rceil$, $q = 2^e$ e defina
+\[
+ S_e(m) := \sum_{d \mid m} \chi_4(d)\operatorname{sgn}(2^e m - d^2).
+\]
+Ent\~ao:
 \begin{enumerate}
   \item \textbf{Proposi\c{c}\~oes A--C:} se $e = 0$, $R(m) = \chi_4(m) c(m)$ (em particular, nos \'impares $n \ge 3$, $|R(n)| = 1 \iff n \in \PP$, mas nos pares ocorre a colis\~ao $R(12) = R(5) = 1$). Se $e \ge 1$,
   \[
@@ -511,8 +518,8 @@ Em \texttt{EXP-0014}, embora $Z(10^7)/10^7 \approx 16{,}5431\%$ ainda fique dist
 O n\'ucleo discreto e alg\'ebrico da teoria foi formalizado em Lean~4.14.0 com Mathlib~v4.14.0 \cite{mathlib4}, sem \texttt{sorry}, \texttt{admit} ou axiomas customizados (auditoria transitiva integral de $231$ declara\c{c}\~oes p\'ublicas em \texttt{PrimeLab} via \texttt{\#print axioms}, restrita exclusivamente a \texttt{propext}, \texttt{Classical.choice} e \texttt{Quot.sound}):
 \begin{itemize}
   \item \texttt{PrimeLab.Geometry.LayerClocks} ($42$ declara\c{c}\~oes): modelo discreto completo de \texttt{THM-0029}, n\'iveis $0$ e $1$ de \texttt{THM-0030} e formaliza\c{c}\~ao integral de \texttt{THM-0034} (esperas $w_j$, previs\~ao para frente e para tr\'as em $1 \le h < B$, bloqueio de fronteira $h = B$ e plat\^o de $270^\circ$).
-  \item \texttt{PrimeLab.Geometry.LayerDeformation} ($27$ declara\c{c}\~oes, consolida\c{c}\~ao \texttt{SES-0057}): lema dos giros locais \texttt{D\_eq\_birth\_add\_weightSum}, paridade \texttt{D\_odd\_iff\_isSquare}, forma uniforme do n\'ivel $1$, f\'ormula semiprima \texttt{D\_mul\_primes} derivada diretamente de \texttt{LayerClocks.D}, classifica\c{c}\~ao integral do n\'ivel $2$ (\texttt{D\_two\_iff}), desigualdade $D(pq) \le q-p$, equival\^encias aritm\'etica e real via \texttt{Real.sqrt} (\texttt{D\_mul\_odd\_primes\_eq\_sub\_iff\_sqrt}), classifica\c{c}\~ao integral do n\'ivel $4$ (\texttt{D\_four\_iff}) e testemunhas exatas ($33, 55, 6$).
-  \item \texttt{PrimeLab.Geometry.PhaseCancellations} ($19$ declara\c{c}\~oes) + \texttt{PhaseCancellationsBridge} ($16$ declara\c{c}\~oes, consolida\c{c}\~ao \texttt{SES-0057}): fecha $100\%$ do n\'ucleo finito/alg\'ebrico de \texttt{THM-0027} ($35$ declara\c{c}\~oes), definindo diretamente \texttt{R\_re} e \texttt{R\_im} sobre \texttt{divisorPairsLe}, demonstrando as Proposi\c{c}\~oes A--C ao n\'ivel da soma, obstru\c{c}\~ao 2-\'adica + paridade ponta a ponta (\texttt{R\_eq\_zero\_obstruction}), testemunhas diretas ($16, 12, 5, 10, 96$), decomposi\c{c}\~ao global em banda, fator primo dominante, banda $p \equiv 3 \pmod 4$ e o crit\'erio de Fermat (\texttt{Dfun\_eq\_zero\_iff\_not\_sum\_two\_sq} via \texttt{Nat.eq\_sq\_add\_sq\_iff}).
+  \item \texttt{PrimeLab.Geometry.\allowbreak{}LayerDeformation} ($27$ declara\c{c}\~oes, consolida\c{c}\~ao \texttt{SES-0057}): lema dos giros locais \texttt{D\_\allowbreak{}eq\_\allowbreak{}birth\_\allowbreak{}add\_\allowbreak{}weightSum}, paridade \texttt{D\_\allowbreak{}odd\_\allowbreak{}iff\_\allowbreak{}isSquare}, forma uniforme do n\'ivel $1$, f\'ormula semiprima \texttt{D\_\allowbreak{}mul\_\allowbreak{}primes} derivada diretamente de \texttt{LayerClocks.D}, classifica\c{c}\~ao integral do n\'ivel $2$ (\texttt{D\_\allowbreak{}two\_\allowbreak{}iff}), desigualdade $D(pq) \le q-p$, equival\^encias aritm\'etica e real via \texttt{Real.sqrt} (\texttt{D\_\allowbreak{}mul\_\allowbreak{}odd\_\allowbreak{}primes\_\allowbreak{}eq\_\allowbreak{}sub\_\allowbreak{}iff\_\allowbreak{}sqrt}), classifica\c{c}\~ao integral do n\'ivel $4$ (\texttt{D\_\allowbreak{}four\_\allowbreak{}iff}) e testemunhas exatas ($33, 55, 6$).
+  \item \texttt{PrimeLab.Geometry.\allowbreak{}PhaseCancellations} ($19$ declara\c{c}\~oes) + \texttt{PhaseCancellationsBridge} ($16$ declara\c{c}\~oes, consolida\c{c}\~ao \texttt{SES-0057}): fecha $100\%$ do n\'ucleo finito/alg\'ebrico de \texttt{THM-0027} ($35$ declara\c{c}\~oes), definindo diretamente \texttt{R\_\allowbreak{}re} e \texttt{R\_\allowbreak{}im} sobre \texttt{divisorPairsLe}, demonstrando as Proposi\c{c}\~oes A--C ao n\'ivel da soma, obstru\c{c}\~ao 2-\'adica + paridade ponta a ponta (\texttt{R\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}obstruction}), testemunhas diretas ($16, 12, 5, 10, 96$), decomposi\c{c}\~ao global em banda, fator primo dominante, banda $p \equiv 3 \pmod 4$ e o crit\'erio de Fermat (\texttt{Dfun\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff\_\allowbreak{}not\_\allowbreak{}sum\_\allowbreak{}two\_\allowbreak{}sq} via \texttt{Nat.eq\_\allowbreak{}sq\_\allowbreak{}add\_\allowbreak{}sq\_\allowbreak{}iff}).
 \end{itemize}
 
 \emph{Fronteira formal expl\'icita:} verificou-se diretamente na \'arvore fonte do Mathlib~v4.14.0 que os teoremas de Mertens, Landau--Ramanujan e Erd\H{o}s--Tenenbaum--Ford \textbf{n\~ao} est\~ao dispon\'iveis nessa vers\~ao da biblioteca. Por esse motivo, a densidade assint\'otica $17/64$ (\texttt{THM-0027}), bem como os resultados anal\'iticos que dependem de Dirichlet e do TNP em progress\~oes aritm\'eticas (\texttt{THM-0031}, \texttt{THM-0032}), permanecem provados informalmente (\texttt{VERIFIED\_INFORMALLY}) e nunca s\~ao rotulados como \texttt{FORMALLY\_VERIFIED}. Da mesma forma, a representa\c{c}\~ao topol\'ogica dos toros $\bigsqcup \T^a$ (\texttt{THM-0029}) e o c\'odigo TypeScript de anima\c{c}\~ao do Zeta Lab ficam fora do escopo da certifica\c{c}\~ao Lean.
