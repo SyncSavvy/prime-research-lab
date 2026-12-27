@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:20:18.709Z",
+  "updatedAt": "2026-12-27T20:24:44.100Z",
   "items": [
     {
       "id": "DEF-0001",
@@ -6291,7 +6291,7 @@
       ]
     },
     {
-      "id": "THM-0025",
+      "id": "THM-0036",
       "type": "theorem",
       "title": "Contagem de famílias de norma positiva por cordas ponderadas",
       "domain": "divisor-geometry",
@@ -6325,11 +6325,13 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-21T01:19:00-03:00",
-      "updatedAt": "2026-12-21T01:19:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-27T20:24:44.100Z",
+      "revision": 2,
       "reviewStatus": "PENDING",
       "relatedIssues": [],
-      "relatedPRs": [],
+      "relatedPRs": [
+        "#57"
+      ],
       "nextSteps": [
         "Revisar prova e representante fundamental. O módulo QuadraticNormCore cobre lemas auxiliares, não a contagem geral."
       ]
