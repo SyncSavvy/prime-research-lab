@@ -54,9 +54,9 @@ Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura com
 
 [Publicação do portal](research/sessions/2026-12-19-SES-0036.md). O build do Pages usa o prefixo do projeto. O servidor local continua na raiz.
 
-## SES-0035 · 19/12/2026 · QST-0004
+## SES-0061 · 19/12/2026 · QST-0004
 
-[Desvio focal médio](research/sessions/2026-12-19-SES-0035.md). Prova proposta e teste exato até 1 milhão. Apenas n = 10 fica a menos de 1% do foco. Revisão independente pendente. QST-0004 continua aberta.
+[Desvio focal médio](research/sessions/2026-12-19-SES-0061.md). Prova proposta e teste exato até 1 milhão. Apenas n = 10 fica a menos de 1% do foco. Revisão independente pendente. QST-0004 continua aberta.
 
 ## SES-0034 · 15/12/2026 · Integração e retificação
 
