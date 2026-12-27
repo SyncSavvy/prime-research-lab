@@ -1,0 +1,306 @@
+{
+  "experiment_id": "EXP-0013",
+  "scope": "Independent adversarial audit of QST-0004 / PR #49",
+  "m2_reconstruction": {
+    "limit": 100000,
+    "m2_integers_tested": 23392,
+    "identical_circle_collisions": [],
+    "all_reconstructed_exactly": true
+  },
+  "spurious_intersections": {
+    "limit": 1000,
+    "first_spurious_mult2": {
+      "n": 66,
+      "m": 4,
+      "point": [
+        1,
+        26
+      ],
+      "xy": 26,
+      "multiplicity": 2,
+      "circles": [
+        [
+          67,
+          25
+        ],
+        [
+          35,
+          17
+        ]
+      ]
+    },
+    "first_spurious_mult3": {
+      "n": 360,
+      "m": 12,
+      "point": [
+        12,
+        50
+      ],
+      "xy": 600,
+      "multiplicity": 3,
+      "circles": [
+        [
+          182,
+          66
+        ],
+        [
+          94,
+          77
+        ],
+        [
+          42,
+          38
+        ]
+      ]
+    },
+    "mult3_examples": [
+      {
+        "n": 360,
+        "m": 12,
+        "point": [
+          12,
+          50
+        ],
+        "xy": 600,
+        "multiplicity": 3,
+        "circles": [
+          [
+            182,
+            66
+          ],
+          [
+            94,
+            77
+          ],
+          [
+            42,
+            38
+          ]
+        ]
+      },
+      {
+        "n": 840,
+        "m": 16,
+        "point": [
+          15,
+          89
+        ],
+        "xy": 1335,
+        "multiplicity": 3,
+        "circles": [
+          [
+            214,
+            113
+          ],
+          [
+            82,
+            59
+          ],
+          [
+            74,
+            71
+          ]
+        ]
+      }
+    ]
+  },
+  "spectral_and_parseval": [
+    {
+      "n": 1,
+      "tau": 1,
+      "is_square": true,
+      "W0_exact": "0",
+      "num_reduced_freqs": 0,
+      "max_pointwise_err": 0.0,
+      "parseval_exact": "0",
+      "parseval_float": 0.0,
+      "time_avg_T2000": 0.0,
+      "abs_diff_time_avg": 0.0
+    },
+    {
+      "n": 7,
+      "tau": 2,
+      "is_square": false,
+      "W0_exact": "0",
+      "num_reduced_freqs": 0,
+      "max_pointwise_err": 0.0,
+      "parseval_exact": "0",
+      "parseval_float": 0.0,
+      "time_avg_T2000": 0.0,
+      "abs_diff_time_avg": 0.0
+    },
+    {
+      "n": 10,
+      "tau": 4,
+      "is_square": false,
+      "W0_exact": "1",
+      "num_reduced_freqs": 2,
+      "max_pointwise_err": 5.551115123125783e-16,
+      "parseval_exact": "1/4",
+      "parseval_float": 0.25,
+      "time_avg_T2000": 0.250044,
+      "abs_diff_time_avg": 4.4e-05
+    },
+    {
+      "n": 12,
+      "tau": 6,
+      "is_square": false,
+      "W0_exact": "3",
+      "num_reduced_freqs": 5,
+      "max_pointwise_err": 2.220446049250313e-16,
+      "parseval_exact": "1",
+      "parseval_float": 1.0,
+      "time_avg_T2000": 1.001192,
+      "abs_diff_time_avg": 0.001192
+    },
+    {
+      "n": 16,
+      "tau": 5,
+      "is_square": true,
+      "W0_exact": "2",
+      "num_reduced_freqs": 3,
+      "max_pointwise_err": 3.3306690738754696e-16,
+      "parseval_exact": "3/4",
+      "parseval_float": 0.75,
+      "time_avg_T2000": 0.750203,
+      "abs_diff_time_avg": 0.000203
+    },
+    {
+      "n": 36,
+      "tau": 9,
+      "is_square": true,
+      "W0_exact": "8",
+      "num_reduced_freqs": 10,
+      "max_pointwise_err": 6.661338147750939e-16,
+      "parseval_exact": "4",
+      "parseval_float": 4.0,
+      "time_avg_T2000": 4.006322,
+      "abs_diff_time_avg": 0.006322
+    },
+    {
+      "n": 66,
+      "tau": 8,
+      "is_square": false,
+      "W0_exact": "6",
+      "num_reduced_freqs": 9,
+      "max_pointwise_err": 1.7763568394002505e-15,
+      "parseval_exact": "9/4",
+      "parseval_float": 2.25,
+      "time_avg_T2000": 2.251411,
+      "abs_diff_time_avg": 0.001411
+    },
+    {
+      "n": 120,
+      "tau": 16,
+      "is_square": false,
+      "W0_exact": "28",
+      "num_reduced_freqs": 27,
+      "max_pointwise_err": 5.88418203051333e-15,
+      "parseval_exact": "20",
+      "parseval_float": 20.0,
+      "time_avg_T2000": 20.084822,
+      "abs_diff_time_avg": 0.084822
+    },
+    {
+      "n": 144,
+      "tau": 15,
+      "is_square": true,
+      "W0_exact": "49/2",
+      "num_reduced_freqs": 20,
+      "max_pointwise_err": 1.5543122344752192e-15,
+      "parseval_exact": "163/8",
+      "parseval_float": 20.375,
+      "time_avg_T2000": 20.423852,
+      "abs_diff_time_avg": 0.048852
+    },
+    {
+      "n": 360,
+      "tau": 24,
+      "is_square": false,
+      "W0_exact": "66",
+      "num_reduced_freqs": 48,
+      "max_pointwise_err": 1.199040866595169e-14,
+      "parseval_exact": "269/4",
+      "parseval_float": 67.25,
+      "time_avg_T2000": 67.666214,
+      "abs_diff_time_avg": 0.416214
+    }
+  ],
+  "zetalab_parity": {
+    "all_exact_match": true,
+    "cases": [
+      {
+        "n": 10,
+        "circles_count": 1,
+        "exact_match": true,
+        "sample_h_R2": [
+          [
+            "9",
+            "65"
+          ]
+        ]
+      },
+      {
+        "n": 14,
+        "circles_count": 1,
+        "exact_match": true,
+        "sample_h_R2": [
+          [
+            "12",
+            "125"
+          ]
+        ]
+      },
+      {
+        "n": 15,
+        "circles_count": 1,
+        "exact_match": true,
+        "sample_h_R2": [
+          [
+            "12",
+            "130"
+          ]
+        ]
+      },
+      {
+        "n": 16,
+        "circles_count": 3,
+        "exact_match": true,
+        "sample_h_R2": [
+          [
+            "27/2",
+            "325/2"
+          ],
+          [
+            "25/2",
+            "289/2"
+          ],
+          [
+            "9",
+            "50"
+          ]
+        ]
+      },
+      {
+        "n": 36,
+        "circles_count": 10,
+        "exact_match": true,
+        "sample_h_R2": [
+          [
+            "57/2",
+            "1625/2"
+          ],
+          [
+            "26",
+            "725"
+          ],
+          [
+            "25",
+            "697"
+          ]
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 6.992
+}
