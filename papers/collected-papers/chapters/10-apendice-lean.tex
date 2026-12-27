@@ -1,0 +1,79 @@
+% ==============================================================================
+% 10-apendice-lean.tex — Apêndice A: Infraestrutura Formal em Lean 4 (254 decls.)
+% ==============================================================================
+
+\chapter[Verifica\c{c}\~ao Formal em Lean~4 + Mathlib]{Infraestrutura de Verifica\c{c}\~ao Formal em Lean~4 + Mathlib}
+\label{app:lean}
+
+Na base can\^onica \texttt{main} (commit \texttt{4cd89bf}, de 27 de dezembro de 2026), a biblioteca formal em \texttt{formal/PrimeLab/} compila integralmente em \textbf{Lean~4.14.0} com \textbf{Mathlib~v4.14.0}~\cite{mathlib4}, totalizando \textbf{18 m\'odulos certificados} e \textbf{254 declara\c{c}\~oes p\'ublicas} auditadas transitivamente em \texttt{formal/PrimeLab/AuditAxioms.lean}.
+
+\section{Pol\'itica de Integridade Formal e Axiomas Permitidos}
+
+Cada execu\c{c}\~ao dos gates \texttt{npm run check:lean-policy}, \texttt{lake build} e \texttt{lake env lean} sobre \texttt{PrimeLab/\allowbreak{}AuditAxioms.lean} imp\~oe as seguintes garantias inegoci\'aveis:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Zero lacunas:} nenhuma ocorr\^encia de \texttt{sorry}, \texttt{admit} ou \texttt{sorryAx} em qualquer arquivo da biblioteca certificada;
+  \item \textbf{Zero axiomas customizados:} o conjunto transitivo de axiomas impresso por \texttt{\#print axioms} para todas as $254$ declara\c{c}\~oes p\'ublicas est\'a estritamente contido na lista branca padr\~ao do Lean~4: \texttt{[propext, Classical.choice, Quot.sound]};
+  \item \textbf{Correspond\^encia sem\^antica integral:} um item s\'o \'e promovido a \badgeFormal\ (\texttt{FORMALLY\_\allowbreak{}VERIFIED}) em \texttt{research/registry.json} quando as declara\c{c}\~oes Lean cobrem \emph{integralmente} o enunciado matem\'atico (incluindo casos de fronteira e exce\c{c}\~oes), com \texttt{verifiedCommit} registrado ap\'os aprova\c{c}\~ao do CI remoto e revis\~ao humana.
+\end{itemize}
+
+\section{Os Cinco Teoremas Promovidos a \texttt{FORMALLY\_VERIFIED}}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}p{1.6cm}p{1.45cm}>{\raggedright\arraybackslash}p{4.0cm}X@{}}
+\toprule
+\textbf{ID} & \textbf{SHA} & \textbf{M\'odulo(s) Lean~4} & \textbf{Declara\c{c}\~oes principais certificadas}\\
+\midrule
+\resref{THM-0001} & \texttt{219e565} & \texttt{Primes/\allowbreak{}ExponentMonoid} & \texttt{prod\_expVec\_eq\_self} (Teorema Fundamental da Aritm\'etica).\\
+\resref{THM-0002} & \texttt{219e565} & \texttt{Primes/\allowbreak{}ExponentMonoid} & \texttt{expVec\_one}, \texttt{expVec\_mul}, \texttt{prod\_expVec\_eq\_self}, \texttt{expVec\_phi} (isomorfismo $\Zpos \cong \N^{(\PP)}$).\\
+\resref{THM-0030} & \texttt{b6b964b} & \texttt{LayerClocks} + \texttt{LayerDeformation} & \texttt{D\_zero\_iff\_prime}, \texttt{D\_one\_iff\_prime\_sq}, \texttt{D\_two\_iff}, \texttt{D\_mul\_primes}, \texttt{D\_odd\_iff\_isSquare}.\\
+\resref{THM-0034} & \texttt{b6b964b} & \texttt{Geometry/\allowbreak{}LayerClocks} & \texttt{rigid\_iff\_clocks}, \texttt{forecast\_before\_birth}, \texttt{forecast\_from\_last}, \texttt{boundary\_blocked}.\\
+\resref{THM-0035} & \texttt{b6b964b} & \texttt{Geometry/\allowbreak{}LayerDeformation} & \texttt{D\_mul\_odd\_primes\_le}, \texttt{D\_mul\_odd\_primes\_\allowbreak{}eq\_sub\_iff\_sqrt}, \texttt{D\_mul\_two\_prime\_\allowbreak{}ne\_gap}, \texttt{D\_four\_iff}.\\
+\bottomrule
+\end{tabularx}
+\caption{Os cinco teoremas integralmente certificados como \texttt{FORMALLY\_VERIFIED} na branch \texttt{main} (\texttt{4cd89bf}).}
+\label{tab:formally-verified-5}
+\end{table}
+
+\clearpage
+\section{Mapa Completo dos 18 M\'odulos e 254 Declara\c{c}\~oes Auditadas}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.7cm}r>{\raggedright\arraybackslash}p{2.9cm}X@{}}
+\toprule
+\textbf{M\'odulo em \texttt{formal/PrimeLab/}} & \textbf{Decls.} & \textbf{IDs ligados} & \textbf{Escopo formalizado (0 \texttt{sorry}, 0 axiomas extras)}\\
+\midrule
+\texttt{Foundations/\allowbreak{}PositiveNaturals} & $2$ & \resref{DEF-0001} & \texttt{one\_not\_prime}, \texttt{prime\_ge\_two}.\\
+\texttt{Primes/\allowbreak{}ExponentMonoid} & $7$ & \resref{THM-0001}, \resref{THM-0002}, \resref{LEM-0001} & Fatora\c{c}\~ao \'unica, isomorfismo $\N^{(\PP)}$, comutatividade e itera\c{c}\~ao de $T_p$.\\
+\texttt{Primes/\allowbreak{}TransportedAddition} & $13$ & \resref{DEF-0004}, \resref{LEM-0002} & Fatora\c{c}\~ao de suporte, ultram\'etrica, saltos $a_p = b_p$ e $p = 2$.\\
+\texttt{Geometry/\allowbreak{}DivisorCount} & $5$ & \resref{THM-0003}, \resref{LEM-0003} & $c(1)=1$, $c(n)=1 \iff$ primo ($n \ge 2$), bije\c{c}\~ao $k^2-h^2=4n$.\\
+\texttt{Geometry/\allowbreak{}DivisorMoments} & $11$ & \resref{THM-0006}, \resref{THM-0008} & Identidade binomial de $2M_k$, excesso $G_k \ge (2n)^k$, nitidez $p^2$.\\
+\texttt{Geometry/\allowbreak{}DivisorMoment\allowbreak{}Congruences} & $12$ & \resref{LEM-0010}, \resref{LEM-0011} & Lemas~A e~B (mod $32$ e mod $16$), bije\c{c}\~ao mista, $q^e$ e $2^v$.\\
+\texttt{Geometry/\allowbreak{}FiniteChecks} & $2$ & \resref{QST-0005} & Lema~C (\texttt{collision\_unit\_residue}) e Lema~D ramo $3\nmid n$.\\
+\texttt{Analysis/\allowbreak{}DirichletBridge} & $1$ & \resref{THM-0004} & Ponte indicadora de quadrados (\texttt{isSquareIndicator\_one}).\\
+\texttt{Spectral/\allowbreak{}ArithmeticSpectrum} & $13$ & \resref{THM-0013}--\resref{THM-0016}, \resref{LEM-0009} & Multiplicidades $\tau, c, \tau^*, c^*$ e decomposi\c{c}\~ao coprima finita.\\
+\texttt{Geometry/\allowbreak{}SieveEnergyCRT} & $12$ & \resref{THM-0021}, \resref{LEM-0014}, \resref{THM-0022} & CRT, conserva\c{c}\~ao de m\'edia, ortogonalidade, recorr\^encia $p \ge H$, fatores de $G_Q$.\\
+\texttt{Geometry/\allowbreak{}PrimeSemiprime\allowbreak{}Contrast} & $15$ & \resref{THM-0023} & Massa nula, Liouville, m\'edia hipergeom\'etrica exata, estratos e polariza\c{c}\~ao.\\
+\texttt{Geometry/\allowbreak{}DivisorWaveCore} & $16$ & \resref{INV-0006} & $Q(n) \le n^2$, grade $2ek=(e+1)(2j+1)$, reticulado $G(m,n)$, $B(n)=\Lambda(n)^2$.\\
+\texttt{Geometry/\allowbreak{}IntrinsicArithmetic\allowbreak{}Geometry} & $18$ & \resref{THM-0018}--\resref{THM-0020}, \resref{LEM-0012}--\resref{LEM-0013} & Vari\^ancia ponderada, curvatura $< 0$, Gram/Hankel $\succeq 0$, arredondamento racional e imers\~ao.\\
+\texttt{Geometry/\allowbreak{}PhaseCancellations} & $19$ & \resref{THM-0027} & Car\'ater $\chi_4$, f\'ormulas de $\RePart R$, obstru\c{c}\~ao 2-\'adica, banda $p \equiv 3 \pmod 4$.\\
+\texttt{Geometry/\allowbreak{}PhaseCancellations\allowbreak{}Bridge} & $16$ & \resref{THM-0027} & Ponte completa com \texttt{divisorPairsLe}, testemunhas e crit\'erio de Fermat $D_{\chi_4}=0$.\\
+\texttt{Geometry/\allowbreak{}LayerClocks} & $42$ & \resref{THM-0029}, \resref{THM-0030}, \resref{THM-0034} & Rel\'ogios discretos, nascimentos, rigidez, previs\~ao integral at\'e $(a+1)^2$.\\
+\texttt{Geometry/\allowbreak{}LayerDeformation} & $28$ & \resref{THM-0030}, \resref{THM-0035} & N\'iveis $0, 1, 2, 4$, paridade, $D(pq)$, $\sqrt{q}-\sqrt{p}\le\sqrt{2}$ e caso $p=2$.\\
+\texttt{Geometry/\allowbreak{}DiagonalCircles} & $22$ & \resref{THM-0026} & C\'irculos diagonais, tang\^encia, emparelhamento, invers\~ao $m \ge 2$, $n=66, 360$, $W_n^{\mathrm{diag}}$.\\
+\midrule
+\textbf{Total verificado em \texttt{AuditAxioms.lean}} & \textbf{254} & \textbf{18 m\'odulos} & \textbf{100\% livre de \texttt{sorry}, \texttt{admit} e axiomas customizados.}\\
+\bottomrule
+\end{tabularx}
+\caption{Auditoria completa dos $18$ m\'odulos certificados em \texttt{formal/PrimeLab/} na base \texttt{main} (\texttt{4cd89bf}).}
+\label{tab:lean-18-modules}
+\end{table}
+
+\section{Fronteira Anal\'itica Expl\'icita do Mathlib~v4.14.0}
+
+Uma inspe\c{c}\~ao direta da \'arvore fonte do Mathlib~v4.14.0 confirmou que diversos teoremas anal\'iticos fundamentais — incluindo os teoremas de Mertens~\cite{mertens1874}, o teorema dos n\'umeros primos em progress\~oes aritm\'eticas~\cite{valleepoussin1896}, Landau--Ramanujan~\cite{landau1908}, Buchstab~\cite{buchstab1937} e o teorema de divisores em intervalos de Erd\H{o}s--Tenenbaum--Ford~\cite{erdos1960,ford2008} — ainda n\~ao se encontram formalizados nessa vers\~ao da biblioteca. Por respeito absoluto \`a honestidade epist\^emica, todos os teoremas que dependem desses pilares anal\'iticos (\resref{THM-0027}, \resref{THM-0031}, \resref{THM-0032}, \resref{THM-0022}, entre outros) permanecem classificados como \texttt{VERIFIED\_INFORMALLY} ou \texttt{PROOF\_PROPOSED}, destacando-se separadamente a extens\~ao de seus n\'ucleos finitos formalizados em Lean~4.

@@ -1,0 +1,198 @@
+% ==============================================================================
+% 09-crivo-contraste.tex — Capítulo 9: INV-0010 (Energia do Crivo e Contraste P-B)
+% ==============================================================================
+
+\chapter[Energia do Crivo e Contraste Primo--Semiprimo]{Energia do Crivo por Eixos Primos e Contraste Espectral Primo--Semiprimo}
+\label{ch:crivo-contraste}
+
+\begin{invbanner}
+{\sffamily\bfseries\small\color{InvestBadge}Investiga\c{c}\~ao consolidada:}
+\resanchor{INV-0010}\texttt{INV-0010} (Propaga\c{c}\~ao da Energia do Crivo por Eixos Primos, Correla\c{c}\~oes CRT e Contraste Espectral Primo--Semiprimo, \badgeInvest).
+M\'odulos Lean~4 (n\'ucleo finito/combinat\'orio): \texttt{SieveEnergyCRT.lean} ($12$ decls.) e \texttt{PrimeSemiprimeContrast.lean} ($15$ decls.).
+\end{invbanner}
+
+Este cap\'itulo estuda a evolu\c{c}\~ao da vari\^ancia espacial do crivo de Erat\'ostenes \`a medida que novos eixos primos s\~ao incorporados, quantifica as obstru\c{c}\~oes na transfer\^encia das correla\c{c}\~oes peri\'odicas globais para intervalos reais dos primos (\resref{THM-0021}, \resref{LEM-0014}, \resref{THM-0022}, \resref{QST-0008}) e investiga se os primos apresentam assinatura espectral pr\'opria frente aos semiprimos no regime c\'ubico (\resref{THM-0023}, \resref{THM-0024}, \resref{QST-0009}).
+
+\section{Energia Peri\'odica do Crivo e Correla\c{c}\~oes CRT}
+
+\begin{defbox}{DEF-0013}{Energia Peri\'odica do Crivo $E_Q(H)$ e Correla\c{c}\~ao Normalizada $G_Q(d)$}{Em Revis\~ao}
+Para um inteiro positivo livre de quadrados $Q \ge 1$ e um comprimento de janela $H \ge 1$, definimos o indicador de sobreviv\^encia $A_Q(n) := \ind{\mdc(n, Q) = 1}$, a densidade peri\'odica $\rho_Q := \varphi(Q)/Q = \prod_{q \mid Q}(1 - 1/q)$, a contagem em janela $C_Q(x) := \sum_{j=1}^H A_Q(x + j)$, a \textbf{energia peri\'odica normalizada} e a \textbf{correla\c{c}\~ao de dois pontos}:
+\begin{align*}
+  E_Q(H) &:= \mathbb{E}_{x \bmod Q}\!\left[\left(\frac{C_Q(x)}{\rho_Q} - H\right)^2\right],\\
+  K_Q(d) &:= \mathbb{E}_{x \bmod Q}\bigl[A_Q(x) A_Q(x + d)\bigr],
+  \qquad
+  G_Q(d) := \frac{K_Q(d)}{\rho_Q^2}.
+\end{align*}
+\end{defbox}
+
+\begin{proposedresult}{THM-0021}{Teorema --- Propaga\c{c}\~ao Ortogonal da Energia do Crivo e Representa\c{c}\~ao de Fourier}
+Sejam $Q \ge 1$ livre de quadrados, $p \in \PP$ com $p \nmid Q$ e $H \ge 1$. Ent\~ao:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Conserva\c{c}\~ao da m\'edia:} $\mathbb{E}_{x \bmod Q}[C_Q(x)/\rho_Q] = H$, e o levantamento por CRT de $Q$ para $Qp$ \'e uma martingala centrada: $\mathbb{E}[C_{Qp}(X)/\rho_{Qp} \mid X \equiv x \pmod Q] = C_Q(x)/\rho_Q$.
+  \item \textbf{Decomposi\c{c}\~ao ortogonal n\~ao negativa e Parseval em $\Z/p\Z$:} agrupando os sobreviventes por $r \bmod p$ via $B_r(x) := \sum_{1 \le j \le H,\, j \equiv r (p)} A_Q(x + j)$, vale exatamente
+  \begin{align*}
+    E_{Qp}(H) - E_Q(H)
+    &= \frac{\mathbb{E}_{x \bmod Q}\!\left[p\sum_{r=0}^{p-1} B_r(x)^2 - C_Q(x)^2\right]}{(p - 1)^2 \rho_Q^2}\\
+    &= \frac{1}{p^2 \rho_{Qp}^2}\sum_{k=1}^{p-1}\mathbb{E}_{x \bmod Q}\!\left|\sum_{j=1}^{H} A_Q(x + j)\, e^{2\pi\ii k j/p}\right|^2 \ge 0.
+  \end{align*}
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{sieve\_mean\_conservation}, \texttt{crt\_zmod\_sum\_factor}, \texttt{sieve\_law\_of\_total\_variance}, \texttt{sieve\_increment\_cs\_nonneg} em \texttt{SieveEnergyCRT.lean}.}
+\end{proposedresult}
+
+\begin{proof}
+Fixado $x \bmod Q$, pelo Teorema Chin\^es dos Restos o levantamento uniforme $X \bmod Qp$ determina $r := -X \bmod p$ uniformemente em $\{0, \ldots, p-1\}$, removendo exatamente os $B_r(x)$ sobreviventes naquela classe. Logo $C_{Qp}(X) = C_Q(x) - B_r(x)$ e $\sum_r B_r(x) = C_Q(x)$. Como $\rho_{Qp} = \frac{p-1}{p}\rho_Q$, a diferen\c{c}a $Z := \frac{C_{Qp}(X)}{\rho_{Qp}} - \frac{C_Q(x)}{\rho_Q} = \frac{C_Q(x) - p B_r(x)}{(p-1)\rho_Q}$ tem m\'edia condicional nula sobre $r$, anulando o termo cruzado ao expandir o quadrado. A m\'edia em $r$ fornece $\frac{p\sum_r B_r^2 - C_Q^2}{(p-1)^2 \rho_Q^2} \ge 0$ (Cauchy--Schwarz). Pela identidade de Parseval discreta $\sum_{k=0}^{p-1}|\widehat{B}(k)|^2 = p\sum_r B_r^2$ com $\widehat{B}(0) = C_Q$ e $(p-1)\rho_Q = p\rho_{Qp}$, segue a express\~ao de Fourier.
+\end{proof}
+
+\begin{proposedresult}{LEM-0014}{Lema --- Recorr\^encia Exata para $p \ge H$ e F\'ormula de Correla\c{c}\~oes CRT}
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Expans\~ao em correla\c{c}\~oes:} para todos $Q$ livre de quadrados e $H \ge 1$,
+  \[
+    E_Q(H) = \frac{H}{\rho_Q} - H + 2\sum_{d=1}^{H-1}(H - d)\bigl(G_Q(d) - 1\bigr),
+    \qquad
+    E_Q(1) = \frac{1}{\rho_Q} - 1.
+  \]
+  \item \textbf{Recorr\^encia fechada para $p \ge H$:} sempre que $p \ge H$ (com $p \nmid Q$), cada classe $r \bmod p$ cont\'em no m\'aximo uma posi\c{c}\~ao em $\{1, \ldots, H\}$, logo $\sum_r B_r^2 = C_Q$ e vale a recorr\^encia exata
+  \[
+    E_{Qp}(H) = E_Q(H) + \frac{p H/\rho_Q - H^2 - E_Q(H)}{(p - 1)^2}.
+  \]
+  Para $p < H$, a recorr\^encia \emph{pode falhar} (ex.: $Q = 1, p = 2, H = 3$ ou $H = 30, p = 7$), mas n\~ao falha estritamente em todos os par\^ametros: em $(Q, p, H) = (2, 3, 4)$, as \'unicas posi\c{c}\~oes congruentes m\'odulo $3$ s\~ao $1$ e $4$, de paridades opostas, logo nunca sobrevivem juntas e a recorr\^encia continua exata (retifica\c{c}\~ao de PR~\#69).
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{sieve\_energy\_corr\_expansion}, \texttt{sieve\_energy\_H\_one}, \texttt{sieve\_recurrence\_p\_ge\_H} em \texttt{SieveEnergyCRT.lean}.}
+\end{proposedresult}
+
+\begin{proposedresult}{THM-0022}{Teorema --- Fatora\c{c}\~ao de $G_Q(d)$, S\'erie Singular de Hardy--Littlewood e Desvio de Buchstab}
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Fatora\c{c}\~ao exata CRT:} para todo $Q \ge 1$ livre de quadrados e todo $d \ge 1$,
+  \[
+    G_Q(d) = \prod_{\substack{q \mid Q \\ q \mid d}} \frac{q}{q - 1}
+             \prod_{\substack{q \mid Q \\ q \nmid d}} \left(1 - \frac{1}{(q - 1)^2}\right)
+  \]
+  (sendo $0$ quando $2 \mid Q$ e $d$ \'e \'impar).
+  \item \textbf{Converg\^encia incondicional \`a s\'erie singular $\mathfrak{S}(d)$:} com $Q_y = \prod_{q \le y} q$, para cada $d \ge 2$ par fixo e $y \to \infty$, $G_{Q_y}(d)$ decresce para a s\'erie singular de Hardy--Littlewood~\cite{hardylittlewood1923} $\mathfrak{S}(d) = 2 C_2 \prod_{p \mid d,\, p > 2}\frac{p-1}{p-2}$ (sem assumir a conjectura dos primos g\^emeos), com erro relativo exato $\ln(G_{Q_y}(d)/\mathfrak{S}(d)) \sim \frac{1}{y\ln y}$. Para $d$ par vari\'avel, a converg\^encia relativa \'e uniforme nas fam\'ilias com $\ln d = o(y\ln y)$.
+  \item \textbf{Desvio de Buchstab na transfer\^encia global--local:} em $I = (X, 2X]$ com corte $y = X^\alpha$ ($0 < \alpha < 1$, $u = 1/\alpha$ fixo), a densidade local $\rho_{\mathrm{loc}} = \frac{\Phi(2X, y) - \Phi(X, y)}{X}$ satisfaz $\frac{\rho_{\mathrm{loc}}}{\rho_{Q_y}} \to e^\gamma \omega(u)$ (teorema de Buchstab~\cite{buchstab1937,gorodetsky2024} e Mertens~\cite{mertens1874}), onde $\omega$ \'e a fun\c{c}\~ao de Buchstab. No regime dos primos ($y = \sqrt{2X}$, $u = 2$), $\frac{\rho_{\mathrm{loc}}}{\rho_{Q_y}} \to \frac{e^\gamma}{2} \approx 0{,}890536$, e mesmo em $H = 1$ ap\'os remover o vi\'es persiste um d\'eficit irredut\'ivel de vari\^ancia:
+  \[
+    \frac{\Var_{\mathrm{loc}}(A_{Q_y}/\rho_{Q_y})}{E_{Q_y}(1)}
+    = \frac{\rho_{\mathrm{loc}}}{\rho_{Q_y}}\,\frac{1 - \rho_{\mathrm{loc}}}{1 - \rho_{Q_y}}
+    \longrightarrow \frac{e^\gamma}{2} \approx 0{,}890536.
+  \]
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{corr\_single\_prime\_dvd}, \texttt{corr\_single\_prime\_not\_dvd}, \texttt{norm\_corr\_single\_prime\_factors}, \texttt{local\_energy\_bias\_variance} em \texttt{SieveEnergyCRT.lean}.}
+\end{proposedresult}
+
+\begin{expbox}{EXP-0009}{Reprodu\c{c}\~ao Exata ($H = 30$) e Transfer\^encia Global--Local at\'e $X = 10^8$}{Verificado Informalmente}
+\textbf{(EXP-A, aritm\'etica racional exata \texttt{Fraction}):} reproduziu exatamente em $H = 30$ por enumera\c{c}\~ao peri\'odica, f\'ormula CRT e DFT (erro $\le 3{,}55\times 10^{-15}$): $E_{Q_p}(30) = 0$ para $p \in \{2, 3, 5\}$, $\frac{215}{32}$ ($p=7$), $\frac{9\,277}{640}$ ($p=11$), $\frac{2\,041\,901}{92\,160}$ ($p=13$) e $\frac{45\,519\,037}{1\,572\,864}$ ($p=17$).
+\textbf{(EXP-B, at\'e $X = 10^8$):} confirmou o \emph{overshoot} positivo de Buchstab $\rho_{\mathrm{loc}}/\rho_Q \approx 1{,}0038 > 1$ em $\alpha = 0{,}4$ ($u = 2{,}5$), o d\'eficit $\Var_{\mathrm{loc}}/E_Q(1) = 0{,}9110$ nos primos reais ($y = \sqrt{2X}$) e o cancelamento not\'avel do fator de Buchstab nas correla\c{c}\~oes autonormalizadas $G_{\mathrm{loc}}(2)/G_Q(2) = 0{,}9993$ e $G_{\mathrm{loc}}(6)/G_Q(6) = 0{,}9997$.
+\textbf{(EXP-C, controles espectrais):} em $H = 1000$, $V_{1000}/H$ cai de $13{,}72$ (i.i.d.) e $11{,}53$ (roda mod $30$) para $6{,}28$ nos primos reais (coerente com Montgomery--Soundararajan~\cite{montgomerysound2004}). \textit{Evid\^encia finita.}
+\end{expbox}
+
+\begin{openquestion}{QST-0008}{Transfer\^encia Quantitativa das Correla\c{c}\~oes do Crivo para Intervalos dos Primos}
+Conforme demonstrado em \texttt{REV-0013}, transferir o controle global de $E_{Q_y}(H)$ para intervalos reais dos primos ($u \downarrow 2$) esbarra em tr\^es obstru\c{c}\~oes independentes: o desvio irredut\'ivel $e^\gamma/2$ em $H = 1$, a barreira de paridade de Selberg~\cite{selberg1949} e a equival\^encia de Goldston--Montgomery~\cite{goldstonmontgomery1987} entre a vari\^ancia em intervalos curtos e a correla\c{c}\~ao de pares dos zeros de $\zeta(s)$ sob RH. Como descrever rigorosamente a transi\c{c}\~ao de Gorodetsky~\cite{gorodetsky2024} ($u \downarrow 2$) para a correla\c{c}\~ao autonormalizada $G_{\mathrm{loc}}(d)$?
+\end{openquestion}
+
+\section{Contraste Espectral Primo--Semiprimo e Modelos Nulos Estratificados}
+
+No \textbf{regime c\'ubico exato} $(y + 1)^3 > 2X$ e $y < \sqrt{2X}$, todo sobrevivente $n \in I = (X, 2X]$ do crivo $Q_y$ possui $\Omega(n) \in \{1, 2\}$, particionando exatamente o conjunto $S_A$ de sobreviventes em primos $S_P$ e semiprimos $S_B$ ($A = P + B$, $M = |S_A| = n_P + n_B \ge 2$).
+
+\begin{defbox}{DEF-0014}{Campo de Contraste $F(n)$, Energia $J(H)$, Modelos Nulos e Defeitos $\Delta(H), R(H)$}{Verificado Informalmente}
+Com $a = n_P/X > 0$, $b = n_B/X > 0$, $\rho = a + b = M/X$, $w = a/\rho \in (0,1)$ e $\sigma^2 := \frac{1/a + 1/b}{\rho} = \frac{1}{ab}$, definimos o \textbf{campo de contraste} (estendido por zero fora de $I$), sua energia de janela $J(H)$ e os defeitos frente a um modelo nulo de permuta\c{c}\~ao de r\'otulos em $S_A$ (global $\mathbb{E}_0$ ou estratificado $\mathbb{E}_{\mathcal{S}}$):
+\begin{align*}
+  F(n) &:= \frac{P(n)}{a} - \frac{B(n)}{b},
+  \qquad
+  J(H) := \frac{1}{X}\sum_{x \in \Z}\left(\sum_{j=1}^{H} F(x+j)\right)^2,\\
+  \Delta(H) &:= J(H) - \mathbb{E}_0[J(H)],
+  \qquad
+  R(H) := \frac{J(H)}{\mathbb{E}[J(H)]}.
+\end{align*}
+\end{defbox}
+
+\begin{proposedresult}{THM-0023}{Teorema --- Identidades Exatas de $J(H)$, Modelos Nulos e Polariza\c{c}\~ao de Fano}
+Sob as hip\'oteses de \resref{DEF-0014} ($a, b > 0$, $M \ge 2$):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Massa nula, Liouville e autocovari\^ancia:} $\sum_{n \in \Z} F(n) = 0$, $F(n) = -\frac{A(n)(\lambda(n) - (1-2w))}{2\rho w(1-w)}$ (onde $\lambda(n) = (-1)^{\Omega(n)}$ \'e a fun\c{c}\~ao de Liouville) e, com $C(d) := \frac{1}{X}\sum_{n \in \Z} F(n)F(n+d)$,
+  \[
+    J(H) = H\left(\frac{1}{a} + \frac{1}{b}\right) + 2\sum_{d=1}^{H-1}(H - d)\, C(d).
+  \]
+  \item \textbf{Modelo nulo global (amostragem sem reposi\c{c}\~ao em $S_A$):} com $c_x(H) = |(x, x+H] \cap S_A|$,
+  \begin{align*}
+    \mathbb{E}_0[J(H)] &= \frac{\sigma^2}{X(M - 1)}\sum_{x \in \Z} c_x(H)\bigl(M - c_x(H)\bigr)\\
+    &= H\left(\frac{1}{a} + \frac{1}{b}\right) - \frac{2\sigma^2}{M - 1}\sum_{d=1}^{H-1}(H - d)K_{AA}(d).
+  \end{align*}
+  Consequentemente, a diagonal cancela-se em $\Delta(H)$, dando $\Delta(1) = 0$ e (para $y \ge 2$, sem sobreviventes adjacentes) $\Delta(2) = 0$ e $R(2) = 1$ identicamente.
+  \item \textbf{Modelo nulo estratificado exato:} para qualquer parti\c{c}\~ao $S_A = \bigsqcup_{s=1}^K S_s$ (blocos espaciais e/ou classes residuais) com $M_s = P_s + B_s$, $\mu_s := \frac{P_s/a - B_s/b}{M_s}$ e $v_s := \frac{P_s B_s}{M_s^2}(1/a + 1/b)^2$, permutar r\'otulos independentemente dentro de cada estrato satisfaz exatamente
+  \[
+    \mathbb{E}_{\mathcal{S}}[J(H)] = \underbrace{\frac{1}{X}\sum_{x \in \Z}\left(\sum_{s=1}^{K} \mu_s\, c_{x,s}(H)\right)^2}_{J_{\mathrm{het},\mathcal{S}}(H)}
+    \;+\;
+    \underbrace{\frac{1}{X}\sum_{s : M_s \ge 2}\frac{v_s}{M_s - 1}\sum_{x \in \Z} c_{x,s}(H)\bigl(M_s - c_{x,s}(H)\bigr)}_{J_{\mathrm{fluct},\mathcal{S}}(H)}.
+  \]
+  \item \textbf{Identidade de polariza\c{c}\~ao de Fano:} para quaisquer contagens $P_x, B_x$ com $A_x = P_x + B_x$,
+  \[
+    \left(\frac{P_x}{a} - \frac{B_x}{b}\right)^2 = \sigma^2\!\left[\frac{P_x^2}{w} + \frac{B_x^2}{1 - w} - A_x^2\right],
+    \qquad
+    \frac{J_{\mathrm{det}}(H)}{(1/a + 1/b) H} = f_P(H) + f_B(H) - f_A(H).
+  \]
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito integral em Lean~4 (\texttt{IN\_PROGRESS}):} $15$ declara\c{c}\~oes em \texttt{PrimeSemiprimeContrast.lean} (incluindo a m\'edia combinat\'oria exata \texttt{powersetCard\_window\_sq\_avg}, \texttt{stratum\_variance\_eq}, \texttt{contrast\_polarization\_identity}, \texttt{contrast\_defect\_at\_one} e \texttt{contrast\_defect\_at\_two\_of\_no\_adj}).}
+\end{proposedresult}
+
+\begin{proof}
+(1) A massa nula segue de $n_P/a - n_B/b = X - X = 0$; em $S_P$, $\lambda = -1$ reproduz $1/a$, e em $S_B$, $\lambda = +1$ reproduz $-1/b$. Expandir $(\sum_{j=1}^H F(x+j))^2$ por invari\^ancia de transla\c{c}\~ao em $\Z$ gera $H$ termos diagonais e $2(H-d)$ termos a dist\^ancia $d$. (2) Sob permuta\c{c}\~ao uniforme de $n_P$ r\'otulos em $S_A$, $\mathbb{E}_0[\widetilde{F}(n)] = 0$, $\mathbb{E}_0[\widetilde{F}(n)^2] = \sigma^2$ e, pela const\^ancia de $\sum_{u \in S_A}\widetilde{F}(u) = 0$, a covari\^ancia fora da diagonal vale $-\frac{\sigma^2}{M-1}$ para todo $n \neq m \in S_A$. Somando sobre $W_x$ obt\'em-se $\frac{\sigma^2}{M-1}c_x(M-c_x)$. (3) Pela independ\^encia entre estratos, $\mathbb{E}_{\mathcal{S}}[(\sum_s Y_{x,s})^2] = (\sum_s \mathbb{E}[Y_{x,s}])^2 + \sum_s \Var(Y_{x,s})$, aplicando (2) em cada estrato com m\'edia $\mu_s$ e vari\^ancia populacional $v_s$. (4) Verificação alg\'ebrica direta substituindo $A_x = P_x + B_x$, $w = a/(a+b)$ e $\sigma^2 = 1/(ab)$.
+\end{proof}
+
+\begin{expbox}{EXP-0010}{Contraste Primo--Semiprimo ($X = 10^5 \dots 10^8$), Controles Estratificados e Cauda HL}{Verificado Informalmente}
+Valida\c{c}\~ao exata em \texttt{Fraction} sobre todas as $\binom{9}{4}=126$ permuta\c{c}\~oes globais e $\binom{4}{3}\binom{5}{1}=20$ permuta\c{c}\~oes estratificadas ($0$ erro); dupla confer\^encia de $J(H)$ (somas deslizantes vs.\ FFT overlap-add, erro relativo $\le 1{,}67\times 10^{-12}$) at\'e $X = 10^8$ ($|P| = 5\,317\,482$). Principais descobertas (Figura~\ref{fig:contrast-sign-inversion} e Tabela~\ref{tab:exp0010-x1e8}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Invers\~ao de sinal no modelo nulo global:} em $X = 10^8$, $R_{\mathrm{global}}$ inverte o sinal para $> 1$ tanto em $\alpha = 0{,}40$ ($1{,}0178$) quanto em $\alpha = 0{,}45$ ($1{,}1514$, $+40{,}77\sigma$), efeito integralmente devido \`a deriva espacial $J_{\mathrm{het}}$ dos semiprimos;
+  \item \textbf{Supress\~ao genu\'ina sob estratifica\c{c}\~ao:} em $R_{\mathrm{blk100}}$ (e $R_{\mathrm{blk100}\times\mathrm{mod12}}$, id\^enticos em $4$ casas), \emph{todos} os regimes exibem supress\~ao ($R < 1$, $-6{,}8\sigma$ a $-10{,}4\sigma$), dos quais $52{,}3\%$ a $72{,}0\%$ s\~ao explicados pela cauda de congru\^encias \texttt{HL\_tail} dos primos $p > y$ ($C_{\mathrm{HL}}(d) = (\mathfrak{S}(d) - G_{Q_y}(d))/(1-w)^2$).
+\end{enumerate}
+\end{expbox}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}r r r r r r r r@{}}
+\toprule
+$\alpha$ ($y$) & $H$ & $J(H)$ & $R_{\mathrm{global}}$ ($z$) & $R_{\mathrm{blk100}}$ ($z$) & $J_{\mathrm{het}}$ & \texttt{HL\_tail} & \texttt{Resid.} \\
+\midrule
+$0{,}38$ ($1\,096$) & $300$  & $16\,550{,}4$  & $0{,}9960$ ($-2{,}06$) & $0{,}9905$ ($-4{,}71$) & $100{,}7$    & $+0{,}0052$ & $+0{,}0046$ \\
+$0{,}38$ ($1\,096$) & $1000$ & $54\,910{,}3$  & $0{,}9914$ ($-2{,}19$) & $0{,}9732$ ($-8{,}13$) & $1\,103{,}5$ & $+0{,}0176$ & $+0{,}0105$ \\
+$0{,}38$ ($1\,096$) & $3000$ & $164\,232{,}7$ & $0{,}9884$ ($-1{,}31$) & $\mathbf{0{,}9356}$ ($-7{,}78$) & $9\,901{,}0$ & $+0{,}0507$ & $+0{,}0197$ \\
+\midrule
+$0{,}40$ ($1\,584$) & $1000$ & $62\,459{,}5$  & $\mathbf{1{,}0031}$ ($+0{,}62$) & $\mathbf{0{,}9784}$ ($-5{,}56$) & $1\,649{,}3$ & $+0{,}0131$ & $+0{,}0100$ \\
+$0{,}40$ ($1\,584$) & $3000$ & $190\,128{,}0$ & $\mathbf{1{,}0178}$ ($+1{,}99$) & $\mathbf{0{,}9460}$ ($-8{,}76$) & $14\,791{,}0$ & $+0{,}0396$ & $+0{,}0210$ \\
+\midrule
+$0{,}45$ ($3\,981$) & $300$  & $30\,039{,}6$  & $\mathbf{1{,}0132}$ ($+4{,}76$) & $\mathbf{0{,}9945}$ ($-3{,}18$) & $596{,}3$    & $+0{,}0022$ & $+0{,}0040$ \\
+$0{,}45$ ($3\,981$) & $1000$ & $103\,665{,}0$ & $\mathbf{1{,}0490}$ ($+11{,}07$) & $\mathbf{0{,}9861}$ ($-5{,}05$) & $6\,495{,}0$ & $+0{,}0075$ & $+0{,}0084$ \\
+$0{,}45$ ($3\,981$) & $3000$ & $341\,338{,}6$ & $\mathbf{1{,}1514}$ ($+40{,}77$) & $\mathbf{0{,}9657}$ ($-6{,}84$) & $58\,165{,}4$ & $+0{,}0227$ & $+0{,}0207$ \\
+\bottomrule
+\end{tabular}
+\caption{Resultados experimentais do contraste espectral primo--semiprimo em $X = 10^8$ (\resref{EXP-0010}, $|P| = 5\,317\,482$).}
+\label{tab:exp0010-x1e8}
+\end{table}
+
+\input{figures/fig-contrast-sign-inversion}
+
+\section{Deriva Macrosc\'opica, Retifica\c{c}\~ao de \texttt{THM-0024} e Ondas Lentas}
+
+\begin{proposedresult}{THM-0024}{Teorema (Ajustes Solicitados) --- Deriva Macrosc\'opica, Proje\c{c}\~ao por Blocos e Cauda \texttt{HL\_tail}}
+\badgeChanges\ \emph{Mantido em \texttt{PROOF\_PROPOSED} com \texttt{reviewStatus = CHANGES\_REQUESTED} ap\'os a auditoria \texttt{SES-0034}.}
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Proje\c{c}\~ao por blocos retificada (\texttt{SES-0034}):} para $K$ blocos de largura $W$, m\'edias $m_r$, extens\~ao nula $m_0 = m_{K+1} = 0$ e $1 \le H \le W$, a energia da proje\c{c}\~ao constante por partes $\Pi Y$ satisfaz a identidade exata
+  \[
+    J(\Pi Y) = \frac{H^2}{K}\sum_{r=1}^{K} m_r^2 - \frac{H(H^2 - 1)}{6X}\sum_{r=0}^{K}(m_{r+1} - m_r)^2,
+  \]
+  com denominador \textbf{$6X$} nas interfaces internas (corrigindo o denominador $3X$ de rascunho anterior, refutado pelo contraexemplo de massa nula $Y = (1, 1, -1, -1)$ com $H = W = 2$, onde $J = 5/2 \neq 3/2$).
+  \item \textbf{Ressalvas abertas:} a proje\c{c}\~ao $\Pi$ n\~ao comuta com a janela $T_H$, logo a energia residual $J(Y - \Pi Y) = J(Y) + J(\Pi Y) - \frac{2}{X}\langle T_H Y, T_H \Pi Y \rangle$ conserva termo cruzado; a escala $W^* \sim X^{2/3}\ln X$ n\~ao possui prova de otimalidade no campo real; e a equival\^encia com RH proposta em rascunho preliminar n\~ao foi certificada.
+\end{enumerate}
+\end{proposedresult}
+
+\paragraph{Auditoria das ondas lentas em $(80\cdot 10^6,\, 160\cdot 10^6]$ (\texttt{REV-0022}).}
+Na an\'alise posterior da Issue~\#42 para ondas de per\'iodo $> 2H$ ($\alpha = 0{,}4$, $H = \lfloor X^\alpha \ln X \rfloor$, blocos de largura $64H$, $z = 2y$), a reprodu\c{c}\~ao independente na faixa $(80\cdot 10^6,\, 160\cdot 10^6]$ ($4\,305\,076$ primos, $1\,876\,547$ semiprimos e $666\,373$ reservas) confirmou integralmente os valores publicados: energia observada $Q_{\mathrm{obs}} = 33{,}555231$, m\'edia por divisibilidade $Q_{\mathrm{div}} = 43{,}055046$ e controle aleat\'orio pareado $Q_{\mathrm{par}} = 47{,}579221$ (redu\c{c}\~ao de $32{,}26\%$ no erro absoluto frente ao controle pareado, cota de Cantelli de $0{,}547\%$ condicionada \`as posi\c{c}\~oes observadas). Como ressalta \texttt{REV-0022}, trata-se de medi\c{c}\~ao finita condicionada, permanecendo em aberto o mecanismo assint\'otico do res\'iduo destendenciado.
+
+\begin{openquestion}{QST-0009}{Lei de Escala Assint\'otica do Res\'iduo Destendenciado de Contraste}
+Qual \'e o comportamento assint\'otico rigoroso do res\'iduo destendenciado $1 - R_{\mathrm{det}}(H) - \texttt{HL\_tail}(H)$ tanto na escala cr\'itica $H = c X^\alpha \ln X$ quanto em escalas de pot\^encia $H = X^\theta$ ($\alpha < \theta < 1$), e qual a menor hip\'otese anal\'itica sobre correla\c{c}\~oes de quase-primos necess\'aria para controlar o termo $K L E_{\mathrm{resto}} + \lambda + \Delta$?
+\end{openquestion}

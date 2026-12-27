@@ -1,0 +1,70 @@
+% ==============================================================================
+% fig-diagonal-circles.tex — Família de 3 círculos diagonais para n = 12
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.42, >=Stealth]
+  % Recorte limpo no plano (x, y) em [-1.5, 16] x [-1.5, 16]
+  \begin{scope}
+    \clip (-1.5,-1.5) rectangle (15.5,15.5);
+    \draw[LabLightRule!60!white, step=2] (-2,-2) grid (16,16);
+    % Diagonal y = x
+    \draw[LabSlate, dashed, line width=0.6pt] (-2,-2) -- (15.5,15.5);
+
+    % Círculo C_{12}: s1=13, s2=8 => h = 10.5, R^2 = (169+64-48)/2 = 92.5 => R ~ 9.6177
+    \draw[ProposedBorder, line width=1.15pt] (10.5,10.5) circle (9.6177);
+    % Círculo C_{13}: s1=13, s3=7 => h = 10.0, R^2 = (169+49-48)/2 = 85.0 => R ~ 9.2195
+    \draw[InformalBorder, line width=1.15pt] (10.0,10.0) circle (9.2195);
+    % Círculo C_{23}: s2=8, s3=7 => h = 7.5, R^2 = (64+49-48)/2 = 32.5 => R ~ 5.7009
+    \draw[FormalBorder, line width=1.25pt] (7.5,7.5) circle (5.7009);
+
+    % Hipérbole xy = 12
+    \draw[LabNavy, line width=1.1pt, densely dashed, domain=0.78:15.4, samples=100]
+      plot (\x, {12/\x});
+
+    % Centros na diagonal
+    \fill[ProposedBorder] (10.5,10.5) circle (3.5pt);
+    \fill[InformalBorder] (10.0,10.0) circle (3.5pt);
+    \fill[FormalBorder] (7.5,7.5) circle (3.5pt);
+
+    % Os 6 pontos fundamentais (multiplicidade máxima m - 1 = 2)
+    \foreach \x/\y in {1/12, 12/1, 2/6, 6/2, 3/4, 4/3} {
+      \fill[LabNavy] (\x,\y) circle (5.2pt);
+      \draw[white, line width=0.9pt] (\x,\y) circle (5.2pt);
+    }
+  \end{scope}
+
+  % Moldura e eixos
+  \draw[LabNavy, line width=0.8pt] (-1.5,-1.5) rectangle (15.5,15.5);
+  \draw[LabNavy, line width=0.7pt, ->] (-1.5,0) -- (15.5,0) node[right, font=\scriptsize] {$x$};
+  \draw[LabNavy, line width=0.7pt, ->] (0,-1.5) -- (0,15.5) node[above, font=\scriptsize] {$y$};
+
+  % Rótulos dos divisores
+  \node[above right, font=\scriptsize\bfseries\color{LabNavy}] at (1,12) {$(1,12)$};
+  \node[above right, font=\scriptsize\bfseries\color{LabNavy}] at (12,1) {$(12,1)$};
+  \node[above right, font=\scriptsize\bfseries\color{LabNavy}] at (2,6) {$(2,6)$};
+  \node[below, font=\scriptsize\bfseries\color{LabNavy}, yshift=-3pt] at (6,2) {$(6,2)$};
+  \node[left, font=\scriptsize\bfseries\color{LabNavy}] at (2.8,4.1) {$(3,4)$};
+  \node[below, font=\scriptsize\bfseries\color{LabNavy}] at (4.1,2.8) {$(4,3)$};
+
+  % Legenda ao lado
+  \node[anchor=north west, align=left, font=\footnotesize, draw=LabLightRule, fill=LabSoftBg, rounded corners=2pt, inner sep=7pt]
+    at (16.6, 15.2) {%
+      {\sffamily\bfseries\color{LabNavy}C\'irculos Diagonais ($n=12$, $m=3$)}\\[4pt]
+      $s_1 = 13,\quad s_2 = 8,\quad s_3 = 7$\\[4pt]
+      {\color{ProposedBorder}\rule{10pt}{1.5pt}}\ $C_{12}$: centro $(10{,}5,\,10{,}5)$, $R^2 = 92{,}5$\\
+      {\color{InformalBorder}\rule{10pt}{1.5pt}}\ $C_{13}$: centro $(10{,}0,\,10{,}0)$, $R^2 = 85{,}0$\\
+      {\color{FormalBorder}\rule{10pt}{1.5pt}}\ $C_{23}$: centro $(7{,}5,\,7{,}5)$, $R^2 = 32{,}5$\\[5pt]
+      \textbf{Multiplicidade m\'axima:}\\
+      Cada ponto divisor $(a,b)$ pertence\\
+      a exatamente $m - 1 = 2$ c\'irculos,\\
+      enquanto pontos esp\'urios t\^em\\
+      multiplicidade $\le \lfloor m/2 \rfloor = 1$.\\[5pt]
+      \textbf{Contraexemplos esp\'urios:}\\
+      $\bullet\ n = 66$ ($m = 4$): $(1,26)$ com mult.\ $2$.\\
+      $\bullet\ n = 360$ ($m = 12$): $(12,50)$ com mult.\ $3$.
+    };
+\end{tikzpicture}
+\caption{Fam\'ilia das $\binom{3}{2} = 3$ circunfer\^encias diagonais $C_{ij}$ para $n = 12$ (\resref{THM-0026}): todos os centros situam-se sobre a reta $y = x$, e os $\tau(12) = 6$ pontos de multiplicidade m\'axima $m - 1 = 2$ recuperam exatamente os divisores sobre a hip\'erbole $xy = 12$ (linha tracejada).}
+\label{fig:diagonal-circles}
+\end{figure}

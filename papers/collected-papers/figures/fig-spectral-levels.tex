@@ -1,0 +1,76 @@
+% ==============================================================================
+% fig-spectral-levels.tex — Níveis de energia de H, K_sim e fatoração coprima W
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Coluna 1: Hamiltoniano H (multiplicidade 1)
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries\color{LabNavy}, align=center] at (1.5, 5.55) {$H$ em $\HH = \ell^2(\N^{(\PP)})$\\[-1pt]\scriptsize mult.\ $= 1$, $\Tr(e^{-sH}) = \zeta(s)$};
+    \draw[LabNavy, line width=0.8pt, ->] (0,0) -- (0,4.55) node[above, font=\scriptsize] {$E = \ln n$};
+    \foreach \n/\y in {1/0.0, 2/1.11, 3/1.76, 4/2.22, 6/2.87, 12/3.98} {
+      \draw[InformalBorder, line width=1.4pt] (0.4,\y) -- (2.2,\y);
+      \fill[InformalBorder] (1.3,\y) circle (2.2pt);
+      \node[left, font=\scriptsize\color{LabSlate}] at (0.0,\y) {$\ln \n$};
+      \node[right, font=\scriptsize\color{LabNavy}] at (2.25,\y) {$|\n\rangle$};
+    }
+    % Translação T_2: |3> -> |6> (à direita, sem tocar ln 4)
+    \draw[FormalBorder, line width=1.1pt, ->, bend right=32] (1.45,1.80) to node[midway, right, font=\scriptsize, fill=white, inner sep=1pt] {$T_2$ ($+\ln 2$)} (1.45,2.83);
+  \end{scope}
+
+  % Coluna 2: Operador simétrico K_sim (multiplicidade c(n))
+  \begin{scope}[xshift=5.2cm]
+    \node[font=\small\bfseries\color{LabNavy}, align=center] at (1.9, 5.55) {$K_{\mathrm{sim}}$ em $\Sym^2(\HH)$\\[-1pt]\scriptsize mult.\ $= c(n)$, $\Tr(e^{-sK_{\mathrm{sim}}}) = C(s)$};
+    \draw[LabNavy, line width=0.8pt, ->] (0,0) -- (0,4.55) node[above, font=\scriptsize] {$E = \ln n$};
+    % n=1: {1,1}
+    \draw[ProposedBorder, line width=1.3pt] (0.3,0.0) -- (3.1,0.0);
+    \fill[ProposedBorder] (0.8,0.0) circle (2.2pt);
+    \node[right, font=\scriptsize] at (3.15,0.0) {$c(1)=1$};
+    % n=2: {1,2}
+    \draw[ProposedBorder, line width=1.3pt] (0.3,1.11) -- (3.1,1.11);
+    \fill[ProposedBorder] (0.8,1.11) circle (2.2pt);
+    \node[right, font=\scriptsize] at (3.15,1.11) {$c(2)=1$};
+    % n=3: {1,3}
+    \draw[ProposedBorder, line width=1.3pt] (0.3,1.76) -- (3.1,1.76);
+    \fill[ProposedBorder] (0.8,1.76) circle (2.2pt);
+    \node[right, font=\scriptsize] at (3.15,1.76) {$c(3)=1$};
+    % n=4: {1,4} coprimo, {2,2} g=2
+    \draw[ProposedBorder, line width=1.3pt] (0.3,2.22) -- (3.1,2.22);
+    \fill[FormalBorder] (0.8,2.22) circle (2.4pt);
+    \fill[LabSlate] (1.6,2.22) circle (2.2pt);
+    \node[right, font=\scriptsize] at (3.15,2.22) {$c(4)=2$ ($1^*+1$)};
+    % n=6: {1,6}, {2,3} ambos coprimos
+    \draw[ProposedBorder, line width=1.3pt] (0.3,2.87) -- (3.1,2.87);
+    \fill[FormalBorder] (0.8,2.87) circle (2.4pt);
+    \fill[FormalBorder] (1.6,2.87) circle (2.4pt);
+    \node[right, font=\scriptsize] at (3.15,2.87) {$c(6)=2$ ($2^*$)};
+    % n=12: {1,12}, {3,4} coprimos; {2,6} g=2
+    \draw[ProposedBorder, line width=1.3pt] (0.3,3.98) -- (3.1,3.98);
+    \fill[FormalBorder] (0.8,3.98) circle (2.4pt);
+    \fill[FormalBorder] (1.6,3.98) circle (2.4pt);
+    \fill[LabSlate] (2.4,3.98) circle (2.2pt);
+    \node[right, font=\scriptsize] at (3.15,3.98) {$c(12)=3$ ($2^*+1$)};
+  \end{scope}
+
+  % Coluna 3: Caixa da fatoração unitária W
+  \begin{scope}[xshift=11.0cm]
+    \node[anchor=north west, draw=LabNavy!40!white, fill=LabSoftBg, rounded corners=3pt, inner sep=7pt, text width=4.3cm, font=\scriptsize, align=left]
+      at (0, 4.7) {%
+        {\sffamily\bfseries\footnotesize\color{LabNavy}Fatora\c{c}\~ao Unit\'aria $W$}\\[4pt]
+        $\HH_{\mathrm{sim}} \cong \HH \widehat{\otimes} \HH_{\mathrm{sim}}^*$\\[3pt]
+        {\color{FormalBorder}\textbullet}\ Estado primitivo ($\mdc(a,b)=1$):\\
+        \quad $c^*(n) = (2^{\omega(n)} + \delta_{n,1})/2$\\[3pt]
+        {\color{LabSlate}\textbullet}\ Estado n\~ao primitivo ($g = \mdc > 1$):\\
+        \quad $e_{\{2,6\}} = W(|2\rangle \otimes e_{\{1,3\}})$\\[5pt]
+        \textbf{Tra\c{c}os em $\RePart(s) > 1$:}\\
+        $C(s) = \zeta(2s)\, C^*(s)$\\
+        $C^*(s) = \frac{1}{2}\!\left(\frac{\zeta(s)^2}{\zeta(2s)} + 1\right)$\\[5pt]
+        \textbf{Fronteira Hilbert--P\'olya:}\\
+        $\sigma(K_{\mathrm{sim}}^*) = \{\ln n\}$ (n\~ao $\{\gamma_k\}$).\\
+        Zeros $\rho$ aparecem apenas como polos de $C^*(s)$ em $\rho/2$.
+      };
+  \end{scope}
+\end{tikzpicture}
+\caption{Estrutura espectral de \resref{INV-0005}: compara\c{c}\~ao entre o espectro simples de $H$ (\resref{THM-0013}), as multiplicidades $c(n)$ de $K_{\mathrm{sim}}$ (\resref{THM-0014}) e a separa\c{c}\~ao entre estados primitivos coprimos (pontos verdes) e estados de escala $g > 1$ (pontos cinza) induzida pelo operador unit\'ario $W$ (\resref{LEM-0009}, \resref{THM-0016}).}
+\label{fig:spectral-levels}
+\end{figure}

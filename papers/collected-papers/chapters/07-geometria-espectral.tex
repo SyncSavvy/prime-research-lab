@@ -1,0 +1,148 @@
+% ==============================================================================
+% 07-geometria-espectral.tex — Capítulo 7: INV-0005 (Espaço de Hilbert, Sym², C*(s))
+% ==============================================================================
+
+\chapter[Geometria Espectral e Subespa\c{c}o Coprimo]{Geometria Espectral da Aritm\'etica e Subespa\c{c}o Primitivo Coprimo}
+\label{ch:espectral}
+
+\begin{invbanner}
+{\sffamily\bfseries\small\color{InvestBadge}Investiga\c{c}\~ao consolidada:}
+\resanchor{INV-0005}\texttt{INV-0005} (Geometria Espectral da Aritm\'etica: $\HH = \ell^2(\N^{(\PP)})$, $\Sym^2(\HH)$, operador $R_{\mathrm{op}}$ e subespa\c{c}o primitivo coprimo, \badgeInvest).
+M\'odulo Lean~4 (n\'ucleo finito/combinat\'orio): \texttt{ArithmeticSpectrum.lean} ($13$ declara\c{c}\~oes).
+\end{invbanner}
+
+Este cap\'itulo conecta diretamente o monoide livre $\N^{(\PP)}$ (Cap\'itulo~\ref{ch:multiplicativa}), a geometria dos momentos de divisores $M_k(n)$ (Cap\'itulo~\ref{ch:divisores}) e a fun\c{c}\~ao zeta $\zeta(s)$ em uma arquitetura unificada de operadores em espa\c{c}o de Hilbert, inserida na tradi\c{c}\~ao do g\'as de Riemann/primons de Julia~\cite{julia1990}, Spector~\cite{spector1990}, Bakas--Bowick~\cite{bakasbowick1991} e Bost--Connes~\cite{bostconnes1995}.
+
+\section{Espa\c{c}o de Hilbert \texorpdfstring{$\HH$}{H}, Hamiltoniano \texorpdfstring{$H$}{H} e Isometrias Primas \texorpdfstring{$T_p$}{Tp}}
+
+\begin{defbox}{DEF-0009}{Espa\c{c}o de Hilbert Aritm\'etico $\HH = \ell^2(\N^{(\PP)}; \C)$, Hamiltoniano $H$ e Isometrias $T_p$}{Em Revis\~ao}
+Associamos ao monoide livre $M = \N^{(\PP)}$ (\resref{DEF-0002}) o espa\c{c}o de Hilbert complexo separ\'avel $\HH := \ell^2(M; \C)$, de base ortonormal can\^onica $\{|a\rangle : a \in M\}$ (unitariamente isomorfo a $\ell^2(\Zpos; \C)$ via $|n\rangle \leftrightarrow |v(n)\rangle$). Definimos o \textbf{Hamiltoniano diagonal} $H$ em seu dom\'inio maximal
+\[
+  \mathcal{D}(H) := \left\{\psi \in \HH : \sum_{a \in M} \bigl(\ln\Phi(a)\bigr)^2 |\psi(a)|^2 < \infty\right\},
+  \qquad
+  (H\psi)(a) := \bigl(\ln\Phi(a)\bigr)\,\psi(a),
+\]
+e, para cada primo $p \in \PP$, a aplica\c{c}\~ao linear limitada $T_p \in \mathcal{B}(\HH)$ dada na base can\^onica por $T_p |a\rangle := |a + e_p\rangle$.
+\end{defbox}
+
+\begin{proposedresult}{THM-0013}{Teorema --- Autoadjunticidade de $H$, Comuta\c{c}\~ao $[H, T_p] = (\ln p) T_p$ e Tra\c{c}o $\zeta(s)$}
+\begin{enumerate}[leftmargin=1.8em]
+  \item $H$ em $\mathcal{D}(H)$ \'e fechado, autoadjunto ($H^* = H$), positivo semidefinido ($\ker H = \C|0\rangle$), com resolvente compacto e espectro puramente pontual simples $\sigma(H) = \{\ln n : n \in \Zpos\}$.
+  \item Cada $T_p$ ($p \in \PP$) \'e uma isometria n\~ao unit\'aria ($T_p^* T_p = I$, $T_p T_p^* = P_{\{a_p \ge 1\}} \neq I$), preserva $\mathcal{D}(H)$ e satisfaz a rela\c{c}\~ao de comuta\c{c}\~ao can\^onica de cria\c{c}\~ao de primons~\cite{julia1990}:
+  \[
+    [H, T_p]\,\psi = (\ln p)\, T_p\psi \qquad \forall \psi \in \mathcal{D}(H).
+  \]
+  \item O semigrupo $e^{-sH}$ pertence \`a classe de tra\c{c}o $\mathcal{S}_1(\HH)$ se, e somente se, $\RePart(s) > 1$, valendo nessa regi\~ao $\Tr_{\HH}(e^{-sH}) = \zeta(s)$.
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo alg\'ebrico em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{energy\_shift\_mul} em \texttt{PrimeLab.Spectral.ArithmeticSpectrum}.}
+\end{proposedresult}
+
+\begin{proof}
+(1) Em base ortonormal $\{|n\rangle\}_{n \ge 1}$, $H$ \'e o operador de multiplica\c{c}\~ao pela sequ\^encia real n\~ao negativa $E_n = \ln n \to +\infty$. Portanto $H$ \'e autoadjunto em seu dom\'inio maximal $\mathcal{D}(H)$, positivo ($\ln 1 = 0 < \ln n$ para $n \ge 2$) e possui resolvente $(H + I)^{-1}|n\rangle = (1 + \ln n)^{-1}|n\rangle$, que \'e limite em norma de operadores de posto finito e, portanto, compacto.
+
+(2) Como $a \mapsto a + e_p$ \'e injetiva em $M$ com imagem $\{a \in M : a_p \ge 1\}$, $T_p$ \'e isometria com proje\c{c}\~ao final $T_p T_p^* = P_{\{a_p \ge 1\}}$. Para $\psi \in \mathcal{D}(H)$, $\sum_a (\ln\Phi(a + e_p))^2 |\psi(a)|^2 = \sum_a (\ln\Phi(a) + \ln p)^2 |\psi(a)|^2 < \infty$, logo $T_p(\mathcal{D}(H)) \subseteq \mathcal{D}(H)$ e $(H T_p - T_p H)|a\rangle = (\ln(p\Phi(a)) - \ln\Phi(a))|a+e_p\rangle = (\ln p) T_p|a\rangle$.
+
+(3) Os valores singulares de $e^{-sH}$ s\~ao $|e^{-s\ln n}| = n^{-\RePart(s)}$; logo $\sum_{n=1}^\infty n^{-\RePart(s)} < \infty \iff \RePart(s) > 1$, onde $\Tr_{\HH}(e^{-sH}) = \sum_{n=1}^\infty e^{-s\ln n} = \zeta(s)$.
+\end{proof}
+
+\section{Pot\^encia Tensorial Sim\'etrica \texorpdfstring{$\Sym^2(\HH)$}{Sym2(H)} e Operador Geom\'etrico \texorpdfstring{$R_{\mathrm{op}}$}{Rop}}
+
+\begin{defbox}{DEF-0010}{Operadores $K$, $K_{\mathrm{sim}}$, $R_{\mathrm{op}}$ e Subespa\c{c}o Primitivo $\HH_{\mathrm{sim}}^*$}{Em Revis\~ao}
+No produto tensorial de Hilbert $\HH^{\otimes 2} = \HH \widehat{\otimes} \HH$ com involu\c{c}\~ao unit\'aria de troca $\Sigma(|a\rangle \otimes |b\rangle) := |b\rangle \otimes |a\rangle$, definimos:
+\begin{itemize}[leftmargin=1.6em]
+  \item $K := \overline{H \otimes I + I \otimes H}$, com autovalores $K(|a\rangle \otimes |b\rangle) = \ln(ab)(|a\rangle \otimes |b\rangle)$;
+  \item o subespa\c{c}o sim\'etrico $\HH_{\mathrm{sim}} := \Sym^2(\HH) = \operatorname{Im}\frac{I+\Sigma}{2}$, de base ortonormal $\{e_{\{a,b\}} : 1 \le a \le b\}$ ($e_{\{a,a\}} = |a\rangle\otimes|a\rangle$, $e_{\{a,b\}} = \frac{1}{\sqrt{2}}(|a\rangle\otimes|b\rangle + |b\rangle\otimes|a\rangle)$ para $a < b$), e a restri\c{c}\~ao $K_{\mathrm{sim}} := K|_{\HH_{\mathrm{sim}}}$;
+  \item o \textbf{operador geom\'etrico diagonal} $R_{\mathrm{op}} := e^{2H} \otimes I + I \otimes e^{2H}$ (comutando fortemente com $K$ e $\Sigma$), atuando por $R_{\mathrm{op}}\, e_{\{a,b\}} = (a^2 + b^2)\, e_{\{a,b\}}$;
+  \item o \textbf{subespa\c{c}o primitivo coprimo} $\HH_{\mathrm{sim}}^* := \overline{\operatorname{span}}\{e_{\{a,b\}} : 1 \le a \le b,\; \mdc(a, b) = 1\} \subset \HH_{\mathrm{sim}}$, com restri\c{c}\~oes $K_{\mathrm{sim}}^* := K_{\mathrm{sim}}|_{\HH_{\mathrm{sim}}^*}$ e $R_{\mathrm{op}}^* := R_{\mathrm{op}}|_{\HH_{\mathrm{sim}}^*}$.
+\end{itemize}
+\end{defbox}
+
+\begin{proposedresult}{THM-0014}{Teorema --- Multiplicidades $\tau(n)$ em $K$, $c(n)$ em $K_{\mathrm{sim}}$ e Tra\c{c}o $C(s)$}
+Para todo $n \in \Zpos$, $\dim\ker(K - (\ln n)I) = \tau(n)$ e $\dim\ker(K_{\mathrm{sim}} - (\ln n)I) = c(n) = \lceil \tau(n)/2 \rceil$. Para $\RePart(s) > 1$, $e^{-sK_{\mathrm{sim}}} \in \mathcal{S}_1(\HH_{\mathrm{sim}})$ e
+\[
+  C(s) = \Tr_{\HH_{\mathrm{sim}}}\!\left(e^{-s K_{\mathrm{sim}}}\right) = \frac{\zeta(s)^2 + \zeta(2s)}{2}.
+\]
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{ord\_pair\_card\_eq\_tau}, \texttt{sym\_add\_anti\_eq\_tau}, \texttt{two\_mul\_sym\_eq\_tau\_add\_sq}, \texttt{sym\_card\_eq\_cFun} em \texttt{ArithmeticSpectrum.lean}.}
+\end{proposedresult}
+
+\begin{proposedresult}{THM-0015}{Teorema --- Representa\c{c}\~ao Espectral dos Momentos $F_k(s) = \Tr(R_{\mathrm{op}}^k e^{-s K_{\mathrm{sim}}})$}
+Para cada inteiro $k \in \N$, o operador positivo (para $s \in \R$) $R_{\mathrm{op}}^k e^{-s K_{\mathrm{sim}}}$ pertence \`a classe de tra\c{c}o $\mathcal{S}_1(\HH_{\mathrm{sim}})$ se, e somente se, $\RePart(s) > 2k + 1$, e nessa regi\~ao realiza exatamente a s\'erie de Dirichlet dos momentos geom\'etricos (\resref{THM-0007}):
+\[
+  \Tr_{\HH_{\mathrm{sim}}}\!\left(R_{\mathrm{op}}^k e^{-s K_{\mathrm{sim}}}\right)
+  = \sum_{n=1}^{\infty} \frac{M_k(n)}{n^s}
+  = F_k(s).
+\]
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{specMoment\_zero\_eq\_cFun}, \texttt{specMoment\_decomp} em \texttt{ArithmeticSpectrum.lean}.}
+\end{proposedresult}
+
+\begin{proof}[Demonstra\c{c}\~ao de \resref{THM-0014} e \resref{THM-0015}]
+Na base ortonormal $\{e_{\{a,b\}} : 1 \le a \le b\}$ de $\HH_{\mathrm{sim}}$, o autoespa\c{c}o de $K_{\mathrm{sim}}$ associado a $\ln n$ \'e gerado exatamente pelos $c(n)$ pares $1 \le a \le b$ com $ab = n$. Como $R_{\mathrm{op}}^k e^{-s K_{\mathrm{sim}}} e_{\{a,b\}} = (a^2 + b^2)^k (ab)^{-s} e_{\{a,b\}}$, somar sobre cada n\'ivel de energia $ab = n$ fornece $\sum_{1 \le a \le b,\, ab=n} (a^2+b^2)^k n^{-s} = M_k(n) n^{-s}$. A converg\^encia absoluta da soma das normas exige $\RePart(s) > 2k + 1$ pelo Teorema~\resref{THM-0007} (em particular $\RePart(s) > 1$ para $k = 0$, recuperando $C(s)$ via \resref{THM-0004}).
+\end{proof}
+
+\section{Fatora\c{c}\~ao Unit\'aria Coprima e Polos de \texorpdfstring{$C^*(s)$}{C*(s)}}
+
+\begin{proposedresult}{LEM-0009}{Lema --- Decomposi\c{c}\~ao Coprima de Pares e F\'ormula $c^*(n) = (2^{\omega(n)} + \delta_{n,1})/2$}
+Definindo $\tau^*(n) := \#\{(a,b) : ab = n,\; \mdc(a,b) = 1\}$ e $c^*(n) := \#\{(a,b) : ab = n,\; a \le b,\; \mdc(a,b) = 1\}$, valem $\tau^*(n) = 2^{\omega(n)}$, $c^*(1) = 1$, $c^*(n) = 2^{\omega(n)-1}$ para $n \ge 2$ (em particular $c^*(p^\alpha) = 1$), e as decomposi\c{c}\~oes exatas:
+\[
+  c(n) = \sum_{g^2 \mid n} c^*\!\left(\frac{n}{g^2}\right),
+  \qquad
+  M_k(n) = \sum_{g^2 \mid n} g^{2k}\, M_k^*\!\left(\frac{n}{g^2}\right),
+\]
+onde $M_k^*(m) := \sum_{ab=m,\, a \le b,\, \mdc(a,b)=1} (a^2 + b^2)^k$.
+
+\smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{tauStar\_eq\_two\_pow\_omega}, \texttt{two\_mul\_cStar\_eq\_tauStar}, \texttt{cStar\_prime\_pow}, \texttt{sym\_card\_decomp}, \texttt{specMoment\_decomp} em \texttt{ArithmeticSpectrum.lean}.}
+\end{proposedresult}
+
+\begin{proof}
+Cada par $ab = n$ com $a \le b$ escreve-se unicamente como $a = ga'$, $b = gb'$ com $g = \mdc(a, b) \ge 1$, $g^2 \mid n$, $a'b' = n/g^2$, $a' \le b'$ e $\mdc(a', b') = 1$; al\'em disso $(a^2+b^2)^k = g^{2k}(a'^2+b'^2)^k$. Isso prova ambas as decomposi\c{c}\~oes. Para pares coprimos $a'b' = m$, cada fator primo $p^{\alpha} \parallel m$ vai integralmente para $a'$ ou para $b'$, gerando exatamente $2^{\omega(m)}$ pares ordenados; como $a' = b'$ com $\mdc(a', b') = 1$ ocorre somente em $m = 1$, segue $c^*(m) = (2^{\omega(m)} + \delta_{m,1})/2$.
+\end{proof}
+
+\begin{proposedresult}{THM-0016}{Teorema --- Fatora\c{c}\~ao Unit\'aria $\HH_{\mathrm{sim}} \cong \HH \widehat{\otimes}\HH_{\mathrm{sim}}^*$ e Tra\c{c}o Primitivo $C^*(s)$}
+A bije\c{c}\~ao de bases ortonormais $W(|g\rangle \otimes e_{\{a', b'\}}) := e_{\{ga', gb'\}}$ estende-se a um operador unit\'ario $W : \HH \widehat{\otimes} \HH_{\mathrm{sim}}^* \xrightarrow{\sim} \HH_{\mathrm{sim}}$ satisfazendo
+\[
+  W^* K_{\mathrm{sim}} W = 2H \otimes I + I \otimes K_{\mathrm{sim}}^*,
+  \qquad
+  W^* R_{\mathrm{op}} W = e^{2H} \otimes R_{\mathrm{op}}^*.
+\]
+Consequentemente, para $\RePart(s) > 1$,
+\[
+  C^*(s) := \Tr_{\HH_{\mathrm{sim}}^*}\!\left(e^{-s K_{\mathrm{sim}}^*}\right)
+  = \frac{C(s)}{\zeta(2s)}
+  = \frac{1}{2}\left(\frac{\zeta(s)^2}{\zeta(2s)} + 1\right).
+\]
+\end{proposedresult}
+
+\begin{proof}
+Pelo Lema~\resref{LEM-0009}, $(g, \{a', b'\}) \mapsto \{ga', gb'\}$ \'e bije\c{c}\~ao entre as bases ortonormais, logo $W$ \'e unit\'ario. Nos elementos da base, $K_{\mathrm{sim}} e_{\{ga', gb'\}} = (2\ln g + \ln(a'b')) e_{\{ga', gb'\}}$ e $R_{\mathrm{op}} e_{\{ga', gb'\}} = g^2(a'^2+b'^2)e_{\{ga', gb'\}}$, estabelecendo ambas as conjuga\c{c}\~oes. Tomando o tra\c{c}o exponencial em $\RePart(s) > 1$: $C(s) = \Tr(e^{-2sH}) \cdot \Tr(e^{-sK_{\mathrm{sim}}^*}) = \zeta(2s)\, C^*(s)$.
+\end{proof}
+
+\input{figures/fig-spectral-levels}
+
+\begin{proposedresult}{THM-0017}{Teorema --- Polos de $C^*(s)$ e Equival\^encia Condicional com a Hip\'otese de Riemann}
+A continua\c{c}\~ao meromorfa de $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s) + 1)$ a todo $\C$ possui:
+\begin{enumerate}[leftmargin=1.8em]
+  \item polo duplo em $s = 1$ de parte principal $\dfrac{3}{\pi^2 (s - 1)^2}$ (pois $\zeta(2) = \pi^2/6$);
+  \item singularidades remov\'iveis em $s = \frac{1}{2}$ (com $C^*(\frac{1}{2}) = \frac{1}{2}$) e em todo inteiro negativo par $s = -2j$ ($j \ge 1$, com $C^*(-2j) = \frac{1}{2}$, pois $\zeta(s)^2$ tem zero duplo e $\zeta(2s)$ zero simples);
+  \item polos simples em todo inteiro negativo \'impar $s = -(2j - 1)$ ($j \ge 1$), com res\'iduo n\~ao nulo $\dfrac{\zeta(-(2j-1))^2}{4\,\zeta'(-2(2j-1))} \neq 0$;
+  \item \textbf{equival\^encia condicional com \resref{OPN-0001}:} a Hip\'otese de Riemann equivale \`a afirma\c{c}\~ao de que $C^*(s)$ \'e holomorfa em $\{\RePart(s) > \frac{1}{4}\} \setminus \{1\}$. Sob a RH, cada zero n\~ao trivial $\rho$ de $\zeta$ de multiplicidade $m(\rho)$ gera um polo de ordem $m(\rho)$ em $s = \rho/2$.
+\end{enumerate}
+\end{proposedresult}
+
+\begin{proof}
+Os itens (1)--(3) decorrem diretamente das ordens de zeros e polos de $\zeta(s)$ em $s = 1$ e nos inteiros negativos pares~\cite{titchmarsh1986}. Para (4): se a RH \'e verdadeira, ent\~ao $\zeta(2s) \neq 0$ em $\RePart(s) > \frac{1}{4}$ (pois $\RePart(2s) > \frac{1}{2}$), e o polo de $\zeta(2s)$ em $s = \frac{1}{2}$ \'e cancelado como zero de $1/\zeta(2s)$, donde $C^*(s)$ \'e holomorfa em $\{\RePart(s) > \frac{1}{4}\} \setminus \{1\}$. Reciprocamente, suponha que a RH seja falsa. Pela simetria funcional $\rho \leftrightarrow 1 - \rho$, existe um zero n\~ao trivial $\rho = \beta + \ii\gamma$ com $\beta > \frac{1}{2}$ e $\gamma > 0$; dentre todos os zeros de $\zeta$ em $\{\RePart > \frac{1}{2}, \ImPart > 0\}$, escolha $\rho_0 = \beta_0 + \ii\gamma_0$ com \textbf{parte imagin\'aria m\'inima} $\gamma_0 > 0$ (existem finitamente muitos zeros com $|\ImPart| \le T$). Ponha $s_0 := \rho_0/2 = \beta_0/2 + \ii\gamma_0/2$, que satisfaz $\RePart(s_0) > \frac{1}{4}$ e $\ImPart(s_0) = \gamma_0/2 < \gamma_0$. Ent\~ao $\zeta(2s_0) = \zeta(\rho_0) = 0$, enquanto $\zeta(s_0) \neq 0$ pela minimalidade de $\gamma_0$ (e $s_0$ n\~ao pode ser zero trivial pois $\RePart(s_0) > 0$). Logo $s_0 \in \{\RePart > \frac{1}{4}\} \setminus \{1\}$ \'e polo efetivo de $C^*(s)$.
+\end{proof}
+
+\begin{warningbox}{Distin\c{c}\~ao Estrutural frente ao Programa de Hilbert--P\'olya}
+Os operadores autoadjuntos $H, K, K_{\mathrm{sim}}, K_{\mathrm{sim}}^*$ possuem espectro $\{\ln n : n \in \Zpos\}$ e \textbf{n\~ao} realizam o programa de Hilbert--P\'olya~\cite{berrykeating1999}: os zeros n\~ao triviais $\rho$ n\~ao s\~ao autovalores desses operadores, aparecendo apenas como polos da continua\c{c}\~ao meromorfa do tra\c{c}o $C^*(s)$ fora do semiplano de classe de tra\c{c}o $\RePart(s) > 1$.
+\end{warningbox}
+
+\begin{expbox}{EXP-0006}{Verifica\c{c}\~ao Exata e Num\'erica da Geometria Espectral ($N \le 10\,000$)}{Em Revis\~ao}
+Confirmou exatamente em $1 \le n \le 10\,000$ as multiplicidades $\tau(n), c(n), \tau^*(n), c^*(n)$ e as decomposi\c{c}\~oes de \resref{LEM-0009} ($0$ viola\c{c}\~oes), bem como a converg\^encia num\'erica de $C(s)$, $C^*(s)$ e $F_k(s)$ para $s > 2k + 1$. \textit{Verifica\c{c}\~ao finita.}
+\end{expbox}
+
+\begin{openquestion}{QST-0006}{Res\'iduos de $C^*(s)$ em $\rho/2$, Momentos Primitivos $F_k^*(s)$ e Fronteira Hilbert--P\'olya}
+Como se comportam os res\'iduos de $C^*(s)$ em $s = \rho/2$ e a continua\c{c}\~ao meromorfa dos momentos primitivos $F_k^*(s) = \Tr_{\HH_{\mathrm{sim}}^*}((R_{\mathrm{op}}^*)^k e^{-s K_{\mathrm{sim}}^*})$? Existe alguma deforma\c{c}\~ao espectral natural do sistema $(\HH, H, T_p)$ cujo espectro pr\'oprio capture diretamente os zeros $\gamma_k$ sem pressupor \resref{OPN-0001}?
+\end{openquestion}

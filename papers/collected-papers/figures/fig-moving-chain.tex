@@ -1,0 +1,37 @@
+% ==============================================================================
+% fig-moving-chain.tex — Exemplos exatos 8 -> 9 (D=1) e 13 -> 14 (D=4, E=0)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.02, >=Stealth]
+  % Painel A: Nascimento em 8 -> 9 (D = 1, quadrado de primo)
+  \begin{scope}[xshift=0cm]
+    \draw[LabLightRule!70!white, step=0.85] (-0.4,-1.2) grid (3.1,1.3);
+    \node[anchor=south west, font=\small\bfseries\color{LabNavy}] at (-0.4,1.45) {(a) Nascimento $8 \to 9$: $D(9) = 1$};
+    \draw[dashed, LabSlate!80!white, line width=1.2pt, ->] (0.45,0) -- (0.45,0.85);
+    \draw[dashed, LabSlate!80!white, line width=1.2pt, ->] (0.45,0.85) -- (0.45,0.06);
+    \draw[InformalBorder, line width=1.5pt, ->] (0.45,0) -- (0.45,0.85) node[midway, left, font=\scriptsize] {$v_1$};
+    \draw[InformalBorder, line width=1.5pt, ->] (0.45,0.85) -- (0.45,0) node[midway, right, font=\scriptsize] {$v_2$};
+    \draw[WarnBorder, line width=1.7pt, ->] (0.45,0) -- (1.3,0) node[midway, below, font=\scriptsize] {$v_3$ (nova)};
+    \fill[LabNavy] (0.45,0) circle (2pt);
+    \node[anchor=north west, font=\scriptsize\color{LabSlate}] at (-0.4,-1.3) {Antigas giram $+90^\circ$ ($c_2(9)=0$); $+1$ nascimento.};
+  \end{scope}
+
+  % Painel B: Coincidência de ponta em 13 -> 14 (D = 4, E = 0)
+  \begin{scope}[xshift=7.0cm]
+    \draw[LabLightRule!70!white, step=0.85] (-0.4,-1.2) grid (3.1,1.3);
+    \node[anchor=south west, font=\small\bfseries\color{LabNavy}] at (-0.4,1.45) {(b) Passo $13 \to 14$: $D(14)=4,\; E(14)=0$};
+    \draw[dashed, LabSlate!80!white, line width=1.2pt, ->] (0.85,0) -- (0.85,0.85);
+    \draw[dashed, LabSlate!80!white, line width=1.2pt, ->] (0.85,0.85) -- (0.0,0.85) node[midway, above, font=\scriptsize, text=LabSlate] {ref.};
+    \draw[dashed, LabSlate!80!white, line width=1.2pt, ->] (0.0,0.77) -- (0.85,0.77);
+    \draw[InformalBorder, line width=1.5pt, ->] (0.85,0) -- (0.85,0.85);
+    \draw[WarnBorder, line width=1.5pt, ->] (0.94,0.85) -- (0.94,0.0);
+    \draw[WarnBorder, line width=1.5pt, ->] (1.03,0.0) -- (1.03,0.85) node[midway, right, font=\scriptsize] {obs.};
+    \fill[LabNavy] (0.85,0) circle (2pt);
+    \fill[FormalBorder] (0.85,0.85) circle (2.6pt);
+    \node[anchor=north west, font=\scriptsize\color{LabSlate}] at (-0.4,-1.3) {Mesma ponta $(0,1)$ ($E=0$), mas $v_2,v_3$ deformam ($D=4$).};
+  \end{scope}
+\end{tikzpicture}
+\caption{Exemplos exatos da din\^amica da cadeia m\'ovel (\resref{THM-0030}, \resref{THM-0032}): (a) nascimento em $n = 9 = 3^2$, onde todas as setas antigas acompanham o giro de $+90^\circ$ mas a nova seta $v_3 = \mathrm{R}$ eleva $D(9)$ para $1$; (b) transi\c{c}\~ao $13 \to 14$, onde a refer\^encia girada (\texttt{ULR}) e a cadeia observada (\texttt{UDU}) terminam na mesma ponta $(0, 1)$ ($E(14) = 0$) embora $D(14) = 4$.}
+\label{fig:moving-chain}
+\end{figure}

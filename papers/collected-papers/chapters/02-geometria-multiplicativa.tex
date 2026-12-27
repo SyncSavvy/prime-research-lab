@@ -1,0 +1,195 @@
+% ==============================================================================
+% 02-geometria-multiplicativa.tex — Capítulo 2: INV-0001 e INV-0002
+% ==============================================================================
+
+\chapter[Geometria Multiplicativa e Adi\c{c}\~ao Transportada]{Geometria Multiplicativa, Transla\c{c}\~oes Primas e Adi\c{c}\~ao Transportada}
+\label{ch:multiplicativa}
+
+\begin{invbanner}
+{\sffamily\bfseries\small\color{InvestBadge}Investiga\c{c}\~oes consolidadas:}
+\resanchor{INV-0001}\texttt{INV-0001} (Geometria Multiplicativa e Operadores de Transla\c{c}\~ao Prima, \badgeInvest) e
+\resanchor{INV-0002}\texttt{INV-0002} (Adi\c{c}\~ao Aritm\'etica Transportada no Espa\c{c}o de Expoentes, \badgeInvest).
+M\'odulos Lean~4: \texttt{ExponentMonoid.lean} ($7$ declara\c{c}\~oes) e \texttt{TransportedAddition.lean} ($13$ declara\c{c}\~oes).
+\end{invbanner}
+
+Neste cap\'itulo sistematizamos a realiza\c{c}\~ao dos inteiros positivos como pontos de um reticulado de dimens\~ao enumeravelmente infinita cujos eixos s\~ao os n\'umeros primos. Separamos rigorosamente: (i) os fatos cl\'assicos da teoria dos n\'umeros (\resref{THM-0002}, formalmente certificado em Lean~4); (ii) a reformula\c{c}\~ao operacional por operadores de transla\c{c}\~ao $T_p$ e $S_p$ (\resref{DEF-0003}, \resref{LEM-0001}); e (iii) o estudo da adi\c{c}\~ao aritm\'etica transportada $a \oplus b$, seus saltos de valora\c{c}\~ao $p$-\'adica e a acessibilidade de novos primos via classes laterais (\resref{LEM-0002}, \resref{LEM-0004}--\resref{LEM-0006}).
+
+\section{O Monoide Comutativo Livre de Expoentes Primos}
+
+\begin{defbox}{DEF-0002}{Monoide Comutativo Livre dos Expoentes Primos ($v$ e $\Phi$)}{Verificado Informalmente}
+Seja $\PP$ o conjunto enumer\'avel dos n\'umeros primos e seja $M := \N^{(\PP)}$ o conjunto das fun\c{c}\~oes $a : \PP \to \N$ de suporte finito $\supp(a) := \{p \in \PP : a_p > 0\}$, munido da adi\c{c}\~ao coordenada a coordenada $(a + b)_p := a_p + b_p$ e do elemento neutro $0$. Definimos as aplica\c{c}\~oes:
+\[
+  v : \Zpos \to \N^{(\PP)}, \quad v(n) := (\nu_p(n))_{p \in \PP},
+  \qquad
+  \Phi : \N^{(\PP)} \to \Zpos, \quad \Phi(a) := \prod_{p \in \PP} p^{a_p}.
+\]
+\end{defbox}
+
+\begin{labremark}[Monoide livre, n\~ao espa\c{c}o vetorial]
+A estrutura $(M, +, 0)$ \'e um \textbf{monoide comutativo livre} de posto enumeravelmente infinito, \emph{n\~ao} um espa\c{c}o vetorial sobre um corpo, pois o semianel $\N$ n\~ao possui inversos aditivos nem multiplicativos. Sua extens\~ao ao grupo abeliano livre $\Z^{(\PP)}$ corresponde ao grupo multiplicativo $(\Q_{>0}, \cdot, 1)$, utilizado na Se\c{c}\~ao~\ref{sec:acessibilidade} para o estudo de acessibilidade prima.
+\end{labremark}
+
+\begin{formaltheorem}{THM-0002}{Isomorfismo de Monoides $(\Zpos, \cdot, 1) \cong (\N^{(\PP)}, +, 0)$}
+Para todos $m, n \in \Zpos$, valem $v(1) = 0$ e $v(mn) = v(m) + v(n)$. Al\'em disso, $\Phi$ e $v$ s\~ao bije\c{c}\~oes inversas entre si:
+\[
+  \Phi \circ v = \mathrm{id}_{\Zpos},
+  \qquad
+  v \circ \Phi = \mathrm{id}_{M}.
+\]
+Consequentemente, $v : (\Zpos, \cdot, 1) \xrightarrow{\sim} (\N^{(\PP)}, +, 0)$ \'e um isomorfismo de monoides comutativos (fato cl\'assico~\cite{euclid_elements,gauss1801,hardywright}).
+
+\smallskip\noindent{\footnotesize\color{FormalText}\textbf{Certifica\c{c}\~ao Lean~4:} \texttt{expVec\_one}, \texttt{expVec\_mul}, \texttt{prod\_expVec\_eq\_self}, \texttt{expVec\_phi} em \texttt{PrimeLab.Primes.ExponentMonoid} e \texttt{TransportedAddition}; \texttt{verifiedCommit = 219e565}; axiomas: \texttt{[propext, Classical.choice, Quot.sound]}.}
+\end{formaltheorem}
+
+\begin{proof}
+Pelo Teorema~\resref{THM-0001}, $m = \prod_{p} p^{\nu_p(m)}$ e $n = \prod_{p} p^{\nu_p(n)}$ com suportes finitos. Multiplicando os produtos finitos, obtemos $mn = \prod_{p} p^{\nu_p(m) + \nu_p(n)}$; pela unicidade da fatora\c{c}\~ao, $\nu_p(mn) = \nu_p(m) + \nu_p(n)$ para todo $p \in \PP$, isto \'e, $v(mn) = v(m) + v(n)$. Para $n = 1$, o produto vazio fornece $v(1) = 0$ e $\Phi(0) = 1$. Reciprocamente, dada $a \in \N^{(\PP)}$, o produto finito $\Phi(a) = \prod_{p \in \supp(a)} p^{a_p}$ \'e positivo e, pela unicidade de fatora\c{c}\~ao, satisfaz $\nu_p(\Phi(a)) = a_p$ para todo $p \in \PP$, provando $v \circ \Phi = \mathrm{id}_M$.
+\end{proof}
+
+\section{Operadores de Transla\c{c}\~ao Prima Elementar}
+
+\begin{defbox}{DEF-0003}{Operadores de Transla\c{c}\~ao Prima Elementar ($T_p$ e $S_p$)}{Verificado Informalmente}
+Para cada primo $p \in \PP$, denotamos por $e_p \in M$ o vetor can\^onico com $(e_p)_p = 1$ e $(e_p)_q = 0$ para todo $q \neq p$. Definimos os operadores de transla\c{c}\~ao prima:
+\[
+  T_p : M \to M, \quad T_p(a) := a + e_p,
+  \qquad
+  S_p : \Zpos \to \Zpos, \quad S_p(n) := p n.
+\]
+\end{defbox}
+
+\begin{informalresult}{LEM-0001}{Lema --- Conjuga\c{c}\~ao, Itera\c{c}\~ao e Comutatividade dos Operadores $T_p$}
+Para todos os primos $p, q \in \PP$, todo $n \in \Zpos$, todo $a \in M$ e todo $k \in \N$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $v(S_p(n)) = T_p(v(n))$ (conjuga\c{c}\~ao exata entre multiplica\c{c}\~ao por $p$ e transla\c{c}\~ao ao longo do eixo $e_p$);
+  \item $T_p^k(a) = a + k e_p$;
+  \item $T_p \circ T_q = T_q \circ T_p$.
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{InformalText}\textit{N\'ucleo Lean~4 compilado (\texttt{IN\_PROGRESS}):} \texttt{expVec\_prime}, \texttt{expVec\_mulPrime}, \texttt{primeTrans\_iterate}, \texttt{primeTrans\_comm} em \texttt{PrimeLab.Primes.ExponentMonoid}.}
+\end{informalresult}
+
+\begin{proof}
+Como $v(p) = e_p$, o Teorema~\resref{THM-0002} d\'a $v(S_p(n)) = v(pn) = v(n) + v(p) = T_p(v(n))$. A identidade $T_p^k(a) = a + k e_p$ segue por indu\c{c}\~ao imediata em $k \in \N$, e $T_p(T_q(a)) = (a + e_q) + e_p = (a + e_p) + e_q = T_q(T_p(a))$ decorre da comutatividade e associatividade de $(M, +)$.
+\end{proof}
+
+\input{figures/fig-multiplicative-lattice}
+
+\section{Adi\c{c}\~ao Aritm\'etica Transportada e Emerg\^encia de Suporte}
+
+Enquanto a multiplica\c{c}\~ao em $\Zpos$ se torna linear (transla\c{c}\~ao coordenada a coordenada) em $M$, transportar a adi\c{c}\~ao usual de $\Zpos$ para $M$ revela a complexidade aritm\'etica n\~ao-linear que liga fatores primos de $m$, $n$ e $m + n$.
+
+\begin{defbox}{DEF-0004}{Adi\c{c}\~ao Aritm\'etica Transportada ($a \oplus b$)}{Verificado Informalmente}
+Para quaisquer $a, b \in M = \N^{(\PP)}$, definimos a \textbf{adi\c{c}\~ao aritm\'etica transportada} por
+\[
+  a \oplus b := v\bigl(\Phi(a) + \Phi(b)\bigr) \in M.
+\]
+\end{defbox}
+
+Como ilustra a Figura~\ref{fig:multiplicative-lattice}(b), $v(2) \oplus v(3) = v(5) = e_5 \neq e_2 + e_3 = v(6)$: a opera\c{c}\~ao $\oplus$ destr\'oi completamente os suportes coprimos originais e cria obrigatoriamente novos suportes primos.
+
+\begin{informalresult}{LEM-0002}{Lema --- Fatora\c{c}\~ao de Suporte Comum, Desigualdade $p$-\'adica e Emerg\^encia em $a \oplus b$}
+Para todos $a, b \in M$ e todo primo $p \in \PP$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Desigualdade ultram\'etrica:} $(a \oplus b)_p \ge \min(a_p, b_p)$, com igualdade estrita $(a \oplus b)_p = \min(a_p, b_p)$ sempre que $a_p \neq b_p$. Quando $a_p = b_p$, ocorre salto estrito $(a \oplus b)_p > a_p$ se, e somente se, $p \mid \bigl(\Phi(a') + \Phi(b')\bigr)$, onde $a', b'$ s\~ao os vetores reduzidos abaixo; em particular, para $p = 2$, $a_2 = b_2$ sempre implica salto estrito $(a \oplus b)_2 \ge a_2 + 1$.
+  \item \textbf{Fatora\c{c}\~ao do suporte comum:} definindo $g \in M$ por $g_p := \min(a_p, b_p)$, existem \'unicos $a', b' \in M$ tais que $a = g + a'$, $b = g + b'$, $\mdc(\Phi(a'), \Phi(b')) = 1$ e
+  \[
+    a \oplus b = g + (a' \oplus b').
+  \]
+  \item \textbf{Emerg\^encia obrigat\'oria de suporte disjunto:} o suporte $\supp(a' \oplus b')$ \'e sempre n\~ao vazio e disjunto de $\supp(a') \cup \supp(b')$ (incluindo o caso de fronteira $a = b = 0$, no qual $0 \oplus 0 = v(2) = e_2$).
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{InformalText}\textit{N\'ucleo Lean~4 compilado (\texttt{IN\_PROGRESS}):} $12$ declara\c{c}\~oes em \texttt{PrimeLab.Primes.TransportedAddition} (\texttt{transportedAdd\_min\_le}, \texttt{transportedAdd\_eq\_min\_of\_ne}, \texttt{expVec\_add\_jump\_iff}, \texttt{expVec\_add\_two\_strict\_jump}, \texttt{coprime\_add\_disjoint\_support}, \texttt{add\_support\_nonempty}).}
+\end{informalresult}
+
+\begin{proof}
+Sejam $m = \Phi(a)$, $n = \Phi(b)$ e $d = \mdc(m, n) = \Phi(g)$. Como $g_p \le a_p, b_p$ para todo $p \in \PP$, a subtra\c{c}\~ao coordenada a coordenada define unicamente $a' = a - g \in M$ e $b' = b - g \in M$ com $m = d m'$, $n = d n'$ e $\mdc(m', n') = 1$. Como $m + n = d(m' + n')$, o Teorema~\resref{THM-0002} d\'a $a \oplus b = g + (a' \oplus b')$, donde $(a \oplus b)_p = \min(a_p, b_p) + \nu_p(m' + n') \ge \min(a_p, b_p)$.
+
+Se $a_p < b_p$, ent\~ao $p \nmid m'$ e $p \mid n'$, logo $p \nmid (m' + n')$, for\c{c}ando $\nu_p(m' + n') = 0$ e $(a \oplus b)_p = a_p = \min(a_p, b_p)$ (e simetricamente para $b_p < a_p$). Se $a_p = b_p$, ent\~ao $p \nmid m'$ e $p \nmid n'$, logo $(a \oplus b)_p > a_p \iff p \mid (m' + n')$; para $p = 2$, $m'$ e $n'$ s\~ao ambos \'impares, portanto $2 \mid (m' + n')$ sempre.
+
+Finalmente, como $m', n' \ge 1$, temos $m' + n' \ge 2$, logo $\supp(a' \oplus b') \neq \emptyset$. Se algum $p \in \supp(a')$ dividisse $m' + n'$, ent\~ao $p \mid m'$ implicaria $p \mid n'$, contradizendo $\mdc(m', n') = 1$ (e analogamente para $\supp(b')$).
+\end{proof}
+
+\begin{expbox}{EXP-0001}{Verifica\c{c}\~ao Exata do Monoide de Expoentes e Adi\c{c}\~ao Transportada ($N \le 120$)}{Verificado Informalmente}
+Implementado em \texttt{experiments/typescript/multiplicative-checks.ts} com aritm\'etica inteira exata: validou em todos os pares $1 \le m, n \le 120$ ($14\,400$ pares) o isomorfismo $v(mn) = v(m) + v(n)$, a conjuga\c{c}\~ao $v(pn) = T_p(v(n))$, a fatora\c{c}\~ao $a \oplus b = g + (a' \oplus b')$, a desigualdade ultram\'etrica e a disjuntura de suporte, com $0$ viola\c{c}\~oes. \textit{Evid\^encia computacional finita.}
+\end{expbox}
+
+\begin{openquestion}{QST-0001}{Crescimento de $P^+(\Phi(a \oplus b))$ e $|\supp(a \oplus b)|$ em Pares Coprimos}
+\resanchor{CON-0001}%
+\textit{(Substitui \texttt{CON-0001} \badgeSuperseded, reclassificada ap\'os a revis\~ao \texttt{REV-0001} por aus\^encia de desigualdade falsific\'avel inicial.)} Para pares $a, b \in M$ de suportes disjuntos com $\Phi(a), \Phi(b) \ge 2$, qual \'e o comportamento quantitativo do maior fator primo $P^+(\Phi(a \oplus b))$ e da cardinalidade do suporte $|\supp(a \oplus b)|$ em fun\c{c}\~ao das normas $\|a\|_1, \|b\|_1, \|a\|_\infty, \|b\|_\infty$, em contraste com a conjectura \texttt{abc} (\resref{OPN-0002})?
+\end{openquestion}
+
+\begin{openquestion}{QST-0002}{Previsibilidade das Coordenadas Primas e Saltos de Valora\c{c}\~ao quando $a_p = b_p$}
+Em pares reduzidos coprimos $(m', n')$ com $p \nmid m'n'$, sob quais condi\c{c}\~oes estruturais no monoide $M$ pode-se prever ou controlar a ordem de magnitude do salto $\nu_p(m' + n') = (a \oplus b)_p - a_p$ e sua distribui\c{c}\~ao conjunta ao longo de m\'ultiplos eixos primos?
+\end{openquestion}
+
+\section{Acessibilidade Prima, Reticulados e Densidades Locais}\label{sec:acessibilidade}
+
+Para atacar \resref{QST-0002} de forma quantitativa, estendemos os vetores de expoentes ao grupo livre $\Z^S$ sobre um conjunto finito n\~ao vazio de primos $S \subset \PP$ ($d = |S|$), decompondo cada $z \in \Z^S$ em partes positiva e negativa $z = z^+ - z^-$ ($z^+_q = \max(z_q, 0)$, $z^-_q = \max(-z_q, 0)$). Ent\~ao $U = \Phi(z^+)$ e $V = \Phi(z^-)$ s\~ao automaticamente coprimos, permitindo estudar quando um primo \'impar externo $p \notin S$ divide $U + V$ com valora\c{c}\~ao $\Delta := \nu_p(U + V) \ge r$.
+
+\begin{defbox}{DEF-0007}{Reticulado e Complexidade de Emerg\^encia Prima}{Em Revis\~ao}
+Fixe um conjunto finito n\~ao vazio $S \subset \PP$ ($d = |S|$), um primo \'impar $p \notin S$ e $r \ge 1$. Defina o homomorfismo de grupos
+\[
+  \chi_r : \Z^S \to (\Z/p^r\Z)^\times,
+  \qquad
+  \chi_r(z) := \prod_{q \in S} q^{z_q} \bmod p^r,
+\]
+com imagem $H_r := \operatorname{Im}(\chi_r)$ e n\'ucleo $L_r := \ker(\chi_r)$. O conjunto de emerg\^encia de n\'ivel $r$ \'e $E_r := \{z \in \Z^S : \nu_p(\Phi(z^+) + \Phi(z^-)) \ge r\}$. Definimos a \textbf{complexidade de emerg\^encia} (custo em norma $\ell_\infty$) por
+\[
+  B_{S, r}(p) := \min_{z \in E_r} \|z\|_\infty \in \N \cup \{+\infty\},
+  \qquad
+  B_S(p) := B_{S, 1}(p),
+\]
+dizendo que $p$ \'e \textbf{$S$-acess\'ivel} quando $E_1 \neq \emptyset$.
+\end{defbox}
+
+\begin{proposedresult}{LEM-0004}{Lema --- Acessibilidade Prima e Classes Laterais}
+Para todo $S \subset \PP$ finito n\~ao vazio, todo primo \'impar $p \notin S$ e todo $r \ge 1$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $E_r = \{z \in \Z^S : \chi_r(z) = -1\}$, logo $E_r$ \'e vazio ou uma \'unica classe lateral $z_0 + L_r$ do reticulado $L_r \subset \Z^S$ de posto $d$ e \'indice $|H_r|$.
+  \item $E_r \neq \emptyset \iff |H_r|$ \'e par $\iff$ existe $q \in S$ cuja ordem multiplicativa $\operatorname{ord}_p(q)$ em $(\Z/p\Z)^\times$ \'e par. Em particular, a acessibilidade de $p$ independe do n\'ivel $r \ge 1$.
+  \item Se $p$ \'e $S$-acess\'ivel, ent\~ao $B_S(p) \le B_{S,r}(p) \le p^{r-1} B_S(p)$ e $B_{S, r+1}(p) \ge B_{S, r}(p)$.
+\end{enumerate}
+\end{proposedresult}
+
+\begin{proof}
+(1) Como $p \notin S$, temos $p \nmid V = \Phi(z^-)$, logo $p^r \mid (U + V) \iff U V^{-1} \equiv -1 \pmod{p^r} \iff \chi_r(z) = -1$. Como $\chi_r$ \'e homomorfismo de grupos, a pr\'e-imagem de $-1$ \'e vazia ou uma classe lateral de $L_r = \ker\chi_r$, cujo \'indice em $\Z^S$ \'e $|H_r| < \infty$, for\c{c}ando $\operatorname{posto}(L_r) = d$.
+
+(2) Como $p$ \'e \'impar, $(\Z/p^r\Z)^\times$ \'e c\'iclico de ordem $\varphi(p^r) = p^{r-1}(p-1)$ par, possuindo um \'unico elemento de ordem $2$, a saber $-1$. Assim $-1 \in H_r$ equivale a $2 \mid |H_r|$. Como $H_r$ \'e gerado por $\{q \bmod p^r : q \in S\}$, seu expoente $|H_r| = \mmc_{q \in S}\operatorname{ord}_{p^r}(q)$ \'e par se, e somente se, algum $q \in S$ tem ordem par m\'odulo $p^r$. Como $\operatorname{ord}_{p^r}(q) / \operatorname{ord}_p(q)$ \'e uma pot\^encia do primo \'impar $p$, a paridade da ordem independe de $r$.
+
+(3) A inclus\~ao $E_{r+1} \subseteq E_r$ d\'a $B_S(p) \le B_{S, r}(p) \le B_{S, r+1}(p)$. Se $z \in E_1$ realiza $\|z\|_\infty = B_S(p)$, ent\~ao $\chi_1(z) \equiv -1 \pmod p$; elevando \`a pot\^encia \'impar $p^{r-1}$, pelo Lema de Levantamento de Expoentes (LTE) para $p$ \'impar tem-se $\chi_r(p^{r-1} z) = \chi_r(z)^{p^{r-1}} \equiv (-1)^{p^{r-1}} = -1 \pmod{p^r}$, logo $p^{r-1}z \in E_r$ e $B_{S,r}(p) \le \|p^{r-1} z\|_\infty = p^{r-1} B_S(p)$.
+\end{proof}
+
+Por exemplo, para $S = \{2, 3\}$ e $p = 7$, como $2 \equiv 3^2 \pmod 7$ e $\operatorname{ord}_7(3) = 6$, o n\'ucleo \'e $2x + y \equiv 0 \pmod 6$ e a classe de emerg\^encia \'e $2x + y \equiv 3 \pmod 6$. J\'a para $p = 23$, $\operatorname{ord}_{23}(2) = \operatorname{ord}_{23}(3) = 11$ (\'impar), tornando $p = 23$ inacess\'ivel em todos os n\'iveis $r \ge 1$.
+
+\begin{proposedresult}{LEM-0005}{Lema --- Densidade Local de Saltos e Levantamento de Ordens}
+Fixos $S \subset \PP$, $p \notin S$ \'impar e $r \ge 1$, considere $z$ uniforme na caixa $[-B, B]^S \cap \Z^S$ com $B \to \infty$, e ponha $o_q := \operatorname{ord}_{p^r}(q)$, $h := |H_1| = \mmc_{q \in S}\operatorname{ord}_p(q)$ e $t := \min_{q \in S}\nu_p(q^{\operatorname{ord}_p(q)} - 1) \ge 1$. Ent\~ao:
+\begin{enumerate}[leftmargin=1.8em]
+  \item A propor\c{c}\~ao emp\'irica em $[-B, B]^S$ de vetores com $\Delta = \nu_p(\Phi(z^+)+\Phi(z^-)) \ge r$ converge a $D_r = 1/|H_r|$ se $p$ \'e $S$-acess\'ivel (e $0$ caso contr\'ario), com erro absoluto no m\'aximo $\min\bigl(1, \sum_{q \in S} o_q/(2B+1)\bigr)$.
+  \item Para $p$ acess\'ivel, $|H_r| = h\, p^{\max(0, r-t)}$, donde $D_r = \frac{1}{h\, p^{\max(0, r-t)}}$. Consequentemente, a lei limite de $\Delta$ coloca massa $1 - 1/h$ em $\Delta = 0$, massa $0$ em $1 \le j < t$, e massa $\frac{1 - 1/p}{h\, p^{j-t}}$ em $j \ge t$ (condicional a $\Delta \ge 1$, $\Delta - t$ segue distribui\c{c}\~ao geom\'etrica em $\N$).
+\end{enumerate}
+\end{proposedresult}
+
+\begin{proof}
+Cada coordenada $z_q \in [-B, B]$ tem distribui\c{c}\~ao m\'odulo $o_q$ diferindo da uniforme em varia\c{c}\~ao total por no m\'aximo $o_q / (2B + 1)$ (pois $2B+1$ cobre $\lfloor(2B+1)/o_q\rfloor$ per\'iodos completos mais um resto de tamanho $< o_q$). Pela subaditividade da varia\c{c}\~ao total em produtos independentes e pela sobrejetividade com fibras de mesmo tamanho de $\prod_{q \in S}(\Z/o_q\Z) \twoheadrightarrow H_r$, segue (1). Para (2), o LTE para $p$ \'impar fornece $\operatorname{ord}_{p^r}(q) = \operatorname{ord}_p(q)\, p^{\max(0, r - t_q)}$ com $t_q = \nu_p(q^{\operatorname{ord}_p(q)} - 1)$ (cf.\ literatura sobre levantamento de ordens e primos de Wieferich~\cite{pappalardi2003}). Como $\operatorname{ord}_p(q) \mid (p-1)$ \'e coprimo com $p$, o $\mmc$ sobre $q \in S$ vale $h\, p^{\max(0, r - \min_q t_q)} = h\, p^{\max(0, r-t)}$. Subtrair $D_j - D_{j+1}$ d\'a imediatamente as massas pontuais.
+\end{proof}
+
+O primo de Wieferich $p = 1093$ com $S = \{2\}$ ilustra o plat\^o de massa nula: $\operatorname{ord}_{1093}(2) = \operatorname{ord}_{1093^2}(2) = 364$, logo $t = 2$ e nenhum salto de ordem exata $\Delta = 1$ ocorre no limite.
+
+\begin{proposedresult}{LEM-0006}{Lema --- Limite Superior de Contagem de Primos Alcan\c{c}ados}
+Para $X > 1$ e $B \ge 1$, defina $A_S(X, B) := \#\{p \in [X, 2X] \setminus S : B_S(p) \le B\}$. Ent\~ao
+\[
+  \frac{A_S(X, B)}{\pi(2X) - \pi(X)} = O_S\!\left(\frac{(B + 1)^{d+1}}{X}\right).
+\]
+Em particular, todo regime de crescimento $B = o\bigl(X^{1/(d+1)}\bigr)$ alcan\c{c}a uma propor\c{c}\~ao assintoticamente nula dos primos em $[X, 2X]$.
+\end{proposedresult}
+
+\begin{proof}
+Cada um dos $(2B + 1)^d$ vetores $z \in [-B, B]^S$ produz uma soma $U + V \le 2\bigl(\prod_{q \in S} q\bigr)^B$. Como cada fator primo $p \ge X$ reduz o quociente por pelo menos $X$, cada soma admite no m\'aximo $\frac{\ln(U+V)}{\ln X} = O_S\!\left(\frac{B+1}{\ln X}\right)$ fatores primos distintos em $[X, 2X]$. Pela cota da uni\~ao, $A_S(X, B) \le O_S\!\left(\frac{(2B+1)^d (B+1)}{\ln X}\right)$. Dividindo por $\pi(2X) - \pi(X) \sim \frac{X}{\ln X}$ (Teorema dos N\'umeros Primos~\cite{valleepoussin1896}), obt\'em-se $O_S\bigl((B+1)^{d+1}/X\bigr)$.
+\end{proof}
+
+\begin{expbox}{EXP-0003}{Experimento Exato de Acessibilidade Prima por Meet-in-the-Middle}{Em Revis\~ao}
+Enumerando todos os $1\,061$ primos em $[1000, 10\,000]$ para $S = \{2, 3, 5, 7\}$ ($d = 4$) via \emph{meet-in-the-middle} exato de res\'iduos: exatamente $1\,026$ primos s\~ao acess\'iveis e $35$ s\~ao inacess\'iveis; todos os $1\,026$ acess\'iveis s\~ao atingidos com $B_S(p) \le 11$, sendo $p = 7\,757$ o \'unico primo de custo $11$, realizado pela testemunha $z = (-10, -11, 11, 8)$. Incluindo $z = 0$ (soma $2$), o n\'umero de somas distintas $\Phi(z^+) + \Phi(z^-)$ para $B = 1, 2, 3, 4$ \'e exatamente $32, 213, 892$ e $2\,661$. \textit{Enumera\c{c}\~ao finita — n\~ao implica cota universal.}
+\end{expbox}
+
+\begin{openquestion}{QST-0003}{Distribui\c{c}\~ao do Custo M\'inimo de Emerg\^encia Prima $B_S(p)$}
+Obter limites assint\'oticos rigorosos para a distribui\c{c}\~ao de $B_S(p)$ sobre primos $S$-acess\'iveis $p \le X$, comparando-a com o \'indice $h = |H_1|$ e testando rigorosamente se a escala heur\'istica $h^{1/d}$ falha devido \`a anisotropia do reticulado $L_1$ ou a correla\c{c}\~oes multiplicativas.
+\end{openquestion}

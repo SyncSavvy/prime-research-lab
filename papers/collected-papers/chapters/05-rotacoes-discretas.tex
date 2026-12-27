@@ -1,0 +1,233 @@
+% ==============================================================================
+% 05-rotacoes-discretas.tex — Capítulo 5: Rotações Discretas (THM-0029..THM-0035)
+% ==============================================================================
+
+\chapter[Rota\c{c}\~oes Discretas, Rigidez e Deforma\c{c}\~ao]{Rota\c{c}\~oes Discretas dos Naturais, Rigidez e Deforma\c{c}\~ao Multiplicativa}
+\label{ch:rotacoes}
+
+\begin{invbanner}
+{\sffamily\bfseries\small\color{InvestBadge}Monografia consolidada de \resref{INV-0003} / \resref{QST-0004} / \resref{QST-0012}:}
+Re\'une os tr\^es teoremas promovidos a \badgeFormal\ na base can\^onica \texttt{main} (\resref{THM-0030}, \resref{THM-0034}, \resref{THM-0035}, \texttt{verifiedCommit = b6b964b}), juntamente com \resref{THM-0029}, \resref{THM-0031}--\resref{THM-0033} (\badgeInformal), os experimentos \resref{EXP-0016}--\resref{EXP-0020} e os problemas abertos cl\'assicos \resref{OPN-0003} e \resref{OPN-0004}. M\'odulos Lean~4: \texttt{LayerClocks.lean} ($42$ decls.) e \texttt{LayerDeformation.lean} ($28$ decls.).
+\end{invbanner}
+
+Quando o inteiro positivo $n$ avan\c{c}a unidade a unidade, cada camada $1 \le j \le \lfloor\sqrt{n}\rfloor$ nasce no quadrado perfeito $n = j^2$ e recebe uma ocupa\c{c}\~ao a cada m\'ultiplo de $j$, momento em que sua fase discreta $\ii^{n/j - j}$ avan\c{c}a um quarto de volta. A teoria aqui consolidada formaliza essa din\^amica em dois n\'iveis complementares: o operador cont\'inuo/discreto de rel\'ogios sobre o espa\c{c}o graduado de toros $\bigsqcup_{a \ge 0}\T^a$ (\resref{THM-0029}, \resref{THM-0034}) e a cadeia m\'ovel de setas unit\'arias com giros herdados, cuja energia de deforma\c{c}\~ao inteira $D(n)$ classifica os primos, quadrados de primos, produtos de primos g\^emeos e produtos de primos separados por quatro (\resref{THM-0030}, \resref{THM-0035}), ao passo que observ\'aveis geom\'etricos mais grossos — ponta, suporte e at\'e multiplicidades orientadas — admitem coincid\^encias em n\'umeros compostos (\resref{THM-0031}--\resref{THM-0033}).
+
+\section{Estados em Toros, Din\^amica do Sucessor e Nascimento das Camadas}
+
+Para todo $n \in \N$, escrevemos $a = \lfloor\sqrt{n}\rfloor$ e $r = n - a^2$. Para $n \ge 1$, temos $a \ge 1$ e $0 \le r \le 2a$ de modo \'unico; ponha ainda $S := (a+1)^2$ e $B := S - n = 2a + 1 - r \in \{1, \ldots, 2a + 1\}$. Identificamos dire\c{c}\~oes cardeais em $\Z[\ii]$ por $\mathrm{R} = 1$ ($0^\circ$), $\mathrm{U} = \ii$ ($90^\circ$), $\mathrm{L} = -1$ ($180^\circ$) e $\mathrm{D} = -\ii$ ($270^\circ$).
+
+\begin{informalresult}{THM-0029}{Teorema --- Sucessor por Rota\c{c}\~oes Simult\^aneas e Nascimento nos Quadrados}
+Seja $\T := \R/(2\pi\Z)$ e considere o espa\c{c}o graduado $\mathcal{X} := \bigsqcup_{a \ge 0} \T^a$ ($\T^0 = \{()\}$). Defina $F : \N \to \mathcal{X}$ por $F(0) := ()$ e, para $n \ge 1$ com $a = \lfloor\sqrt{n}\rfloor$,
+\[
+  F(n) := \bigl(\theta_1(n), \ldots, \theta_a(n)\bigr) \in \T^a,
+  \qquad
+  \theta_j(n) := \frac{\pi(n - j^2)}{2j} \pmod{2\pi}.
+\]
+Em aritm\'etica inteira exata, defina a leitura discreta $t_j(n) := (n - j^2) \bmod 4j$ e a seta local retida $q_j(n) := \lfloor t_j(n)/j \rfloor \equiv \lfloor n/j \rfloor - j \pmod 4$. Ent\~ao:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Injetividade e recupera\c{c}\~ao:} $F$ \'e injetivo; para $a \ge 1$, o representante \'unico $\tilde\theta_a \in [0, 2\pi)$ de $\theta_a(n)$ pertence a $[0, \pi]$ e recupera $n = a^2 + \frac{2a}{\pi}\tilde\theta_a = a^2 + t_a(n)$.
+  \item \textbf{Operador aut\^onomo do sucessor:} definindo $T(()) := (0) \in \T^1$ e, para $\theta = (\theta_1, \ldots, \theta_a) \in \T^a$ ($a \ge 1$),
+  \[
+    T(\theta) :=
+    \begin{cases}
+      \bigl(\theta_1 + \tfrac{\pi}{2}, \ldots, \theta_a + \tfrac{\pi}{2a}, 0\bigr) \in \T^{a+1}, & \text{se } \theta_a \equiv \pi \pmod{2\pi},\\[3pt]
+      \bigl(\theta_1 + \tfrac{\pi}{2}, \ldots, \theta_a + \tfrac{\pi}{2a}\bigr) \in \T^a, & \text{caso contr\'ario,}
+    \end{cases}
+  \]
+  tem-se $T(F(n)) = F(n + 1)$ para todo $n \in \N$.
+  \item \textbf{Sinaliza\c{c}\~ao exata do nascimento:} $\theta_a(n) \equiv \pi \pmod{2\pi} \iff q_a(n) = 2 \iff B = 1 \iff n + 1 = (a+1)^2$.
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{InformalText}\textit{N\'ucleo discreto integralmente formalizado em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{recover\_injective}, \texttt{tick\_step}, \texttt{birth\_iff\_square}, \texttt{birth\_iff\_tick}, \texttt{birth\_iff\_held} em \texttt{PrimeLab.Geometry.LayerClocks}. O selo \texttt{VERIFIED\_INFORMALLY} \'e preservado porque o espa\c{c}o topol\'ogico cont\'inuo $\bigsqcup \T^a$ n\~ao est\'a inclu\'ido no n\'ucleo discreto.}
+\end{informalresult}
+
+\begin{proof}
+Para $n = 0$, $T(F(0)) = (0) = F(1)$. Para $n \ge 1$, $0 \le r = n - a^2 \le 2a < 4a$ implica $t_a(n) = r$ e $\frac{\pi r}{2a} \in [0, \pi] \subset [0, 2\pi)$ sem dobramento m\'odulo $2\pi$, donde $\tilde\theta_a = \frac{\pi r}{2a}$ e $n = a^2 + t_a(n)$. Em particular, $\theta_a(n) \equiv \pi \pmod{2\pi} \iff r = 2a \iff \lfloor r/a \rfloor = 2 \iff n + 1 = (a+1)^2$. Para cada $1 \le j \le a$, $\theta_j(n+1) - \theta_j(n) \equiv \frac{\pi}{2j} \pmod{2\pi}$, e quando $n + 1 = (a+1)^2$ a nova coordenada nasce em $\theta_{a+1}((a+1)^2) = 0$.
+\end{proof}
+
+\begin{warningbox}{Refuta\c{c}\~ao do Crit\'erio de $270^\circ$ para o Nascimento (\texttt{LayerClocks.future\_plateau})}
+Prolongando retroativamente a seta retida da camada futura $j = a + 1$ para $j^2 - j \le n < j^2$, tem-se $\lfloor n/j \rfloor - j = -1 \equiv 3 \pmod 4$ ($270^\circ$) em todas as $j$ colunas consecutivas — um plat\^o que n\~ao seleciona $B = 1$ para $j \ge 2$. Na cadeia m\'ovel abaixo, testar se a \'ultima seta aponta para $270^\circ$ tamb\'em falha nos dois sentidos: em $6 \to 7$ ela marca $270^\circ$ sem nascimento ($B = 3$), e em $8 \to 9$ ela marca $180^\circ$ imediatamente antes do nascimento ($B = 1$). Em \resref{EXP-0019} ($n \le 10^5$), $q_a(n) = 2$ ($180^\circ$) acertou $315/315$ nascimentos, contra $25\,084$ falsos positivos da extens\~ao a $270^\circ$.
+\end{warningbox}
+
+\section{Rigidez Rotacional e Energia de Deforma\c{c}\~ao \texorpdfstring{$D(n)$}{D(n)}}
+
+Na \textbf{cadeia m\'ovel}, cada camada $1 \le a \le \lfloor\sqrt{n}\rfloor$ nasce em $n = a^2$ apontando para a direita ($\mathrm{R} = 1$) e herda todos os quartos de volta das camadas $1 \le j \le a$:
+\begin{equation}\label{eq:moving-heading}
+  v_a(n) := \ii^{\,\sum_{j=1}^{a} \left(\lfloor n/j \rfloor - \lfloor a^2/j \rfloor\right)} \in \{1, \ii, -1, -\ii\}.
+\end{equation}
+Para $n \ge 2$, com $m := \lfloor\sqrt{n-1}\rfloor$ e $b(n) := \lfloor\sqrt{n}\rfloor - m \in \{0, 1\}$, definimos a \textbf{energia de deforma\c{c}\~ao} na chegada a $n$ por
+\begin{equation}\label{eq:D-energy}
+  D(n) := b(n) + \sum_{a=1}^{m} \bigl|v_a(n) - \ii\, v_a(n-1)\bigr|^2 \in \N.
+\end{equation}
+A transi\c{c}\~ao $(n-1) \to n$ \'e chamada \textbf{r\'igida} quando a cadeia completa preserva seu tamanho ($b(n) = 0$) e gira globalmente $+90^\circ$ ($v_a(n) = \ii\, v_a(n-1)$ para todo $1 \le a \le m$), ou seja, $D(n) = 0$.
+
+\begin{formaltheorem}{THM-0030}{Rigidez Rotacional e N\'iveis $0, 1, 2$ de $D(n)$}
+Para todo inteiro $n \ge 2$, ponha $m = \lfloor\sqrt{n-1}\rfloor$, $c_a(n) := \#\{j : 2 \le j \le a,\; j \mid n\}$ e $w(c) := |\ii^c - 1|^2 \in \{0, 2, 4\}$ (peri\'odico $(0, 2, 4, 2)$ segundo $c \bmod 4$). Ent\~ao:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Lema dos giros e paridade:} $v_a(n) = \ii^{1 + c_a(n)} v_a(n-1)$, $D(n) = b(n) + \sum_{a=1}^{m} w(c_a(n))$, e $D(n)$ \'e \'impar se, e somente se, $n$ \'e quadrado perfeito.
+  \item \textbf{N\'ivel $0$ (primalidade):} $D(n) = 0 \iff n \in \PP$ (a rigidez global de $+90^\circ$ da cadeia completa caracteriza exatamente os primos).
+  \item \textbf{N\'ivel $1$ (quadrados de primos):} $D(n) = 1 \iff \exists p \in \PP,\; n = p^2$ (OEIS \texttt{A001248}~\cite{oeis_A001248}).
+  \item \textbf{F\'ormula semiprima e N\'ivel $2$:} para quaisquer primos distintos $p < q$, $D(pq) = 2(\lfloor\sqrt{pq}\rfloor - p + 1)$. Ademais,
+  \[
+    D(n) = 2 \;\iff\; n \in \{6, 8\} \;\text{ ou }\; n = p(p+2) \text{ com } p, p+2 \in \PP
+  \]
+  (produtos de primos g\^emeos, OEIS \texttt{A037074}~\cite{oeis_A037074}).
+  \item \textbf{Somas acumuladas:} $J(n) := c_m(n) = \lfloor\tau(n)/2\rfloor - 1$ e $\sum_{n=2}^X D(n) = \lfloor\sqrt{X}\rfloor - 1 + 2H_1(X) + 4H_2(X) + 2H_3(X) = O(X^{3/2})$.
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{FormalText}\textbf{Certifica\c{c}\~ao Lean~4:} \texttt{D\_zero\_iff\_prime}, \texttt{D\_one\_iff\_prime\_sq}, \texttt{D\_two\_iff}, \texttt{D\_mul\_primes}, \texttt{D\_odd\_iff\_isSquare}, \texttt{D\_eq\_birth\_add\_weightSum} em \texttt{LayerClocks.lean} e \texttt{LayerDeformation.lean}; \texttt{verifiedCommit = b6b964b}; axiomas: \texttt{[propext, Classical.choice, Quot.sound]}.}
+\end{formaltheorem}
+
+\begin{proof}
+Para cada $1 \le j \le a$, $\lfloor n/j \rfloor - \lfloor (n-1)/j \rfloor = \ind{j \mid n}$. Como $1 \mid n$, somar de $j = 1$ a $a$ d\'a $1 + c_a(n)$, provando $v_a(n) = \ii^{1 + c_a(n)} v_a(n-1)$ e $D(n) = b(n) + \sum_{a=1}^m w(c_a(n))$. Como todo $w(c) \in \{0, 2, 4\}$ \'e par e $b(n) \in \{0, 1\}$, $D(n)$ \'e \'impar se e somente se $b(n) = 1$, isto \'e, $n$ \'e quadrado perfeito.
+
+Como $c_1(n) = 0$ e $c_a(n) - c_{a-1}(n) \in \{0, 1\}$, se $n$ possuir algum divisor em $[2, m]$, seu menor elemento $p = \minFac(n)$ satisfaz $c_p(n) = 1$, donde $w(c_p(n)) = 2 > 0$ (nunca se salta de $0$ a um m\'ultiplo de $4$). Logo $\sum_{a=1}^m w(c_a(n)) = 0$ equivale a $n$ n\~ao ter divisor em $[2, m]$. Assim:
+\begin{itemize}[leftmargin=1.5em]
+  \item $D(n) = 0 \iff b(n) = 0$ ($m = \lfloor\sqrt{n}\rfloor$) e nenhum divisor em $[2, \lfloor\sqrt{n}\rfloor] \iff n \in \PP$ (inclusive $n = 2, 3$ onde $[2, 1] = \emptyset$).
+  \item $D(n) = 1 \iff b(n) = 1$ ($n = k^2, k \ge 2, m = k-1$) e nenhum divisor de $k^2$ em $[2, k-1] \iff k \in \PP$.
+  \item Para $n = pq$ com $p < q$ primos, $b(pq) = 0$, $p \le m = \lfloor\sqrt{pq}\rfloor < q$ e $d_1 = p$ \'e o \'unico divisor em $[2, m]$, dando $D(pq) = (m - p + 1) w(1) = 2(m - p + 1)$.
+  \item Se $D(n) = 2$, ent\~ao $b(n) = 0$, $m = \lfloor\sqrt{n}\rfloor$ e $p = \minFac(n) \le m$. Se $p + 1 \le m$, ent\~ao $c_{p+1}(n) \in \{1, 2\} \implies w(c_p) + w(c_{p+1}) \ge 4$, absurdo. Logo $m = p$, de modo que $n = pq$ com $p^2 < pq < (p+1)^2 \implies q \in \{p+1, p+2\}$. Se $p = 2$, $n \in \{6, 8\}$; se $p \ge 3$ \'impar, $q = p+1$ \'e par (contradizendo $\minFac(n) = p$), restando $q = p+2$, que \'e for\c{c}osamente primo (sen\~ao seu menor fator primo $r \le \sqrt{p+2} < p$ dividiria $n$). A rec\'iproca segue diretamente de $D(6) = D(8) = 2$ e de \eqref{eq:D-energy} com $\lfloor\sqrt{p(p+2)}\rfloor = p$.
+\end{itemize}
+As somas acumuladas decorrem de $0 \le D(n) \le 1 + 4(m - 1)$ e da contagem de divisores internos em $[2, m]$.
+\end{proof}
+
+\input{figures/fig-moving-chain}
+
+\section{Previs\~ao das Chegadas R\'igidas entre Quadrados Consecutivos}
+
+Para cada camada nascida $1 \le j \le a = \lfloor\sqrt{n}\rfloor$, definimos a \textbf{espera} at\'e o seu pr\'oximo giro local pr\'oprio por
+\[
+  w_j(n) := j - (t_j(n) \bmod j) = j - (n \bmod j) \in \{1, \ldots, j\}.
+\]
+
+\begin{formaltheorem}{THM-0034}{Rel\'ogios das Camadas e Previs\~ao do Giro R\'igido at\'e o Pr\'oximo Quadrado}
+Para todo $n \ge 1$, escreva $a = \lfloor\sqrt{n}\rfloor$, $S = (a+1)^2$ e $B = S - n$. Ent\~ao:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Passo imediato:} $D(n + 1) = 0 \iff B > 1 \;\land\; \forall j \in \{2, \ldots, a\},\; w_j(n) > 1$.
+  \item \textbf{Todo o intervalo antes do quadrado seguinte:} para todo inteiro $1 \le h < B$, s\~ao equivalentes:
+  \begin{align*}
+    D(n + h) = 0
+    &\iff \forall j \in \{2, \ldots, a\},\; h \not\equiv w_j(n) \pmod j\\
+    &\iff \forall j \in \{2, \ldots, a\},\; B - h \not\equiv S \pmod j.
+  \end{align*}
+  \item \textbf{Bloqueio na fronteira:} em $h = B$ tem-se $n + B = S$ e $D(S) \ge 1 > 0$; as setas antigas giram juntas em $S$ se, e somente se, $a + 1 \in \PP$ ($D(S) = 1$).
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{FormalText}\textbf{Certifica\c{c}\~ao Lean~4:} \texttt{rigid\_iff\_clocks}, \texttt{forecast\_before\_birth}, \texttt{forecast\_from\_last}, \texttt{boundary\_blocked}, \texttt{old\_iff\_prime\_or\_prime\_square} em \texttt{LayerClocks.lean}; \texttt{verifiedCommit = b6b964b}; axiomas: \texttt{[propext, Classical.choice, Quot.sound]}.}
+\end{formaltheorem}
+
+\begin{proof}
+Para $1 \le h < B$, vale $a^2 < n + h < (a+1)^2$, logo $\lfloor\sqrt{n+h}\rfloor = \lfloor\sqrt{n+h-1}\rfloor = a$ e $b(n+h) = 0$. Pelo Teorema~\resref{THM-0030}, $D(n+h) = 0$ equivale a $j \nmid (n+h)$ para todo $2 \le j \le a$. Como $w_j(n) \equiv -n \pmod j$ e $n + h = S - (B - h)$, valem $j \mid (n+h) \iff h \equiv w_j(n) \pmod j \iff B - h \equiv S \pmod j$, provando (2) e (1) (com $h = 1$). Por fim, (3) decorre de $b(S) = 1$ e do Teorema~\resref{THM-0030}(3).
+\end{proof}
+
+\begin{openquestion}{OPN-0003}{Conjectura de Legendre (Problema Aberto Cl\'assico)}
+Para todo inteiro positivo $a \ge 1$, existe ao menos um n\'umero primo $p$ satisfazendo $a^2 < p < (a + 1)^2$? O Teorema~\resref{THM-0034} traduz exatamente a exist\^encia desse primo para a exist\^encia de um passo livre $1 \le h < B$ nas congru\^encias dos rel\'ogios $w_j$, mas \textbf{n\~ao} estabelece a exist\^encia de tal passo; a conjectura de Legendre permanece integralmente em aberto.
+\end{openquestion}
+
+\section{Dist\^ancia entre Primos \'Impares e Classifica\c{c}\~ao do N\'ivel 4}
+
+\begin{formaltheorem}{THM-0035}{Dist\^ancia entre Primos Dados e Deforma\c{c}\~ao Total da Cadeia}
+\begin{enumerate}[leftmargin=1.8em]
+  \item Sejam $p < q$ primos \'impares (consecutivos ou n\~ao) e $h := (q - p)/2 \in \Zpos$. Ent\~ao $D(pq) \le q - p$, e valem as equival\^encias exatas:
+  \[
+    D(pq) = q - p
+    \;\iff\; (h - 1)^2 \le 2p
+    \;\iff\; \sqrt{q} - \sqrt{p} \le \sqrt{2}
+  \]
+  (com desigualdades estritas equivalentes, pois $2p \equiv 2 \pmod 4$ nunca \'e quadrado). Para o caso excepcional $p = 2$, a igualdade \textbf{nunca} ocorre: $D(2q) \neq q - 2$ para todo primo \'impar $q$ (pois $D(2q)$ \'e par e $q - 2$ \'e \'impar; ex.: $D(6) = 2 > 1$).
+  \item Para todo inteiro $n \ge 2$, tem-se
+  \[
+    D(n) = 4 \;\iff\; n \in \{10, 14\} \;\text{ ou }\; n = p(p+4) \text{ com } p, p+4 \in \PP
+  \]
+  (produtos de primos separados por quatro, OEIS \texttt{A143206}~\cite{oeis_A143206}, fatores em \texttt{A023200}/\texttt{A046132}~\cite{oeis_A023200,oeis_A046132}).
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{FormalText}\textbf{Certifica\c{c}\~ao Lean~4:} \texttt{D\_mul\_odd\_primes\_le}, \texttt{D\_mul\_odd\_primes\_eq\_sub\_iff}, \texttt{D\_mul\_odd\_primes\_eq\_sub\_iff\_sqrt}, \texttt{D\_mul\_two\_prime\_ne\_gap}, \texttt{D\_four\_iff} em \texttt{LayerDeformation.lean}; \texttt{verifiedCommit = b6b964b}; axiomas: \texttt{[propext, Classical.choice, Quot.sound]}.}
+\end{formaltheorem}
+
+\begin{proof}
+(1) Ponha $A := p + h = (p + q)/2 \in \Z$. Como $pq = A^2 - h^2 < A^2$, temos $\lfloor\sqrt{pq}\rfloor \le A - 1$. Pela f\'ormula de \resref{THM-0030}(4), $D(pq) = 2(\lfloor\sqrt{pq}\rfloor - p + 1) \le 2(A - p) = q - p$, com igualdade se e somente se $(A - 1)^2 \le pq = A^2 - h^2 \iff h^2 \le 2A - 1 = 2p + 2h - 1 \iff (h - 1)^2 \le 2p$. Por outro lado, $A - \sqrt{pq} = (\sqrt{q} - \sqrt{p})^2/2$, logo $A - 1 \le \sqrt{pq} \iff \sqrt{q} - \sqrt{p} \le \sqrt{2}$. Para $p = 2$, $2q$ n\~ao \'e quadrado, logo $D(2q)$ \'e par (Lema dos giros), enquanto $q - 2$ \'e \'impar.
+
+(2) Se $D(n) = 4$, ent\~ao $b(n) = 0$ ($m = \lfloor\sqrt{n}\rfloor$) e $p = \minFac(n) \le m$ tem $w(c_p) = 2$. Se $m = p$, $D(n) = 2$; se $m \ge p + 2$, $w(c_p) + w(c_{p+1}) + w(c_{p+2}) \ge 6$. Logo $m = p + 1$ e $c_{p+1} = 1$ (isto \'e, $(p+1) \nmid n$). Escrevendo $n = pq$, $(p+1)^2 < pq < (p+2)^2 \iff p + 2 + 1/p < q < p + 4 + 4/p$. Para $p = 2$, $q \in \{5, 7\}$ (excluindo $q = 6$ por $3 \nmid n$) d\'a $n \in \{10, 14\}$; para $p \ge 3$ \'impar, o \'unico \'impar na faixa \'e $q = p + 4$, que \'e necessariamente primo pois nenhum $r < p$ divide $n$. A rec\'iproca segue diretamente de \resref{THM-0030}(4).
+\end{proof}
+
+\begin{openquestion}{OPN-0004}{Conjectura de Andrica (Problema Aberto Cl\'assico)}
+Para todos os primos consecutivos $p_n, p_{n+1}$, vale $\sqrt{p_{n+1}} - \sqrt{p_n} < 1$~\cite{andrica1986}? Como $1 < \sqrt{2}$, a conjectura de Andrica (j\'a verificada incondicionalmente at\'e $p_n < 2^{64}$ por Visser~\cite{visser2018variants,visser2019}) implicaria $D(p_n p_{n+1}) = p_{n+1} - p_n$ para todo par de primos \'impares consecutivos. Para primos n\~ao consecutivos, a igualdade j\'a falha em $pq = 3 \cdot 11 = 33$, onde $D(33) = 6 < 8 = 11 - 3$.
+\end{openquestion}
+
+\section{Hierarquia de Coincid\^encias Geom\'etricas em Compostos}
+
+Definindo a ponta $P(n) := \sum_{a=1}^{\lfloor\sqrt{n}\rfloor} v_a(n) \in \Z[\ii]$ e seu deslocamento quadr\'atico $E(n) := |P(n) - \ii\, P(n-1)|^2$, os tr\^es teoremas seguintes mostram que nem a ponta, nem o suporte n\~ao orientado, nem as multiplicidades orientadas de todas as arestas caracterizam a primalidade.
+
+\begin{informalresult}{THM-0032}{Teorema --- Deforma\c{c}\~ao e Distribui\c{c}\~ao da Ponta em $kp$}
+\begin{enumerate}[leftmargin=1.8em]
+  \item Fora dos quadrados perfeitos, $E(n) \equiv D(n) \pmod 4$; nos quadrados, $E(n)$ \'e \'impar. Logo $E(n) = 0 \implies n$ n\~ao quadrado e $4 \mid D(n)$ (rec\'iproca falsa: $D(24) = 8, E(24) = 4$).
+  \item Se $n$ \'e n\~ao quadrado com uma \'unica articula\c{c}\~ao interna $d \in [2, m]$, ent\~ao $E(n) = 2|T|^2$ onde $T = \sum_{a=d}^m \ii\, v_a(n-1)$ \'e a cauda de refer\^encia, logo $E(n) = 0 \iff T = 0$, e os suportes n\~ao orientados coincidem se e somente se $B \mathbin{\triangle} R(B) \subseteq A$ ($R$ rota\c{c}\~ao de $+90^\circ$ em torno da articula\c{c}\~ao).
+  \item Fixe $k \ge 2$ com $\tau(k) \equiv 1 \pmod 4$, $L = \mmc(1, \ldots, k-1)$ e $M = 4L / \mdc(4L, k)$. Para todo primo $p > k$, $D(kp)$ \'e constante e $E(kp)$ depende apenas de $p \bmod M$. Pelo TNP em progress\~oes aritm\'eticas~\cite{valleepoussin1896,davenport2000}, em $k = 16$ ($D(16p) = 36$, $M = 90\,090$, $\varphi(M) = 17\,280$, $873$ classes com $E = 0$):
+  \[
+    \lim_{x \to \infty} \frac{\#\{16 < p \le x : p \in \PP,\; E(16p) = 0\}}{\#\{16 < p \le x : p \in \PP\}} = \frac{873}{17\,280} = \frac{97}{1920}.
+  \]
+\end{enumerate}
+\end{informalresult}
+
+\begin{proof}
+(1) Cada diferen\c{c}a $\Delta_a = v_a(n) - \ii\,v_a(n-1) = (u_a, w_a) \in \Z^2$ entre passos cardeais cumpre $u_a \equiv w_a \pmod 2$, donde $\langle \Delta_a, \Delta_b \rangle$ \'e par e cada termo cruzado $2\langle \Delta_a, \Delta_b \rangle$ \'e m\'ultiplo de $4$, dando $E(n) \equiv D(n) \pmod 4$ fora dos quadrados; nos quadrados, somar $(1,0)$ altera a paridade de exatamente uma coordenada. (2) Para $a \ge d$, $v_a(n) = \ii(\ii\,v_a(n-1))$, logo $P(n) - \ii\,P(n-1) = (\ii - 1)T$ e $E(n) = 2|T|^2$. (3) Para $p > k$ primo, os divisores internos de $kp$ s\~ao os $\tau(k) - 1$ divisores $> 1$ de $k$, logo $4 \mid (\tau(k)-1)$ fixa todas as setas $a \ge k$, e $4j \mid kM$ para todo $1 \le j < k$ torna o prefixo peri\'odico m\'odulo $M$; a equidistribui\c{c}\~ao dos primos nas $\varphi(M)$ classes reduzidas~\cite{valleepoussin1896} conclui a densidade $873/17\,280 = 97/1920$.
+\end{proof}
+
+\begin{informalresult}{THM-0031}{Teorema --- Infinitude de Coincid\^encias da Ponta e dos Segmentos}
+Seja $L = \mmc(1, \ldots, 44)$. Para todo primo $p \ge 3\,229$ com $p \equiv 3\,229 \pmod L$ (infinitos pelo teorema de Dirichlet~\cite{dirichlet1837}, pois $3\,229 > 44$ \'e primo), o composto $n = 16p$ satisfaz $D(n) = 36$, $E(n) = 0$ e percorre exatamente o mesmo conjunto de segmentos unit\'arios n\~ao orientados que a cadeia anterior girada em $+90^\circ$, mas em ordem distinta nas $15$ primeiras setas.
+\end{informalresult}
+
+\begin{proof}
+Para $p \ge 3\,229$, $m = \lfloor 4\sqrt{p}\rfloor \ge 227 \ge 44$, os divisores internos s\~ao $\{2, 4, 8, 16\}$ ($D = 36$) e $4j \mid 16(p - 3\,229)$ para todo $1 \le j \le 44$ preserva exatamente as $44$ primeiras setas frente ao caso-base certificado $n_0 = 16 \cdot 3\,229 = 51\,664$ (Ap\^endice~\ref{app:certificados}), onde ambas as cadeias alcan\c{c}am $(0,1)$ na seta $15$, $(-1,1)$ na seta $44$, cobrem os mesmos $16$ segmentos n\~ao orientados e coincidem passo a passo para $a \ge 45$.
+\end{proof}
+
+\begin{informalresult}{THM-0033}{Teorema --- A Mesma Cruz em Outra Ordem (Multiplicidades Orientadas)}
+\begin{enumerate}[leftmargin=1.8em]
+  \item Em qualquer composto n\~ao quadrado com uma \'unica articula\c{c}\~ao interna $d$, uma cauda de comprimento $L_{\mathrm{cauda}} = m - d + 1$ que preserve as multiplicidades das arestas satisfaz $4 \mid L_{\mathrm{cauda}}$ e $L_{\mathrm{cauda}} \ge 8$.
+  \item Existem compostos ($D(n) = 16 > 0$) cuja cadeia m\'ovel preserva integralmente cada aresta unit\'aria, sua orienta\c{c}\~ao e sua multiplicidade exata ap\'os o giro de refer\^encia: especificamente, os tr\^es semiprimos $n = p(p+16)$ com $p \in \{329\,587,\; 759\,553,\; 993\,121\}$.
+\end{enumerate}
+\end{informalresult}
+
+\begin{proof}
+(1) O ponto m\'edio de qualquer aresta unit\'aria de $\Z^2$ possui exatamente uma coordenada semi-inteira, nunca coincidindo com a articula\c{c}\~ao inteira $z_0$; logo cada \'orbita sob $+90^\circ$ em torno de $z_0$ tem tamanho $4$, exigindo $4 \mid L_{\mathrm{cauda}}$. Se $L_{\mathrm{cauda}} = 4$, o suporte \'e uma estrela de $4$ bra\c{c}os com multiplicidade $1$; ap\'os alcan\c{c}ar uma folha de grau $1$, o pr\'oximo passo \'e obrigado a retornar pelo mesmo bra\c{c}o (multiplicidade $\ge 2$), absurdo. Logo $L_{\mathrm{cauda}} \ge 8$. (2) Para $p > 24$ e $q = p+16$ primos, $m = p + 7$, a \'unica articula\c{c}\~ao \'e $p$ e a cauda tem comprimento $8$ ($D = 16$). O c\'alculo exato por pisos inteiros (Ap\^endice~\ref{app:certificados}, reproduzido de forma cega em \texttt{REV-0023} / \resref{EXP-0018}) certifica que nos tr\^es casos ambas as caudas percorrem exatamente uma vez cada uma das $8$ arestas orientadas da cruz unit\'aria centrada em $z_0$ (Figura~\ref{fig:cross-8steps}).
+\end{proof}
+
+\input{figures/fig-cross-8steps}
+
+\section{S\'intese Experimental, Quest\~ao Aberta \texttt{QST-0012} e Nota da Escada Diagonal}
+
+Todos os cinco experimentos can\^onicos das rota\c{c}\~oes discretas foram reproduzidos independentemente em Python e Node.js com $0$ discrep\^ancias (incluindo auditoria cega de \resref{EXP-0018} em \texttt{REV-0023}):
+
+\begin{expbox}{EXP-0016}{Distribui\c{c}\~ao e Colis\~oes de $D(n)$ at\'e $100\,000$}{Verificado Informalmente}
+\resanchor{EXP-0017}\resanchor{EXP-0018}\resanchor{EXP-0019}\resanchor{EXP-0020}%
+Consolidamos na Tabela~\ref{tab:exp-rotacoes} os cinco experimentos can\^onicos auditados de \resref{THM-0030}--\resref{THM-0035} (\resref{EXP-0016}, \resref{EXP-0017}, \resref{EXP-0018}, \resref{EXP-0019} e \resref{EXP-0020}). \textit{Verifica\c{c}\~oes finitas exatas — n\~ao substituem prova universal.}
+\end{expbox}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}p{1.65cm}>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+\toprule
+\textbf{ID} & \textbf{Escala verificada} & \textbf{Principais resultados exatos reproduzidos (0 discrep\^ancias)}\\
+\midrule
+\resref{EXP-0016} & $2 \le n \le 10^5$ (\resref{THM-0030}) & $9\,592$ primos ($D=0$); $65$ ($D=1$); $22$ ($D=2$); $\sum D = 40\,984\,643$; $\sum J = 483\,218$.\\
+\resref{EXP-0017} & $2 \le n \le 10^6$, mod $90\,090$ & $873/17\,280 = 97/1920$ em $16p$; at\'e $10^6$: $1\,055$ pontas, $23$ suportes e $0$ multiplicidades.\\
+\resref{EXP-0018} & $p \in \{329587, 759553, 993121\}$ & Auditoria cega confirmou os $3$ certificados de $8$ passos ($D=16, E=0$, mult.\ $1$ nas $8$ arestas).\\
+\resref{EXP-0019} & $2 \le n \le 10^5$ + Zeta Lab & $20\,996\,790$ pares de previs\~ao exatos; $315/315$ nascimentos em $180^\circ$ vs.\ $25\,084$ falsos em $270^\circ$.\\
+\resref{EXP-0020} & $4\,371$ pares \'impares $\le 500$ & $598$ igualdades, $3\,773$ desigualdades estritas ($0$ viola\c{c}\~oes); $21$ casos $D=4$ at\'e $10^5$.\\
+\bottomrule
+\end{tabularx}
+\caption{Experimentos exatos auditados da teoria das rota\c{c}\~oes discretas (\resref{EXP-0016}--\resref{EXP-0020}).}
+\label{tab:exp-rotacoes}
+\end{table}
+
+\begin{openquestion}{QST-0012}{Deforma\c{c}\~ao Acumulada e Coincid\^encias com Uma Articula\c{c}\~ao}
+(i) Existe constante assint\'otica expl\'icita $\lim_{X\to\infty} X^{-3/2}\sum_{n=2}^X D(n)$, e qual \'e a distribui\c{c}\~ao limite de $D(n)/\sqrt{n}$? (ii) Existem infinitos compostos com uma \'unica articula\c{c}\~ao interna (como $713 = 23\cdot 31$) preservando ponta e suporte, e existem infinitas cruzes preservando multiplicidades orientadas como em \resref{THM-0033}? Qual \'e o menor inteiro $n$ com preserva\c{c}\~ao de multiplicidades acima de $10^6$?
+\end{openquestion}
+
+\paragraph{Nota aberta sobre a escada diagonal e extens\~ao helicoidal (\texttt{INB-0043}).}
+Em nota de trabalho explorat\'oria registrada em \texttt{INB-0043} (sem promo\c{c}\~ao de estado), liga-se $(1, n)$ a $(n, 1)$ por uma escada de $n - 1$ degraus ret\^angulos de hipotenusa $\sqrt{2}$, com dist\^ancia diagonal $L = (n-1)\sqrt{2}$ e fase da primeira camada $\Theta = (n-1)\frac{\pi}{2}$. Levantando cada volta unit\'aria em altura $z = (n-1)/4$ sobre o c\'irculo auxiliar de raio $r = 2\sqrt{2}/\pi$, obt\'em-se a h\'elice espacial $H(t) = \bigl(r\cos(\frac{\pi t}{2}),\, r\sin(\frac{\pi t}{2}),\, \frac{t}{4}\bigr)$ que separa inteiros congruentes m\'odulo $4$ ($1, 5, 9, \ldots$). Todavia, como mostra a identidade $n + 1 - (a+b) = (a-1)(b-1)$ para $ab = n$ (Figura~\ref{fig:staircase-4vs6}), o par $(2, 2)$ em $n = 4$ \'e o \textbf{\'unico} par divisor pr\'oprio que repousa sobre a reta inferior $x + y = n$; para $n \ge 6$ (ex.: $(2, 3)$ em $n = 6$), todos os divisores internos ficam estritamente fora da faixa $[n, n+1]$, permanecendo em aberto como transportar esses pares interiores para a h\'elice.
+
+\input{figures/fig-staircase-4vs6}

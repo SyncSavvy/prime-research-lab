@@ -1,0 +1,79 @@
+% ==============================================================================
+% fig-multiplicative-lattice.tex — Projeção do monoide N^(P) e adição transportada
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Painel A: Plano (e_2, e_3) com translações T_2 e T_3
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south west, font=\small\bfseries\color{LabNavy}] at (-0.3, 4.15) {(a) Proje\c{c}\~ao $(e_2, e_3)$ e $T_2, T_3$};
+    \draw[LabLightRule, step=1.1] (0,0) grid (3.5,3.5);
+    \draw[LabNavy, line width=0.9pt, ->] (0,0) -- (3.85,0) node[right, font=\scriptsize] {$\nu_2(n)$ ($T_2$)};
+    \draw[LabNavy, line width=0.9pt, ->] (0,0) -- (0,3.85) node[above, font=\scriptsize] {$\nu_3(n)$ ($T_3$)};
+
+    % Pontos da malha com rótulos n = 2^a 3^b
+    \foreach \a/\x in {0/0, 1/1.1, 2/2.2, 3/3.3} {
+      \foreach \b/\y in {0/0, 1/1.1, 2/2.2, 3/3.3} {
+        \fill[LabSteel!70!white] (\x,\y) circle (2.1pt);
+      }
+    }
+    % Valores selecionados
+    \node[below left, font=\scriptsize] at (0,0) {$1$};
+    \node[below, font=\scriptsize] at (1.1,-0.08) {$2$};
+    \node[below, font=\scriptsize] at (2.2,-0.08) {$4$};
+    \node[below, font=\scriptsize] at (3.3,-0.08) {$8$};
+    \node[left, font=\scriptsize] at (-0.08,1.1) {$3$};
+    \node[left, font=\scriptsize] at (-0.08,2.2) {$9$};
+    \node[left, font=\scriptsize] at (-0.08,3.3) {$27$};
+    \node[above right, font=\scriptsize, color=LabNavy] at (1.1,1.1) {$6$};
+    \node[above right, font=\scriptsize, color=LabNavy] at (2.2,1.1) {$12$};
+    \node[above right, font=\scriptsize, color=LabNavy] at (1.1,2.2) {$18$};
+    \node[above right, font=\scriptsize, color=LabNavy] at (2.2,2.2) {$36$};
+
+    % Setas comutativas T_2 e T_3 formando o retângulo 1 -> 2 -> 6 e 1 -> 3 -> 6
+    \draw[InformalBorder, line width=1.4pt, ->] (0.08,0) -- (1.02,0) node[midway, above, font=\scriptsize] {$T_2$};
+    \draw[FormalBorder, line width=1.4pt, ->] (1.1,0.08) -- (1.1,1.02) node[midway, right, font=\scriptsize] {$T_3$};
+    \draw[FormalBorder, line width=1.1pt, dashed, ->] (0,0.08) -- (0,1.02) node[midway, right, font=\scriptsize] {$T_3$};
+    \draw[InformalBorder, line width=1.1pt, dashed, ->] (0.08,1.1) -- (1.02,1.1) node[midway, above, font=\scriptsize] {$T_2$};
+    \draw[InformalBorder, line width=1.2pt, ->] (1.18,1.1) -- (2.12,1.1) node[midway, below, font=\scriptsize] {$T_2$};
+    \fill[FormalBorder] (1.1,1.1) circle (3pt);
+  \end{scope}
+
+  % Painel B: Adição transportada em 3D (e_2, e_3, e_5): v(2) \oplus v(3) = e_5
+  \begin{scope}[xshift=7.8cm, yshift=0.35cm]
+    \node[anchor=south west, font=\small\bfseries\color{LabNavy}] at (-0.9, 3.8) {(b) Emerg\^encia de suporte sob $\oplus$};
+    % Eixos 3D isométricos
+    \coordinate (O) at (1.3,0.65);
+    \coordinate (X) at ($(O)+(2.75,0)$);
+    \coordinate (Y) at ($(O)+(0,2.75)$);
+    \coordinate (Z) at ($(O)+(-1.45,-1.05)$);
+
+    \draw[LabNavy, line width=0.9pt, ->] (O) -- (X) node[right, font=\scriptsize] {$e_2$ ($p=2$)};
+    \draw[LabNavy, line width=0.9pt, ->] (O) -- (Y) node[above, font=\scriptsize] {$e_3$ ($p=3$)};
+    \draw[ProposedBorder, line width=1.0pt, ->] (O) -- (Z) node[below left, font=\scriptsize] {$e_5$ ($p=5$)};
+
+    % Vetores v(2), v(3), v(6)=v(2)+v(3) e v(5)=v(2)\oplus v(3)
+    \coordinate (V2) at ($(O)+(1.8,0)$);
+    \coordinate (V3) at ($(O)+(0,1.8)$);
+    \coordinate (V6) at ($(O)+(1.8,1.8)$);
+    \coordinate (V5) at ($(O)+(-1.05,-0.76)$);
+
+    \draw[LabLightRule, dashed] (V2) -- (V6) -- (V3);
+    \draw[InformalBorder, line width=1.4pt, ->] (O) -- (V2);
+    \draw[FormalBorder, line width=1.4pt, ->] (O) -- (V3);
+    \draw[LabSteel, line width=1.1pt, dotted, ->] (O) -- (V6);
+    \draw[ProposedBorder, line width=1.7pt, ->] (O) -- (V5);
+
+    \fill[LabNavy] (O) circle (2pt) node[below right, font=\scriptsize, xshift=1pt, yshift=-1pt] {$0$};
+    \fill[InformalBorder] (V2) circle (2.6pt) node[below, font=\scriptsize, yshift=-2pt] {$v(2)=e_2$};
+    \fill[FormalBorder] (V3) circle (2.6pt) node[above right, font=\scriptsize, xshift=1pt] {$v(3)=e_3$};
+    \fill[LabSteel] (V6) circle (2.6pt) node[above right, font=\scriptsize] {$v(6)=e_2+e_3$};
+    \fill[ProposedBorder] (V5) circle (3pt) node[below right, font=\scriptsize, xshift=4pt, yshift=-2pt] {$v(2)\oplus v(3)=v(5)=e_5$};
+
+    % Arco curvo destacando o salto não-linear (curva limpa por cima/esquerda)
+    \draw[ProposedBorder, dashed, line width=0.9pt, ->] (V6) to[bend right=38] node[midway, above left, font=\scriptsize, align=right, fill=white, inner sep=1pt] {salto n\~ao-linear\\para novo eixo} (V5);
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometria do monoide comutativo livre $M = \N^{(\PP)}$: (a) na proje\c{c}\~ao $(e_2, e_3)$, a multiplica\c{c}\~ao por primos age por transla\c{c}\~oes comutativas $T_2, T_3$ (\resref{LEM-0001}); (b) em contraste, a adi\c{c}\~ao transportada $v(2)\oplus v(3) = v(5) = e_5$ (\resref{DEF-0004}) projeta a soma para fora do subplano $\langle e_2, e_3\rangle$, ilustrando a emerg\^encia obrigat\'oria de suportes primos disjuntos (\resref{LEM-0002}).}
+\label{fig:multiplicative-lattice}
+\end{figure}
