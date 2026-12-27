@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T01:02:00-03:00",
+  "updatedAt": "2026-12-27T20:20:18.709Z",
   "items": [
     {
       "id": "DEF-0001",
@@ -4519,7 +4519,7 @@
       "originalityAssessment": "reformulacao",
       "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
       "docSlug": "investigations/inv-0010-sieve-energy-correlations",
-      "proofPath": null,
+      "proofPath": "research/theorems/THM-0021.md",
       "formalization": {
         "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
         "declaration": "PrimeLab.Geometry.sieve_law_of_total_variance",
@@ -4536,8 +4536,8 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-15T09:10:00-03:00",
-      "updatedAt": "2026-12-15T09:10:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-27T01:45:00-03:00",
+      "revision": 2,
       "reviewStatus": "APPROVED",
       "relatedIssues": [
         "#42"
@@ -4553,7 +4553,7 @@
       "title": "Recorrência Exata para p ≥ H e Fórmula de Correlações Periódicas CRT",
       "domain": "analytic-number-theory",
       "researchLine": 11,
-      "statement": "Para todo Q livre de quadrados e primo p ∤ Q com p ≥ H ≥ 1, vale a recorrência fechada E_{Qp}(H) = E_Q(H) + (pH/ρ_Q − H² − E_Q(H))/(p−1)² (em particular E_Q(1) = 1/ρ_Q − 1). Para qualquer p e H, E_Q(H) = H/ρ_Q − H + 2 ∑_{d=1}^{H-1} (H − d)(G_Q(d) − 1). A recorrência fechada falha estritamente para p < H (contraexemplo: H = 30, Q = 30, p = 7).",
+      "statement": "Para todo Q livre de quadrados e primo p ∤ Q com p ≥ H ≥ 1, vale a recorrência fechada E_{Qp}(H) = E_Q(H) + (pH/ρ_Q − H² − E_Q(H))/(p−1)² (em particular E_Q(1) = 1/ρ_Q − 1). Para qualquer p e H, E_Q(H) = H/ρ_Q − H + 2 ∑_{d=1}^{H-1} (H − d)(G_Q(d) − 1). A recorrência fechada pode falhar para p < H (contraexemplo: H = 30, Q = 30, p = 7).",
       "assumptions": [
         "Q ≥ 1 livre de quadrados",
         "p primo com p ∤ Q",
@@ -4583,7 +4583,7 @@
       "originalityAssessment": "derivado",
       "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
       "docSlug": "investigations/inv-0010-sieve-energy-correlations",
-      "proofPath": null,
+      "proofPath": "research/theorems/THM-0021.md",
       "formalization": {
         "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
         "declaration": "PrimeLab.Geometry.sieve_recurrence_p_ge_H",
@@ -4606,14 +4606,15 @@
         }
       ],
       "createdAt": "2026-12-15T09:10:00-03:00",
-      "updatedAt": "2026-12-15T09:10:00-03:00",
-      "revision": 1,
-      "reviewStatus": "APPROVED",
+      "updatedAt": "2026-12-27T01:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "PENDING",
       "relatedIssues": [
         "#42"
       ],
       "relatedPRs": [],
       "nextSteps": [
+        "Revisar a ressalva de colisões no caso p < H. Para Q = 2, p = 3 e H = 4 a recorrência ainda vale.",
         "Verificar aprovação do CI Lean no PR."
       ]
     },
@@ -4652,7 +4653,7 @@
       "originalityAssessment": "conhecido",
       "docPath": "src/content/docs/investigations/inv-0010-sieve-energy-correlations.mdx",
       "docSlug": "investigations/inv-0010-sieve-energy-correlations",
-      "proofPath": null,
+      "proofPath": "research/theorems/THM-0022.md",
       "formalization": {
         "file": "formal/PrimeLab/Geometry/SieveEnergyCRT.lean",
         "declaration": "PrimeLab.Geometry.norm_corr_single_prime_factors",
@@ -4675,8 +4676,8 @@
         }
       ],
       "createdAt": "2026-12-15T09:10:00-03:00",
-      "updatedAt": "2026-12-15T09:10:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-27T01:45:00-03:00",
+      "revision": 2,
       "reviewStatus": "APPROVED",
       "relatedIssues": [
         "#42"
