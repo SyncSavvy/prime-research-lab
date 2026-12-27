@@ -58,4 +58,8 @@ for s in (3,5,7):
         mult = lcm(a.denominator,b.denominator)
         low,high = sorted(mult*(a*z+b) for z in (lo,hi))
         assert low>0
-        print(s,r,mult,float(low),float(high))
+        A, B = int(mult*a), int(mult*b)
+        common = gcd(A, B)
+        assert common > 0
+        print(s,r,mult,float(low),float(high), 'gcd',common,
+              'primitive interval',float(low/common),float(high/common))

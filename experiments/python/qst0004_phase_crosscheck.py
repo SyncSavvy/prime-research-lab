@@ -41,6 +41,7 @@ for q, expected in [(2,(1818863,3644955,843672)), (32,(2431241,2841313,726016))]
         if not j:
             continue
         p = largest[j]
+        # Subfamília de REV-0018: m=p*u com p>q*u; isso implica v_p(m)=1.
         u = (2*j+1)//p
         if p > q*u:
             dom += 1

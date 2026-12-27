@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T01:45:00-03:00",
+  "updatedAt": "2026-12-27T02:05:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5456,9 +5456,9 @@
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "VERIFIED_INFORMALLY",
+      "status": "FORMALLY_VERIFIED",
       "editorialStatus": "PUBLISHED",
-      "formalizationStatus": "IN_PROGRESS",
+      "formalizationStatus": "VERIFIED",
       "dependencies": [
         "DEF-0005"
       ],
@@ -5472,6 +5472,8 @@
         "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
         "research/reviews/2026-12-25-REV-0019.md",
         "research/reviews/2026-12-26-REV-0020.md",
+        "research/reviews/2026-12-27-REV-0021.md",
+        "research/reviews/2026-12-27-REV-0023.md",
         "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
@@ -5490,30 +5492,32 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-27T00:45:00-03:00",
-      "revision": 3,
+      "updatedAt": "2026-12-27T02:05:00-03:00",
+      "revision": 4,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
-        "#61"
+        "#61",
+        "#64",
+        "#65"
       ],
       "nextSteps": [
-        "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado."
+        "Preservar a evidência formal versionada (commit b6b964b sobre 31514dc, 232 declarações) e repetir a auditoria em qualquer alteração formal futura."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerDeformation.lean",
         "declaration": "PrimeLab.Geometry.LayerClocks.D_two_iff",
-        "state": "IN_PROGRESS",
+        "state": "VERIFIED",
         "axioms": [
           "propext",
           "Classical.choice",
           "Quot.sound"
         ],
-        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
-        "verifiedCommit": null,
-        "semanticMatchVerified": false,
-        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Formalização integral dos níveis 0, 1 e 2 sem sorry em LayerClocks.lean + LayerDeformation.lean (D_eq_birth_add_weightSum, D_odd_iff_isSquare, D_zero_iff_prime, D_one_iff_prime_sq, D_mul_primes e D_two_iff). Revisão semântica em REV-0020. Ver escopo e condições de promoção na REV-0021."
+        "lastCheckedAt": "2026-12-27T05:06:44Z",
+        "verifiedCommit": "b6b964b3d44af518ef4213164ca9371b85ea4db0",
+        "semanticMatchVerified": true,
+        "semanticReviewRef": "research/reviews/2026-12-27-REV-0023.md",
+        "notes": "Lean 4.14.0 / Mathlib v4.14.0; lake build e auditoria transitiva de 232/232 declarações aprovados na main (runs 52058879272 em 31514dc e 52055096942 em 01e8d43) e reproduzidos localmente no commit auditado b6b964b3d44af518ef4213164ca9371b85ea4db0 (diff 31514dc..b6b964b altera apenas 1 linha de comentário /-! em LayerDeformation.lean:23, preservando validate-registry.mjs intacto). Cobertura integral do enunciado canônico em LayerClocks.lean + LayerDeformation.lean: D, xy, edgeCost, D_eq_birth_add_weightSum, sqrt_sub_pred_eq_one_iff, D_odd_iff_isSquare, D_zero_iff_prime, D_one_iff_prime_sq, D_two_iff e D_mul_primes. Evidência e auditoria semântica em REV-0020, REV-0021 e REV-0023."
       }
     },
     {
@@ -5922,9 +5926,9 @@
         "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
         "Para a previsão, 1 ≤ h < B. O quadrado seguinte é tratado à parte."
       ],
-      "status": "VERIFIED_INFORMALLY",
+      "status": "FORMALLY_VERIFIED",
       "editorialStatus": "PUBLISHED",
-      "formalizationStatus": "IN_PROGRESS",
+      "formalizationStatus": "VERIFIED",
       "dependencies": [
         "THM-0029",
         "THM-0030"
@@ -5940,6 +5944,8 @@
         "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
         "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean",
         "research/reviews/2026-12-26-REV-0020.md",
+        "research/reviews/2026-12-27-REV-0021.md",
+        "research/reviews/2026-12-27-REV-0023.md",
         "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
@@ -5964,30 +5970,32 @@
         }
       ],
       "createdAt": "2026-12-25T15:56:58-03:00",
-      "updatedAt": "2026-12-27T00:45:00-03:00",
-      "revision": 2,
+      "updatedAt": "2026-12-27T02:05:00-03:00",
+      "revision": 3,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
-        "#61"
+        "#61",
+        "#64",
+        "#65"
       ],
       "nextSteps": [
-        "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado."
+        "Preservar a evidência formal versionada (commit b6b964b sobre 31514dc, 232 declarações) e repetir a auditoria em qualquer alteração formal futura."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
         "declaration": "PrimeLab.Geometry.LayerClocks.forecast_from_last",
-        "state": "IN_PROGRESS",
+        "state": "VERIFIED",
         "axioms": [
           "propext",
           "Classical.choice",
           "Quot.sound"
         ],
-        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
-        "verifiedCommit": null,
-        "semanticMatchVerified": false,
-        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Formalização integral das duas previsões, fronteira bloqueada e exemplos móveis em LayerClocks.lean (42 teoremas públicos). Auditoria semântica independente concluída em REV-0020. Ver escopo e condições de promoção na REV-0021."
+        "lastCheckedAt": "2026-12-27T05:06:44Z",
+        "verifiedCommit": "b6b964b3d44af518ef4213164ca9371b85ea4db0",
+        "semanticMatchVerified": true,
+        "semanticReviewRef": "research/reviews/2026-12-27-REV-0023.md",
+        "notes": "Lean 4.14.0 / Mathlib v4.14.0; lake build e auditoria transitiva de 232/232 declarações aprovados na main (runs 52058879272 em 31514dc e 52055096942 em 01e8d43) e reproduzidos localmente no commit auditado b6b964b3d44af518ef4213164ca9371b85ea4db0 (LayerClocks.lean idêntico byte a byte à main). Cobertura integral em LayerClocks.lean (domínio explícito n ≥ 1): next_square, waitSteps, toBirth, forecast_before_birth, forecast_from_last, boundary_blocked, toBirth_one, birth_iff_held, last_held_le_two, rigid_iff_clocks e old_at_birth. Evidência e auditoria semântica em REV-0020, REV-0021 e REV-0023."
       }
     },
     {
@@ -6057,9 +6065,9 @@
       "assumptions": [
         "Cadeia móvel completa de THM-0030, em estados finais."
       ],
-      "status": "VERIFIED_INFORMALLY",
+      "status": "FORMALLY_VERIFIED",
       "editorialStatus": "PUBLISHED",
-      "formalizationStatus": "IN_PROGRESS",
+      "formalizationStatus": "VERIFIED",
       "dependencies": [
         "THM-0030"
       ],
@@ -6076,6 +6084,8 @@
         "https://oeis.org/A143206",
         "https://arxiv.org/abs/1812.02762",
         "research/reviews/2026-12-26-REV-0020.md",
+        "research/reviews/2026-12-27-REV-0021.md",
+        "research/reviews/2026-12-27-REV-0023.md",
         "papers/arithmetic-rotations/main.tex",
         "https://oeis.org/A023200",
         "https://oeis.org/A046132"
@@ -6101,30 +6111,32 @@
         }
       ],
       "createdAt": "2026-12-25T23:54:00-03:00",
-      "updatedAt": "2026-12-27T00:45:00-03:00",
-      "revision": 2,
+      "updatedAt": "2026-12-27T02:05:00-03:00",
+      "revision": 3,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
-        "#63"
+        "#63",
+        "#64",
+        "#65"
       ],
       "nextSteps": [
-        "Revisar a nova prova para p = 2 e auditar a versão ampliada. Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado."
+        "Preservar a evidência formal versionada (commit b6b964b sobre 31514dc, 232 declarações) e repetir a auditoria em qualquer alteração formal futura."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerDeformation.lean",
         "declaration": "PrimeLab.Geometry.LayerClocks.D_mul_odd_primes_eq_sub_iff_sqrt",
-        "state": "IN_PROGRESS",
+        "state": "VERIFIED",
         "axioms": [
           "propext",
           "Classical.choice",
           "Quot.sound"
         ],
-        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
-        "verifiedCommit": null,
-        "semanticMatchVerified": false,
-        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Formalização integral em LayerDeformation.lean ligando diretamente a definição geométrica LayerClocks.D à fórmula semiprima (D_mul_primes), desigualdade (D_mul_odd_primes_le), equivalência aritmética (D_mul_odd_primes_eq_sub_iff), equivalência real via Real.sqrt (D_mul_odd_primes_eq_sub_iff_sqrt), classificação completa do nível 4 (D_four_iff) e testemunhas (33, 55, 6). A exceção p = 2 é tratada por D_mul_two_prime_ne_gap. Ver escopo e condições de promoção na REV-0021."
+        "lastCheckedAt": "2026-12-27T05:06:44Z",
+        "verifiedCommit": "b6b964b3d44af518ef4213164ca9371b85ea4db0",
+        "semanticMatchVerified": true,
+        "semanticReviewRef": "research/reviews/2026-12-27-REV-0023.md",
+        "notes": "Lean 4.14.0 / Mathlib v4.14.0; lake build e auditoria transitiva de 232/232 declarações aprovados na main (runs 52058879272 em 31514dc, 52055096942 em 01e8d43 e 52053745681 em 59fbfe1) e reproduzidos localmente no commit auditado b6b964b3d44af518ef4213164ca9371b85ea4db0 (diff 31514dc..b6b964b altera apenas 1 linha de comentário /-! em LayerDeformation.lean:23, preservando validate-registry.mjs intacto). Cobertura integral em LayerDeformation.lean ligando diretamente LayerClocks.D a D_mul_primes, D_mul_odd_primes_le, D_mul_odd_primes_eq_sub_iff, odd_primes_gap_cond_iff_sqrt, D_mul_odd_primes_eq_sub_iff_sqrt, D_mul_two_prime_ne_gap (fronteira par p = 2), D_four_iff (nível 4) e D_semiprime_witnesses. Evidência e auditoria semântica em REV-0020, REV-0021 e REV-0023."
       }
     },
     {
