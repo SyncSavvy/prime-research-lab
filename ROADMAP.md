@@ -20,7 +20,8 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Substituir tarifa fixa do orquestrador por configuração específica por modelo (`agents/orchestrator/pricing.ts`) e ampliar o contexto matemático fornecido aos agentes (`agents/orchestrator/context.ts`)
 - [x] Documentar configuração de Branch Protection / Rulesets na `main` para impedir merges com CI reprovado (`CONTRIBUTING.md`, `DEC-0011`)
 - [x] Confirmar aprovação efetiva de `ci-lean.yml` na main após PR #4 (run 49038362059)
-- [ ] Ativar proteção da branch `main` no GitHub (etapa manual administrativa de Mateus Nunes)
+- [x] Ativar proteção da branch `main`: Ruleset #29389691 ativo (confirmado em 27/12/2026), checks estritos, PR obrigatório, sem bypass e bloqueio de force push/exclusão.
+- [ ] Alinhar os dois controles residuais do Ruleset à política: 1 aprovação humana e descarte de aprovações antigas (não configurados na leitura de 27/12/2026).
 - [x] Preparar promoção de `THM-0001` e `THM-0002` em PR com evidência CI e REV-0003 (revisão humana/merge pendentes).
 - [ ] Fechar lacunas parciais de `LEM-0001`, `LEM-0002`, `THM-0003` e `LEM-0003` antes de promovê-los.
 
@@ -37,7 +38,8 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Consolidar PRs #9 e #10 na branch única `research/inv-0003-divisor-moments-consolidated` (`SES-0008`, Issue #11): corrigir precisão `BigInt`, fronteira $k = 0$ em `THM-0008`, contraexemplo livre de quadrados $M_2(2)M_2(3) \neq M_2(6)$, cobertura 39/39 em `AuditAxioms.lean`, propor `THM-0010`..`THM-0012` (`PROOF_PROPOSED`), registrar `QST-0005` (`OPEN`) e reproduzir `EXP-0005` ($M_2$ sem colisões até $N = 2.000.000$).
 - [x] Revisar independentemente a Issue #22 (`QST-0005` — obstruções congruenciais primo–composto de $M_2$, `SES-0011` / `REV-0008`): registrar `LEM-0010` (Lema A, ajuste `$q$ primo`), `LEM-0011` (Lema B), reproduzir `EXP-0007` ($N = 100.000$ e $500.000$, 0 colisões) e formalizar ambos em Lean 4 (`DivisorMomentCongruences.lean`, 51/51 declarações auditadas).
 - [ ] Avançar Etapa 2 de `QST-0005` (módulos ímpares e análise diofantina de $M_2(n) = (p^2+1)^2$, mantendo `QST-0005` estritamente `OPEN`) e revisar independentemente `THM-0010`, `THM-0011` e `THM-0012` (`PROOF_PROPOSED`).
-- [ ] Aprovar e aplicar proposta de protocolo v1.1 (`research/pending/protocol-v1.1-proposal.md`, `DEC-0017`) para GitHub Issues e experimentos Wolfram opcionais em PR dedicado.
+- [x] Obter aprovação humana da proposta de protocolo v1.1 (`DEC-0017` / `DEC-0038`); emendas aplicadas na branch dedicada de governança.
+- [ ] Integrar o PR de governança após aprovação dos três workflows e revisão/merge humano.
 - [ ] Investigar distribuição hiperbólica $t = \ln(b/a)$, divisores próximos de $\sqrt{n}$ e estabilidade da reconstrução via Newton (`QST-0004`).
 - [x] Implementar Dispatcher de Tarefas (`SCI`, `ENG`, `PUB`, `AUTO` — `Issue #21`, `DEC-0020`, `SES-0010`) e executar 1 ciclo `AUTO` priorizando engenharia → selecionada e entregue **Issue #19** (`DependencyGraph` ampliado e navegável em PR independente).
 - [x] Integrar correção dos cards (#27) e exploração A/B ampliada (#28).

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0064 · 27/12/2026 · Protocolo v1.1 e reconciliação de governança
+
+Autorização humana obtida para aplicar as emendas A/B de DEC-0017; o PR de governança preserva todos os gates e não altera resultados científicos. Ruleset [29389691](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) ativo, com três checks obrigatórios em modo estrito, PR, resolução de conversas, sem bypass, bloqueio de force push e exclusão. Adoção de 1 aprovação humana e descarte de aprovações antigas continua pendente (0/false observados). O PR [#70](https://github.com/SyncSavvy/prime-research-lab/pull/70) é candidato separado de promoção formal, sem merge. Detalhes em [SES-0064](research/sessions/2026-12-27-SES-0064.md).
+
 ## SES-0063 · 27/12/2026 · Provas e Demonstrações
 
 A biblioteca dá acesso à leitura matemática, aos pareceres e à classificação por origem. THM-0021 e THM-0022 recebem textos propostos. LEM-0014 volta à revisão quanto à extensão fora da hipótese. Nenhum selo de verificação formal alterado.

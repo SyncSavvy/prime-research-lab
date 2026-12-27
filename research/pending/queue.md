@@ -10,8 +10,8 @@ Fila de revisão da consolidação.
 | P0 | `PR-CONSOLIDATION` | PR #12 (`SES-0008` — Momentos Geométricos dos Divisores) integrado na `main` (`a5231dc`) | `INTEGRADO` |
 | P1 | `ISSUE-19` | Grafo ampliado (#24) | `IMPLEMENTADO` |
 | P0 | `ISSUE-22` / `PR-25` | `SES-0011` (`REV-0008`, `LEM-0010`, `LEM-0011`, `EXP-0007`, Lean 51/51) integrada na `main` (`5c54880`); `QST-0005` segue `OPEN` | `INTEGRADO` |
-| P0 | `MAIN-PROTECTION` | Ativar proteção de branch (`Rulesets` / `Branch protection rules`) em `main` no GitHub exigindo PR, revisão humana e workflows obrigatórios sem bypass | `WAITING_HUMAN_ADMIN` (documentado em `CONTRIBUTING.md`) |
-| P0 | `PROTOCOL-V1.1` | Revisar e aprovar `research/pending/protocol-v1.1-proposal.md` (`DEC-0017`) para comunicação via GitHub Issues e experimentos Wolfram opcionais | `WAITING_HUMAN_APPROVAL` |
+| P0 | `MAIN-PROTECTION` | Ruleset #29389691 **ativo**; checks estritos, PR e resolução de conversas, sem bypass, bloqueio de force push/exclusão. Resta alinhar 1 aprovação humana e descarte de aprovações antigas (0/false observados). | `WAITING_HUMAN_ADMIN` (somente controles residuais; DEC-0038) |
+| P0 | `PROTOCOL-V1.1` | Autorização humana obtida em 27/12/2026; emendas A/B implementadas na branch de governança. | `WAITING_REVIEW` (CI e merge humano para vigência na main) |
 | P1 | `ISSUE-21` | Dispatcher em modo de simulação por padrão (#23) | `IMPLEMENTADO` |
 | P1 | `ISSUE-18` | Cards responsivos (#27) e ajuste dos avisos Lean | `IMPLEMENTADO` |
 | P1 | `ISSUE-20` | Explorador A/B (#28) | `IMPLEMENTADO` |
