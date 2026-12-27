@@ -1,5 +1,29 @@
 # CHANGELOG.md
 
+## Consolidação QST-0004 · 27/12/2026 · PR #56
+
+Consolidação por ancestralidade dos PRs #47, #53, #54, #55 e #56 após reprodução dos controles existentes e conferência bibliográfica da Tabela 8 (p. 2050). Desvio focal revisado em REV-0017 §8; mapa, fusões e certificado finito preservados como propostas/observações com escopo delimitado. Não altera registry, Lean nem estados científicos. Todas as questões permanecem abertas; pontos não certificados não são tratados como teoremas formais.
+
+## SES-0061 · 19/12/2026 · QST-0004
+
+[Desvio focal médio](research/sessions/2026-12-19-SES-0061.md). Prova proposta e teste exato até 1 milhão. Apenas n = 10 fica a menos de 1% do foco. Revisão independente pendente. QST-0004 continua aberta.
+
+## SES-0047 · 21/12/2026 · Unidade diagonal e isolamento
+
+[INB-0033](research/inbox/2026-12-21-INB-0033.md) e [verificação](research/sessions/2026-12-21-SES-0047.md) em QST-0004. Malha diagonal em duas classes e extensão finita do isolamento até q ≤ 1.587.401 com dados externos. Revisão pendente.
+
+## SES-0046 · 21/12/2026 · Fusão de lacunas
+
+[INB-0032](research/inbox/2026-12-21-INB-0032.md) e [auditoria](research/sessions/2026-12-21-SES-0046.md) em QST-0004. Isolamento observado em 33 camadas e comparação de dois controles, sem extrapolação. Pendente de revisão.
+
+## SES-0045 · 21/12/2026 · Mapa de lacunas
+
+[INB-0031](research/inbox/2026-12-21-INB-0031.md) e [auditoria](research/sessions/2026-12-21-SES-0045.md) em QST-0004. Acrescenta experimento Python com duas janelas, oito cortes e controle de falsos positivos.
+
+## SES-0044 · 20/12/2026 · Cordas e raízes
+
+[Estudo INB-0030](research/inbox/2026-12-20-INB-0030.md) e [verificação](research/sessions/2026-12-20-SES-0044.md) em INV-0003 e QST-0004. Construção da média geométrica e proposta de variância logarítmica por eixo primo, pendente de revisão.
+
 ## SES-0060 · 27/12/2026 · Complemento de reprodução e revisão adversarial (#68)
 
 Reprodução dos três controles Python; parecer independente registrado em `research/reviews/2026-12-27-pr-68-independent-audit.md`. Correções: Lema C e ramo 3∤n do Lema D já formalizados; Teste B restrito à valuação um; intervalos primitivos distinguíveis da escala inteira. Nenhuma promoção ou nova investigação; escopo analítico e QST permanecem abertos.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:36:56.117Z",
+  "updatedAt": "2026-12-27T20:41:23.748Z",
   "lastSessionId": "SES-0064",
   "activeIds": [
     "INV-0001",
@@ -177,8 +177,8 @@
       "priority": "P1",
       "id": "THM-0027",
       "role": "reviewer",
-      "task": "Revisado independentemente (REV-0020 / SES-0057) com núcleo finito 100% formalizado (PhaseCancellations.lean + PhaseCancellationsBridge.lean); parte analítica 17/64 permanece informal pois Mertens/Landau–Ramanujan/Ford não existem no Mathlib v4.14.0.",
-      "status": "WAITING_HUMAN_APPROVAL"
+      "task": "Revisado independentemente (REV-0020 / SES-0057) com núcleo finito 100% formalizado (PhaseCancellations.lean + PhaseCancellationsBridge.lean); parte analítica 17/64 permanece informal pois Mertens/Landau–Ramanujan/Ford não existem no Mathlib v4.14.0. Sem promoção fora do escopo autorizado; a pendência é análise matemática/formal, não simples clique de aprovação humana.",
+      "status": "WAITING_REVIEW"
     }
   ],
   "blockers": [
@@ -194,6 +194,7 @@
     }
   ],
   "nextSteps": [
+    "Consolidação dos PRs #47 e #53–#56 em QST-0004, sem promoção nem nova investigação; preservar limites finitos e hipóteses.",
     "Promoção restrita integrada na main via PR #70; não promover THM-0029, THM-0027 ou THM-0031–0033 fora de escopo.",
     "Reconciliar os PRs revisados em sequência, por autorização humana explícita, com checks obrigatórios e sem auto-merge ou mudança de proteção.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
@@ -201,6 +202,6 @@
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009.",
     "Reproduções REV-0022 e parecer adversarial reconciliados no PR #68; manter QST-0004/0005/0009 abertos e a taxa analítica de THM-0027 fora de certificação."
   ],
-  "activeBranch": "research/reproducao-issues-26-58",
-  "mainHeadCommit": "1850083ded8b95ea294dd4cabadc6da08fb864b7"
+  "activeBranch": "research/qst-0004-limite-diagonal",
+  "mainHeadCommit": "deaebf623e2a9f3477f0aafc73fe004730488294"
 }
