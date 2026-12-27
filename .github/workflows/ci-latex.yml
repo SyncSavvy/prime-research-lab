@@ -68,8 +68,17 @@ jobs:
           working_directory: papers/arithmetic-rotations
           args: -pdf -interaction=nonstopmode -halt-on-error
 
+      - name: Compile collected-papers consolidated volume
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Prime_Research_Lab_Collected_Papers.tex
+          working_directory: papers/collected-papers
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
         with:
           name: prime-research-lab-papers
-          path: papers/**/main.pdf
+          path: |
+            papers/**/main.pdf
+            papers/collected-papers/Prime_Research_Lab_Collected_Papers.pdf
