@@ -1,0 +1,26 @@
+.proof-tabs,.proof-links,.proof-stages,.proof-count,.proof-meta {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.proof-tabs {border-bottom:1px solid var(--sl-color-gray-5);margin-bottom:1.4rem}
+.proof-tabs a {font-weight:600;text-decoration:none;padding:.7rem .1rem;color:var(--sl-color-gray-2);border-bottom:3px solid transparent}
+.proof-tabs [aria-current],.proof-tabs a:hover {color:var(--sl-color-text-accent);border-color:currentColor}
+.proof-shelf {margin-top:1.5rem;--line:var(--sl-color-gray-5)}
+.proof-search {display:grid;grid-template-columns:1.4fr 1fr 1.25fr;gap:.85rem}
+.proof-search label {min-width:0;font-size:.9rem;font-weight:600}
+.proof-search :is(input,select),.proof-shelf button {color:var(--sl-color-white);background:var(--sl-color-bg);border:1px solid var(--line);border-radius:.55rem;min-height:44px;padding:.5rem .8rem;font:inherit}
+.proof-search :is(input,select){display:block;width:100%;margin-top:.3rem;font-size:1rem;font-weight:400}
+.proof-stages {margin-block:1rem .3rem;gap:.45rem;font-size:.9rem}
+.proof-shelf button {cursor:pointer}
+.proof-shelf button[aria-pressed=true],.proof-shelf button:hover {color:var(--sl-color-text-accent);background:var(--sl-color-accent-low);border-color:currentColor}
+.proof-stages b {margin-left:.3rem;font-variant-numeric:tabular-nums}
+.proof-count {justify-content:space-between;font-size:.9rem}
+.proof-count button {border:0;color:var(--sl-color-text-accent);text-decoration:underline}
+.proof-entry {margin-top:.9rem;border:1px solid var(--line);border-radius:.85rem;padding:clamp(.95rem,3vw,1.45rem);background:var(--sl-color-gray-6);overflow-wrap:anywhere}
+.proof-meta,.proof-entry details {font-size:.88rem}
+.proof-meta {gap:.35rem .7rem}
+.proof-meta strong,.proof-meta code {color:var(--sl-color-text-accent)}
+.proof-meta [data-state=FORMALLY_VERIFIED] {color:var(--sl-color-green-high)}
+.proof-meta [data-state=PROOF_PROPOSED] {color:var(--sl-color-orange-high)}
+.proof-entry h2 {margin:.6rem 0 1rem;font-size:1.15rem;line-height:1.4;color:var(--sl-color-white)}
+.proof-entry details {margin-top:.9rem;border-top:1px solid var(--line);padding-top:.75rem}
+.proof-entry summary {cursor:pointer}
+.proof-entry a {overflow-wrap:anywhere}
+@media(max-width:50rem){.proof-search{grid-template-columns:1fr}.proof-stages button{flex:1 1 44%;padding:.4rem}.proof-tabs{gap:.3rem 1rem}}
