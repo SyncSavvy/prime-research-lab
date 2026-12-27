@@ -13,3 +13,11 @@ test('homepage keeps the library, simulator and observatory accessible from main
   }
   expect(existsSync('public/favicon.svg')).toBe(true);
 });
+
+test('homepage and simulator link directly to the live Zeta Lab', () => {
+  const site = 'https://syncsavvy.github.io/zeta-lab/';
+  const home = readFileSync('src/content/docs/index.mdx', 'utf8');
+  const simulator = readFileSync('src/content/docs/multiplicative-geometry/exponent-space.mdx', 'utf8');
+  expect(home).toContain(`text: Abrir Zeta Lab\n      link: ${site}`);
+  expect(simulator.split('## Laboratório Interativo')[0]).toContain(`href="${site}"`);
+});

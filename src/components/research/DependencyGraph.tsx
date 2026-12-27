@@ -827,7 +827,7 @@ export const DependencyGraph: React.FC<DependencyGraphProps> = ({ itemsOverride 
               </button>
               {selected.docSlug && (
                 <a
-                  href={`/${selected.docSlug}/#${selected.id}`}
+                  href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/${selected.docSlug}/#${selected.id}`}
                   className="prl-btn prl-btn-primary"
                   style={{ textDecoration: 'none' }}
                 >

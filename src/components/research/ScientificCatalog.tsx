@@ -430,7 +430,7 @@ export const ScientificCatalog: FC<ScientificCatalogProps> = ({ snapshot, compac
               {snapshot.pendingAndOther.map((item) => (
                 <li key={item.id} style={{ overflowWrap: 'anywhere' }}>
                   {item.docSlug ? (
-                    <a href={`/${item.docSlug}/#${item.id}`}>
+                    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/${item.docSlug}/#${item.id}`}>
                       <strong>{item.id}</strong> · {item.title}
                     </a>
                   ) : (

@@ -4,7 +4,33 @@ import react from '@astrojs/react';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const base = process.env.GITHUB_PAGES === 'true' ? '/prime-research-lab' : '/';
+
+// Astro handles generated assets. Scope literal MDX and Astro links before Pagefind indexes HTML.
+const pagesLinks = {
+  name: 'project-pages-links',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      if (base === '/') return;
+      const root = fileURLToPath(dir);
+      for (const file of await readdir(root, { recursive: true })) {
+        if (!file.endsWith('.html')) continue;
+        const path = join(root, file);
+        const html = await readFile(path, 'utf8');
+        const scoped = html.replace(/(\s(?:href|src)=["'])(\/(?!\/)[^"']*)/g,
+          (match, attr, url) => url === base || url.startsWith(base + '/') ? match : attr + base + url);
+        if (scoped !== html) await writeFile(path, scoped);
+      }
+    },
+  },
+};
+
 export default defineConfig({
+  base,
   site: 'https://syncsavvy.github.io',
   vite: {
     server: {
@@ -25,6 +51,7 @@ export default defineConfig({
     rehypePlugins: [rehypeKatex],
   },
   integrations: [
+    pagesLinks,
     starlight({
       title: 'Prime Research Lab',
       description:

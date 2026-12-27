@@ -106,9 +106,9 @@ export function buildCanonicalLibrary(
         formalLabel: FORMAL_LABELS[item.formalizationStatus] ?? item.formalizationStatus,
         originalityLabel: ORIGINALITY_LABELS[item.originalityAssessment] ?? item.originalityAssessment,
         dependents: (dependentsMap.get(item.id) ?? []).sort(),
-        directHref: `/library/?record=${encodeURIComponent(item.id)}`,
-        dossierHref: item.docSlug ? `/${item.docSlug}/#${item.id}` : null,
-        graphHref: '/investigations/#grafo-navegável-de-dependências-matemáticas',
+        directHref: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/library/?record=${encodeURIComponent(item.id)}`,
+        dossierHref: item.docSlug ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${item.docSlug}/#${item.id}` : null,
+        graphHref: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/investigations/#grafo-navegável-de-dependências-matemáticas`,
         proofUrl: item.proofPath ? `${GITHUB_BLOB_BASE}${item.proofPath}` : null,
         leanFileUrl: item.formalization?.file ? `${GITHUB_BLOB_BASE}${item.formalization.file}` : null,
         gaps: {
