@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## SES-0057 · 26/12/2026 · Consolidação das Provas, Lean 4 Integral (`231` declarações) e Artigo LaTeX (`REV-0020`)
+
+- Executada auditoria independente multi-agente [`REV-0020`](research/reviews/2026-12-26-REV-0020.md) (5 contextos isolados: Agentes A–E) sobre `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` (SHAs `1bc0d85`, `b69b7b4`, `52eca46`, Issues `#58` e `#62`): 0 refutações fatais, 6/6 experimentos reproduzidos independentemente com 0 discrepâncias (incluindo `layerRotation.ts` do Zeta Lab).
+- Formalizados integralmente sem `sorry` nem axiomas customizados: `formal/PrimeLab/Geometry/LayerDeformation.lean` (27 teoremas públicos fechando `THM-0030` nível 2 e `THM-0035` integral com `Real.sqrt` e nível 4) e `formal/PrimeLab/Geometry/PhaseCancellationsBridge.lean` (16 teoremas públicos fechando 100% do núcleo finito/algébrico de `THM-0027` desde `R_re`/`R_im` até o critério de Fermat); `PrimeLab/AuditAxioms.lean` ampliado de 188 para **231** declarações auditadas.
+- Retificados `REV-0018.md` (intervalo diádico único $(\frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}]$ e CRT mod $2M_Y$), `THM-0035.md`, `divisor-circles.mdx`, `divisor-moments.mdx` (publicada Seção 9 com `THM-0027`/`EXP-0014`), `papers/bibliography.bib`, `research/registry.json` (7 bugs de metadados/DAG corrigidos; 8 teoremas e 6 experimentos em `VERIFIED_INFORMALLY`/`APPROVED`; zero promoção prematura a `FORMALLY_VERIFIED`) e `src/lib/scientificCatalog.ts` (8 novos resumos editoriais versionados).
+- Escrito e compilado o artigo científico consolidado `papers/arithmetic-rotations/main.tex` (16 páginas, TikZ, bibliografia verificada) e integrado a `.github/workflows/ci-latex.yml`. Sessão em [`SES-0057`](research/sessions/2026-12-26-SES-0057.md) e decisão em `DEC-0036`.
+
 ## SES-0056 · 25/12/2026 · Deformação e distância entre primos
 
 [THM-0035](research/theorems/THM-0035.md) deriva de THM-0030 o critério exato de igualdade e a classificação do nível 4. [EXP-0020](experiments/results/qst0004_prime_distance.json) e [sessão](research/sessions/2026-12-25-SES-0056.md) aguardam revisão independente. Sem alegação de prioridade.

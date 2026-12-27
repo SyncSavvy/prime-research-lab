@@ -12,7 +12,7 @@ import { DivisorGeometry } from '../../../components/visualizations/DivisorGeome
 ## D. Pares de Divisores, Hipérbole e Circunferências Concêntricas
 
 <Definition id="DEF-0005">
-  Para $n \in \mathbb{Z}_{>0}$, seja $D(n) = \{d \in \mathbb{Z}_{>0} : d \mid n\}$ o conjunto dos divisores positivos de $n$ e $\tau(n) = |D(n)|$. Os **pares positivos não ordenados de divisores** são representados unicamente pelos pares ordenados $(d, n/d)$ com $d \mid n$ e $1 \le d \le \sqrt{n}$.
+  Para $n \in \mathbb{Z}_{>0}$, seja $\mathcal{D}(n) = \{d \in \mathbb{Z}_{>0} : d \mid n\}$ o conjunto dos divisores positivos de $n$ e $\tau(n) = |\mathcal{D}(n)|$. *(Nota de notação: reservamos $\mathcal{D}(n)$ para o conjunto de divisores, $D(n)$ nas seções abaixo para a energia de deformação da cadeia móvel de `THM-0030`–`THM-0035`, e $D_{\chi_4}(u) = \sum_{d \mid u} \chi_4(d)$ em `THM-0027`.)* Os **pares positivos não ordenados de divisores** são representados unicamente pelos pares ordenados $(d, n/d)$ com $d \mid n$ e $1 \le d \le \sqrt{n}$.
 
   Geometricamente, no primeiro quadrante do plano cartesiano $\mathbb{R}_{>0}^2$:
   - Cada par $(d, n/d)$ é um ponto inteiro sobre a hipérbole $xy = n$.
@@ -62,7 +62,7 @@ F(n)=(\theta_1,\ldots,\theta_a),\qquad
 \theta_j=\frac{\pi(n-j^2)}{2j}\pmod{2\pi}.
 $$
 
-**Recuperação.** O comprimento da tupla fornece $a$. Tomando o representante da última fase em $[0,2\pi)$, temos $\theta_a=\pi r/(2a)\in[0,\pi]$. Não há volta completa nesse intervalo. Portanto
+**Recuperação.** O comprimento da tupla fornece $a$. Se $a = 0$, recupera-se unicamente $n = 0$. Para $a \ge 1$, tomando o representante da última fase em $[0,2\pi)$, temos $\theta_a=\pi r/(2a)\in[0,\pi]$. Não há volta completa nesse intervalo. Portanto
 
 $$
 n=a^2+\frac{2a}{\pi}\theta_a .
@@ -197,7 +197,7 @@ $$
 
 Como $pq=A^2-h^2<A^2$ e $A$ é inteiro, a igualdade pedida equivale a $\lfloor\sqrt{pq}\rfloor=A-1$. Em particular $D(pq)\le q-p$. Basta testar $pq\ge(A-1)^2$, ou seja, $h^2\le 2(p+h)-1$. Isso dá a primeira condição. A segunda segue de $A-\sqrt{pq}=(\sqrt q-\sqrt p)^2/2$. Para $p=2$ a distância é ímpar e $D$ é par.
 
-O par $(3,11)$ dá $D(33)=6<8$. O par $(5,11)$ dá $D(55)=6$. A energia 6, sozinha, não distingue essas distâncias. A órbita de índice $p$ tem fase $q-p$ em quartos de volta, portanto indica apenas a classe módulo 4 pela direção. Ela aponta à direita no primeiro exemplo e à esquerda no segundo.
+O par $(3,11)$ dá $D(33)=6<8$. O par $(5,11)$ dá $D(55)=6$. A energia 6, sozinha, não distingue essas distâncias. A **seta local** da camada de índice $p$ tem fase $q-p$ em quartos de volta, portanto indica apenas a classe módulo 4 pela direção: ela aponta à direita no primeiro exemplo ($(11-3)\bmod 4 = 0$) e à esquerda no segundo ($(11-5)\bmod 4 = 2$) — distinta da seta móvel $v_p(n)$, que aponta à direita em ambos.
 
 ### Classificação adicional do nível quatro
 
@@ -213,7 +213,7 @@ $$
 
 Para $p\ge5$ só cabe $p+4$. Para $p=3$ o único ímpar é 7. Se $p+4$ fosse composto, teria divisor primo no máximo $\sqrt{p+4}<p$, absurdo. Reciprocamente, para esses pares primos o produto fica entre $(p+1)^2$ e $(p+2)^2$ e apenas as duas últimas setas mudam, cada uma com custo 2.
 
-**EXP-0020.** Em 4.371 pares de primos ímpares até 500, houve 598 igualdades e 3.773 desigualdades estritas. Para primos consecutivos, a [conjectura de Andrica](https://mathworld.wolfram.com/AndricasConjecture.html) implicaria o critério. As famílias de produtos já constam na OEIS em [A037074](https://oeis.org/A037074) e [A143206](https://oeis.org/A143206). A interpretação pelo custo é derivada e permanece em revisão.
+**EXP-0020.** Em 4.371 pares de primos ímpares até 500, houve 598 igualdades e 3.773 desigualdades estritas. Para primos consecutivos, a [conjectura de Andrica (1986)](https://mathworld.wolfram.com/AndricasConjecture.html) — ver também M. Visser (2019, [`arXiv:1812.02762`](https://arxiv.org/abs/1812.02762)) — implicaria o critério. As famílias de produtos constam na OEIS em [A037074](https://oeis.org/A037074) e [A143206](https://oeis.org/A143206) (fatores em [A023200](https://oeis.org/A023200) e [A046132](https://oeis.org/A046132)). A formalização integral em Lean 4 encontra-se em `PrimeLab.Geometry.LayerDeformation` (ver `REV-0020`).
 
 ## Quantos passos faltam para o próximo giro rígido?
 
@@ -278,7 +278,7 @@ De 2 a 100.000, houve 9.592 giros rígidos, 65 quadrados de primos e 315 nascime
 
 Para cada partida, as duas previsões foram comparadas com um crivo independente até o menor limite entre 100.000 e $S-1$. Foram 20.996.790 pares de partida e chegada, sem divergência. Uma mesma chegada pode ocorrer em vários pares.
 
-**Escopo formal.** O módulo Lean 4 <code>PrimeLab.Geometry.LayerClocks</code> usa resíduos inteiros e vetores cartesianos. Inclui os níveis 0 e 1 de THM-0030, as leituras angulares e as duas previsões. O nível 2, a animação entre estados e a certificação do programa TypeScript ficam fora desta prova. A revisão independente da correspondência entre o modelo e o código está pendente.
+**Escopo formal.** Os módulos Lean 4 <code>PrimeLab.Geometry.LayerClocks</code> e <code>PrimeLab.Geometry.LayerDeformation</code> usam resíduos inteiros, vetores cartesianos e raízes reais (`Real.sqrt`), cobrindo integralmente os níveis 0, 1, 2 e 4 de `THM-0030`/`THM-0035`, o critério de distância entre primos ímpares, as leituras angulares e as duas previsões de `THM-0034` (`REV-0020`). A animação contínua entre estados e a certificação do código TypeScript ficam fora da prova formal.
 
 ### Compare as três direções
 

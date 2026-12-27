@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-25T23:54:00-03:00",
-  "lastSessionId": "SES-0056",
+  "updatedAt": "2026-12-26T23:50:00-03:00",
+  "lastSessionId": "SES-0057",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -182,15 +182,29 @@
       "priority": "P1",
       "id": "THM-0034",
       "role": "reviewer",
-      "task": "Verificar o modelo discreto, os dois critérios por intervalo, a fronteira e EXP-0019.",
-      "status": "WAITING_REVIEW"
+      "task": "Revisado independentemente (REV-0020 / SES-0057) e formalizado integralmente em LayerClocks.lean; aguarda aprovação de ci-lean.yml no PR consolidado e revisão humana para eventual promoção a FORMALLY_VERIFIED.",
+      "status": "WAITING_HUMAN_APPROVAL"
     },
     {
       "priority": "P1",
       "id": "THM-0035",
       "role": "reviewer",
-      "task": "Revisar o critério de igualdade e o nível 4 com EXP-0020.",
-      "status": "WAITING_REVIEW"
+      "task": "Revisado independentemente (REV-0020 / SES-0057) e formalizado integralmente em LayerDeformation.lean; aguarda aprovação de ci-lean.yml no PR consolidado e revisão humana para eventual promoção a FORMALLY_VERIFIED.",
+      "status": "WAITING_HUMAN_APPROVAL"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0030",
+      "role": "reviewer",
+      "task": "Revisado independentemente (REV-0020 / SES-0057) e formalizado integralmente nos níveis 0, 1 e 2 em LayerClocks.lean + LayerDeformation.lean; aguarda aprovação de ci-lean.yml e revisão humana.",
+      "status": "WAITING_HUMAN_APPROVAL"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0027",
+      "role": "reviewer",
+      "task": "Revisado independentemente (REV-0020 / SES-0057) com núcleo finito 100% formalizado (PhaseCancellations.lean + PhaseCancellationsBridge.lean); parte analítica 17/64 permanece informal pois Mertens/Landau–Ramanujan/Ford não existem no Mathlib v4.14.0.",
+      "status": "WAITING_HUMAN_APPROVAL"
     }
   ],
   "blockers": [
@@ -206,16 +220,13 @@
     }
   ],
   "nextSteps": [
-    "Revisão independente dos níveis 0 e 1, espera e nascimento em THM-0029, THM-0030 e THM-0034. Reproduzir EXP-0019. Preservar as pendências de THM-0031 e QST-0012.",
+    "Revisão humana de Mateus Nunes e revisão externa (ChatGPT) sobre o PR consolidado da branch research/consolidacao-provas-qst0004 (REV-0020, SES-0057, 231 declarações Lean auditadas, artigo papers/arithmetic-rotations/main.tex).",
+    "Após aprovação de ci-lean.yml no PR consolidado e autorização humana, promover THM-0030, THM-0034 e THM-0035 (e núcleo discreto de THM-0029) a FORMALLY_VERIFIED com verifiedCommit; manter THM-0027 em VERIFIED_INFORMALLY (limite 17/64 fora do Mathlib v4.14.0).",
+    "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Verificar a transferência da hipótese de pares com erro absoluto após normalização. Separar previsões de modelos e dados reais.",
-    "Revisar #15 e #26 sem promover estados científicos.",
-    "Revisão independente de THM-0010 a THM-0017.",
     "Avaliar protocolo v1.1 e proteção administrativa de main.",
-    "Revisão independente de INV-0006 a INV-0009 e dos módulos Lean antes de promover qualquer resultado.",
-    "Revisar o erro de truncagem de INV-0009.",
-    "Auditar INB-0017 e INB-0018, incluindo a uniformidade em centro e deslocamento."
+    "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
-  "activeBranch": "research/qst-0004-distancia",
+  "activeBranch": "research/consolidacao-provas-qst0004",
   "mainHeadCommit": "1bc0d8592b5736e2b1708b9e0d543b55dcf82162"
 }

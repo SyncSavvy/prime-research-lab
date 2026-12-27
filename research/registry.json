@@ -5226,13 +5226,13 @@
       "title": "Cancelamentos de Fases R(n) = ∑ i^{b−a}: Obstrução 2-Ádica, Fator Primo Dominante e Densidade Assintótica Exata 17/64",
       "domain": "divisor-geometry",
       "researchLine": 7,
-      "statement": "Para n = 2^e m (m ímpar, t = τ(m), c(m) = ⌈t/2⌉), seja R(n) = ∑_{ab=n, 1≤a≤b} i^{b−a}. (1) Decomposição exata: R(m) = χ_4(m)c(m); para e ≥ 1, Re R(n) é 0 (e=1), c(m) (e=2), −t (e=3) e ⌈(e−3)t/2⌉−t (e ≥ 4), enquanto Im R(n) = ε_e S_e(m) com S_e(m) = ∑_{d|m} χ_4(d) sgn(2^e m − d²) (ε_1 = +1, ε_e = −1 para e ≥ 2). (2) Obstrução 2-ádica: R(n) = 0 implica v_2(n) ∈ {1, 5} e m não quadrado (n = 16 dá R(16) = −i ≠ 0). (3) Série de Dirichlet: ∑ Re R(n) n^{−s} = (C(s)² + S(s)² + ζ(2s))/2 (Re s > 1), polo simples único em s = 1/2 de resíduo 1/4. (4) Fator primo dominante: se m = P^r u com P > 2^e u, então S_e(P^{2h}u) = χ_4(P)^h S_e(u) e S_e(P^{2h+1}u) = (1 − χ_4(P))(∑_{j=0}^h χ_4(P)^j) D(u). (5) Densidade assintótica exata (incondicional, REV-0018): para todo primo p ≡ 3 (mod 4) com p ∤ v, S_e(pv) = 2 ∑_{d|v, √(2^e v/p) < d < √(2^e pv)} χ_4(d); combinando com Erdős–Tenenbaum–Ford sobre divisores em intervalos de razão fixa e ∑_{p≡3(4)} 1/p = ∞, segue lim_{X→∞} Z_e(X)/(X/2) = 1 (e ∈ {1, 5}) e lim_{N→∞} Z(N)/N = 17/64 = 0,265625.",
+      "statement": "Para n = 2^e m (e ≥ 0, m ≥ 1 ímpar, t = τ(m), c(m) = ⌈t/2⌉), seja R(n) = ∑_{ab=n, 1≤a≤b} i^{b−a}. (1) Decomposição exata: R(m) = χ_4(m)c(m); para e ≥ 1, Re R(n) é 0 (e=1), c(m) (e=2), −t (e=3) e ⌈(e−3)t/2⌉−t (e ≥ 4), enquanto Im R(n) = ε_e S_e(m) com S_e(m) = ∑_{d|m} χ_4(d) sgn(2^e m − d²) (ε_1 = +1, ε_e = −1 para e ≥ 2). (2) Obstrução 2-ádica: R(n) = 0 implica v_2(n) ∈ {1, 5} e m não quadrado (n = 16 dá R(16) = −i ≠ 0). (3) Série de Dirichlet: ∑ Re R(n) n^{−s} = (C(s)² + S(s)² + ζ(2s))/2 (Re s > 1), polo simples único em s = 1/2 de resíduo 1/4. (4) Fator primo dominante: se e ≥ 1 e m = P^r u com P primo ímpar e P > 2^e u, então S_e(P^{2h}u) = χ_4(P)^h S_e(u) e S_e(P^{2h+1}u) = (1 − χ_4(P))(∑_{j=0}^h χ_4(P)^j) D_{χ_4}(u). (5) Densidade assintótica exata (incondicional, REV-0018 / REV-0020): para todo e ≥ 1, primo p ≡ 3 (mod 4) e v ≥ 1 ímpar com p ∤ v, S_e(pv) = 2 ∑_{d|v, √(2^e v/p) < d < √(2^e pv)} χ_4(d); combinando com Erdős–Tenenbaum–Ford sobre divisores no intervalo único (√W/(2√(qp)), √W] e CRT módulo 2∏_{p≤Y, p≡3(4)} p², segue lim_{X→∞} Z_e(X)/(X/2) = 1 (e ∈ {1, 5}) e lim_{N→∞} Z(N)/N = 17/64 = 0,265625.",
       "assumptions": [
         "n ∈ ℤ_{>0}, n = 2^e m com m ímpar",
         "Re(s) > 1 para a série de Dirichlet",
         "Teoremas clássicos de Mertens, Fermat, Landau–Ramanujan e Erdős–Tenenbaum–Ford para a densidade assintótica"
       ],
-      "status": "PROOF_PROPOSED",
+      "status": "VERIFIED_INFORMALLY",
       "editorialStatus": "PUBLISHED",
       "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
@@ -5249,7 +5249,9 @@
         "research/inbox/2026-12-23-INB-0035.md",
         "research/reviews/2026-12-23-REV-0018.md",
         "K. Ford (2008), Annals of Mathematics 168(2), 367-433",
-        "R. R. Hall & G. Tenenbaum (1988), Divisors, Cambridge Tracts in Math. 90"
+        "R. R. Hall & G. Tenenbaum (1988), Divisors, Cambridge Tracts in Math. 90",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5261,15 +5263,19 @@
       "docSlug": "divisor-geometry/divisor-moments",
       "proofPath": "research/reviews/2026-12-23-REV-0018.md",
       "formalization": {
-        "file": "formal/PrimeLab/Geometry/PhaseCancellations.lean",
-        "declaration": "PrimeLab.Geometry.Se_dominant_odd",
+        "file": "formal/PrimeLab/Geometry/PhaseCancellationsBridge.lean",
+        "declaration": "PrimeLab.Geometry.R_eq_zero_obstruction",
         "state": "IN_PROGRESS",
-        "axioms": [],
-        "lastCheckedAt": null,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
         "verifiedCommit": null,
         "semanticMatchVerified": false,
-        "semanticReviewRef": "research/reviews/2026-12-23-REV-0018.md",
-        "notes": "19 teoremas públicos (fase discreta, χ₄, obstrução 2-ádica, paridade, decomposição em banda, fator primo dominante par e ímpar, banda de cancelamento para p ≡ 3 mod 4 e periodicidade do relógio finito) sem sorry nem axiomas customizados; parte analítica permanece informal. Mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
+        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
+        "notes": "Núcleo finito e algébrico 100% formalizado sem sorry (35 teoremas públicos em PhaseCancellations.lean + PhaseCancellationsBridge.lean, incluindo R_re/R_im diretos sobre divisorPairsLe, Proposições A–C, obstrução 2-ádica + paridade ponta a ponta, banda global, fator primo dominante, banda p ≡ 3 mod 4 e critério de Fermat via Nat.eq_sq_add_sq_iff). Parte analítica (Mertens, Landau–Ramanujan, Erdős–Tenenbaum–Ford) ausente no Mathlib v4.14.0; mantido em IN_PROGRESS (nunca FORMALLY_VERIFIED para o limite 17/64)."
       },
       "experiments": [
         "experiments/python/issue58_phase_cancellations.py"
@@ -5287,16 +5293,18 @@
         }
       ],
       "createdAt": "2026-12-23T21:15:00-03:00",
-      "updatedAt": "2026-12-23T21:15:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [
         "#58"
       ],
-      "relatedPRs": [],
+      "relatedPRs": [
+        "#59"
+      ],
       "nextSteps": [
-        "Aguardar aprovação de ci-lean.yml e revisão independente/humana do teorema de densidade exata 17/64 antes de qualquer promoção.",
-        "Investigar a taxa exata do déficit 17/64 − Z(N)/N em termos de (ln N)^{-δ} e (ln N)^{-1/2}."
+        "Submeter o PR de consolidação à aprovação de ci-lean.yml e revisão humana; manter limite analítico 17/64 fora de FORMALLY_VERIFIED enquanto Mertens/Landau–Ramanujan/Ford não existirem no Mathlib.",
+        "Investigar a taxa exata do déficit 17/64 − Z(N)/N em termos de (ln N)^{-δ}(ln ln N)^{-3/2} e (ln N)^{-1/2}."
       ]
     },
     {
@@ -5310,7 +5318,7 @@
         "Aritmética inteira exata (NumPy int32/int64) via crivo de pares (a,b) e crivo de divisores ímpares d | m",
         "Série de Dirichlet conferida numericamente em s = 2, 3, 4 sobre N = 200.000"
       ],
-      "status": "UNDER_REVIEW",
+      "status": "VERIFIED_INFORMALLY",
       "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
@@ -5325,7 +5333,8 @@
         "https://github.com/SyncSavvy/prime-research-lab/issues/58",
         "experiments/python/issue58_phase_cancellations.py",
         "experiments/results/exp-0014-issue58-phase-cancellations.json",
-        "research/reviews/2026-12-23-REV-0018.md"
+        "research/reviews/2026-12-23-REV-0018.md",
+        "research/reviews/2026-12-26-REV-0020.md"
       ],
       "origin": {
         "kind": "agent",
@@ -5354,15 +5363,17 @@
         }
       ],
       "createdAt": "2026-12-23T21:15:00-03:00",
-      "updatedAt": "2026-12-23T21:15:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [
         "#58"
       ],
-      "relatedPRs": [],
+      "relatedPRs": [
+        "#59"
+      ],
       "nextSteps": [
-        "Aguardar revisão humana e do ChatGPT no PR da Issue #58."
+        "Reproduzido independentemente até 10^7 sem discrepâncias em REV-0020; pronto para revisão humana no PR consolidado."
       ]
     },
     {
@@ -5376,8 +5387,8 @@
         "n natural, incluindo zero",
         "Fases exatas na imagem da codificação"
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
         "DEF-0005"
@@ -5390,14 +5401,16 @@
       "sourceRefs": [
         "research/inbox/2026-12-24-INB-0037.md",
         "research/theorems/THM-0029.md",
-        "research/reviews/2026-12-25-REV-0019.md"
+        "research/reviews/2026-12-25-REV-0019.md",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
         "attribution": "Observação de Mateus Nunes e desenvolvimento com ChatGPT",
         "inboxPath": "research/inbox/2026-12-24-INB-0037.md"
       },
-      "originalityAssessment": "derivado",
+      "originalityAssessment": "reformulacao",
       "docPath": "src/content/docs/divisor-geometry/divisor-circles.mdx",
       "docSlug": "divisor-geometry/divisor-circles",
       "proofPath": "research/theorems/THM-0029.md",
@@ -5406,15 +5419,15 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:06:00-03:00",
-      "updatedAt": "2026-12-25T15:56:58-03:00",
-      "revision": 2,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 3,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar a tradução para resíduos, a tupla vazia e a interpretação da fase contínua."
+        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal do modelo discreto."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
@@ -5425,11 +5438,11 @@
           "Classical.choice",
           "Quot.sound"
         ],
-        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
         "verifiedCommit": null,
         "semanticMatchVerified": false,
-        "semanticReviewRef": null,
-        "notes": "Recuperação, avanço, nascimento e seta local verificados em unidades inteiras. A representação topológica dos toros fica fora do módulo."
+        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
+        "notes": "Modelo discreto completo verificado em LayerClocks.lean (recuperação, injetividade, avanço, nascimento e seta local; revisão semântica independente em REV-0020). A representação topológica em toros fica fora do módulo; aguardando CI remoto e revisão humana."
       }
     },
     {
@@ -5438,12 +5451,12 @@
       "title": "Rigidez rotacional e níveis de D(n)",
       "domain": "divisor-geometry",
       "researchLine": 7,
-      "statement": "D mede a soma dos desvios quadráticos após o giro de 90° mais o nascimento. D=0 caracteriza primos, D=1 quadrados de primos e D=2 produtos de primos gêmeos ou 6 e 8.",
+      "statement": "Para todo inteiro n ≥ 2, D(n) mede a soma dos desvios quadráticos das setas antigas após o giro de 90° mais o indicador de nascimento. D(n)=0 caracteriza primos, D(n)=1 quadrados de primos e D(n)=2 exatamente 6, 8 e os produtos p(p+2) de primos gêmeos; para primos distintos p < q, D(pq) = 2(⌊√(pq)⌋ − p + 1).",
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
         "DEF-0005"
@@ -5456,7 +5469,9 @@
         "research/inbox/2026-12-24-INB-0038.md",
         "research/theorems/THM-0030.md",
         "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
-        "research/reviews/2026-12-25-REV-0019.md"
+        "research/reviews/2026-12-25-REV-0019.md",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5474,30 +5489,30 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-25T15:56:58-03:00",
-      "revision": 2,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 3,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar os níveis 0 e 1 e formalizar separadamente o nível 2."
+        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
       ],
       "formalization": {
-        "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
-        "declaration": "PrimeLab.Geometry.LayerClocks.D_zero_iff_prime",
+        "file": "formal/PrimeLab/Geometry/LayerDeformation.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.D_two_iff",
         "state": "IN_PROGRESS",
         "axioms": [
           "propext",
           "Classical.choice",
           "Quot.sound"
         ],
-        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
         "verifiedCommit": null,
         "semanticMatchVerified": false,
-        "semanticReviewRef": null,
-        "notes": "D_zero_iff_prime e D_one_iff cobrem os níveis 0 e 1 com vetores cartesianos. O nível 2 permanece informal."
+        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
+        "notes": "Formalização integral dos níveis 0, 1 e 2 sem sorry em LayerClocks.lean + LayerDeformation.lean (D_eq_birth_add_weightSum, D_odd_iff_isSquare, D_zero_iff_prime, D_one_iff_prime_sq, D_mul_primes e D_two_iff). Revisão semântica em REV-0020; mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
       }
     },
     {
@@ -5510,8 +5525,8 @@
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_STARTED",
       "dependencies": [
         "THM-0030"
@@ -5524,7 +5539,9 @@
         "research/inbox/2026-12-24-INB-0038.md",
         "research/theorems/THM-0031.md",
         "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
-        "https://math.berkeley.edu/~pkoroteev/numth4.pdf"
+        "https://math.berkeley.edu/~pkoroteev/numth4.pdf",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5542,16 +5559,17 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-24T23:55:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar certificado finito e aplicação de Dirichlet."
-      ]
+        "Revisado independentemente e reproduzido em REV-0020 (certificado 51.664 e progressão de Dirichlet); aguardando revisão humana."
+      ],
+      "formalization": null
     },
     {
       "id": "EXP-0016",
@@ -5563,11 +5581,13 @@
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "UNDER_REVIEW",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
-        "DEF-0005"
+        "DEF-0005",
+        "THM-0030",
+        "THM-0031"
       ],
       "thematicLinks": [
         "INV-0003",
@@ -5576,7 +5596,8 @@
       "sourceRefs": [
         "research/inbox/2026-12-24-INB-0038.md",
         "research/theorems/THM-0030.md",
-        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb"
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
+        "research/reviews/2026-12-26-REV-0020.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5594,16 +5615,17 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-24T23:55:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Reproduzir o histograma e o certificado de 51.664."
-      ]
+        "Reproduzido independentemente (0 discrepâncias em 2..100.000) em REV-0020."
+      ],
+      "formalization": null
     },
     {
       "id": "QST-0012",
@@ -5616,10 +5638,14 @@
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
       "status": "OPEN",
-      "editorialStatus": "DRAFT",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
-        "DEF-0005"
+        "DEF-0005",
+        "THM-0030",
+        "THM-0031",
+        "THM-0032",
+        "THM-0033"
       ],
       "thematicLinks": [
         "INV-0003",
@@ -5628,7 +5654,9 @@
       "sourceRefs": [
         "research/inbox/2026-12-24-INB-0038.md",
         "research/theorems/THM-0030.md",
-        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb"
+        "https://github.com/SyncSavvy/zeta-lab/commit/26336cbffefd25a80f15bf7bca36c36524d3ebdb",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5646,16 +5674,17 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-24T23:55:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
         "Estudar caudas fechadas com uma articulação e somas de prefixos módulo quatro."
-      ]
+      ],
+      "formalization": null
     },
     {
       "id": "THM-0032",
@@ -5663,12 +5692,12 @@
       "title": "Deformação e distribuição da ponta em kp",
       "domain": "divisor-geometry",
       "researchLine": 7,
-      "statement": "Fora dos quadrados E ≡ D mod 4. Com uma articulação a ponta coincide exatamente para cauda fechada. Para k com τ(k) ≡ 1 mod 4 a distribuição de E(kp) reduz-se a classes residuais. Para k=16 a frequência limite de E=0 é 97/1920.",
+      "statement": "Para todo n ≥ 2 não quadrado, E(n) ≡ D(n) (mod 4); nos quadrados E(n) é ímpar. Fora dos quadrados, com uma única articulação interna, a ponta coincide exatamente para cauda fechada (E = 2|T|²). Para todo inteiro k ≥ 2 com τ(k) ≡ 1 (mod 4), a distribuição de E(kp) sobre primos p > k reduz-se a classes reduzidas módulo M = 4L/gcd(4L,k). Para k = 16 (M = 90.090), a frequência limite de E(16p) = 0 é 873/17.280 = 97/1920.",
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_STARTED",
       "dependencies": [
         "THM-0030"
@@ -5680,7 +5709,9 @@
       "sourceRefs": [
         "research/inbox/2026-12-25-INB-0039.md",
         "research/theorems/THM-0032.md",
-        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf"
+        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5699,16 +5730,17 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-25T00:45:00-03:00",
-      "updatedAt": "2026-12-25T00:45:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar contagem das classes e investigar igualdade das multiplicidades."
-      ]
+        "Revisado independentemente (incluindo caso adversarial k=81 e enumeração 97/1920) em REV-0020; aguardando revisão humana."
+      ],
+      "formalization": null
     },
     {
       "id": "EXP-0017",
@@ -5720,11 +5752,12 @@
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "UNDER_REVIEW",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
-        "THM-0030"
+        "THM-0030",
+        "THM-0032"
       ],
       "thematicLinks": [
         "INV-0003",
@@ -5733,7 +5766,8 @@
       "sourceRefs": [
         "research/inbox/2026-12-25-INB-0039.md",
         "research/theorems/THM-0032.md",
-        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf"
+        "https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf",
+        "research/reviews/2026-12-26-REV-0020.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5752,16 +5786,17 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-25T00:45:00-03:00",
-      "updatedAt": "2026-12-25T00:45:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar contagem das classes e investigar igualdade das multiplicidades."
-      ]
+        "Reproduzido independentemente (varredura completa até 10^6 + 17.280 classes mod 90.090) em REV-0020."
+      ],
+      "formalization": null
     },
     {
       "id": "THM-0033",
@@ -5773,11 +5808,12 @@
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_STARTED",
       "dependencies": [
-        "THM-0030"
+        "THM-0030",
+        "THM-0032"
       ],
       "thematicLinks": [
         "INV-0003",
@@ -5785,7 +5821,9 @@
       ],
       "sourceRefs": [
         "research/inbox/2026-12-25-INB-0040.md",
-        "research/theorems/THM-0033.md"
+        "research/theorems/THM-0033.md",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5802,16 +5840,19 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-25T00:55:00-03:00",
-      "updatedAt": "2026-12-25T00:55:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
-      "relatedIssues": [],
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#62"
+      ],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar os certificados e estudar a minimalidade em n."
-      ]
+        "Revisado independentemente (Issue #62 / REV-0020, busca exaustiva 4^4 e 4^8 + 3 testemunhas); minimalidade em n e infinitude seguem abertas em QST-0012."
+      ],
+      "formalization": null
     },
     {
       "id": "EXP-0018",
@@ -5823,11 +5864,13 @@
       "assumptions": [
         "Cadeia móvel completa, fases locais retidas, n ≥ 2 e estados finais ordenados."
       ],
-      "status": "UNDER_REVIEW",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
-        "THM-0030"
+        "THM-0030",
+        "THM-0032",
+        "THM-0033"
       ],
       "thematicLinks": [
         "INV-0003",
@@ -5835,7 +5878,8 @@
       ],
       "sourceRefs": [
         "research/inbox/2026-12-25-INB-0040.md",
-        "research/theorems/THM-0033.md"
+        "research/theorems/THM-0033.md",
+        "research/reviews/2026-12-26-REV-0020.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5852,16 +5896,19 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-25T00:55:00-03:00",
-      "updatedAt": "2026-12-25T00:55:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
-      "relatedIssues": [],
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
+      "relatedIssues": [
+        "#62"
+      ],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar os certificados e estudar a minimalidade em n."
-      ]
+        "Reproduzido de forma independente cega (0 discrepâncias nos 3 pares p+16) em Issue #62 / REV-0020."
+      ],
+      "formalization": null
     },
     {
       "id": "THM-0034",
@@ -5874,8 +5921,8 @@
         "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
         "Para a previsão, 1 ≤ h < B. O quadrado seguinte é tratado à parte."
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
         "THM-0029",
@@ -5890,7 +5937,9 @@
         "research/theorems/THM-0034.md",
         "research/reviews/2026-12-25-REV-0019.md",
         "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
-        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean"
+        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5914,15 +5963,15 @@
         }
       ],
       "createdAt": "2026-12-25T15:56:58-03:00",
-      "updatedAt": "2026-12-25T15:56:58-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Revisar as duas contagens, o nascimento e a correspondência de D com a cadeia móvel."
+        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
@@ -5933,11 +5982,11 @@
           "Classical.choice",
           "Quot.sound"
         ],
-        "lastCheckedAt": "2026-12-25T18:52:10.075Z",
+        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
         "verifiedCommit": null,
         "semanticMatchVerified": false,
-        "semanticReviewRef": null,
-        "notes": "As duas previsões, a fronteira e os exemplos móveis foram compilados. Revisão semântica independente pendente. A prova diz respeito aos estados discretos."
+        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
+        "notes": "Formalização integral das duas previsões, fronteira bloqueada e exemplos móveis em LayerClocks.lean (42 teoremas públicos). Auditoria semântica independente concluída em REV-0020; mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
       }
     },
     {
@@ -5951,8 +6000,8 @@
         "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
         "Chegadas de 2 a 100.000. Previsões limitadas à coluna anterior ao próximo quadrado."
       ],
-      "status": "UNDER_REVIEW",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
         "THM-0034"
@@ -5966,7 +6015,8 @@
         "research/theorems/THM-0034.md",
         "research/reviews/2026-12-25-REV-0019.md",
         "https://github.com/SyncSavvy/zeta-lab/blob/26336cbffefd25a80f15bf7bca36c36524d3ebdb/src/math/layerRotation.ts",
-        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean"
+        "https://github.com/leanprover-community/mathlib4/blob/v4.14.0/Mathlib/Data/Nat/Prime/Defs.lean",
+        "research/reviews/2026-12-26-REV-0020.md"
       ],
       "origin": {
         "kind": "hybrid",
@@ -5984,16 +6034,17 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-25T15:56:58-03:00",
-      "updatedAt": "2026-12-25T15:56:58-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
       "relatedPRs": [
         "#61"
       ],
       "nextSteps": [
-        "Reproduzir os dois scripts e conferir os limites das janelas de previsão."
-      ]
+        "Reproduzido independentemente (20.996.790 pares + importação direta do layerRotation.ts do Zeta Lab) em REV-0020."
+      ],
+      "formalization": null
     },
     {
       "id": "THM-0035",
@@ -6001,13 +6052,13 @@
       "title": "Distância entre primos dados e deformação total da cadeia",
       "domain": "divisor-geometry",
       "researchLine": 7,
-      "statement": "Para primos ímpares p < q, D(pq) = q − p se e somente se ((q − p)/2 − 1)² ≤ 2p. Para n ≥ 2, D(n) = 4 exatamente em 10, 14 e nos produtos de dois primos com diferença quatro.",
+      "statement": "Para primos ímpares p < q (com h = (q − p)/2), vale D(pq) = 2(⌊√(pq)⌋ − p + 1) ≤ q − p, e D(pq) = q − p ⇔ (h − 1)² ≤ 2p ⇔ √q − √p ≤ √2 (o caso p = 2 nunca atinge igualdade). Para todo n ≥ 2, D(n) = 4 exatamente em 10, 14 e nos produtos p(p+4) de dois primos com diferença quatro.",
       "assumptions": [
         "Cadeia móvel completa de THM-0030, em estados finais."
       ],
-      "status": "PROOF_PROPOSED",
-      "editorialStatus": "DRAFT",
-      "formalizationStatus": "NOT_STARTED",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "IN_PROGRESS",
       "dependencies": [
         "THM-0030"
       ],
@@ -6022,7 +6073,11 @@
         "experiments/results/qst0004_prime_distance.json",
         "https://oeis.org/A037074",
         "https://oeis.org/A143206",
-        "https://arxiv.org/abs/1812.02762"
+        "https://arxiv.org/abs/1812.02762",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "papers/arithmetic-rotations/main.tex",
+        "https://oeis.org/A023200",
+        "https://oeis.org/A046132"
       ],
       "origin": {
         "kind": "hybrid",
@@ -6045,15 +6100,31 @@
         }
       ],
       "createdAt": "2026-12-25T23:54:00-03:00",
-      "updatedAt": "2026-12-25T23:54:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
-      "relatedPRs": [],
-      "nextSteps": [
-        "Revisar a prova, as exceções e reproduzir EXP-0020."
+      "relatedPRs": [
+        "#63"
       ],
-      "formalization": null
+      "nextSteps": [
+        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
+      ],
+      "formalization": {
+        "file": "formal/PrimeLab/Geometry/LayerDeformation.lean",
+        "declaration": "PrimeLab.Geometry.LayerClocks.D_mul_odd_primes_eq_sub_iff_sqrt",
+        "state": "IN_PROGRESS",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lastCheckedAt": "2026-12-26T23:45:00-03:00",
+        "verifiedCommit": null,
+        "semanticMatchVerified": false,
+        "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
+        "notes": "Formalização integral em LayerDeformation.lean ligando diretamente a definição geométrica LayerClocks.D à fórmula semiprima (D_mul_primes), desigualdade (D_mul_odd_primes_le), equivalência aritmética (D_mul_odd_primes_eq_sub_iff), equivalência real via Real.sqrt (D_mul_odd_primes_eq_sub_iff_sqrt), classificação completa do nível 4 (D_four_iff) e testemunhas (33, 55, 6). Mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
+      }
     },
     {
       "id": "EXP-0020",
@@ -6065,8 +6136,8 @@
       "assumptions": [
         "Cadeia móvel completa de THM-0030, em estados finais."
       ],
-      "status": "UNDER_REVIEW",
-      "editorialStatus": "DRAFT",
+      "status": "VERIFIED_INFORMALLY",
+      "editorialStatus": "PUBLISHED",
       "formalizationStatus": "NOT_APPLICABLE",
       "dependencies": [
         "THM-0035"
@@ -6082,7 +6153,10 @@
         "experiments/results/qst0004_prime_distance.json",
         "https://oeis.org/A037074",
         "https://oeis.org/A143206",
-        "https://arxiv.org/abs/1812.02762"
+        "https://arxiv.org/abs/1812.02762",
+        "research/reviews/2026-12-26-REV-0020.md",
+        "https://oeis.org/A023200",
+        "https://oeis.org/A046132"
       ],
       "origin": {
         "kind": "hybrid",
@@ -6105,13 +6179,15 @@
         }
       ],
       "createdAt": "2026-12-25T23:54:00-03:00",
-      "updatedAt": "2026-12-25T23:54:00-03:00",
-      "revision": 1,
-      "reviewStatus": "PENDING",
+      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "revision": 2,
+      "reviewStatus": "APPROVED",
       "relatedIssues": [],
-      "relatedPRs": [],
+      "relatedPRs": [
+        "#63"
+      ],
       "nextSteps": [
-        "Revisar a prova, as exceções e reproduzir EXP-0020."
+        "Reproduzido independentemente (4.371 pares, 598 =, 3.773 <, 21 casos nível 4, 0 discrepâncias) em REV-0020."
       ],
       "formalization": null
     }
