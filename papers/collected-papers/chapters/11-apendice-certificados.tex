@@ -1,0 +1,82 @@
+% ==============================================================================
+% 11-apendice-certificados.tex — Apêndice B: Certificados Finitos e Contraexemplos
+% ==============================================================================
+
+\chapter[Certificados Finitos e Contraexemplos]{Certificados Finitos Exatos e Cat\'alogo de Contraexemplos}
+\label{app:certificados}
+
+Este ap\^endice re\'une os certificados finitos exatos que completam as demonstra\c{c}\~oes de \resref{THM-0031} e \resref{THM-0033} (Cap\'itulo~\ref{ch:rotacoes}) e consolida o cat\'alogo transversal de contraexemplos, casos de fronteira e refuta\c{c}\~oes descobertos durante as revis\~oes adversariais do Prime Research Lab.
+
+\section{Certificados Finitos de \texttt{THM-0031} e \texttt{THM-0033}}
+
+\paragraph{Certificado de \resref{THM-0031} em $n_0 = 16 \cdot 3\,229 = 51\,664$.}
+Para $n_0 = 51\,664$, tem-se $m = \lfloor\sqrt{51\,663}\rfloor = 227$, divisores internos $\{2, 4, 8, 16\}$, $D(51\,664) = 36$ e $E(51\,664) = 0$. As primeiras $44$ dire\c{c}\~oes cardeais das duas cadeias s\~ao:
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Cadeia} & \textbf{Setas $1 \ldots 15$ (ponta $(0, 1)$)} & \textbf{Setas $16 \ldots 44$ (ponta $(-1, 1)$)}\\
+\midrule
+Anterior girada ($+90^\circ$) & \texttt{DURLDURLDUURLRL} & \texttt{RDLLLDUDRRLUULRDULDLRUDRDRUUL}\\
+Atual ($n_0 = 51\,664$) & \texttt{DLURUDLULRRDUDU} & \texttt{RDLLLDUDRRLUULRDULDLRUDRDRUUL}\\
+\bottomrule
+\end{tabular}
+\caption{Certificado finito de \resref{THM-0031}: ambas as cadeias percorrem o mesmo conjunto de $16$ segmentos n\~ao orientados at\'e a seta $44$ e coincidem ponto a ponto nas setas $45 \ldots 227$.}
+\label{tab:cert-thm0031}
+\end{table}
+
+\paragraph{Tr\^es testemunhas de \resref{THM-0033} (\resref{EXP-0018}, auditoria cega \texttt{REV-0023}).}
+Nos tr\^es semiprimos $n = p(p + 16)$ abaixo, todos os seis fatores s\~ao primos, a \'unica articula\c{c}\~ao interna \'e $p$, $m = p + 7$, $D(n) = 16$, $E(n) = 0$, e ambas as caudas de $8$ passos percorrem com multiplicidade exata $1$ todas as $8$ arestas orientadas da cruz centrada na articula\c{c}\~ao:
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}r r r l l@{}}
+\toprule
+$p$ & $q = p + 16$ & $n = pq$ & \textbf{Cauda ref.\ girada} & \textbf{Cauda observada}\\
+\midrule
+$329\,587$ & $329\,603$ & $108\,632\,863\,961$ & \texttt{UDRLDULR} & \texttt{LRUDRLDU}\\
+$759\,553$ & $759\,569$ & $576\,932\,912\,657$ & \texttt{RLDUUDLR} & \texttt{UDRLLRDU}\\
+$993\,121$ & $993\,137$ & $986\,305\,210\,577$ & \texttt{LRUDRLDU} & \texttt{DULRUDRL}\\
+\bottomrule
+\end{tabular}
+\caption{Certificados exatos de preserva\c{c}\~ao de multiplicidades orientadas (\resref{THM-0033}, \resref{EXP-0018}).}
+\label{tab:cert-thm0033}
+\end{table}
+
+\section{Cat\'alogo Transversal de Contraexemplos e Refuta\c{c}\~oes}
+
+Um princ\'ipio central do laborat\'orio \'e preservar explicitamente toda hip\'otese refutada ou fronteira cr\'itica encontrada nas revis\~oes adversariais. A Tabela~\ref{tab:counterexamples} resume os contraexemplos mais instrutivos de todo o volume.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}p{1.65cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+\textbf{Cap. / ID} & \textbf{Afirma\c{c}\~ao testada} & \textbf{Contraexemplo} & \textbf{Consequ\^encia rigorosa}\\
+\midrule
+Cap.~3 \resref{THM-0003} & $\lfloor 1/c(n)\rfloor = \ind{n \in \PP}$ & $n = 1$ ($c(1) = 1$) & Deve-se incluir explicitamente $\ind{n=1}$ ou exigir $n \ge 2$.\\
+Cap.~3 \resref{DEF-0008} & Multiplicatividade de $M_k(n)$ & $M_1(4)M_1(3) \neq M_1(12)$; $M_2(2)M_2(3) \neq M_2(6)$ & $M_k$ n\~ao \'e multiplicativa, nem mesmo em coprimos livres de quadrados para $k \ge 2$.\\
+Cap.~3 \resref{EXP-0005} & Injetividade de $M_1(n)$ & $M_1(6) = M_1(7) = 50$ & $M_1$ colide j\'a em $6$ e $7$; $M_2$ segue aberta (\resref{QST-0005}).\\
+Cap.~3 \resref{LEM-0010} & $n = q^e$ imp\~oe $e \equiv 0, 1 \pmod{16}$ sem $q$ primo & $q = 1\,155$, $n = 1155^2$ ($c = 41 \equiv 1 \pmod 8$) & Hip\'otese ``$q$ primo \'impar'' \'e obrigat\'oria no corol\'ario de pot\^encias.\\
+Cap.~3 \resref{EXP-0007} & $M_2(n)$ nunca \'e quadrado para composto & $n = 30$: $M_2(30) = 938^2$ & Existem $18$ compostos at\'e $5\cdot 10^5$ com $M_2(n) = r^2$ (mas $r-1 \neq p^2$).\\
+Cap.~4 \resref{THM-0026} & Interse\c{c}\~oes esp\'urias t\^em mult.\ $\le 2$ & $n = 360$: $(12, 50)$ com mult.\ $3$ & Em $n = 66$ ocorre esp\'uria de mult.\ $2$; em $n = 360$, de mult.\ $3$ ($\le \lfloor m/2\rfloor$).\\
+Cap.~4 \resref{INV-0006} & $G(m,n) = \mdc(m,n)$ & $G(2, 4) = 1 < 2 = \mdc(2, 4)$ & Vale apenas $G(m,n) \mid \mdc(m,n)$ (estritamente menor poss\'ivel).\\
+Cap.~4 \resref{INV-0006} & Lista finita de m\'odulos decide \resref{QST-0005} & $n = q^{2kL\varphi(L)}$ & Nenhuma lista finita fixa de m\'odulos encerra \resref{QST-0005}.\\
+Cap.~5 \resref{THM-0034} & \'Ultima seta a $270^\circ \iff$ nascimento & $6 \to 7$ ($270^\circ$, sem nasc.); $8 \to 9$ ($180^\circ$, nasc.) & Somente a seta local $q_a(n) = 2$ ($180^\circ$) sinaliza exatamente o nascimento.\\
+Cap.~5 \resref{THM-0035} & $D(pq) = q - p$ para quaisquer primos & $pq = 33$ ($D = 6 < 8$); $pq = 6$ ($D = 2 > 1$) & Exige $p$ \'impar e $\sqrt{q}-\sqrt{p} \le \sqrt{2}$; nunca ocorre para $p = 2$.\\
+Cap.~5 \resref{THM-0031}--\resref{THM-0033} & Ponta, suporte ou mult.\ caracterizam primos & $14$, $51\,664$, $329\,587\cdot 329\,603$ & Somente a cadeia ordenada completa ($D(n) = 0$) caracteriza $\PP$.\\
+Cap.~6 \resref{THM-0027} & $\RePart R(n) = 0 \implies R(n) = 0$; $|R|=1 \iff$ primo & $R(16) = -\ii$; $R(12) = R(5) = 1$ & $v_2(n)=4$ nunca anula $R$; $|R(n)|=1$ s\'o caracteriza primos nos \'impares.\\
+Cap.~8 \resref{THM-0018} & Imers\~ao isom\'etrica de revolu\c{c}\~ao para todo $s > 1$ & $1 < s < s_{\mathrm{crit}} \approx 4{,}009364$ & Exige $|V'(s)| \le V(s)$; falha abaixo de $s_{\mathrm{crit}}$.\\
+Cap.~8 \resref{THM-0020} & Simetria $\xi(s)=\xi(1-s)$ implica RH & $\xi(s)Q_{\sigma,\tau}(s-\tfrac{1}{2})$; Davenport--Heilbronn & Simetria funcional isolada admite quartetos fora de $\RePart(s) = \frac{1}{2}$.\\
+Cap.~8 \resref{INV-0009} & Positividade em cortes finitos $N$ & $Q_k^{(N)} < 0$ para $k \gg_N 1$ & Corte fixo produz ponto de ramifica\c{c}\~ao em $v = 9/4$ que torna $Q_k^{(N)} < 0$.\\
+Cap.~9 \resref{LEM-0014} & Recorr\^encia $p \ge H$ falha sempre para $p < H$ & $(Q, p, H) = (2, 3, 4)$ & Falha \emph{pode} ocorrer ($Q=1,p=2,H=3$), mas em $(2,3,4)$ vale igualdade exata.\\
+Cap.~9 \resref{THM-0024} & Denominador $3X$ na proje\c{c}\~ao por blocos & $Y = (1, 1, -1, -1)$, $H = W = 2$ & Energia real \'e $5/2$, corrigindo o denominador de interfaces para $6X$.\\
+\bottomrule
+\end{tabularx}
+\caption{Cat\'alogo consolidado de contraexemplos, fronteiras cr\'iticas e retifica\c{c}\~oes das revis\~oes adversariais.}
+\label{tab:counterexamples}
+\end{table}

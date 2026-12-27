@@ -1,0 +1,63 @@
+% ==============================================================================
+% fig-divisor-hyperbola.tex — Hipérbole xy = 12 e circunferências concêntricas
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.52, >=Stealth]
+  % Grade suave no primeiro quadrante
+  \draw[LabLightRule!70!white, step=1] (0,0) grid (13,13);
+  \draw[LabNavy, line width=1pt, ->] (0,0) -- (13.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[LabNavy, line width=1pt, ->] (0,0) -- (0,13.6) node[above, font=\footnotesize] {$y$};
+
+  % Diagonal y = x
+  \draw[LabSlate, dashed, line width=0.7pt] (0,0) -- (11.5,11.5) node[above right, font=\scriptsize] {$y=x$};
+
+  % Arcos das 3 circunferências concêntricas (r = 5, sqrt(40)~6.325, sqrt(145)~12.042)
+  \draw[FormalBorder, line width=1.1pt] (5,0) arc (0:90:5);
+  \draw[InformalBorder, line width=1.1pt] (6.3246,0) arc (0:90:6.3246);
+  \draw[ProposedBorder, line width=1.1pt] (12.0416,0) arc (0:90:12.0416);
+
+  % Hipérbole xy = 12
+  \draw[LabNavy, line width=1.6pt, domain=0.92:13.0, samples=120]
+    plot (\x, {12/\x});
+  \node[LabNavy, font=\footnotesize\bfseries, fill=white, inner sep=1.5pt] at (10.5, 2.3) {$xy = 12$};
+
+  % Cordas ligando pares simétricos (a,b) <-> (b,a)
+  \draw[FormalBorder!75!white, dotted, line width=0.9pt] (3,4) -- (4,3);
+  \draw[InformalBorder!75!white, dotted, line width=0.9pt] (2,6) -- (6,2);
+  \draw[ProposedBorder!75!white, dotted, line width=0.9pt] (1,12) -- (12,1);
+
+  % Pontos divisores
+  \foreach \x/\y/\col/\lbl/\pos in {
+    1/12/ProposedBorder/{$(1,12)$}/{right},
+    12/1/ProposedBorder/{$(12,1)$}/{above},
+    2/6/InformalBorder/{$(2,6)$}/{above right},
+    6/2/InformalBorder/{$(6,2)$}/{above right},
+    3/4/FormalBorder/{$(3,4)$}/{above left},
+    4/3/FormalBorder/{$(4,3)$}/{below right}%
+  } {
+    \fill[\col] (\x,\y) circle (4.5pt);
+    \node[\pos, font=\scriptsize\color{\col}] at (\x,\y) {\lbl};
+  }
+
+  % Legenda geométrica à direita
+  \node[anchor=north west, align=left, font=\footnotesize, draw=LabLightRule, fill=LabSoftBg, rounded corners=2pt, inner sep=6pt]
+    at (14.2, 12.6) {%
+      {\sffamily\bfseries\color{LabNavy}Divisores de $n = 12$}\\[3pt]
+      $\tau(12) = 6,\quad c(12) = 3$\\[4pt]
+      {\color{ProposedBorder}\rule{10pt}{1.5pt}}\ $R_1^2 = 1^2 + 12^2 = 145$\\
+      \quad $(k, h) = (13, 11)$\\[2pt]
+      {\color{InformalBorder}\rule{10pt}{1.5pt}}\ $R_2^2 = 2^2 + 6^2 = 40$\\
+      \quad $(k, h) = (8, 4)$\\[2pt]
+      {\color{FormalBorder}\rule{10pt}{1.5pt}}\ $R_3^2 = 3^2 + 4^2 = 25$\\
+      \quad $(k, h) = (7, 1)$\\[4pt]
+      \textbf{Momentos:}\\
+      $M_0(12) = c(12) = 3$\\
+      $M_1(12) = 145+40+25 = 210$\\
+      $M_2(12) = 145^2+40^2+25^2 = 23\,250$\\
+      $G_1(12) = 210 - 145 = 65 \ge 24$
+    };
+\end{tikzpicture}
+\caption{Realiza\c{c}\~ao geom\'etrica dos divisores de $n = 12$ (\resref{DEF-0005}, \resref{LEM-0003}, \resref{DEF-0008}): os $c(12) = 3$ pares n\~ao ordenados $\{1,12\}, \{2,6\}, \{3,4\}$ correspondem \`as interse\c{c}\~oes da hip\'erbole $xy = 12$ com as circunfer\^encias conc\^entricas $x^2 + y^2 = R_d^2$ e \`as tr\^es solu\c{c}\~oes de $k^2 - h^2 = 48$ ($k = d + n/d$, $h = n/d - d$).}
+\label{fig:divisor-hyperbola}
+\end{figure}

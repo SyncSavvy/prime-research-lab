@@ -1,0 +1,115 @@
+% ==============================================================================
+% 06-cancelamentos-fases.tex — Capítulo 6: THM-0027 e EXP-0014 (Densidade 17/64)
+% ==============================================================================
+
+\chapter[Cancelamentos de Fases e Densidade \texorpdfstring{$17/64$}{17/64}]{Cancelamentos de Fases dos Divisores e Densidade Assint\'otica Exata \texorpdfstring{$17/64$}{17/64}}
+\label{ch:cancelamentos}
+
+\begin{invbanner}
+{\sffamily\bfseries\small\color{InvestBadge}Resultado anal\'itico complementar de \resref{INV-0003} / \resref{QST-0004}:}
+Consolida \resref{THM-0027} (\badgeInformal), \resref{EXP-0014} e a auditoria do d\'eficit global (\texttt{REV-0022}, rodadas R4 e R5).
+M\'odulos Lean~4 (100\% do n\'ucleo finito/alg\'ebrico): \texttt{PhaseCancellations.lean} ($19$ decls.) e \texttt{PhaseCancellationsBridge.lean} ($16$ decls.).
+\end{invbanner}
+
+Para cada inteiro positivo $n \ge 1$, definimos a \textbf{soma de fases dos divisores} sobre os pares n\~ao ordenados $ab = n$, $1 \le a \le b$, e a fun\c{c}\~ao de contagem dos cancelamentos exatos por
+\[
+  R(n) := \sum_{\substack{ab = n \\ 1 \le a \le b}} \ii^{b - a} \in \Z[\ii],
+  \qquad
+  Z(N) := \#\bigl\{1 \le n \le N : R(n) = 0\bigr\}.
+\]
+\emph{Separa\c{c}\~ao l\'ogica:} embora cada termo $\ii^{b-a}$ coincida com a fase ocupada $\ii^{n/j - j}$ das camadas de \resref{THM-0029}, a an\'alise de $R(n) = 0$ e de sua densidade limite $17/64$ \'e \textbf{independente} da energia de deforma\c{c}\~ao $D(n)$ da cadeia m\'ovel do Cap\'itulo~\ref{ch:rotacoes}.
+
+\section{Decomposi\c{c}\~ao 2-\'Adica, Fator Primo Dominante e Densidade \texorpdfstring{$17/64$}{17/64}}
+
+Escrevemos todo $n \in \Zpos$ na forma $n = 2^e m$ com $e = v_2(n) \ge 0$ e $m \ge 1$ \'impar; pomos $t := \tau(m)$, $c(m) := \lceil t/2 \rceil$, $q := 2^e$, $D_{\chi_4}(u) := \sum_{d \mid u} \chi_4(d)$ e definimos a soma de sinais ponderada pelo car\'ater n\~ao principal $\chi_4$ m\'odulo $4$:
+\[
+  S_e(m) := \sum_{d \mid m} \chi_4(d)\, \sgn\!\left(2^e m - d^2\right).
+\]
+
+\begin{informalresult}{THM-0027}{Teorema --- Cancelamentos de $R(n)$: Obstru\c{c}\~ao 2-\'Adica, Fator Dominante e Limite $17/64$}
+Para todo $n = 2^e m \in \Zpos$ ($e \ge 0$, $m \ge 1$ \'impar):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Proposi\c{c}\~oes A--C (partes real e imagin\'aria):} se $e = 0$, ent\~ao $R(m) = \chi_4(m)\, c(m)$ (em particular, nos \'impares $n \ge 3$, $|R(n)| = 1 \iff n \in \PP$, mas nos pares ocorre a colis\~ao $R(12) = R(5) = 1$). Para $e \ge 1$,
+  \[
+    \RePart R(2^e m) =
+    \begin{cases}
+      0, & e = 1,\\
+      c(m), & e = 2,\\
+      -t, & e = 3,\\
+      \left\lceil \frac{(e-3)t}{2} \right\rceil - t, & e \ge 4,
+    \end{cases}
+    \qquad
+    \ImPart R(2^e m) = \varepsilon_e S_e(m),
+  \]
+  com $\varepsilon_1 = +1$ e $\varepsilon_e = -1$ para todo $e \ge 2$.
+  \item \textbf{Obstru\c{c}\~ao 2-\'adica e de paridade:} $R(n) = 0 \implies v_2(n) \in \{1, 5\}$ e $m$ n\~ao \'e quadrado perfeito. (Para $e = 4, m = 1$, $n = 16$ d\'a $\RePart R(16) = 0$ mas $R(16) = -\ii \neq 0$; os primeiros zeros s\~ao $n = 10$ e $n = 96$.)
+  \item \textbf{S\'erie de Dirichlet de $\RePart R(n)$:} para $\RePart(s) > 1$, com $C_R(s) := -2^{-s}(1 - 2^{1-s})\zeta(s)$ e $L(s, \chi_4)$ inteiras,
+  \[
+    \sum_{n=1}^{\infty} \frac{\RePart R(n)}{n^s} = \frac{C_R(s)^2 + L(s, \chi_4)^2 + \zeta(2s)}{2},
+  \]
+  cuja continua\c{c}\~ao meromorfa tem \'unico polo simples em $s = \frac{1}{2}$ de res\'iduo $\frac{1}{4}$.
+  \item \textbf{Fator primo dominante:} se $e \ge 1$ e $m = P^r u$ com $P \in \PP$ \'impar e $P > 2^e u$, ent\~ao $S_e(P^{2h} u) = \chi_4(P)^h S_e(u)$ e
+  \[
+    S_e(P^{2h+1} u) = \bigl(1 - \chi_4(P)\bigr)\left(\sum_{j=0}^{h} \chi_4(P)^j\right) D_{\chi_4}(u),
+  \]
+  onde $D_{\chi_4}(u) = 0 \iff u$ n\~ao \'e soma de dois quadrados~\cite{jacobi1829}.
+  \item \textbf{Densidade assint\'otica exata (incondicional):} para cada $e \in \{1, 5\}$, pondo $Z_e(X) := \#\{1 \le m \le X : m \text{ \'impar},\; S_e(m) = 0\}$, tem-se $\lim_{X\to\infty} Z_e(X)/(X/2) = 1$, e portanto
+  \[
+    \lim_{N \to \infty} \frac{Z(N)}{N} = \frac{1}{4} + \frac{1}{64} = \frac{17}{64} = 0{,}265625.
+  \]
+\end{enumerate}
+
+\smallskip\noindent{\footnotesize\color{InformalText}\textit{N\'ucleo finito integral formalizado em Lean~4 (\texttt{IN\_PROGRESS}):} $35$ declara\c{c}\~oes em \texttt{PhaseCancellations.lean} e \texttt{PhaseCancellationsBridge.lean} cobrindo 100\% dos itens~(1), (2), (4) e a identidade de banda $p \equiv 3 \pmod 4$. O item~(5) depende de Ford~\cite{ford2008} e Dirichlet~\cite{dirichlet1837} (ausentes em Mathlib~v4.14.0), mantendo o teorema em \texttt{VERIFIED\_INFORMALLY}.}
+\end{informalresult}
+
+\begin{proof}
+\textbf{Partes (1)--(2).} Se $e = 0$, ambos $a, b$ s\~ao \'impares, logo $b - a$ \'e par e $\ii^{b-a} = (-1)^{(b-a)/2} = \chi_4(a)\chi_4(b) = \chi_4(m)$ (constante em todos os $c(m)$ pares), dando $R(m) = \chi_4(m) c(m) \neq 0$.
+
+Se $e \ge 1$, cada par $ab = 2^e m$ ($a \le b$) escreve-se $a = 2^k d$, $b = 2^{e-k} (m/d)$ com $0 \le k \le e$ e $d \mid m$. Os pares de mesma paridade ($1 \le k \le e-1$) t\^em $b - a$ par e contribuem para $\RePart R(2^e m)$:
+\begin{itemize}[leftmargin=1.5em]
+  \item se $e = 1$, n\~ao h\'a tais pares ($\RePart R = 0$);
+  \item se $e = 2$, $k = 1$ d\'a $b - a = 2(m/d - d) \equiv 0 \pmod 4$ (pois $m/d - d$ \'e par), contribuindo $+1$ em cada um dos $c(m)$ pares, logo $\RePart R = c(m) > 0$;
+  \item se $e = 3$, os pares mistos internos $k \in \{1, 2\}$ d\~ao $b - a \equiv 2 \pmod 4$ (contribui\c{c}\~ao $-1$ em cada um dos $t$ divisores), logo $\RePart R = -t < 0$;
+  \item se $e \ge 4$, os $t$ pares extremos internos ($k = 1$ ou $k = e-1$) t\^em $b - a \equiv 2 \pmod 4$ (contribui\c{c}\~ao $-t$), enquanto os $\lceil (e-3)t/2 \rceil$ pares centrais ($2 \le k \le e-2$) t\^em $4 \mid (b - a)$ (contribui\c{c}\~ao $+1$), dando $\RePart R(2^e m) = \lceil (e-3)t/2 \rceil - t$.
+\end{itemize}
+Para $\RePart R = 0$ com $e \ge 4$: se $e \ge 6$, $\lceil (e-3)t/2 \rceil \ge \lceil 3t/2 \rceil > t$; se $e = 4$, $\lceil t/2 \rceil = t \iff t = 1 \iff m = 1$ ($n = 16$), mas $S_4(1) = 1 \implies R(16) = -\ii \neq 0$; se $e = 5$, $\lceil t \rceil - t = 0$ para todo $m$! Logo $R(n) = 0$ imp\~oe $e \in \{1, 5\}$. Para $\ImPart R(2^e m)$, os pares de paridades opostas ($k = 0$ ou $k = e$) s\~ao indexados por $d \mid m$: para $d^2 < 2^e m$, $(a, b) = (d, 2^e m/d)$ d\'a $\ii^{2^e m/d - d} = \varepsilon_e \chi_4(d)\ii$ (pois para $e = 1$, $2(m/d) \equiv 2 \pmod 4$ inverte o sinal frente a $e \ge 2$, onde $4 \mid 2^e$); para $d^2 > 2^e m$, $(a, b) = (2^e m/d, d)$ inverte a diferen\c{c}a, trocando o sinal para $-\varepsilon_e \chi_4(d)\ii$. Isso prova $\ImPart R(2^e m) = \varepsilon_e S_e(m)$. Se $m$ \'e quadrado perfeito, $\tau(m)$ \'e \'impar e cada parcela de $S_e(m)$ vale $\pm 1$, logo $S_e(m)$ \'e \'impar e n\~ao pode ser $0$.
+
+\textbf{Partes (3)--(4).} A s\'erie de Dirichlet (3) resulta de somar $\cos(\frac{\pi}{2}(b-a)) = \cos(\frac{\pi b}{2})\cos(\frac{\pi a}{2}) + \sin(\frac{\pi b}{2})\sin(\frac{\pi a}{2})$ sobre pares $ab = n$, recuperando $\frac{1}{2}(C_R(s)^2 + L(s, \chi_4)^2 + \zeta(2s))$; como $C_R(s)$ e $L(s, \chi_4)$ s\~ao inteiras, o \'unico polo prov\'em de $\frac{1}{2}\zeta(2s)$ em $s = \frac{1}{2}$ com res\'iduo $\frac{1}{4}$. Para (4), escrevendo cada divisor $d \mid P^r u$ como $P^j d_0$ ($0 \le j \le r$, $d_0 \mid u$), a hip\'otese dominante $P > 2^e u$ implica que $d^2 < 2^e P^r u \iff j \le \lfloor r/2 \rfloor$ (se $r = 2h + 1$ \'impar) e apenas o n\'ivel central $j = h$ (se $r = 2h$ par) depende de $d_0^2 \lessgtr 2^e u$, produzindo exatamente as duas f\'ormulas fechadas; pelo teorema de Jacobi $r_2(u) = 4 D_{\chi_4}(u)$~\cite{jacobi1829}, $D_{\chi_4}(u) = 0$ equivale a $u$ n\~ao ser soma de dois quadrados.
+
+\textbf{Parte (5) (demonstra\c{c}\~ao incondicional retificada em \texttt{REV-0020}).}
+Fixe $e \in \{1, 5\}$ ($q = 2^e \in \{2, 32\}$) e um primo $p \equiv 3 \pmod 4$.
+
+\emph{Etapa 1 (Identidade de banda).} Para todo \'impar $v \ge 1$ com $p \nmid v$, particionamos $\Div(pv) = \{d\} \sqcup \{pd\}$ ($d \mid v$). Como $\chi_4(pd) = -\chi_4(d)$ e $qpv$ \'e par enquanto $d^2, p^2 d^2$ s\~ao \'impares, vale $\sgn(qpv - d^2) - \sgn(qpv - p^2 d^2) = 2\,\ind{\sqrt{qv/p} < d < \sqrt{qpv}}$, donde
+\[
+  S_e(pv) = 2\sum_{\substack{d \mid v \\ \sqrt{qv/p} < d < \sqrt{qpv}}} \chi_4(d).
+\]
+Logo, se $v$ n\~ao possui divisor na banda $(\sqrt{qv/p}, \sqrt{qpv})$, ent\~ao $S_e(pv) = 0$.
+
+\emph{Etapa 2 (Controle de exce\c{c}\~oes via Ford~\cite{ford2008}).} Ponha $V := X/p$. Os $v \le V/\ln V$ contribuem $O(V/\ln V) = o_p(X)$. Decompondo $(V/\ln V, V]$ em faixas di\'adicas $(W/2, W]$, todo divisor $d \in (\sqrt{qv/p}, \sqrt{qpv})$ de $v \in (W/2, W]$ (ou seu complementar $d' = v/d$ quando $d > \sqrt{W}$) cai no \'unico intervalo $(\frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}]$ (pois $\frac{1}{2\sqrt{qp}} < \sqrt{\frac{q}{2p}}$ para todos $q \ge 1, p \ge 3$). Pelo Teorema~1(v) de Ford~\cite{ford2008} (generalizando Erd\H{o}s~\cite{erdos1960}, Tenenbaum~\cite{tenenbaum1984} e Hall--Tenenbaum~\cite{halltenenbaum1988,tenenbaum2015}), para $X \ge X_0(p, q)$:
+\[
+  H\!\left(W, \frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}\right)
+  \ll_{p, q} \frac{W}{(\ln W)^\delta (\ln\ln W)^{3/2}},
+  \qquad
+  \delta := 1 - \frac{1 + \ln\ln 2}{\ln 2} \approx 0{,}086071.
+\]
+Somando a s\'erie geom\'etrica nos blocos di\'adicos $W = 2^{-j}V$, o conjunto excepcional $E_{p,q}(X)$ para cada $p$ fixo satisfaz $|E_{p,q}(X)| = o_{p,q}(X)$.
+
+\emph{Etapa 3 (CRT m\'odulo $2M_Y$ com ordem correta de limites).} Fixe $\eta > 0$ e ponha $M_Y := \prod_{p \le Y,\, p \equiv 3 (4)} p^2$. Pelo Teorema Chin\^es dos Restos m\'odulo $2M_Y$, a contagem de \'impares $m \le X$ sem nenhum primo $p \le Y$ ($p \equiv 3 \bmod 4$) com $p \parallel m$ vale $\frac{X}{2}\prod_{p \le Y,\, p \equiv 3 (4)}(1 - \frac{p-1}{p^2}) + O_Y(1)$. Como $\sum_{p \equiv 3 (4)} \frac{p-1}{p^2} = +\infty$~\cite{dirichlet1837}, escolhemos um corte \textbf{fixo} $Y = Y(\eta)$ tornando esse produto $< \eta/2$. Todo \'impar $m \le X$ com $S_e(m) \neq 0$ ou evita todo $p \le Y$ com $p \parallel m$, ou pertence a uma das finitamente muitas exce\c{c}\~oes $E_{p,q}(X)$ ($p \le Y$). Tomando $\limsup_{X \to \infty}$ com $Y$ fixo (sem troca de limites), obt\'em-se $\limsup_{X \to \infty} (X/2 - Z_e(X))/(X/2) \le \eta/2 < \eta$. Como $\eta > 0$ \'e arbitr\'ario, $Z_e(X)/(X/2) \to 1$. Finalmente, pela obstru\c{c}\~ao 2-\'adica (2), $Z(N) = Z_1(\lfloor N/2 \rfloor) + Z_5(\lfloor N/32 \rfloor)$, logo $Z(N)/N \to \frac{1}{4} + \frac{1}{64} = \frac{17}{64}$.
+\end{proof}
+
+\input{figures/fig-phase-cancellations}
+
+\section{Reprodu\c{c}\~ao at\'e \texorpdfstring{$10^7$}{10\textasciicircum{}7} e Auditoria das Taxas do D\'eficit Global}
+
+\begin{expbox}{EXP-0014}{Auditoria Issue~\#58 at\'e $10^7$: Contadores, Obstru\c{c}\~ao 2-\'Adica e Subfam\'ilias}{Verificado Informalmente}
+Reproduzido independentemente at\'e $N = 10^7$ (\texttt{REV-0020}, \texttt{REV-0022}): $Z(10^4) = 1\,456$, $Z(10^5) = 15\,501$, $Z(10^6) = 161\,071$ e $Z(10^7) = 1\,654\,309$ ($16{,}5431\%$), decompostos exatamente em $1\,579\,804$ casos com $v_2(n) = 1$ ($63{,}19\%$ da faixa) e $74\,505$ casos com $v_2(n) = 5$ ($47{,}68\%$ da faixa), com $0$ cancelamentos fora de $v_2(n) \in \{1, 5\}$. Para $m \le X = 10^7$ \'impar no recorte dominante $r = 1$ ($m = pu$, $p > qu$, \texttt{REV-0022} Teste~B): em $q = 2$, $1\,818\,863$ n\~ao-cancelamentos ($843\,672$ dominantes $r=1$ e $975\,191$ restantes); em $q = 32$, $2\,431\,241$ n\~ao-cancelamentos ($726\,016$ dominantes $r=1$ e $1\,705\,225$ restantes). \textit{Evid\^encia finita.}
+\end{expbox}
+
+\begin{warningbox}{Estado Aberto da Ordem Exata do D\'eficit $17/64 - Z(N)/N$ (\texttt{REV-0022})}
+A auditoria \texttt{REV-0022} estabeleceu uma distin\c{c}\~ao rigorosa entre a exist\^encia do limite $17/64$ (provada incondicionalmente acima) e a \emph{taxa de converg\^encia} do d\'eficit $\Delta_Z(N) := \frac{17}{64} - \frac{Z(N)}{N}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Cota inferior expl\'icita (rodada R5, em revis\~ao externa):} restringindo aos casos dominantes $m = pu$ ($p > qu$, $p \equiv 3 \pmod 4$, $u$ \'impar soma de dois quadrados), o teorema de Landau--Ramanujan~\cite{landau1908} (com constante $K/2$ nos \'impares) e a integra\c{c}\~ao por partes conduzem ao coeficiente de subfam\'ilia $c_{\mathrm{R5}} = \frac{K}{2}\atanh(1/\sqrt{2}) \approx 0{,}336783$ e \`a cota inferior global $\Delta_Z(N) \ge (1 - o(1))\,\frac{17 K}{64}\atanh(1/\sqrt{2})\,(\ln N)^{-1/2} \approx 0{,}178916\,(\ln N)^{-1/2}$.
+  \item \textbf{Cota superior por corte m\'ovel (rodada R4, em revis\~ao externa):} substituindo o corte fixo $Y$ da Etapa~3 por $Y = (\ln X)^{\delta/4}$ em uma tabela \'unica de Ford~\cite{ford2008} + produto de Mertens em progress\~oes~\cite{mertens1874}, o erro fica limitado por $O\bigl((\ln\ln N)^{-1/2}\bigr)$.
+\end{itemize}
+A determina\c{c}\~ao da ordem assint\'otica exata de $\Delta_Z(N)$ entre $\Omega((\ln N)^{-1/2})$ e $O((\ln\ln N)^{-1/2})$ permanece em aberto e fora da certifica\c{c}\~ao Lean~4.
+\end{warningbox}

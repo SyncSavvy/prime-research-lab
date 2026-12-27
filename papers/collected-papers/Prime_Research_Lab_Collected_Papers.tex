@@ -1,0 +1,54 @@
+% ==============================================================================
+% Prime_Research_Lab_Collected_Papers.tex
+% Volume Científico Consolidado do Prime Research Lab
+% Repositório: SyncSavvy/prime-research-lab (main @ 4cd89bf)
+% Compilação: pdflatex -> bibtex -> pdflatex -> pdflatex
+% ==============================================================================
+\documentclass[11pt,a4paper,oneside]{book}
+
+\usepackage{styles/primelab-book}
+
+\begin{document}
+
+% --- Capa Institucional ---
+\makelabcover
+
+% --- Frontmatter ---
+\frontmatter
+\input{chapters/00-frontmatter}
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+
+% --- Corpo Principal ---
+\mainmatter
+
+\input{chapters/01-fundamentos}
+\input{chapters/02-geometria-multiplicativa}
+\input{chapters/03-divisores-momentos}
+\input{chapters/04-circulos-ondas-harmonicos}
+\input{chapters/05-rotacoes-discretas}
+\input{chapters/06-cancelamentos-fases}
+\input{chapters/07-geometria-espectral}
+\input{chapters/08-geometria-intrinseca}
+\input{chapters/09-crivo-contraste}
+
+% --- Apêndices Técnicos ---
+\appendix
+\input{chapters/10-apendice-lean}
+\input{chapters/11-apendice-certificados}
+
+% --- Backmatter: Bibliografia e Índice Científico ---
+\backmatter
+\cleardoublepage
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\cleardoublepage
+\input{chapters/12-indice-cientifico}
+
+\end{document}

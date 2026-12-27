@@ -1,0 +1,57 @@
+% ==============================================================================
+% fig-staircase-4vs6.tex — Comparação da escada diagonal n = 4 vs. n = 6 (INB-0043)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62, >=Stealth]
+  % Painel A: n = 4 (excepcional: (2,2) na reta inferior x+y=4)
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south west, font=\small\bfseries\color{LabNavy}] at (0.3, 5.4) {(a) $n = 4$: $(2,2)$ em $x+y=4$};
+    \draw[LabLightRule!70!white, step=1] (0.5,0.5) grid (4.6,4.6);
+    \draw[LabNavy, line width=0.8pt, ->] (0.5,0.5) -- (4.9,0.5) node[right, font=\scriptsize] {$x$};
+    \draw[LabNavy, line width=0.8pt, ->] (0.5,0.5) -- (0.5,4.9) node[above, font=\scriptsize] {$y$};
+    % Catetos tracejados
+    \draw[LabSlate, dashed, line width=0.8pt] (1,4) -- (1,1) -- (4,1);
+    % Diagonal A=(1,4) a B=(4,1)
+    \draw[InformalBorder, line width=1.1pt] (1,4) -- (4,1);
+    % Reta inferior x + y = 4
+    \draw[LabSlate, dotted, line width=0.8pt] (0.8,3.2) -- (3.2,0.8);
+    % Hipérbole xy = 4
+    \draw[FormalBorder, line width=1.1pt, domain=0.92:4.3, samples=60] plot (\x, {4/\x});
+    % Escada vermelha
+    \draw[WarnBorder, line width=1.6pt] (1,4) -- (1,3) -- (2,3) -- (2,2) -- (3,2) -- (3,1) -- (4,1);
+    % Ângulos retos em Q_j = (1,3), (2,2), (3,1)
+    \foreach \qx/\qy in {1/3, 2/2, 3/1} {
+      \draw[WarnBorder, line width=0.7pt] (\qx+0.18,\qy) -- (\qx+0.18,\qy+0.18) -- (\qx,\qy+0.18);
+    }
+    % Pontos divisores
+    \fill[LabNavy] (1,4) circle (3.5pt) node[above right, font=\scriptsize] {$(1,4)$};
+    \fill[LabNavy] (4,1) circle (3.5pt) node[above right, font=\scriptsize] {$(4,1)$};
+    \fill[FormalBorder] (2,2) circle (4pt) node[below left, font=\scriptsize\bfseries] {$(2,2)$};
+    \node[anchor=north west, font=\scriptsize\color{LabSlate}] at (0.5, 0.25) {$L = 3\sqrt{2},\; \Theta = 3\pi/2$ (coincid\^encia \'unica).};
+  \end{scope}
+
+  % Painel B: n = 6 ((2,3) e (3,2) têm soma 5 < 6, fora da faixa)
+  \begin{scope}[xshift=10.8cm, scale=0.72]
+    \node[anchor=south west, font=\small\bfseries\color{LabNavy}] at (0.3, 7.3) {(b) $n = 6$: $(2,3),(3,2)$ fora de $[6,7]$};
+    \draw[LabLightRule!70!white, step=1] (0.5,0.5) grid (6.6,6.6);
+    \draw[LabNavy, line width=0.8pt, ->] (0.5,0.5) -- (6.9,0.5) node[right, font=\scriptsize] {$x$};
+    \draw[LabNavy, line width=0.8pt, ->] (0.5,0.5) -- (0.5,6.9) node[above, font=\scriptsize] {$y$};
+    \draw[LabSlate, dashed, line width=0.8pt] (1,6) -- (1,1) -- (6,1);
+    \draw[InformalBorder, line width=1.1pt] (1,6) -- (6,1);
+    \draw[LabSlate, dotted, line width=0.8pt] (0.8,5.2) -- (5.2,0.8);
+    % Hipérbole xy = 6
+    \draw[FormalBorder, line width=1.1pt, domain=0.95:6.3, samples=60] plot (\x, {6/\x});
+    % Escada vermelha
+    \draw[WarnBorder, line width=1.6pt] (1,6) -- (1,5) -- (2,5) -- (2,4) -- (3,4) -- (3,3) -- (4,3) -- (4,2) -- (5,2) -- (5,1) -- (6,1);
+    % Pontos divisores
+    \fill[LabNavy] (1,6) circle (4pt) node[above right, font=\scriptsize] {$(1,6)$};
+    \fill[LabNavy] (6,1) circle (4pt) node[above right, font=\scriptsize] {$(6,1)$};
+    \fill[ProposedBorder] (2,3) circle (4.5pt) node[below left, font=\scriptsize\bfseries] {$(2,3)$};
+    \fill[ProposedBorder] (3,2) circle (4.5pt) node[below, font=\scriptsize\bfseries] {$(3,2)$};
+    \node[anchor=north west, font=\scriptsize\color{LabSlate}] at (0.5, 0.15) {$a+b = 5 < 6$: pares internos fora da escada.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Comparativo geom\'etrico da escada diagonal (\texttt{INB-0043}): em (a) $n = 4$, o par divisor $(2, 2)$ satisfaz $(2-1)(2-1) = 1$ e repousa exatamente sobre a reta inferior $x + y = n$; em (b) $n = 6$, os divisores internos $(2, 3)$ e $(3, 2)$ t\^em soma $5 < 6$ e situam-se estritamente abaixo da faixa da escada $[6, 7]$.}
+\label{fig:staircase-4vs6}
+\end{figure}

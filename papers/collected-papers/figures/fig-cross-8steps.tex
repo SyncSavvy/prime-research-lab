@@ -1,0 +1,32 @@
+% ==============================================================================
+% fig-cross-8steps.tex — A cruz unitária de 8 passos de THM-0033
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.28, >=Stealth]
+  \draw[LabLightRule!70!white, step=1] (-1.5,-1.5) grid (1.5,1.5);
+  \fill[LabNavy] (0,0) circle (2.5pt) node[below left, font=\scriptsize\bfseries] {$z_0$};
+
+  % Braço U (ida e volta)
+  \draw[InformalBorder, line width=1.25pt, ->] (-0.07,0.07) -- (-0.07,0.96);
+  \draw[InformalBorder, line width=1.25pt, ->] (0.07,0.96) -- (0.07,0.07);
+  \node[above, font=\scriptsize\color{LabNavy}] at (0,1.03) {\texttt{1: UD} (ref.) / \texttt{2: UD} (obs.)};
+
+  % Braço R
+  \draw[FormalBorder, line width=1.25pt, ->] (0.07,0.07) -- (0.96,0.07);
+  \draw[FormalBorder, line width=1.25pt, ->] (0.96,-0.07) -- (0.07,-0.07);
+  \node[right, font=\scriptsize\color{FormalText}] at (1.03,0) {\texttt{2: RL} / \texttt{3: RL}};
+
+  % Braço D
+  \draw[ProposedBorder, line width=1.25pt, ->] (0.07,-0.07) -- (0.07,-0.96);
+  \draw[ProposedBorder, line width=1.25pt, ->] (-0.07,-0.96) -- (-0.07,-0.07);
+  \node[below, font=\scriptsize\color{ProposedText}] at (0,-1.03) {\texttt{3: DU} (ref.) / \texttt{4: DU} (obs.)};
+
+  % Braço L
+  \draw[OpenBorder, line width=1.25pt, ->] (-0.07,-0.07) -- (-0.96,-0.07);
+  \draw[OpenBorder, line width=1.25pt, ->] (-0.96,0.07) -- (-0.07,0.07);
+  \node[left, font=\scriptsize\color{OpenText}] at (-1.03,0) {\texttt{4: LR} / \texttt{1: LR}};
+\end{tikzpicture}
+\caption{A cruz unit\'aria de $8$ passos de \resref{THM-0033} no testemunho $n = 329\,587 \times 329\,603 = 108\,632\,863\,961$. A cauda de refer\^encia girada (\texttt{UD\,RL\,DU\,LR}) e a cauda observada (\texttt{LR\,UD\,RL\,DU}) diferem apenas por permuta\c{c}\~ao c\'iclica das $4$ excurs\~oes de ida e volta, preservando todas as $8$ arestas orientadas com multiplicidade exata $1$, com $D(n) = 16$ e $E(n) = 0$.}
+\label{fig:cross-8steps}
+\end{figure}

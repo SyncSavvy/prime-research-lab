@@ -1,0 +1,486 @@
+% ==============================================================================
+% primelab-book.sty — Estilo Institucional do Prime Research Lab (Collected Papers)
+% Compatível com pdfLaTeX + BibTeX (MiKTeX / TeX Live)
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/primelab-book}[2026/12/27 Prime Research Lab Monograph Style]
+
+% --- Codificação, idioma e tipografia ---
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[brazilian]{babel}
+\RequirePackage{microtype}
+
+% --- Geometria de página (A4, leitura confortável em tela e impressão) ---
+\RequirePackage[
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.4cm,
+  right=2.4cm,
+  headheight=24pt,
+  headsep=14pt,
+  footskip=24pt
+]{geometry}
+
+% --- Matemática ---
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+
+% --- Tabelas, listas, figuras e gráficos ---
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{colortbl}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{float}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns,shapes.geometric}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Cores institucionais e semânticas (Observatório Prime Research Lab) ---
+\RequirePackage[dvipsnames,svgnames,table]{xcolor}
+
+\definecolor{LabNavy}{HTML}{0F2744}
+\definecolor{LabDeep}{HTML}{09192D}
+\definecolor{LabSteel}{HTML}{2C4A6E}
+\definecolor{LabSlate}{HTML}{475569}
+\definecolor{LabLightRule}{HTML}{CBD5E1}
+\definecolor{LabSoftBg}{HTML}{F8FAFC}
+\definecolor{LabGold}{HTML}{C2820A}
+
+% 1. Formalmente verificado em Lean 4
+\definecolor{FormalBorder}{HTML}{0B6E4F}
+\definecolor{FormalBg}{HTML}{EEF8F4}
+\definecolor{FormalText}{HTML}{064E3B}
+
+% 2. Verificado informalmente
+\definecolor{InformalBorder}{HTML}{1D4E89}
+\definecolor{InformalBg}{HTML}{EFF5FC}
+\definecolor{InformalText}{HTML}{13345C}
+
+% 3. Demonstração proposta
+\definecolor{ProposedBorder}{HTML}{B45309}
+\definecolor{ProposedBg}{HTML}{FEF7EC}
+\definecolor{ProposedText}{HTML}{7C2D12}
+
+% 4. Conjectura / Questão em aberto
+\definecolor{OpenBorder}{HTML}{6B21A8}
+\definecolor{OpenBg}{HTML}{F7F1FC}
+\definecolor{OpenText}{HTML}{4C1D95}
+
+% Auxiliares (Experimento, Alerta, Superada, Em investigação)
+\definecolor{ExpBorder}{HTML}{334155}
+\definecolor{ExpBg}{HTML}{F1F5F9}
+\definecolor{WarnBorder}{HTML}{991B1B}
+\definecolor{WarnBg}{HTML}{FEF2F2}
+\definecolor{MutedBadge}{HTML}{64748B}
+\definecolor{InvestBadge}{HTML}{0E7490}
+
+% --- Caixas tipográficas tcolorbox ---
+\RequirePackage[most]{tcolorbox}
+
+% --- Cabeçalhos, rodapés e títulos ---
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[nottoc]{tocbibind}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{LabSlate}\textsc{Prime Research Lab}}
+\fancyhead[R]{\footnotesize\color{LabNavy}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\color{LabSlate}\textit{Repositório canônico \texttt{SyncSavvy/prime-research-lab} (\texttt{4cd89bf})}}
+\fancyfoot[R]{\small\color{LabNavy}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{LabLightRule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{LabLightRule}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[R]{\small\color{LabNavy}\bfseries\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Estilo de capítulos
+\titleformat{\chapter}[display]
+  {\normalfont\color{LabNavy}}
+  {\hfill\fontsize{11}{13}\selectfont\bfseries\color{LabSteel}\MakeUppercase{\chaptertitlename\ \thechapter}}
+  {6pt}
+  {\raggedright\fontsize{22}{26}\selectfont\bfseries}
+  [\vspace{6pt}{\color{LabNavy}\titlerule[1.4pt]}\vspace{2pt}{\color{LabGold}\titlerule[0.5pt]}]
+
+\titlespacing*{\chapter}{0pt}{-14pt}{20pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{LabNavy}}
+  {\thesection}{0.6em}{}
+  [\vspace{-2pt}{\color{LabLightRule}\titlerule[0.5pt]}]
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{LabSteel}}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{LabSlate}}
+  {\thesubsubsection}{0.4em}{}
+
+% Legendas de figuras e tabelas
+\captionsetup{
+  font=small,
+  labelfont={bf,color=LabNavy},
+  textfont={color=black!85},
+  margin=8pt
+}
+
+% --- Hiperlinks e bookmarks PDF ---
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=LabNavy,
+  citecolor=InformalBorder,
+  urlcolor=LabSteel,
+  plainpages=false,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdfpagemode=UseOutlines,
+  pdftitle={Prime Research Lab -- Collected Papers (Volume Consolidado)},
+  pdfauthor={Prime Research Lab},
+  pdfsubject={Teoria dos Numeros, Geometria Multiplicativa, Divisores, Espectros, Rotacoes Discretas e Crivos},
+  pdfkeywords={Prime Research Lab, Teoria dos Numeros, Lean 4, Mathlib, Geometria Multiplicativa, Divisores, Funcao Zeta}
+}
+
+% --- Macros matemáticas unificadas (livres de colisão) ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zpos}{\mathbb{Z}_{>0}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Div}{\mathcal{D}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mmc}{\operatorname{mmc}}
+\newcommand{\mdc}{\operatorname{mdc}}
+\newcommand{\minFac}{\operatorname{minFac}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+
+% Identificador clicável e âncora para o Índice Científico
+\newcommand{\resanchor}[1]{\phantomsection\label{id:#1}}
+\newcommand{\resref}[1]{\hyperref[id:#1]{\texttt{#1}}}
+
+% --- Emblemas (badges) inline para classificação epistêmica ---
+\newcommand{\labbadge}[3]{%
+  \tcbox[
+    on line,
+    arc=2pt,
+    outer arc=2pt,
+    colback=#1,
+    colframe=#1,
+    coltext=#2,
+    boxsep=1.2pt,
+    left=3.5pt,
+    right=3.5pt,
+    top=1pt,
+    bottom=1pt,
+    boxrule=0pt
+  ]{\sffamily\bfseries\fontsize{7.2}{8.5}\selectfont #3}%
+}
+
+\newcommand{\badgeFormal}{\labbadge{FormalBorder}{white}{LEAN 4 FORMAL}}
+\newcommand{\badgeInformal}{\labbadge{InformalBorder}{white}{VERIF.\ INFORMAL}}
+\newcommand{\badgeProposed}{\labbadge{ProposedBorder}{white}{PROPOSTA}}
+\newcommand{\badgeOpen}{\labbadge{OpenBorder}{white}{ABERTO / CONJ.}}
+\newcommand{\badgeReview}{\labbadge{ExpBorder}{white}{EM REVIS\~AO}}
+\newcommand{\badgeSuperseded}{\labbadge{MutedBadge}{white}{SUBSTITU\'IDA}}
+\newcommand{\badgeInvest}{\labbadge{InvestBadge}{white}{INVESTIGA\c{C}\~AO}}
+\newcommand{\badgeChanges}{\labbadge{WarnBorder}{white}{AJUSTES PEDIDOS}}
+
+% --- Ambientes tcolorbox para os 4 estados epistêmicos + Definição / Experimento / Aviso ---
+
+% 1. FORMALMENTE VERIFICADO EM LEAN 4
+\newtcolorbox{formaltheorem}[3][]{%
+  enhanced,
+  breakable,
+  colback=FormalBg,
+  colframe=FormalBorder,
+  coltitle=white,
+  colbacktitle=FormalBorder,
+  boxrule=0.7pt,
+  leftrule=3.5pt,
+  arc=2.5pt,
+  top=6pt, bottom=6pt, left=9pt, right=9pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=10pt, after skip=8pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={\resanchor{#2}\texttt{#2}\ \ ---\ \ #3\quad\hfill{\fontsize{7.2}{8.5}\selectfont[FORMALMENTE VERIFICADO EM LEAN 4]}},
+  #1
+}
+
+% 2. VERIFICADO INFORMALMENTE
+\newtcolorbox{informalresult}[3][]{%
+  enhanced,
+  breakable,
+  colback=InformalBg,
+  colframe=InformalBorder,
+  coltitle=white,
+  colbacktitle=InformalBorder,
+  boxrule=0.6pt,
+  leftrule=3.2pt,
+  arc=2.5pt,
+  top=6pt, bottom=6pt, left=9pt, right=9pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=10pt, after skip=8pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={\resanchor{#2}\texttt{#2}\ \ ---\ \ #3\quad\hfill{\fontsize{7.2}{8.5}\selectfont[VERIFICADO INFORMALMENTE]}},
+  #1
+}
+
+% 3. DEMONSTRAÇÃO PROPOSTA
+\newtcolorbox{proposedresult}[3][]{%
+  enhanced,
+  breakable,
+  colback=ProposedBg,
+  colframe=ProposedBorder,
+  coltitle=white,
+  colbacktitle=ProposedBorder,
+  boxrule=0.6pt,
+  leftrule=3.2pt,
+  arc=2.5pt,
+  top=6pt, bottom=6pt, left=9pt, right=9pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=10pt, after skip=8pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={\resanchor{#2}\texttt{#2}\ \ ---\ \ #3\quad\hfill{\fontsize{7.2}{8.5}\selectfont[DEMONSTRA\c{C}\~AO PROPOSTA]}},
+  #1
+}
+
+% 4. CONJECTURA OU QUESTÃO EM ABERTO
+\newtcolorbox{openquestion}[3][]{%
+  enhanced,
+  breakable,
+  colback=OpenBg,
+  colframe=OpenBorder,
+  coltitle=white,
+  colbacktitle=OpenBorder,
+  boxrule=0.6pt,
+  leftrule=3.2pt,
+  arc=2.5pt,
+  top=6pt, bottom=6pt, left=9pt, right=9pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=10pt, after skip=8pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={\resanchor{#2}\texttt{#2}\ \ ---\ \ #3\quad\hfill{\fontsize{7.2}{8.5}\selectfont[CONJECTURA / QUEST\~AO EM ABERTO]}},
+  #1
+}
+
+% DEFINIÇÃO (com rótulo explícito de status)
+\newtcolorbox{defbox}[4][]{%
+  enhanced,
+  breakable,
+  colback=LabSoftBg,
+  colframe=LabSteel,
+  coltitle=LabNavy,
+  colbacktitle=LabLightRule!45!white,
+  boxrule=0.55pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=6pt, bottom=6pt, left=9pt, right=9pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=9pt, after skip=7pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={\resanchor{#2}Defini\c{c}\~ao \texttt{#2}\ \ ---\ \ #3\quad\hfill{\fontsize{7.2}{8.5}\selectfont[#4]}},
+  #1
+}
+
+% EXPERIMENTO COMPUTACIONAL (fronteira epistêmica explícita)
+\newtcolorbox{expbox}[4][]{%
+  enhanced,
+  breakable,
+  colback=ExpBg,
+  colframe=ExpBorder,
+  coltitle=white,
+  colbacktitle=ExpBorder,
+  boxrule=0.55pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=6pt, bottom=6pt, left=9pt, right=9pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=9pt, after skip=7pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={\resanchor{#2}Experimento \texttt{#2}\ \ ---\ \ #3\quad\hfill{\fontsize{7.2}{8.5}\selectfont[#4]}},
+  #1
+}
+
+% AVISO EPISTÊMICO / CONTRAEXEMPLO / RESSALVA
+\newtcolorbox{warningbox}[2][]{%
+  enhanced,
+  breakable,
+  colback=WarnBg,
+  colframe=WarnBorder,
+  coltitle=WarnBorder,
+  colbacktitle=WarnBorder!12!white,
+  boxrule=0.55pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=9pt, right=9pt,
+  toptitle=3pt, bottomtitle=3pt,
+  before skip=8pt, after skip=8pt,
+  fonttitle=\sffamily\bfseries\small,
+  title={#2},
+  #1
+}
+
+% Nota sobre investigação
+\newtcolorbox{invbanner}[1][]{%
+  enhanced,
+  colback=LabSoftBg,
+  colframe=InvestBadge,
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=9pt, right=9pt,
+  before skip=6pt, after skip=10pt,
+  #1
+}
+
+% Ambiente de demonstração com barra lateral discreta
+\renewenvironment{proof}[1][Demonstra\c{c}\~ao]{%
+  \par\noindent{\sffamily\bfseries\small\color{LabNavy}#1.}\ \ %
+}{%
+  \hfill$\square$\par\medskip%
+}
+
+% Ambiente auxiliar para observações
+\newenvironment{labremark}[1][Observa\c{c}\~ao]{%
+  \par\medskip\noindent{\sffamily\bfseries\small\color{LabSteel}#1.}\ \ %
+}{\par\medskip}
+
+% --- Capa Institucional do Prime Research Lab ---
+\newcommand{\makelabcover}{%
+\pagenumbering{Alph}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Faixa superior azul-marinho profundo (Observatório)
+  \fill[LabDeep] (current page.north west) rectangle ([yshift=-11.6cm]current page.north east);
+  \fill[LabGold] ([yshift=-11.6cm]current page.north west) rectangle ([yshift=-11.78cm]current page.north east);
+
+  % Grade discreta de pontos no fundo azul-marinho
+  \begin{scope}[opacity=0.14]
+    \foreach \x in {1,2,...,20} {
+      \foreach \y in {1,2,...,11} {
+        \fill[white] ([xshift=\x cm, yshift=-\y cm]current page.north west) circle (0.65pt);
+      }
+    }
+  \end{scope}
+
+  % Emblema geométrico matemático no canto superior direito
+  \begin{scope}[shift={([xshift=-4.0cm, yshift=-5.85cm]current page.north east)}, scale=0.92]
+    \draw[cyan!35!white, opacity=0.35, line width=0.6pt] (0,0) circle (3.2);
+    \draw[cyan!35!white, opacity=0.45, line width=0.7pt] (0,0) circle (2.35);
+    \draw[cyan!35!white, opacity=0.60, line width=0.8pt] (0,0) circle (1.55);
+    \draw[LabGold!80!white, opacity=0.75, line width=0.9pt, dashed] (0,0) circle (0.95);
+    \draw[white, opacity=0.35, line width=0.6pt, ->] (-3.45,0) -- (3.45,0);
+    \draw[white, opacity=0.35, line width=0.6pt, ->] (0,-3.45) -- (0,3.45);
+    \draw[white, opacity=0.22, dashed, line width=0.5pt] (-2.55,-2.55) -- (2.75,2.75);
+    \draw[LabGold!90!white, line width=1.4pt, domain=0.68:3.1, samples=60]
+      plot (\x, {2.1/\x});
+    \fill[white] (0.72, 2.917) circle (2.4pt);
+    \fill[white] (2.917, 0.72) circle (2.4pt);
+    \fill[LabGold!95!white] (1.449, 1.449) circle (2.8pt);
+    \draw[cyan!45!white, line width=0.8pt] (0.72, 2.917) -- (2.917, 0.72);
+    \draw[FormalBorder!75!cyan, line width=1.2pt, ->] (-1.6,-1.6) -- (-1.6,-0.75);
+    \draw[FormalBorder!75!cyan, line width=1.2pt, ->] (-1.6,-1.6) -- (-0.75,-1.6);
+    \draw[FormalBorder!75!cyan, line width=1.2pt, ->] (-1.6,-1.6) -- (-1.6,-2.45);
+    \draw[FormalBorder!75!cyan, line width=1.2pt, ->] (-1.6,-1.6) -- (-2.45,-1.6);
+    \fill[white] (-1.6,-1.6) circle (2pt);
+  \end{scope}
+
+  % Texto da capa na faixa superior
+  \node[anchor=north west, text width=11.4cm, align=left]
+    at ([xshift=2.2cm, yshift=-1.75cm]current page.north west) {%
+      {\sffamily\bfseries\fontsize{9.5}{11}\selectfont\color{LabGold!90!white}
+        PRIME RESEARCH LAB \ \textbullet\ \ VOLUME CIENT\'IFICO CONSOLIDADO}\\[0.9cm]
+      {\sffamily\bfseries\fontsize{28}{34}\selectfont\color{white}
+        Collected Papers}\\[0.35cm]
+      {\sffamily\fontsize{13.8}{19}\selectfont\color{cyan!18!white}
+        Geometria Multiplicativa, Divisores, Espectros,\\
+        Rota\c{c}\~oes Discretas, Geometria Intr\'inseca e Crivos}\\[0.85cm]
+      {\sffamily\fontsize{9.6}{14}\selectfont\color{white!82!LabSteel}
+        Monografia unificada das investiga\c{c}\~oes \texttt{INV-0001} a \texttt{INV-0010},\\
+        demonstra\c{c}\~oes auditadas, experimentos exatos e\\
+        formaliza\c{c}\~oes em Lean~4 + Mathlib}
+    };
+
+  % Corpo inferior (fundo branco)
+  \node[anchor=north west, text width=16.6cm, align=left]
+    at ([xshift=2.2cm, yshift=-12.6cm]current page.north west) {%
+      % Painel de métricas canônicas (4 colunas alinhadas sem quebra indevida)
+      \begin{tcolorbox}[
+        enhanced,
+        colback=LabSoftBg,
+        colframe=LabNavy!35!white,
+        boxrule=0.6pt,
+        arc=3pt,
+        left=10pt, right=10pt, top=9pt, bottom=9pt
+      ]
+      {\sffamily\bfseries\small\color{LabNavy}INSTANT\^ANEO CAN\^ONICO DO REPOSIT\'ORIO}\\[6pt]
+      \begin{tabularx}{\linewidth}{@{}XXXX@{}}
+        {\sffamily\bfseries\LARGE\color{LabNavy}103} &
+        {\sffamily\bfseries\LARGE\color{FormalBorder}5} &
+        {\sffamily\bfseries\LARGE\color{InformalBorder}254} &
+        {\sffamily\bfseries\LARGE\color{LabSteel}10} \\[3pt]
+        \footnotesize\color{LabSlate}Registros can\^onicos\newline (\texttt{DEF, THM, LEM,\ldots}) &
+        \footnotesize\color{LabSlate}Teoremas promovidos\newline a \texttt{FORMALLY\_VERIFIED} &
+        \footnotesize\color{LabSlate}Declara\c{c}\~oes Lean~4\newline auditadas ($0$ \texttt{sorry}) &
+        \footnotesize\color{LabSlate}Investiga\c{c}\~oes ativas\newline (\texttt{INV-0001}--\texttt{INV-0010})
+      \end{tabularx}
+      \end{tcolorbox}
+
+      \vspace{0.55cm}
+
+      % Legenda visual das 4 classificações epistêmicas
+      {\sffamily\bfseries\small\color{LabNavy}CLASSIFICA\c{C}\~AO EPIST\^EMICA UTILIZADA EM TODO O VOLUME}\\[6pt]
+      \renewcommand{\arraystretch}{1.42}
+      \begin{tabularx}{\linewidth}{@{}p{3.4cm}X@{}}
+        \badgeFormal & \footnotesize Teorema integralmente formalizado em Lean~4 + Mathlib, compilado, auditado transitivamente por \texttt{\#print axioms} e promovido na \texttt{main} com \texttt{verifiedCommit} (\texttt{THM-0001}, \texttt{THM-0002}, \texttt{THM-0030}, \texttt{THM-0034}, \texttt{THM-0035}).\\
+        \badgeInformal & \footnotesize Demonstra\c{c}\~ao matem\'atica completa aprovada em revis\~ao independente (muitos itens j\'a possuem n\'ucleo finito formalizado em Lean~4, indicado explicitamente sem promover o enunciado anal\'itico completo).\\
+        \badgeProposed & \footnotesize Demonstra\c{c}\~ao proposta em revis\~ao ou aguardando encerramento de pend\^encias anal\'iticas; ressalvas de auditoria s\~ao sinalizadas de modo expl\'icito.\\
+        \badgeOpen & \footnotesize Conjectura, quest\~ao de investiga\c{c}\~ao ou problema cl\'assico em aberto (\texttt{QST}, \texttt{OPN}). Jamais apresentado como teorema demonstrado.
+      \end{tabularx}
+
+      \vspace{0.75cm}
+      {\color{LabLightRule}\hrule height 0.6pt}
+      \vspace{0.35cm}
+
+      \begin{tabularx}{\linewidth}{@{}Xr@{}}
+        {\sffamily\small\color{LabNavy}\bfseries Prime Research Lab} &
+        {\sffamily\small\color{LabNavy}\bfseries Edi\c{c}\~ao Consolidada v1.0} \\
+        {\footnotesize\color{LabSlate}Reposit\'orio: \texttt{SyncSavvy/prime-research-lab}} &
+        {\footnotesize\color{LabSlate}Consolida\c{c}\~ao: 27 de dezembro de 2026} \\
+        {\footnotesize\color{LabSlate}Base can\^onica: branch \texttt{main}, commit \texttt{4cd89bf}} &
+        {\footnotesize\color{LabSlate}Lean~4.14.0 / Mathlib~v4.14.0 \ \textbullet\ \ Idioma: pt-BR}
+      \end{tabularx}
+    };
+\end{tikzpicture}
+\end{titlepage}
+}

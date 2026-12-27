@@ -1,0 +1,108 @@
+% ==============================================================================
+% 00-frontmatter.tex — Resumo Geral, Guia Epistêmico, Mapa e Notação Unificada
+% ==============================================================================
+
+\chapter*{Resumo Geral}
+\addcontentsline{toc}{chapter}{Resumo Geral}
+\markboth{Resumo Geral}{Resumo Geral}
+
+Este volume consolida integralmente os artigos, demonstra\c{c}\~oes, revis\~oes adversariais, experimentos computacionais reproduz\'iveis e formaliza\c{c}\~oes em Lean~4 produzidos no \emph{Prime Research Lab} (reposit\'orio can\^onico \texttt{SyncSavvy/prime-research-lab}, branch \texttt{main}, commit \texttt{4cd89bf}, de 27 de dezembro de 2026). Concebido como uma monografia autossuficiente destinada a matem\'aticos que ainda n\~ao conhecem o laborat\'orio, o livro re\'une em uma \'unica arquitetura coerente as dez frentes de investiga\c{c}\~ao (\texttt{INV-0001} a \texttt{INV-0010}) e todos os $103$ registros permanentes do cat\'alogo cient\'ifico, eliminando duplica\c{c}\~oes editoriais sem suprimir demonstra\c{c}\~oes, contraexemplos ou limita\c{c}\~oes.
+
+O eixo condutor da obra \'e o estudo da estrutura multiplicativa dos inteiros positivos $\Zpos$ sob m\'ultiplas realiza\c{c}\~oes geom\'etricas, espectrais e anal\'iticas, conectadas entre si por mapas exatos:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Geometria multiplicativa no monoide livre} (Cap\'itulo~2): realiza\c{c}\~ao de $(\Zpos, \cdot, 1)$ como o monoide comutativo livre $\N^{(\PP)}$ (\resref{THM-0002}, \badgeFormal), operadores de transla\c{c}\~ao prima $T_p$, adi\c{c}\~ao aritm\'etica transportada $a \oplus b$, emerg\^encia de novos suportes primos e acessibilidade prima por classes laterais em $(\Z/p^r\Z)^\times$.
+  \item \textbf{Geometria dos divisores e momentos $M_k(n)$} (Cap\'itulo~3): contagem $c(n) = \lceil\tau(n)/2\rceil$ na hip\'erbole $xy = n$ e nas circunfer\^encias conc\^entricas $x^2+y^2 = d^2+(n/d)^2$, bije\c{c}\~ao com $k^2-h^2=4n$, ponte anal\'itica com $\zeta(s)$, teoria completa dos momentos geom\'etricos $M_k(n)$, excesso $G_k(n)$, s\'erie de Dirichlet $F_k(s)$, transformada hiperb\'olica $H_z(n)$ e obstru\c{c}\~oes congruenciais ($32, 16, 3, \ldots$) sobre a quest\~ao aberta de injetividade de $M_2(n)$ (\resref{QST-0005}).
+  \item \textbf{C\'irculos diagonais, ondas dos divisores e harm\^onicos} (Cap\'itulo~4): fam\'ilia das $\binom{c(n)}{2}$ circunfer\^encias diagonais, teorema da multiplicidade m\'axima $m-1 > \lfloor m/2\rfloor$, reconstru\c{c}\~ao alg\'ebrica exata de $n$ para todo $m \ge 2$ (\resref{THM-0026}), desvio focal, cordas e fus\~oes de lacunas, reticulado de expoentes deslocados $G(m,n)$, curvatura espectral $B(n) = \Lambda(n)^2$ e recupera\c{c}\~ao de deslocamentos por somas de Ramanujan (\resref{INV-0006}, \resref{INV-0007}).
+  \item \textbf{Rota\c{c}\~oes discretas dos naturais, rigidez e deforma\c{c}\~ao} (Cap\'itulo~5): din\^amica aut\^onoma do sucessor em $\bigsqcup_{a \ge 0}\T^a$ (\resref{THM-0029}), energia de deforma\c{c}\~ao $D(n)$ da cadeia m\'ovel de setas com classifica\c{c}\~ao formal dos n\'iveis $D \in \{0, 1, 2, 4\}$ (\resref{THM-0030}, \resref{THM-0035}, ambos \badgeFormal), previs\~ao exata das chegadas r\'igidas at\'e o quadrado seguinte (\resref{THM-0034}, \badgeFormal) e hierarquia completa de coincid\^encias em compostos at\'e a preserva\c{c}\~ao de multiplicidades orientadas numa cruz de $8$ passos (\resref{THM-0031}--\resref{THM-0033}).
+  \item \textbf{Cancelamentos de fases e densidade exata $17/64$} (Cap\'itulo~6): decomposi\c{c}\~ao 2-\'adica de $R(n) = \sum_{ab=n,\,a\le b}\ii^{b-a}$, obstru\c{c}\~ao $v_2(n) \in \{1, 5\}$, fator primo dominante e demonstra\c{c}\~ao incondicional da densidade assint\'otica $\lim_{N\to\infty} Z(N)/N = 17/64$ via identidade de banda $p \equiv 3 \pmod 4$, teorema de Ford e Teorema Chin\^es dos Restos (\resref{THM-0027}), acompanhada da auditoria recente do d\'eficit global.
+  \item \textbf{Geometria espectral e subespa\c{c}o primitivo coprimo} (Cap\'itulo~7): realiza\c{c}\~ao no espa\c{c}o de Hilbert $\HH = \ell^2(\N^{(\PP)}; \C)$ do Hamiltoniano $H$, das isometrias $T_p$, do operador sim\'etrico $K_{\mathrm{sim}}$ em $\Sym^2(\HH)$, do operador geom\'etrico $R$ que gera $F_k(s) = \Tr(R^k e^{-sK_{\mathrm{sim}}})$, da fatora\c{c}\~ao unit\'aria $\HH_{\mathrm{sim}} \cong \HH \widehat{\otimes}\HH_{\mathrm{sim}}^*$ e da estrutura polar condicional de $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s) + 1)$ (\resref{INV-0005}).
+  \item \textbf{Geometria intr\'inseca de Fubini--Study e positividade de Stieltjes--Hankel} (Cap\'itulo~8): m\'etrica $d\ell^2 = V(s)(ds^2/4 + dt^2)$ do estado coerente aritm\'etico $\Psi(s,t)$, curvatura gaussiana $K(s) < 0$ com singularidade remov\'ivel $K(1)=-4$, limiar de imers\~ao isom\'etrica $s_{\mathrm{crit}} \approx 4{,}009364$, problema inverso da curvatura, invers\~ao racional livre de $\pi$, obstru\c{c}\~oes de cortes finitos $Q_k$ e equival\^encia condicional entre a Hip\'otese de Riemann e a positividade das matrizes de Stieltjes--Hankel (\resref{INV-0008}, \resref{INV-0009}).
+  \item \textbf{Energia do crivo por eixos primos e contraste primo--semiprimo} (Cap\'itulo~9): lei de propaga\c{c}\~ao ortogonal da energia peri\'odica $E_Q(H)$, converg\^encia \`a s\'erie singular de Hardy--Littlewood, desvio de Buchstab na transfer\^encia global--local, campo de contraste primo--semiprimo $F(n)$, modelos nulos condicionados (global e estratificado) e identifica\c{c}\~ao quantitativa do fen\^omeno de invers\~ao de sinal pela heterogeneidade espacial (\resref{INV-0010}).
+\end{enumerate}
+
+\section*{Como Ler as Classifica\c{c}\~oes Epist\^emicas}
+\addcontentsline{toc}{section}{Como Ler as Classifica\c{c}\~oes Epist\^emicas}
+
+A disciplina central do Prime Research Lab consiste em \textbf{nunca} confundir tr\^es graus distintos de evid\^encia matem\'atica: verifica\c{c}\~ao computacional finita, demonstra\c{c}\~ao matem\'atica informal revisada e verifica\c{c}\~ao formal mecanizada em Lean~4 + Mathlib~\cite{mathlib4}. Tampouco se confundem reformula\c{c}\~oes conhecidas da literatura com descobertas originais, nem equival\^encias condicionais da Hip\'otese de Riemann (\resref{OPN-0001}) com demonstra\c{c}\~oes.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{3.4cm}p{1.2cm}X@{}}
+\toprule
+\textbf{Classifica\c{c}\~ao} & \textbf{Qtd.} & \textbf{Crit\'erio rigoroso na base can\^onica \texttt{main} (\texttt{4cd89bf})}\\
+\midrule
+\badgeFormal & \textbf{5} & Enunciado integral formalizado em Lean~4.14.0 + Mathlib~v4.14.0, compilado via \texttt{lake build}, sem \texttt{sorry}/\texttt{admit}/axiomas customizados, auditado por \texttt{\#print axioms} (somente \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), com correspond\^encia sem\^antica aprovada e \texttt{verifiedCommit} registrado (\resref{THM-0001}, \resref{THM-0002}, \resref{THM-0030}, \resref{THM-0034}, \resref{THM-0035}).\\
+\badgeInformal & \textbf{42} & Demonstra\c{c}\~ao matem\'atica (ou defini\c{c}\~ao / experimento exato) auditada independentemente. Quando existe m\'odulo Lean~4 compilado para o n\'ucleo finito ou alg\'ebrico, ele \'e listado explicitamente sem estender indevidamente o selo formal \`a parte anal\'itica.\\
+\badgeProposed & \textbf{23} & Demonstra\c{c}\~ao proposta em revis\~ao ou aguardando encerramento formal/reconcilia\c{c}\~ao. Itens com ressalva expl\'icita de auditoria (como \resref{THM-0024}, \badgeChanges) apresentam integralmente as corre\c{c}\~oes exigidas.\\
+\badgeReview & \textbf{8} & Defini\c{c}\~oes e experimentos rec\'em-incorporados ou com revis\~ao editorial/independente em andamento.\\
+\badgeOpen & \textbf{14} & Quest\~oes de investiga\c{c}\~ao (\texttt{QST-0001}--\texttt{QST-0009}, \texttt{QST-0012}) e problemas cl\'assicos em aberto (\texttt{OPN-0001}--\texttt{OPN-0004}: RH, \texttt{abc}, Legendre, Andrica).\\
+\badgeInvest & \textbf{10} & Programas tem\'aticos de pesquisa ativos (\texttt{INV-0001}--\texttt{INV-0010}).\\
+\badgeSuperseded & \textbf{1} & Conjectura hist\'orica reclassificada ap\'os revis\~ao cr\'itica (\resref{CON-0001} $\to$ \resref{QST-0001}), preservada para rastreabilidade.\\
+\bottomrule
+\end{tabularx}
+\caption{Distribui\c{c}\~ao exata dos $103$ registros can\^onicos em \texttt{research/registry.json} (\texttt{main} \texttt{4cd89bf}).}
+\label{tab:epistemic-counts}
+\end{table}
+
+\clearpage
+\section*{Mapa das Dez Investiga\c{c}\~oes do Laborat\'orio}
+\addcontentsline{toc}{section}{Mapa das Dez Investiga\c{c}\~oes do Laborat\'orio}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}p{1.65cm}p{1.15cm}>{\raggedright\arraybackslash}p{4.3cm}X@{}}
+\toprule
+\textbf{ID} & \textbf{Cap.} & \textbf{\'Area / Tema} & \textbf{Resultados centrais e m\'odulo Lean~4 associado}\\
+\midrule
+\resref{INV-0001} & Cap.~2 & Geometria multiplicativa & Isomorfismo $\Zpos \cong \N^{(\PP)}$ (\resref{THM-0002} \badgeFormal), transla\c{c}\~oes $T_p$ (\texttt{ExponentMonoid.lean})\\
+\resref{INV-0002} & Cap.~2 & Adi\c{c}\~ao transportada $\oplus$ & Fatora\c{c}\~ao de suporte, acessibilidade prima (\resref{LEM-0002}, \resref{LEM-0004}--\resref{LEM-0006}, \texttt{TransportedAddition.lean})\\
+\resref{INV-0003} & Caps.~3--6 & Divisores, rota\c{c}\~oes e fases & Momentos $M_k$, c\'irculos diagonais, rota\c{c}\~oes (\resref{THM-0030}, \resref{THM-0034}, \resref{THM-0035} \badgeFormal), densidade $17/64$ (\resref{THM-0027})\\
+\resref{INV-0004} & Cap.~3 & Ponte anal\'itica com $\zeta(s)$ & S\'eries $C(s)$, $F_k(s)$, produto de Euler, Mellin (\resref{THM-0004}, \resref{THM-0005}, \resref{THM-0007}, \resref{THM-0009}--\resref{THM-0012})\\
+\resref{INV-0005} & Cap.~7 & Geometria espectral & $\HH = \ell^2(\N^{(\PP)})$, $H$, $K_{\mathrm{sim}}$, $R$, subespa\c{c}o coprimo $C^*(s)$ (\resref{THM-0013}--\resref{THM-0017}, \texttt{ArithmeticSpectrum.lean})\\
+\resref{INV-0006} & Cap.~4 & Ondas dos divisores & Ondas $W_n(t)$, reticulado $G(m,n)$, curvatura $B(n)=\Lambda(n)^2$ (\texttt{DivisorWaveCore.lean})\\
+\resref{INV-0007} & Cap.~4 & Harm\^onicos dos momentos & Sinal logar\'itmico $L_k(n)$, margens espectrais e somas de Ramanujan $K_q$\\
+\resref{INV-0008} & Cap.~8 & Geometria intr\'inseca & M\'etrica de Fubini--Study, $K(s)$, problema inverso, Stieltjes--Hankel (\resref{THM-0018}--\resref{THM-0020}, \texttt{IntrinsicArithmeticGeometry.lean})\\
+\resref{INV-0009} & Cap.~8 & Positividade primos--zeros & Centro deslocado $z_0=9/4$, filtro $Q_k$, obstru\c{c}\~ao de cortes e Parte~VI (ordem $128$)\\
+\resref{INV-0010} & Cap.~9 & Crivo e contraste espectral & Energia $E_Q(H)$, s\'erie singular, contraste primo--semiprimo $J(H)$ (\resref{THM-0021}--\resref{THM-0024}, \texttt{SieveEnergyCRT.lean}, \texttt{PrimeSemiprimeContrast.lean})\\
+\bottomrule
+\end{tabularx}
+\caption{Organiza\c{c}\~ao tem\'atica das dez investiga\c{c}\~oes do Prime Research Lab ao longo dos cap\'itulos deste volume.}
+\label{tab:investigations-map}
+\end{table}
+
+\clearpage
+\section*{Tabela de Nota\c{c}\~ao Unificada (Livre de Colis\~oes)}
+\addcontentsline{toc}{section}{Tabela de Nota\c{c}\~ao Unificada (Livre de Colis\~oes)}
+
+Ao consolidar artigos redigidos em frentes distintas, uniformizamos a nota\c{c}\~ao para eliminar qualquer ambiguidade de s\'imbolos entre cap\'itulos (por exemplo, separando $D(n)$ de deforma\c{c}\~ao, $D_{\chi_4}(u)$ de car\'ater e $D_{\mathrm{rat}}(s)$ da raz\~ao livre de $\pi$; e separando $W_n(z)$ das ondas de \resref{INV-0006} de $W_n^{\mathrm{diag}}(u)$ da fam\'ilia diagonal de \resref{THM-0026}):
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}X@{}}
+\toprule
+\textbf{S\'imbolo} & \textbf{Significado can\^onico neste volume}\\
+\midrule
+$\N,\;\Zpos,\;\PP$ & Naturais $\{0,1,2,\ldots\}$, inteiros positivos $\{1,2,3,\ldots\}$ e conjunto dos primos $\{2,3,5,\ldots\}$.\\
+$\nu_p(n),\; v_2(n)$ & Valora\c{c}\~ao $p$-\'adica de $n$ (expoente m\'aximo de $p$ dividindo $n$); $v_2(n) = \nu_2(n)$.\\
+$M = \N^{(\PP)},\; v,\; \Phi$ & Monoide livre de expoentes de suporte finito; bije\c{c}\~oes inversas $v(n) = (\nu_p(n))_p$ e $\Phi(a) = \prod_p p^{a_p}$.\\
+$\Div(n),\; \tau(n),\; c(n)$ & Conjunto de divisores positivos de $n$; $\tau(n) = |\Div(n)|$; $c(n) = \lceil\tau(n)/2\rceil = (\tau(n)+\ind{n=\square})/2$.\\
+$\omega(n),\; \Omega(n),\; \Lambda(n)$ & Primos distintos dividindo $n$; total de fatores primos com multiplicidade; fun\c{c}\~ao de von Mangoldt.\\
+$M_k(n),\; G_k(n),\; H_z(n)$ & Momento geom\'etrico $\sum_{d\mid n,\,d^2\le n}(d^2+(n/d)^2)^k$; excesso $M_k(n)-(1+n^2)^k$; transformada $\sum_{d\mid n}(n/d^2)^z$.\\
+$W_n(z)$ vs.\ $W_n^{\mathrm{diag}}(u)$ & Onda dos divisores $W_n(z) = H_{\ii z}(n)$ (\resref{INV-0006}) vs.\ interfer\^encia par a par diagonal (\resref{THM-0026}).\\
+$D(n),\; E(n)$ & Energia de deforma\c{c}\~ao da cadeia m\'ovel e deslocamento quadr\'atico da ponta (Cap\'itulo~5).\\
+$R(n),\; Z(N),\; D_{\chi_4}(u)$ & Soma de fases $\sum_{ab=n,\,a\le b}\ii^{b-a}$; contagem de zeros $R(n)=0$; soma $\sum_{d\mid u}\chi_4(d)$ (Cap\'itulo~6).\\
+$\HH,\; H,\; K_{\mathrm{sim}},\; R_{\mathrm{op}}$ & Espa\c{c}o $\ell^2(\N^{(\PP)};\C)$, Hamiltoniano $H|n\rangle = (\ln n)|n\rangle$, tensor sim\'etrico e operador geom\'etrico (Cap\'itulo~7).\\
+$V(s),\; K(s),\; D_{\mathrm{rat}}(s)$ & M\'etrica $(\ln\zeta)''(s)$, curvatura gaussiana $-2(\ln V)''/V$ e raz\~ao racional $\zeta(s-2)\zeta(s+2)/\zeta(s)^2$ (Cap\'itulo~8).\\
+$E_Q(H),\; G_Q(d),\; J(H)$ & Energia peri\'odica do crivo, correla\c{c}\~ao normalizada CRT e energia de contraste primo--semiprimo (Cap\'itulo~9).\\
+\bottomrule
+\end{tabularx}
+\caption{Conven\c{c}\~oes de nota\c{c}\~ao adotadas em todos os cap\'itulos para garantir aus\^encia de colis\~oes.}
+\label{tab:notation}
+\end{table}

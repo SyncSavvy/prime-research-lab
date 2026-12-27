@@ -1,0 +1,63 @@
+% ==============================================================================
+% 01-fundamentos.tex — Capítulo 1: Fundamentos, Governança e Problemas Clássicos
+% ==============================================================================
+
+\chapter[Fundamentos Aritm\'eticos e Governan\c{c}a]{Fundamentos Aritm\'eticos, Governan\c{c}a e Problemas Cl\'assicos}
+\label{ch:fundamentos}
+
+Este cap\'itulo estabelece a base axiom\'atica, terminol\'ogica e metodol\'ogica sobre a qual repousam todos os resultados do volume. Fixamos primeiramente as defini\c{c}\~oes elementares de primalidade e fatora\c{c}\~ao \'unica (\resref{DEF-0001}, \resref{THM-0001}), apresentamos a arquitetura de governan\c{c}a e verifica\c{c}\~ao formal em Lean~4 adotada no Prime Research Lab e registramos os dois problemas cl\'assicos estruturantes de refer\^encia global (\resref{OPN-0001} e \resref{OPN-0002}; os problemas abertos cl\'assicos de Legendre e Andrica, \resref{OPN-0003} e \resref{OPN-0004}, s\~ao tratados junto aos teoremas de rota\c{c}\~oes discretas no Cap\'itulo~\ref{ch:rotacoes}).
+
+\section{Inteiros Positivos, Primalidade e Fatora\c{c}\~ao \'Unica}
+
+\begin{defbox}{DEF-0001}{N\'umeros Naturais, Inteiros Positivos e Primalidade}{Verificado Informalmente}
+Denotamos por $\N = \{0, 1, 2, \ldots\}$ o conjunto dos n\'umeros naturais e por $\Zpos = \{n \in \Z : n \ge 1\}$ o conjunto dos inteiros positivos. Um inteiro $p \in \Zpos$ \'e chamado \textbf{primo} ($p \in \PP$) se $p \ge 2$ e seus \'unicos divisores positivos s\~ao $1$ e $p$. Um inteiro $n \ge 2$ que n\~ao \'e primo chama-se \textbf{composto}. O inteiro $1$ \'e a unidade multiplicativa: n\~ao \'e primo nem composto.
+
+\smallskip\noindent{\footnotesize\color{LabSlate}\textit{M\'odulo Lean~4 de refer\^encia:} \texttt{PrimeLab.Foundations.PositiveNaturals} (\texttt{one\_not\_prime}, \texttt{prime\_ge\_two}).}
+\end{defbox}
+
+A exclus\~ao expl\'icita da unidade $1 \notin \PP$ \'e essencial tanto na unicidade da fatora\c{c}\~ao quanto nos filtros aritm\'eticos estudados nos Cap\'itulos~\ref{ch:divisores} e~\ref{ch:rotacoes} (por exemplo, $c(1) = 1$ no filtro $\lfloor 1/c(n) \rfloor$ de \resref{THM-0003}, $G_k(1) = 0$ em \resref{THM-0008}, e $W_1(t) \equiv 1$ sem zeros em \resref{INV-0006}).
+
+\begin{formaltheorem}{THM-0001}{Teorema Fundamental da Aritm\'etica (Fatora\c{c}\~ao \'Unica)}
+Todo inteiro positivo $n \in \Zpos$ admite uma representa\c{c}\~ao \'unica (a menos da ordem dos fatores) como produto finito de pot\^encias de n\'umeros primos distintos:
+\[
+  n = \prod_{p \in \PP} p^{\nu_p(n)},
+\]
+onde $\nu_p(n) \in \N$ \'e nulo para quase todos os primos $p \in \PP$ (suporte finito), com a conven\c{c}\~ao do produto vazio igual a $1$ para $n = 1$ ($\nu_p(1) = 0$ para todo $p \in \PP$).
+
+\smallskip\noindent{\footnotesize\color{FormalText}\textbf{Certifica\c{c}\~ao Lean~4:} \texttt{PrimeLab.Primes.prod\_expVec\_eq\_self} em \texttt{formal/PrimeLab/Primes/ExponentMonoid.lean}; \texttt{verifiedCommit = 219e565}; axiomas transitivos: \texttt{[propext, Classical.choice, Quot.sound]}.}
+\end{formaltheorem}
+
+\begin{proof}
+A exist\^encia segue por indu\c{c}\~ao forte em $n \ge 1$: para $n = 1$ o produto vazio realiza a representa\c{c}\~ao; para $n \ge 2$, ou $n \in \PP$ ou $n = ab$ com $1 < a, b < n$, aplicando-se a hip\'otese de indu\c{c}\~ao a $a$ e $b$. A unicidade decorre do lema de Euclides~\cite{euclid_elements,gauss1801,hardywright}: se $p \in \PP$ divide um produto $ab$, ent\~ao $p \mid a$ ou $p \mid b$, o que identifica indutivamente cada primo e seu expoente $\nu_p(n)$ em quaisquer duas fatora\c{c}\~oes de $n$. Em Lean~4, a identidade \texttt{prod\_expVec\_eq\_self} \'e verificada diretamente sobre \texttt{Nat.factorization} da Mathlib~\cite{mathlib4}.
+\end{proof}
+
+\section{Arquitetura de Governan\c{c}a e Padr\~ao de Verifica\c{c}\~ao}
+
+A metodologia do Prime Research Lab separa estritamente quatro camadas de trabalho para impedir autoaprova\c{c}\~ao e erros silenciosos de escopo:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Cat\'alogo can\^onico versionado (\texttt{research/registry.json}):} cada defini\c{c}\~ao (\texttt{DEF}), lema (\texttt{LEM}), teorema (\texttt{THM}), conjectura (\texttt{CON}), quest\~ao aberta (\texttt{QST}), problema cl\'assico (\texttt{OPN}), experimento (\texttt{EXP}) e investiga\c{c}\~ao (\texttt{INV}) possui identificador imut\'avel, depend\^encias expl\'icitas, classifica\c{c}\~ao de originalidade (\emph{conhecido}, \emph{reformula\c{c}\~ao}, \emph{derivado} ou \emph{n\~ao avaliado}) e estado epist\^emico validado por schema JSON.
+  \item \textbf{Revis\~ao independente e adversarial (\texttt{REV-0001}--\texttt{REV-0023}):} toda demonstra\c{c}\~ao proposta \'e auditada quanto a casos de fronteira ($n = 1$, $p = 2$, quadrados perfeitos), circularidade envolvendo a Hip\'otese de Riemann, uniformidade de estimativas assint\'oticas e contraexemplos. Tentativas refutadas s\~ao preservadas em arquivo pr\'oprio e resumidas no Ap\^endice~\ref{app:certificados}.
+  \item \textbf{Experimentos exatos e reproduz\'iveis (\texttt{EXP-0001}--\texttt{EXP-0020}):} sempre que vi\'avel, verifica\c{c}\~oes finitas empregam aritm\'etica inteira ou racional exata (\texttt{Fraction}, \texttt{BigInt}) ou aritm\'etica intervalar certificada (\texttt{Arb}, \texttt{mpmath} de alta precis\~ao), distinguindo explicitamente valida\c{c}\~ao finita de prova universal.
+  \item \textbf{Formaliza\c{c}\~ao mecanizada em Lean~4 + Mathlib (\texttt{formal/PrimeLab/}):} todos os $18$ m\'odulos certificados ($254$ declara\c{c}\~oes p\'ublicas em \texttt{AuditAxioms.lean}) compilam em Lean~4.14.0 / Mathlib~v4.14.0 com zero ocorr\^encias de \texttt{sorry}, \texttt{admit}, \texttt{sorryAx} ou axiomas customizados. A promo\c{c}\~ao ao estado \texttt{FORMALLY\_VERIFIED} exige que o teorema formalizado cubra \emph{integralmente} o enunciado matem\'atico (n\~ao apenas um caso finito ou n\'ucleo alg\'ebrico parcial), acompanhado de auditoria sem\^antica independente e registro do SHA verificado (Ap\^endice~\ref{app:lean}).
+\end{enumerate}
+
+\section{Problemas Cl\'assicos em Aberto de Refer\^encia}
+
+Diversos cap\'itulos deste volume estabelecem conex\~oes estruturais ou equival\^encias estritamente condicionais com dois dos maiores problemas em aberto da teoria dos n\'umeros. Registramo-los aqui para manter clara, desde o in\'icio, a linha divis\'oria entre teoremas provados e barreiras cl\'assicas abertas.
+
+\begin{openquestion}{OPN-0001}{Hip\'otese de Riemann (Problema Aberto Cl\'assico)}
+Todos os zeros n\~ao triviais $\rho \in \C$ da continua\c{c}\~ao anal\'itica da fun\c{c}\~ao zeta de Riemann $\zeta(s)$ (isto \'e, aqueles situados na faixa cr\'itica $0 < \RePart(\rho) < 1$) possuem parte real igual a $\frac{1}{2}$~\cite{riemann1859,titchmarsh1986}.
+
+\smallskip\noindent{\footnotesize\color{OpenText}\textbf{Nota epist\^emica:} Nenhum resultado deste volume demonstra a Hip\'otese de Riemann. Os resultados dos Cap\'itulos~\ref{ch:espectral} (\resref{THM-0017}) e~\ref{ch:intrinseca} (\resref{THM-0020}, \resref{INV-0009}) formulam caracteriza\c{c}\~oes equivalentes ou verifica\c{c}\~oes finitas condicionadas \`a altura certificada ($3 \cdot 10^{12}$~\cite{platttrudgian2021}).}
+\end{openquestion}
+
+\begin{openquestion}{OPN-0002}{Conjectura \texttt{abc} e Tens\~ao entre Adi\c{c}\~ao e Multiplica\c{c}\~ao}
+Para todo $\varepsilon > 0$, existe uma constante $K_\varepsilon > 0$ tal que, para quaisquer inteiros positivos coprimos $a, b, c \in \Zpos$ satisfazendo $a + b = c$, vale
+\[
+  c < K_\varepsilon \, \operatorname{rad}(abc)^{1 + \varepsilon},
+  \qquad
+  \operatorname{rad}(m) := \prod_{p \mid m} p.
+\]
+Formulada por Oesterl\'e e Masser~\cite{oesterle1988}, a conjectura \texttt{abc} quantifica a tens\~ao fundamental entre a estrutura aditiva de $\Z$ e a estrutura multiplicativa codificada no monoide $\N^{(\PP)}$ (Cap\'itulo~\ref{ch:multiplicativa}).
+\end{openquestion}

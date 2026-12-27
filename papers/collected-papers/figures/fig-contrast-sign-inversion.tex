@@ -1,0 +1,92 @@
+% ==============================================================================
+% fig-contrast-sign-inversion.tex — Inversão de sinal R_global vs R_blk100 (X=10^8)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.6cm,
+  height=6.5cm,
+  xmode=log,
+  xmin=24, xmax=3600,
+  ymin=0.92, ymax=1.175,
+  xlabel={Comprimento da janela $H$ (escala logar\'itmica, $X = 10^8$)},
+  ylabel={Raz\~ao de energia $R(H) = J(H)/\mathbb{E}[J(H)]$},
+  grid=both,
+  grid style={LabLightRule!60!white},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{LabNavy}},
+  xtick={30, 100, 300, 1000, 3000},
+  xticklabels={$30$, $100$, $300$, $1000$, $3000$},
+  legend style={
+    at={(0.03,0.97)},
+    anchor=north west,
+    font=\scriptsize,
+    draw=LabLightRule,
+    fill=white,
+    fill opacity=0.94,
+    cells={anchor=west}
+  }
+]
+  % Linha neutra R = 1 (forget plot para não deslocar a legenda)
+  \addplot[LabSlate, dashed, line width=1pt, domain=24:3600, forget plot] {1.0};
+
+  % R_global alpha = 0.45 (INVERTE SINAL para +1.1514!)
+  \addplot[WarnBorder, line width=1.6pt, mark=triangle*, mark size=2.8pt] coordinates {
+    (30,   1.0014)
+    (100,  1.0045)
+    (300,  1.0132)
+    (1000, 1.0490)
+    (3000, 1.1514)
+  };
+  \addlegendentry{$R_{\mathrm{global}}$ ($\alpha = 0{,}45$: falso excesso $+40{,}8\sigma$)}
+
+  % R_global alpha = 0.40 (também inverte sinal em H >= 1000!)
+  \addplot[ProposedBorder, line width=1.35pt, dashed, mark=square*, mark size=2.2pt] coordinates {
+    (30,   1.0001)
+    (100,  0.9998)
+    (300,  0.9994)
+    (1000, 1.0031)
+    (3000, 1.0178)
+  };
+  \addlegendentry{$R_{\mathrm{global}}$ ($\alpha = 0{,}40$: inverte para $> 1$ em $H \ge 1000$)}
+
+  % R_blk100 alpha = 0.45 (SUPRESSÃO GENUÍNA: 0.9657)
+  \addplot[InformalBorder, line width=1.5pt, mark=*, mark size=2.4pt] coordinates {
+    (30,   0.9996)
+    (100,  0.9982)
+    (300,  0.9945)
+    (1000, 0.9861)
+    (3000, 0.9657)
+  };
+  \addlegendentry{$R_{\mathrm{blk100}}$ ($\alpha = 0{,}45$: supress\~ao real $-6{,}8\sigma$)}
+
+  % R_blk100 alpha = 0.40 (SUPRESSÃO GENUÍNA: 0.9460)
+  \addplot[FormalBorder, line width=1.5pt, mark=diamond*, mark size=2.7pt] coordinates {
+    (30,   0.9996)
+    (100,  0.9974)
+    (300,  0.9921)
+    (1000, 0.9784)
+    (3000, 0.9460)
+  };
+  \addlegendentry{$R_{\mathrm{blk100}}$ ($\alpha = 0{,}40$: supress\~ao real $-8{,}8\sigma$)}
+
+  % R_blk100 alpha = 0.38 (SUPRESSÃO GENUÍNA: 0.9356)
+  \addplot[OpenBorder, line width=1.3pt, dotted, mark=o, mark size=2.3pt] coordinates {
+    (30,   0.9996)
+    (100,  0.9968)
+    (300,  0.9905)
+    (1000, 0.9732)
+    (3000, 0.9356)
+  };
+  \addlegendentry{$R_{\mathrm{blk100}}$ ($\alpha = 0{,}38$: supress\~ao real $-7{,}8\sigma$)}
+
+  % Seta destacando a inversão de sinal em H = 3000, alpha = 0.45
+  \draw[WarnBorder, <->, line width=0.9pt] (axis cs:3000,0.968) -- (axis cs:3000,1.148)
+    node[midway, left, font=\scriptsize, align=right, fill=white, inner sep=1.5pt]
+    {Invers\~ao de sinal\\($J_{\mathrm{het}} = 58\,165$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Invers\~ao de sinal no contraste espectral primo--semiprimo em $X = 10^8$ (\resref{EXP-0010}, \texttt{REV-0014}): sob permuta\c{c}\~ao global n\~ao estratificada, a deriva espacial $J_{\mathrm{het}}$ mascara o fen\^omeno e produz um falso excesso $R_{\mathrm{global}} > 1$ (chegando a $+40{,}77\sigma$ em $\alpha = 0{,}45, H = 3000$); ao estratificar em $100$ blocos espaciais ($R_{\mathrm{blk100}}$), todos os regimes revelam uma supress\~ao espectral genu\'ina ($R < 1$), dominada em $52\%\text{--}72\%$ pela cauda de congru\^encias \texttt{HL\_tail} dos primos $p > y$.}
+\label{fig:contrast-sign-inversion}
+\end{figure}

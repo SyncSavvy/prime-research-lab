@@ -1,0 +1,60 @@
+% ==============================================================================
+% fig-phase-cancellations.tex — Convergência lenta de Z(N)/N para 17/64 (EXP-0014)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.6cm,
+  height=6.2cm,
+  xmode=log,
+  xmin=8000, xmax=20000000,
+  ymin=0.12, ymax=0.295,
+  xlabel={Limite $N$ (escala logar\'itmica)},
+  ylabel={Propor\c{c}\~ao de cancelamentos $Z(N)/N$},
+  grid=both,
+  grid style={LabLightRule!60!white},
+  tick label style={font=\footnotesize},
+  label style={font=\small\color{LabNavy}},
+  legend style={
+    at={(0.98,0.06)},
+    anchor=south east,
+    font=\scriptsize,
+    draw=LabLightRule,
+    fill=white,
+    fill opacity=0.92
+  },
+  ytick={0.14, 0.16, 0.18, 0.20, 0.22, 0.24, 0.265625},
+  yticklabels={$0{,}14$, $0{,}16$, $0{,}18$, $0{,}20$, $0{,}22$, $0{,}24$, $\mathbf{17/64}$},
+]
+  % Assíntota exata 17/64 = 0.265625
+  \addplot[FormalBorder, dashed, line width=1.2pt, domain=8000:20000000] {0.265625};
+  \addlegendentry{Limite incondicional $17/64 = 0{,}265625$ (\resref{THM-0027})}
+
+  % Curva exata observada Z(N)/N em EXP-0014 / REV-0022
+  \addplot[InformalBorder, line width=1.6pt, mark=*, mark size=2.6pt] coordinates {
+    (10000,    0.145600)
+    (100000,   0.155010)
+    (1000000,  0.161071)
+    (10000000, 0.1654309)
+  };
+  \addlegendentry{Observado $Z(N)/N$ em \resref{EXP-0014} ($10^4 \le N \le 10^7$)}
+
+  % Parcela v_2(n) = 1 apenas (tende a 1/4 = 0.25)
+  \addplot[ProposedBorder, dotted, line width=1.1pt, mark=square*, mark size=2pt] coordinates {
+    (10000,    0.1394)
+    (100000,   0.1483)
+    (1000000,  0.1539)
+    (10000000, 0.1579804)
+  };
+  \addlegendentry{Subfam\'ilia $v_2(n) = 1$ (tende a $1/4 = 0{,}25$)}
+
+  % Anotação do déficit lento
+  \draw[LabSlate, <->, line width=0.8pt] (axis cs:10000000,0.166) -- (axis cs:10000000,0.264)
+    node[midway, left, font=\scriptsize, align=right, fill=white, inner sep=1.5pt]
+    {D\'eficit em $10^7$: $0{,}1002$\\(decaimento $(\ln N)^{-\delta}$, $\delta \approx 0{,}086$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Crescimento monot\^onico e lento da densidade emp\'irica $Z(N)/N$ em $10^4 \le N \le 10^7$ (\resref{EXP-0014}) em dire\c{c}\~ao ao limite anal\'itico incondicional $17/64 = 0{,}265625$ (\resref{THM-0027}). A dist\^ancia ainda expressiva em $N = 10^7$ reflete os expoentes muito lentos de Erd\H{o}s--Tenenbaum--Ford ($\delta \approx 0{,}086071$) e Landau--Ramanujan ($\Omega((\ln N)^{-1/2})$).}
+\label{fig:phase-cancellations}
+\end{figure}
