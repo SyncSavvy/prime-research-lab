@@ -141,6 +141,30 @@
 - **Decisão:** Registrar a frente `INV-0008` com alocação livre de colisões em relação a `main` e a todos os PRs/branches abertos (`PR #29`, `PR #33` `INV-0006`, `PR #34`, `PR #35`, `PR #36` `INV-0007`, `feat/ui-observatory-polish` `SES-0019`, `research/issue-37-divisor-wave-review` `INB-0014`/`REV-0009`/`SES-0020`), atribuindo `INV-0008`, `INB-0015`, `REV-0010`, `DEF-0011`–`DEF-0012`, `LEM-0012`–`LEM-0013`, `THM-0018`–`THM-0020`, `QST-0007`, `EXP-0008`, `SES-0021` (ciência) e `SES-0022` (engenharia do Observatório). Manter todos os novos teoremas em `PROOF_PROPOSED` (`IN_REVIEW`), `QST-0007` em `OPEN`, todos os 18 lemas algébricos finitos em `IntrinsicArithmeticGeometry.lean` em `IN_PROGRESS` até aprovação do CI Lean no PR (sem alegar formalização analítica completa nem prova da Hipótese de Riemann), e separar a camada visual interativa (Fase 8) na branch independente `feat/intrinsic-geometry-observatory`.
 - **Justificativa:** Cumpre integralmente a separação ciência/engenharia, impede colisões de IDs com PRs concorrentes, preserva todos os resultados negativos/contraexemplos e mantém rigor epistêmico máximo sobre a linha crítica.
 
+---
+
+## DEC-0031 — Revisão Independente, Densidade Exata $17/64$ e Formalização Lean 4 da Issue #58 (`INV-0003` / `QST-0004` / `SES-0049`)
+- **Data:** 2026-12-23 (`SES-0049`, branch `research/issue-58-phase-cancellations` sobre `origin/main` `96c7eaa`)
+- **Decisão:** Aprofundar exclusivamente `INV-0003` e `QST-0004` sem abrir nova investigação `INV-XXXX`, reservando IDs estritamente acima de todos os 11 PRs abertos (`INB-0035`, `REV-0018`, `SES-0049`, `DEC-0031`, `THM-0027`, `EXP-0014`). Registrar a demonstração incondicional da densidade assintótica exata $\lim_{N\to\infty} Z(N)/N = 17/64$ (via identidade de banda para $p \equiv 3 \pmod 4$ + Erdős–Tenenbaum–Ford) em `REV-0018` e `THM-0027` (`PROOF_PROPOSED`/`PENDING`), acompanhada da ampliação experimental exata até $N = 10^7$ (`EXP-0014`) e dos 19 teoremas finitos em `formal/PrimeLab/Geometry/PhaseCancellations.lean` (mantidos em `IN_PROGRESS` até aprovação de `ci-lean.yml` e revisão humana).
+- **Justificativa:** Fecha a questão aberta da densidade exata dos cancelamentos de $R(n)$ sem presumir independência estatística ou RH, explica a convergência lenta observada até $10^7$ e preserva rigor total de governança e zero colisões de IDs.
+
+## DEC-0033 · 24/12/2026 · Critérios de coincidência na cadeia móvel
+
+Em INV-0003 / QST-0004, comparar estados finais com todas as camadas nascidas e fases locais retidas. D mede desvios de vetores por índice. Os giros próprios das articulações, a igualdade das pontas e a igualdade dos conjuntos de segmentos não orientados são observáveis distintos. A comparação desconta o giro comum. THM-0030 e THM-0031 ficam em prova proposta e revisão pendente.
+
+## DEC-0034 · 25/12/2026 · Referenciais e instante de observação
+
+Na QST-0004, registrar a fase exata, a seta retida e a seta herdada em colunas distintas. O índice de partida é $n$ e o custo $D$ é indexado pela chegada. A comparação da seta antiga conserva o mesmo índice nos dois instantes. Um nascimento altera o tamanho da cadeia, mesmo quando todas as antigas giram juntas. A previsão por esperas se restringe a $1\le h<B$ e o próprio quadrado é avaliado separadamente. Ver THM-0034 e REV-0019.
+
+## DEC-0035 · 25/12/2026 · Notação da deformação
+
+Em QST-0004, manter D para o custo da cadeia completa, chamado de energia E na interface. Reservar E na pesquisa para a ponta de THM-0032. THM-0035 é uma derivação de THM-0030, sem nova investigação ou alegação de prioridade.
+
+## DEC-0036 · 26/12/2026 · Consolidação Científica, Separação Formal/Analítica e Artigo Unificado (`SES-0057` / `REV-0020`)
+- **Data:** 2026-12-26 (`SES-0057`, branch `research/consolidacao-provas-qst0004` sobre `52eca46`)
+- **Decisão:** (1) Padronizar a notação sem colisões em toda a documentação e manuscritos: $\mathcal{D}(n)$ para o conjunto de divisores (`DEF-0005`), $D(n)$ para a energia de deformação da cadeia móvel (`THM-0030`–`THM-0035`), $E(n)$ para o deslocamento quadrático da ponta (`THM-0032`) e $D_{\chi_4}(u) = \sum_{d \mid u} \chi_4(d)$ (`THM-0027`). (2) Após auditoria independente multi-agente (`REV-0020`: Agentes A–E sobre os SHAs fixos `1bc0d85`, `b69b7b4`, `52eca46`), promover `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` para `VERIFIED_INFORMALLY` (`reviewStatus: "APPROVED"`), mantendo rigorosamente **zero** novas promoções a `FORMALLY_VERIFIED` até aprovação de `ci-lean.yml` remoto e revisão humana de Mateus Nunes. (3) Fechar integralmente em Lean 4 `THM-0030` (nível 2) e `THM-0035` (`LayerDeformation.lean`, 27 teoremas) e 100% do núcleo finito/algébrico de `THM-0027` (`PhaseCancellationsBridge.lean`, 16 teoremas), documentando explicitamente que o limite analítico $17/64$ depende de Mertens, Landau–Ramanujan e Erdős–Tenenbaum–Ford (ausentes no Mathlib v4.14.0) e não deve ser promovido a `FORMALLY_VERIFIED`. (4) Consolidar o artigo científico `papers/arithmetic-rotations/main.tex` separando explicitamente a teoria das rotações (`THM-0029`–`THM-0035`) do resultado analítico complementar de cancelamentos de fases (`THM-0027`), e integrá-lo ao workflow `.github/workflows/ci-latex.yml`.
+- **Justificativa:** Eleva o rigor matemático, formal e bibliográfico do bloco `INV-0003` / `QST-0004` / `QST-0012` sem abrir novas frentes especulativas nem enfraquecer qualquer critério de certificação.
+
 ## DEC-0023 · 17/12/2026 · Partições em primos anteriores
 
 Em INV-0011, separar a otimização sem parcela única da previsão de primalidade. Comparar a troca gulosa com o histórico do resto e dos resíduos. Tratar A300334 e o exemplo de 211 como antecedentes.

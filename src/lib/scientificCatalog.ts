@@ -233,6 +233,86 @@ export const EDITORIAL_SUMMARIES: Record<string, EditorialSummary> = {
     limitations:
       'Módulo 16 é agudo sem contar pares ambos-pares; infinitos pares como 2p_1p_2 sobrevivem ao filtro e QST-0005 permanece estritamente aberta.',
   },
+  'THM-0027': {
+    revision: 2,
+    accessibleSummary:
+      'A soma de fases R(n) = ∑_{ab=n, a≤b} i^{b−a} só pode se anular quando v_2(n) ∈ {1, 5} e a parte ímpar não é quadrado, atingindo incondicionalmente densidade assintótica exata 17/64.',
+    mathematicalMeaning:
+      'Combina obstrução 2-ádica, critério de Fermat, identidade de banda para primos p ≡ 3 (mod 4) e Erdős–Tenenbaum–Ford sobre divisores em intervalos de razão fixa.',
+    example: 'R(10) = 0 e R(96) = 0 são os primeiros cancelamentos; R(16) = −i ≠ 0 e R(12) = R(5) = 1.',
+    limitations:
+      'O núcleo finito está 100% formalizado em Lean 4, mas Mertens, Landau–Ramanujan e Erdős–Tenenbaum–Ford estão fora do Mathlib v4.14.0 (não promovido a FORMALLY_VERIFIED). Convergência logarítmica lenta: Z(10^7)/10^7 ≈ 16,54%.',
+  },
+  'THM-0029': {
+    revision: 3,
+    accessibleSummary:
+      'Todo natural n é codificado injetivamente pelas fases exatas de suas ⌊√n⌋ camadas rotacionais, com regra autônoma de sucessor que acrescenta uma camada nula exatamente nos quadrados.',
+    mathematicalMeaning:
+      'Realiza o sucessor aritmético n ↦ n + 1 como operador dinâmico T sobre ⊔_{a ≥ 0} 𝕋^a, com recuperação exata n = a² + (2a/π)θ_a (a ≥ 1) e a = 0 ⇔ n = 0.',
+    example: 'Em n = 15, as fases são (180°, 135°, 180°); como a última marca 180°, o passo seguinte leva a (270°, 180°, 210°, 0°) em n = 16.',
+    limitations:
+      'Reformulação elementar de n = a² + r (0 ≤ r ≤ 2a); não prevê distribuição de primos e a camada topológica de toros fica fora do módulo discreto em Lean.',
+  },
+  'THM-0030': {
+    revision: 3,
+    accessibleSummary:
+      'A energia de deformação D(n) da cadeia móvel caracteriza primos (D=0), quadrados de primos (D=1) e o conjunto {6, 8} ∪ {p(p+2) : p, p+2 primos} (D=2).',
+    mathematicalMeaning:
+      'Decompõe D(n) = b(n) + ∑ w(c_a(n)) pelos giros locais nas articulações divisoras até √(n−1), fornecendo D(pq) = 2(⌊√(pq)⌋ − p + 1) para primos p < q.',
+    example: 'D(7) = 0 (primo), D(9) = 1 (3²), D(15) = 2 (3·5 gêmeos), D(16) = 5 (quadrado composto).',
+    limitations:
+      'Reformula a divisibilidade até √n sem ganho algorítmico de primalidade; a infinitude do nível 2 equivale à conjectura dos primos gêmeos. Formalizado integralmente em Lean (aguardando CI remoto).',
+  },
+  'THM-0031': {
+    revision: 2,
+    accessibleSummary:
+      'Existem infinitos compostos n = 16p que preservam simultaneamente a ponta final e todo o conjunto de segmentos não orientados após a rotação de 90°.',
+    mathematicalMeaning:
+      'Combina o teorema de Dirichlet para p ≡ 3229 (mod mmc(1,…,44)) com o certificado finito n_0 = 51.664, mostrando que ponta e suporte não caracterizam a primalidade.',
+    example: 'Em n = 51.664 = 16 · 3229 (D = 36, E = 0), ambas as cadeias alcançam (−1, 1) na seta 44 cobrindo exatamente os mesmos 16 segmentos.',
+    limitations:
+      'Depende do teorema de Dirichlet (não formalizado em Lean); a questão análoga com uma única articulação permanece aberta em QST-0012.',
+  },
+  'THM-0032': {
+    revision: 2,
+    accessibleSummary:
+      'Fora dos quadrados vale E(n) ≡ D(n) (mod 4), e na família n = 16p a fração assintótica exata de primos que preservam a ponta é 97/1920.',
+    mathematicalMeaning:
+      'Reduz o deslocamento da ponta E(kp) para fatores com τ(k) ≡ 1 (mod 4) a classes residuais módulo M = 4L/gcd(4L, k), aplicando o TNP em progressões aritméticas.',
+    example: 'Para k = 16 (M = 90.090), exatamente 873 de 17.280 classes reduzidas têm E = 0; em p ≤ 10^6 ocorrem 3.989 casos em 78.492 primos.',
+    limitations:
+      'A fração 97/1920 mede apenas coincidência de ponta em 16p, não suporte nem multiplicidades; prova analítica via TNP em PA fica fora do Lean.',
+  },
+  'THM-0033': {
+    revision: 2,
+    accessibleSummary:
+      'Mesmo exigindo preservação exata de cada aresta orientada e sua multiplicidade, existem compostos (via uma cruz de 8 passos) que imitam a rotação rígida.',
+    mathematicalMeaning:
+      'Prova que 8 é o comprimento mínimo de cauda para preservar multiplicidades com uma única articulação e exibe três semiprimos certificados p(p+16).',
+    example: 'Em n = 329.587 × 329.603 = 108.632.863.961 (D = 16, E = 0), as 8 setas da cauda percorrem exatamente uma vez cada uma das 8 arestas orientadas da cruz.',
+    limitations:
+      'Estabelece existência e comprimento mínimo da cauda sob 1 articulação; o menor inteiro global n e a infinitude desses exemplos seguem abertos em QST-0012.',
+  },
+  'THM-0034': {
+    revision: 2,
+    accessibleSummary:
+      'As esperas das camadas nascidas w_j = j − (n mod j) e a distância B ao próximo quadrado determinam todas as chegadas rígidas (primos) antes do quadrado seguinte.',
+    mathematicalMeaning:
+      'Fornece duas equivalências exatas para D(n+h) = 0 em 1 ≤ h < B, demonstra o bloqueio na fronteira h = B e refuta o critério de 270° na última seta móvel.',
+    example: 'Partindo de n = 10 (B = 6 até 16), as camadas 2 e 3 eliminam 12, 14 e 15, prevendo exatamente 11 e 13 antes do nascimento em 16.',
+    limitations:
+      'Reformulação do crivo até √n que NÃO demonstra a conjectura de Legendre; formalização Lean integral em LayerClocks.lean cobre estados discretos (aguardando CI remoto).',
+  },
+  'THM-0035': {
+    revision: 2,
+    accessibleSummary:
+      'Para primos ímpares p < q, a deformação satisfaz D(pq) ≤ q − p, igualando a distância exatamente quando √q − √p ≤ √2; ademais D(n) = 4 caracteriza {10, 14} e produtos p(p+4).',
+    mathematicalMeaning:
+      'Conecta diretamente a deformação geométrica D(pq) = 2(⌊√(pq)⌋ − p + 1) à diferença de raízes da família de Andrica e classifica completamente o nível 4.',
+    example: 'D(55) = 6 = 11 − 5 (igualdade), mas D(33) = 6 < 8 = 11 − 3 (contraexemplo) e D(6) = 2 > 3 − 2 (exceção p = 2).',
+    limitations:
+      'Não demonstra a conjectura de Andrica nem a infinitude de primos separados por quatro; formalizado integralmente em LayerDeformation.lean (aguardando CI remoto).',
+  },
 };
 
 export function buildScientificCatalog(
@@ -267,7 +347,7 @@ export function buildScientificCatalog(
       reviewLabel: REVIEW_LABELS[item.reviewStatus],
       formalLabel: FORMAL_LABELS[item.formalizationStatus],
       originalityLabel: ORIGINALITY_LABELS[item.originalityAssessment],
-      dossierHref: item.docSlug ? `/${item.docSlug}/#${item.id}` : null,
+      dossierHref: item.docSlug ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${item.docSlug}/#${item.id}` : null,
       proofUrl: item.proofPath ? `${GITHUB_BLOB_BASE}${item.proofPath}` : null,
       leanFileUrl: item.formalization?.file ? `${GITHUB_BLOB_BASE}${item.formalization.file}` : null,
       summaryStatus,

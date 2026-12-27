@@ -47,4 +47,10 @@ Este roadmap evolui conforme novos resultados, contraexemplos, verificações Le
 - [x] Abrir Investigação H (`INV-0008`): Geometria Intrínseca do Espectro Aritmético Infinito (`DEF-0011`–`0012`, `LEM-0012`–`0013`, `THM-0018`–`0020`, `QST-0007`, `EXP-0008`), revisão adversarial `REV-0010`, bibliografia verificável, catálogo de contraexemplos, manuscrito LaTeX `papers/intrinsic-arithmetic-geometry/main.tex` e 18 teoremas finitos em `IntrinsicArithmeticGeometry.lean` (`SES-0021`).
 - [ ] Avançar `QST-0007` (obstruções estruturais à positividade de Stieltjes–Hankel $H_r, H'_r \succ 0$ sem assumir RH) e derivar cotas explícitas de erro finito para a inversão por curvatura $K(s)$.
 
+## Fase 4 — Consolidação Formal, Revisão Independente e Artigo Unificado (`INV-0003` / `QST-0004` / `QST-0012`, `SES-0057`)
+- [x] Conduzir revisão independente multi-agente (`REV-0020`, Agentes A–E) sobre `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` (PRs `#59`, `#61`, `#63`; Issues `#58`, `#62`), reproduzindo todos os 6 experimentos com 0 discrepâncias.
+- [x] Formalizar integralmente em Lean 4 `THM-0030` (níveis 0–2) e `THM-0035` (`LayerDeformation.lean`, 27 teoremas) e fechar 100% do núcleo finito/algébrico de `THM-0027` (`PhaseCancellationsBridge.lean`, 16 teoremas), alcançando 231 declarações auditadas sem `sorry` nem axiomas customizados.
+- [x] Produzir e compilar o artigo científico consolidado `papers/arithmetic-rotations/main.tex` (16 páginas, TikZ, bibliografia verificada) e integrá-lo a `.github/workflows/ci-latex.yml`.
+- [ ] Aguardar aprovação de `ci-lean.yml` remoto e revisão humana de Mateus Nunes / ChatGPT no PR consolidado para avaliar promoção formal (`FORMALLY_VERIFIED`) de `THM-0030`, `THM-0034`, `THM-0035` (e modelo discreto de `THM-0029`).
+- [ ] Avançar `QST-0012` (ordem assintótica de $\sum_{n\le X} D(n)$ e infinitude de coincidências com uma articulação) e taxa do déficit $17/64 - Z(N)/N$.
 - [ ] INV-0011 · Revisar a janela de competição e replicar o teste cronológico.
