@@ -27,7 +27,14 @@ export function parsePrintAxiomsOutput(rawOutput) {
   const declarations = [];
   const violations = [];
 
-  for (const line of rawOutput.split(/\r?\n/)) {
+  // Collapse multi-line wrapped axiom lists (`'Foo' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]`)
+  // so long declaration names can never bypass the transitive axiom whitelist.
+  const normalized = rawOutput.replace(
+    /depends on axioms:\s*\[([\s\S]*?)\]/g,
+    (_m, inner) => `depends on axioms: [${inner.replace(/\s+/g, ' ').trim()}]`
+  );
+
+  for (const line of normalized.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed) continue;
 
