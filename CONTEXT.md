@@ -1,5 +1,21 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Reconciliação do PR #49 · 27/12/2026
+
+Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.
+
+## SES-0041 · 19/12/2026 · Retificação focal
+
+[Conferência do parecer](research/sessions/2026-12-19-SES-0041.md). Corrigidos o meio argumento hiperbólico e a distinção entre E e o caso 10 na auditoria do PR #47.
+
+## SES-0038 · 19/12/2026 · Revisão Independente e Lean 4 do PR #49 (`QST-0004` / `INV-0003`) + Auditoria Separada do PR #47
+
+[Revisão independente REV-0017](research/reviews/2026-12-19-REV-0017.md) e [sessão SES-0038](research/sessions/2026-12-19-SES-0038.md) na branch `research/qst-0004-circulos-fases` (sem nova `INV-XXXX`, sem modificar PR #47). Reproduzido `qst0004_diagonal.py` e adicionada suíte adversarial `EXP-0013` (`qst0004_diagonal_audit.py`): confirmada a caracterização por multiplicidade máxima ($m \ge 3$) com refinamento de tangência interna em quadrados, descoberta a menor interseção inteira espúria de multiplicidade 3 em $n = 360$ no ponto $(12, 50)$, demonstrada reconstrução exata sobre $\mathbb{Z}_{>0}$ também no caso $m = 2$ (23.392 inteiros até $100\,000$, 0 colisões), verificadas a identidade espectral $W_n(u)$, amplitudes reduzidas $A_n(r,q)$ e energia de Parseval $\mathcal{M}(W_n^2) = \frac{1}{2}\sum A_n(r,q)^2$, e confirmada paridade 100% exata com `SyncSavvy/zeta-lab/src/math/diagonalCircles.ts`. Formalizados **22 teoremas públicos** sem `sorry` em `formal/PrimeLab/Geometry/DiagonalCircles.lean` (`lake build` + `AuditAxioms.lean`: **149 / 149 declarações**, 0 violações; `THM-0026` mantido em `PROOF_PROPOSED`/`IN_PROGRESS`, `QST-0004` em `OPEN`). Auditado separadamente o PR #47 (`9698c0e`, `SES-0035`, `qst0004_foco.py`): matematicamente válido, necessitando apenas rebase sobre `main` pós-PR #48.
+
+## SES-0037 · 19/12/2026 · QST-0004
+
+[Interseções e fases](research/sessions/2026-12-19-SES-0037.md). Proposta de reconstrução, exemplo interativo e teste espectral exato. Revisão pendente.
+
 ## Consolidação QST-0004 · 27/12/2026 · PR #56
 
 Consolidação por ancestralidade dos PRs #47, #53, #54, #55 e #56 após reprodução dos controles existentes e conferência bibliográfica da Tabela 8 (p. 2050). Desvio focal revisado em REV-0017 §8; mapa, fusões e certificado finito preservados como propostas/observações com escopo delimitado. Não altera registry, Lean nem estados científicos. Todas as questões permanecem abertas; pontos não certificados não são tratados como teoremas formais.

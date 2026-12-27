@@ -233,6 +233,16 @@ export const EDITORIAL_SUMMARIES: Record<string, EditorialSummary> = {
     limitations:
       'Módulo 16 é agudo sem contar pares ambos-pares; infinitos pares como 2p_1p_2 sobrevivem ao filtro e QST-0005 permanece estritamente aberta.',
   },
+  'THM-0026': {
+    revision: 1,
+    accessibleSummary:
+      'Os círculos diagonais associados a pares de divisores têm cruzamentos de multiplicidade máxima que recuperam os pares quando m ≥ 3; a geometria admite uma representação por frequências.',
+    mathematicalMeaning:
+      'Separa cruzamentos espúrios, reconstrução algébrica e a identidade espectral W_n(u), com hipóteses distintas para m ≥ 3 e m = 2.',
+    example: 'Em n = 66 e n = 360 há interseções inteiras espúrias, portanto um limiar fixo de multiplicidade não caracteriza divisores.',
+    limitations:
+      'Proposta de prova em revisão; Lean cobre apenas o núcleo finito e a parte analítica permanece informal. Não há certificação formal nem reivindicação de originalidade.',
+  },
   'THM-0027': {
     revision: 2,
     accessibleSummary:
