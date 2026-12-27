@@ -12,7 +12,9 @@ Para $Q = \prod_{q \in S} q$ livre de quadrados, $A_Q(n) = \mathbf{1}_{\gcd(n,Q)
 - **Conservação da média e estrutura de martingala (`THM-0021`):** $\mathbb{E}_{x\bmod Q}[C_Q/\rho_Q] = H$, e ao acrescentar um primo $p \nmid Q$, a média condicional de $C_{Qp}/\rho_{Qp}$ dado $x \bmod Q$ é exatamente $C_Q/\rho_Q$.
 - **Decomposição ortogonal não negativa:** $E_{Qp}(H) = E_Q(H) + \Delta_p(Q, H)$ com
   $$\Delta_p(Q, H) = \frac{\mathbb{E}_x\bigl[p\sum_{r \bmod p} B_r(x)^2 - C_Q(x, H)^2\bigr]}{(p-1)^2 \rho_Q^2} = \frac{1}{p^2\rho_{Qp}^2}\sum_{k=1}^{p-1}\mathbb{E}_x\left|\sum_{j=1}^H A_Q(x+j)e^{2\pi i k j/p}\right|^2 \ge 0.$$
-- **Recorrência exata para $p \ge H$ (`LEM-0014`):** quando $p \ge H$, $B_r(x) \in \{0, 1\}$, donde $E_{Qp} = E_Q + \frac{pH/\rho_Q - H^2 - E_Q}{(p-1)^2}$ (falha para $p < H$, onde entram correlações de 2 pontos).
+- **Recorrência exata para $p \ge H$ (`LEM-0014`):** quando $p \ge H$, $B_r(x) \in \{0, 1\}$, donde $E_{Qp} = E_Q + \frac{pH/\rho_Q - H^2 - E_Q}{(p-1)^2}$ (pode falhar para $p < H$ quando há colisões entre sobreviventes).
+
+[Ler demonstração do THM-0021 e do LEM-0014](/provas/thm-0021/)
 
 ## 2. Correlações por eixos primos e série singular (`THM-0022`)
 
@@ -20,7 +22,9 @@ Pelo Teorema Chinês dos Restos, a correlação periódica normalizada $G_Q(d) =
 
 $$G_Q(d) = \prod_{\substack{q\mid Q\\ q\mid d}}\!\left(1+\frac{1}{q-1}\right)\prod_{\substack{q\mid Q\\ q\nmid d}}\!\left(1-\frac{1}{(q-1)^2}\right).$$
 
-Sem assumir a Conjectura dos Primos Gêmeos, para todo $d \ge 2$ par fixo e $y \ge P^+(d)$, $G_{Q_y}(d)$ converge monotonicamente de cima para a série singular de Hardy–Littlewood $\mathfrak{S}(d)$ com erro relativo $(1+o(1))/(y\log y)$. Para $d$ crescente com $y$, a uniformidade exige $\frac{\ln d}{y\ln y} \to 0$.
+Sem assumir a Conjectura dos Primos Gêmeos, para todo $d \ge 2$ par fixo e $y \ge P^+(d)$, $G_{Q_y}(d)$ converge monotonicamente de cima para a série singular de Hardy–Littlewood $\mathfrak{S}(d)$ com erro relativo $(1+o(1))/(y\log y)$. Para $d$ crescente com $y$, uma condição suficiente para a convergência relativa uniforme é $\frac{\ln d}{y\ln y} \to 0$.
+
+[Ler demonstração do THM-0022](/provas/thm-0022/)
 
 ## 3. Transferência global–local até $X = 10^8$ e obstruções (`EXP-0009`, `QST-0008`)
 

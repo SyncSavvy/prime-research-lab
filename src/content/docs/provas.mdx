@@ -1,0 +1,31 @@
+---
+title: Provas e Demonstrações
+description: Consulte as provas formais, demonstrações revisadas e propostas do Prime Research Lab.
+tableOfContents: false
+---
+
+import { buildCanonicalLibrary } from '../../lib/canonicalLibrary';
+import { readingLink } from '../../lib/proofLibrary';
+import { ProofShelf } from '../../components/research/ProofShelf';
+import '../../styles/proof-shelf.css';
+
+export const proofs = buildCanonicalLibrary().records.filter(r => readingLink(r.item)).reverse();
+
+<nav class="proof-tabs not-content" aria-label="Biblioteca">
+  <a href="/library/">Biblioteca Canônica</a>
+  <a href="/provas/" aria-current="page">Provas e Demonstrações</a>
+</nav>
+
+**Formal em Lean** indica que o laboratório certificou a prova para o enunciado registrado. **Revisada em texto** indica uma demonstração conferida matematicamente. **Proposta** inclui esboços e argumentos ainda em análise.
+
+<details>
+  <summary>Como interpretar a certificação e a origem?</summary>
+
+  Um resultado é elegível quando as declarações em Lean cobrem todas as hipóteses e conclusões. A promoção exige compilação, auditoria dos axiomas usados pelas dependências, revisão de correspondência com o texto e identificação do commit verificado. Um único teorema pode precisar de várias declarações. A certificação não estabelece prioridade histórica.
+
+  O filtro **Clássicos** inclui os resultados da literatura e os classificados como conhecidos. As **contribuições do laboratório** incluem derivações, reformulações e propostas em avaliação. Essa classificação não reivindica ineditismo. Pareceres anteriores podem tratar apenas de parte do resultado.
+</details>
+
+<div class="not-content">
+  <ProofShelf client:load records={proofs} />
+</div>
