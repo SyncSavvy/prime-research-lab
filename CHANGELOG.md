@@ -1,5 +1,36 @@
 # CHANGELOG.md
 
+## SES-0057 · 26/12/2026 · Consolidação das Provas, Lean 4 Integral (`231` declarações) e Artigo LaTeX (`REV-0020`)
+
+- Executada auditoria independente multi-agente [`REV-0020`](research/reviews/2026-12-26-REV-0020.md) (5 contextos isolados: Agentes A–E) sobre `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` (SHAs `1bc0d85`, `b69b7b4`, `52eca46`, Issues `#58` e `#62`): 0 refutações fatais, 6/6 experimentos reproduzidos independentemente com 0 discrepâncias (incluindo `layerRotation.ts` do Zeta Lab).
+- Formalizados integralmente sem `sorry` nem axiomas customizados: `formal/PrimeLab/Geometry/LayerDeformation.lean` (27 teoremas públicos fechando `THM-0030` nível 2 e `THM-0035` integral com `Real.sqrt` e nível 4) e `formal/PrimeLab/Geometry/PhaseCancellationsBridge.lean` (16 teoremas públicos fechando 100% do núcleo finito/algébrico de `THM-0027` desde `R_re`/`R_im` até o critério de Fermat); `PrimeLab/AuditAxioms.lean` ampliado de 188 para **231** declarações auditadas.
+- Retificados `REV-0018.md` (intervalo diádico único $(\frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}]$ e CRT mod $2M_Y$), `THM-0035.md`, `divisor-circles.mdx`, `divisor-moments.mdx` (publicada Seção 9 com `THM-0027`/`EXP-0014`), `papers/bibliography.bib`, `research/registry.json` (7 bugs de metadados/DAG corrigidos; 8 teoremas e 6 experimentos em `VERIFIED_INFORMALLY`/`APPROVED`; zero promoção prematura a `FORMALLY_VERIFIED`) e `src/lib/scientificCatalog.ts` (8 novos resumos editoriais versionados).
+- Escrito e compilado o artigo científico consolidado `papers/arithmetic-rotations/main.tex` (16 páginas, TikZ, bibliografia verificada) e integrado a `.github/workflows/ci-latex.yml`. Sessão em [`SES-0057`](research/sessions/2026-12-26-SES-0057.md) e decisão em `DEC-0036`.
+
+## SES-0056 · 25/12/2026 · Deformação e distância entre primos
+
+[THM-0035](research/theorems/THM-0035.md) deriva de THM-0030 o critério exato de igualdade e a classificação do nível 4. [EXP-0020](experiments/results/qst0004_prime_distance.json) e [sessão](research/sessions/2026-12-25-SES-0056.md) aguardam revisão independente. Sem alegação de prioridade.
+
+## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
+
+[THM-0034](research/theorems/THM-0034.md) prevê as chegadas rígidas com as esperas ou pela distância ao próximo quadrado. [EXP-0019](experiments/results/qst0004_layer_clocks.json) confere 20.996.790 previsões. O módulo [LayerClocks](formal/PrimeLab/Geometry/LayerClocks.lean) cobre a versão discreta de THM-0029 e os níveis 0 e 1 de THM-0030. A página de geometria ganhou um simulador. [Revisão técnica e roteiro](research/reviews/2026-12-25-REV-0019.md).
+
+## SES-0054 · 25/12/2026 · QST-0012
+
+[THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.
+
+## SES-0053 · 25/12/2026 · QST-0012
+
+[THM-0032](research/theorems/THM-0032.md) propõe a congruência de E e D e a frequência limite 97/1920 para 16p. EXP-0017 separa suporte e multiplicidades até um milhão. [Sessão](research/sessions/2026-12-25-SES-0053.md) pendente de revisão.
+
+## SES-0052 · 24/12/2026 · Rigidez da cadeia móvel
+
+[THM-0030](research/theorems/THM-0030.md) caracteriza os níveis 0, 1 e 2 de D. [THM-0031](research/theorems/THM-0031.md) propõe uma família infinita com a mesma ponta e os mesmos segmentos. [EXP-0016](experiments/results/qst0004_rigidity.json) cobre 2 a 100.000. [Sessão](research/sessions/2026-12-24-SES-0052.md) com revisão pendente e QST-0012 aberta em INV-0003.
+
+## SES-0051 · 24/12/2026 · Sucessor e rotações simultâneas
+
+[THM-0029](research/theorems/THM-0029.md) em PROOF_PROPOSED, revisão pendente (INV-0003 / QST-0004). A última fase exata e o número de camadas recuperam o natural. [Sessão e reprodução](research/sessions/2026-12-24-SES-0051.md).
+
 ## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
 
 - Ingerida a Issue #58 (`INB-0035`) e publicada a revisão independente [`REV-0018`](research/reviews/2026-12-23-REV-0018.md) com sessão [`SES-0049`](research/sessions/2026-12-23-SES-0049.md) e decisão `DEC-0031` (registro 84 → **86 itens**: `THM-0027` em `PROOF_PROPOSED`/`PENDING`/`IN_PROGRESS` e `EXP-0014` em `UNDER_REVIEW`/`PENDING`; `QST-0004` permanece `OPEN`).
