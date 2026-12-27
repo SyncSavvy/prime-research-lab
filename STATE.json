@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T00:45:00-03:00",
-  "lastSessionId": "SES-0058",
+  "updatedAt": "2026-12-27T01:02:00-03:00",
+  "lastSessionId": "SES-0059",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -70,7 +70,9 @@
     "THM-0034",
     "EXP-0019",
     "THM-0035",
-    "EXP-0020"
+    "EXP-0020",
+    "OPN-0003",
+    "OPN-0004"
   ],
   "queue": [
     {
@@ -227,5 +229,5 @@
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009."
   ],
   "activeBranch": "research/qst-0004-fusoes",
-  "mainHeadCommit": "4f3aeeee33baa37c105855d04525e800d9e9bd1c"
+  "mainHeadCommit": "60d028d31068e1ec704a662c0b70bfcbca98d273"
 }

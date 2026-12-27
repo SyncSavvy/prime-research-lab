@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T00:45:00-03:00",
+  "updatedAt": "2026-12-27T01:02:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -6190,6 +6190,104 @@
         "Reproduzido independentemente (4.371 pares, 598 =, 3.773 <, 21 casos nível 4, 0 discrepâncias) em REV-0020."
       ],
       "formalization": null
+    },
+    {
+      "id": "OPN-0003",
+      "type": "open_problem",
+      "title": "Conjectura de Legendre",
+      "domain": "open-problems",
+      "researchLine": 12,
+      "statement": "Para todo inteiro a ≥ 1 existe um primo p tal que a² < p < (a+1)².",
+      "assumptions": [
+        "a é inteiro positivo. Os extremos são excluídos."
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004",
+        "THM-0034"
+      ],
+      "sourceRefs": [
+        "https://mathworld.wolfram.com/LegendresConjecture.html",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/60"
+      ],
+      "origin": {
+        "kind": "literature",
+        "attribution": "A.-M. Legendre",
+        "inboxPath": "research/inbox/2026-12-27-INB-0044.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/analytic-number-theory/open-problems.mdx",
+      "docSlug": "analytic-number-theory/open-problems",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/qst0004_legendre_andrica.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-27T01:02:00-03:00",
+      "updatedAt": "2026-12-27T01:02:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#60"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Estudar se a cobertura modular deixa sempre uma posição livre."
+      ]
+    },
+    {
+      "id": "OPN-0004",
+      "type": "open_problem",
+      "title": "Conjectura de Andrica",
+      "domain": "open-problems",
+      "researchLine": 12,
+      "statement": "Para todo par de primos consecutivos p < q, √q − √p < 1.",
+      "assumptions": [
+        "p e q são primos consecutivos, incluindo 2 e 3."
+      ],
+      "status": "OPEN",
+      "editorialStatus": "PUBLISHED",
+      "formalizationStatus": "NOT_APPLICABLE",
+      "dependencies": [],
+      "thematicLinks": [
+        "INV-0003",
+        "QST-0004",
+        "THM-0035"
+      ],
+      "sourceRefs": [
+        "https://mathworld.wolfram.com/AndricasConjecture.html",
+        "https://github.com/SyncSavvy/prime-research-lab/issues/66"
+      ],
+      "origin": {
+        "kind": "literature",
+        "attribution": "D. Andrica (1986)",
+        "inboxPath": "research/inbox/2026-12-27-INB-0044.md"
+      },
+      "originalityAssessment": "conhecido",
+      "docPath": "src/content/docs/analytic-number-theory/open-problems.mdx",
+      "docSlug": "analytic-number-theory/open-problems",
+      "proofPath": null,
+      "formalization": null,
+      "experiments": [
+        "experiments/python/qst0004_legendre_andrica.py"
+      ],
+      "counterexamples": [],
+      "createdAt": "2026-12-27T01:02:00-03:00",
+      "updatedAt": "2026-12-27T01:02:00-03:00",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "relatedIssues": [
+        "#66"
+      ],
+      "relatedPRs": [],
+      "nextSteps": [
+        "Distinguir a cota de Andrica da condição mais fraca de THM-0035."
+      ]
     }
   ]
 }
