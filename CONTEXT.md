@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0058 · 27/12/2026 · QST-0004
+
+Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura comparativa de 4 e 6 e avaliação [REV-0021](research/reviews/2026-12-27-REV-0021.md). Explicitado o domínio positivo de THM-0034 e acrescentada a prova Lean do caso par de THM-0035. Nenhuma promoção automática.
+
 ## SES-0057 · 26/12/2026 · Consolidação Científica, Auditoria Multi-Agente (`REV-0020`), Lean 4 Integral e Artigo LaTeX (`research/consolidacao-provas-qst0004`)
 
 - Missão de consolidação (zero nova `INV-XXXX`; foco em `THM-0027`, `THM-0029`–`THM-0035`, `EXP-0014`, `EXP-0016`–`EXP-0020`, `QST-0004`, `QST-0012`, PRs `#59`/`#61`/`#63` e Issues `#58`/`#62`), conduzida em worktree isolado sobre `origin/research/qst-0004-distancia` (`52eca46`), preservando intacto `stash@{0}` no repositório principal.

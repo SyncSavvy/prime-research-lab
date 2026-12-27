@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-25T23:54:00-03:00",
+  "updatedAt": "2026-12-27T00:45:00-03:00",
   "items": [
     {
       "id": "DEF-0001",
@@ -5419,7 +5419,7 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:06:00-03:00",
-      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "updatedAt": "2026-12-27T00:45:00-03:00",
       "revision": 3,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
@@ -5427,7 +5427,7 @@
         "#61"
       ],
       "nextSteps": [
-        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal do modelo discreto."
+        "Separar o núcleo discreto ou demonstrar a equivalência com a representação angular antes de propor promoção integral."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
@@ -5442,7 +5442,7 @@
         "verifiedCommit": null,
         "semanticMatchVerified": false,
         "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Modelo discreto completo verificado em LayerClocks.lean (recuperação, injetividade, avanço, nascimento e seta local; revisão semântica independente em REV-0020). A representação topológica em toros fica fora do módulo; aguardando CI remoto e revisão humana."
+        "notes": "Modelo discreto completo verificado em LayerClocks.lean (recuperação, injetividade, avanço, nascimento e seta local; revisão semântica independente em REV-0020). A representação topológica em toros fica fora do módulo. Ver escopo e condições de promoção na REV-0021."
       }
     },
     {
@@ -5489,7 +5489,7 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-24T23:55:00-03:00",
-      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "updatedAt": "2026-12-27T00:45:00-03:00",
       "revision": 3,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
@@ -5497,7 +5497,7 @@
         "#61"
       ],
       "nextSteps": [
-        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
+        "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerDeformation.lean",
@@ -5512,7 +5512,7 @@
         "verifiedCommit": null,
         "semanticMatchVerified": false,
         "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Formalização integral dos níveis 0, 1 e 2 sem sorry em LayerClocks.lean + LayerDeformation.lean (D_eq_birth_add_weightSum, D_odd_iff_isSquare, D_zero_iff_prime, D_one_iff_prime_sq, D_mul_primes e D_two_iff). Revisão semântica em REV-0020; mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
+        "notes": "Formalização integral dos níveis 0, 1 e 2 sem sorry em LayerClocks.lean + LayerDeformation.lean (D_eq_birth_add_weightSum, D_odd_iff_isSquare, D_zero_iff_prime, D_one_iff_prime_sq, D_mul_primes e D_two_iff). Revisão semântica em REV-0020. Ver escopo e condições de promoção na REV-0021."
       }
     },
     {
@@ -5916,7 +5916,7 @@
       "title": "Relógios das camadas e previsão do giro rígido até o próximo quadrado",
       "domain": "divisor-geometry",
       "researchLine": 7,
-      "statement": "Se a = ⌊√n⌋, S = (a+1)², B = S−n e wⱼ = j−(n mod j), então para 1 ≤ h < B, D(n+h)=0 equivale a h ≢ wⱼ (mod j) para todo 2 ≤ j ≤ a. Equivale também a B−h ≢ S (mod j) para os mesmos índices. D(S)>0. A última seta local retida marca 180° exatamente em B=1.",
+      "statement": "Para n ≥ 1, se a = ⌊√n⌋, S = (a+1)², B = S−n e wⱼ = j−(n mod j), então para 1 ≤ h < B, D(n+h)=0 equivale a h ≢ wⱼ (mod j) para todo 2 ≤ j ≤ a. Equivale também a B−h ≢ S (mod j) para os mesmos índices. D(S)>0. A última seta local retida marca 180° exatamente em B=1.",
       "assumptions": [
         "Partida n ≥ 1. Cadeia móvel completa, todas as camadas nascidas em ordem e estados finais.",
         "Para a previsão, 1 ≤ h < B. O quadrado seguinte é tratado à parte."
@@ -5963,7 +5963,7 @@
         }
       ],
       "createdAt": "2026-12-25T15:56:58-03:00",
-      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "updatedAt": "2026-12-27T00:45:00-03:00",
       "revision": 2,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
@@ -5971,7 +5971,7 @@
         "#61"
       ],
       "nextSteps": [
-        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
+        "Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerClocks.lean",
@@ -5986,7 +5986,7 @@
         "verifiedCommit": null,
         "semanticMatchVerified": false,
         "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Formalização integral das duas previsões, fronteira bloqueada e exemplos móveis em LayerClocks.lean (42 teoremas públicos). Auditoria semântica independente concluída em REV-0020; mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
+        "notes": "Formalização integral das duas previsões, fronteira bloqueada e exemplos móveis em LayerClocks.lean (42 teoremas públicos). Auditoria semântica independente concluída em REV-0020. Ver escopo e condições de promoção na REV-0021."
       }
     },
     {
@@ -6100,7 +6100,7 @@
         }
       ],
       "createdAt": "2026-12-25T23:54:00-03:00",
-      "updatedAt": "2026-12-26T23:45:00-03:00",
+      "updatedAt": "2026-12-27T00:45:00-03:00",
       "revision": 2,
       "reviewStatus": "APPROVED",
       "relatedIssues": [],
@@ -6108,7 +6108,7 @@
         "#63"
       ],
       "nextSteps": [
-        "Após aprovação de ci-lean.yml no PR consolidado e revisão humana de Mateus Nunes, avaliar promoção formal para FORMALLY_VERIFIED com verifiedCommit."
+        "Revisar a nova prova para p = 2 e auditar a versão ampliada. Submeter a promoção à decisão humana com as evidências da REV-0021 e o commit auditado."
       ],
       "formalization": {
         "file": "formal/PrimeLab/Geometry/LayerDeformation.lean",
@@ -6123,7 +6123,7 @@
         "verifiedCommit": null,
         "semanticMatchVerified": false,
         "semanticReviewRef": "research/reviews/2026-12-26-REV-0020.md",
-        "notes": "Formalização integral em LayerDeformation.lean ligando diretamente a definição geométrica LayerClocks.D à fórmula semiprima (D_mul_primes), desigualdade (D_mul_odd_primes_le), equivalência aritmética (D_mul_odd_primes_eq_sub_iff), equivalência real via Real.sqrt (D_mul_odd_primes_eq_sub_iff_sqrt), classificação completa do nível 4 (D_four_iff) e testemunhas (33, 55, 6). Mantido em IN_PROGRESS até aprovação de ci-lean.yml e revisão humana."
+        "notes": "Formalização integral em LayerDeformation.lean ligando diretamente a definição geométrica LayerClocks.D à fórmula semiprima (D_mul_primes), desigualdade (D_mul_odd_primes_le), equivalência aritmética (D_mul_odd_primes_eq_sub_iff), equivalência real via Real.sqrt (D_mul_odd_primes_eq_sub_iff_sqrt), classificação completa do nível 4 (D_four_iff) e testemunhas (33, 55, 6). A exceção p = 2 é tratada por D_mul_two_prime_ne_gap. Ver escopo e condições de promoção na REV-0021."
       }
     },
     {
