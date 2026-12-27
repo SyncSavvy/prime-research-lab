@@ -1,3 +1,5 @@
+import { readingLink } from '../../lib/proofLibrary';
+import { ReviewTrail } from './ReviewTrail';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   DEFAULT_LIBRARY_FILTERS,
@@ -357,6 +359,11 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
                   </h2>
 
                   <div className="prl-lib-sheet-actions">
+                    {readingLink(activeRecord.item) && (
+                      <a className="prl-btn prl-btn-primary" href={readingLink(activeRecord.item)!}>
+                        Ler demonstração →
+                      </a>
+                    )}
                     <button
                       type="button"
                       className="prl-btn"
@@ -365,7 +372,7 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
                       {copiedId === activeRecord.item.id ? 'Link copiado ✓' : 'Copiar link direto'}
                     </button>
                     {activeRecord.dossierHref && (
-                      <a className="prl-btn prl-btn-primary" href={activeRecord.dossierHref}>
+                      <a className="prl-btn" href={activeRecord.dossierHref}>
                         Abrir dossiê completo →
                       </a>
                     )}
@@ -469,6 +476,10 @@ export const CanonicalLibrary: FC<CanonicalLibraryProps> = ({ snapshot }) => {
                   </div>
                 </section>
 
+                <section className="prl-lib-section">
+                  <h3>Histórico de revisões independentes</h3>
+                  <ReviewTrail item={activeRecord.item} />
+                </section>
                 {/* Proof, Lean 4 Code, Experiments & Explicit Gaps */}
                 <section className="prl-lib-section">
                   <h3>Demonstração, Código Lean 4 e Experimentos</h3>
