@@ -1,5 +1,47 @@
 # CHANGELOG.md
 
+## SES-0058 · 27/12/2026 · QST-0004
+
+Integração de [INB-0043](research/inbox/2026-12-27-INB-0043.md) com figura comparativa de 4 e 6 e avaliação [REV-0021](research/reviews/2026-12-27-REV-0021.md). Explicitado o domínio positivo de THM-0034 e acrescentada a prova Lean do caso par de THM-0035. Nenhuma promoção automática.
+
+## SES-0057 · 26/12/2026 · Consolidação das Provas, Lean 4 Integral (`231` declarações) e Artigo LaTeX (`REV-0020`)
+
+- Executada auditoria independente multi-agente [`REV-0020`](research/reviews/2026-12-26-REV-0020.md) (5 contextos isolados: Agentes A–E) sobre `THM-0027`, `THM-0029`–`THM-0035` e `EXP-0014`, `EXP-0016`–`EXP-0020` (SHAs `1bc0d85`, `b69b7b4`, `52eca46`, Issues `#58` e `#62`): 0 refutações fatais, 6/6 experimentos reproduzidos independentemente com 0 discrepâncias (incluindo `layerRotation.ts` do Zeta Lab).
+- Formalizados integralmente sem `sorry` nem axiomas customizados: `formal/PrimeLab/Geometry/LayerDeformation.lean` (27 teoremas públicos fechando `THM-0030` nível 2 e `THM-0035` integral com `Real.sqrt` e nível 4) e `formal/PrimeLab/Geometry/PhaseCancellationsBridge.lean` (16 teoremas públicos fechando 100% do núcleo finito/algébrico de `THM-0027` desde `R_re`/`R_im` até o critério de Fermat); `PrimeLab/AuditAxioms.lean` ampliado de 188 para **231** declarações auditadas.
+- Retificados `REV-0018.md` (intervalo diádico único $(\frac{\sqrt{W}}{2\sqrt{qp}}, \sqrt{W}]$ e CRT mod $2M_Y$), `THM-0035.md`, `divisor-circles.mdx`, `divisor-moments.mdx` (publicada Seção 9 com `THM-0027`/`EXP-0014`), `papers/bibliography.bib`, `research/registry.json` (7 bugs de metadados/DAG corrigidos; 8 teoremas e 6 experimentos em `VERIFIED_INFORMALLY`/`APPROVED`; zero promoção prematura a `FORMALLY_VERIFIED`) e `src/lib/scientificCatalog.ts` (8 novos resumos editoriais versionados).
+- Escrito e compilado o artigo científico consolidado `papers/arithmetic-rotations/main.tex` (16 páginas, TikZ, bibliografia verificada) e integrado a `.github/workflows/ci-latex.yml`. Sessão em [`SES-0057`](research/sessions/2026-12-26-SES-0057.md) e decisão em `DEC-0036`.
+
+## SES-0056 · 25/12/2026 · Deformação e distância entre primos
+
+[THM-0035](research/theorems/THM-0035.md) deriva de THM-0030 o critério exato de igualdade e a classificação do nível 4. [EXP-0020](experiments/results/qst0004_prime_distance.json) e [sessão](research/sessions/2026-12-25-SES-0056.md) aguardam revisão independente. Sem alegação de prioridade.
+
+## SES-0055 · 25/12/2026 · QST-0004 · Relógios e giro rígido
+
+[THM-0034](research/theorems/THM-0034.md) prevê as chegadas rígidas com as esperas ou pela distância ao próximo quadrado. [EXP-0019](experiments/results/qst0004_layer_clocks.json) confere 20.996.790 previsões. O módulo [LayerClocks](formal/PrimeLab/Geometry/LayerClocks.lean) cobre a versão discreta de THM-0029 e os níveis 0 e 1 de THM-0030. A página de geometria ganhou um simulador. [Revisão técnica e roteiro](research/reviews/2026-12-25-REV-0019.md).
+
+## SES-0054 · 25/12/2026 · QST-0012
+
+[THM-0033](research/theorems/THM-0033.md) e EXP-0018 refutam o critério de multiplicidades por três cruzes. Revisão pendente.
+
+## SES-0053 · 25/12/2026 · QST-0012
+
+[THM-0032](research/theorems/THM-0032.md) propõe a congruência de E e D e a frequência limite 97/1920 para 16p. EXP-0017 separa suporte e multiplicidades até um milhão. [Sessão](research/sessions/2026-12-25-SES-0053.md) pendente de revisão.
+
+## SES-0052 · 24/12/2026 · Rigidez da cadeia móvel
+
+[THM-0030](research/theorems/THM-0030.md) caracteriza os níveis 0, 1 e 2 de D. [THM-0031](research/theorems/THM-0031.md) propõe uma família infinita com a mesma ponta e os mesmos segmentos. [EXP-0016](experiments/results/qst0004_rigidity.json) cobre 2 a 100.000. [Sessão](research/sessions/2026-12-24-SES-0052.md) com revisão pendente e QST-0012 aberta em INV-0003.
+
+## SES-0051 · 24/12/2026 · Sucessor e rotações simultâneas
+
+[THM-0029](research/theorems/THM-0029.md) em PROOF_PROPOSED, revisão pendente (INV-0003 / QST-0004). A última fase exata e o número de camadas recuperam o natural. [Sessão e reprodução](research/sessions/2026-12-24-SES-0051.md).
+
+## SES-0049 · 23/12/2026 · Issue #58 (`INV-0003` / `QST-0004`): Cancelamentos de Fases, Densidade Exata $17/64$ e Lean 4
+
+- Ingerida a Issue #58 (`INB-0035`) e publicada a revisão independente [`REV-0018`](research/reviews/2026-12-23-REV-0018.md) com sessão [`SES-0049`](research/sessions/2026-12-23-SES-0049.md) e decisão `DEC-0031` (registro 84 → **86 itens**: `THM-0027` em `PROOF_PROPOSED`/`PENDING`/`IN_PROGRESS` e `EXP-0014` em `UNDER_REVIEW`/`PENDING`; `QST-0004` permanece `OPEN`).
+- Executado `experiments/python/issue58_phase_cancellations.py` (`EXP-0014`) até $N = 10^7$ com 0 discrepâncias ($Z(10^7) = 1.654.309$, $16{,}5431\%$) e decomposição do resíduo não-dominante.
+- Demonstrado incondicionalmente em `REV-0018` que $\lim_{N\to\infty} Z(N)/N = 17/64 = 26{,}5625\%$ (superando a cota inferior de $18{,}41\%$) via identidade de banda $S_e(pv) = 2\sum_{\sqrt{2^e v/p} < d < \sqrt{2^e pv}} \chi_4(d)$ ($p \equiv 3 \pmod 4$) e teorema de Erdős–Tenenbaum–Ford.
+- Formalizados 19 teoremas públicos sem `sorry` em `formal/PrimeLab/Geometry/PhaseCancellations.lean`.
+
 ## SES-0048 · 21/12/2026 · Famílias de norma positiva
 
 [THM-0025](research/inbox/2026-12-21-INB-0034.md) e [verificação](research/sessions/2026-12-21-SES-0048.md). Demonstração por fatoração e pesos de divisores, enumeração até 10.000 e lemas Lean auxiliares. Revisão independente pendente.
@@ -16,7 +58,6 @@
 
 [Integração das dez investigações e do observatório](research/sessions/2026-12-15-SES-0034.md). O [parecer sobre REV-0015](research/reviews/2026-12-15-SES-0034-auditoria.md) corrige a contagem de interfaces da SES-0030. Largura ótima, preservação de energia e taxa do residual real permanecem em aberto. O registro conserva os estados de proposta.
 
-
 ## SES-0033 · 15/12/2026 · QST-0009
 
 [Inversão da contribuição dos pares com fator comum](research/open-problems/QST-0009/inversao-pares.md). Proposta de equivalência entre a constante crítica para todo c positivo e uma lei de segunda ordem dos pares de primos em escala logarítmica. O erro aritmético continua explícito. Sem promoção de resultado. [Verificações e limites](research/sessions/2026-12-15-SES-0033.md).
@@ -25,7 +66,6 @@
 
 - [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
 - Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
-
 
 ## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
 
@@ -70,8 +110,10 @@ Integra os candidatos #29 e #36 (inclui #33), REV-0009 e INV-0008. Preserva os 5
 
 ## SES-0014 · INV-0006 · 13/12/2026
 Reconstrução por zeros, deslocamento acumulado e crivo até um milhão. Propostas aguardam revisão independente. QST-0005 permanece aberta. Ver research/sessions/2026-12-13-SES-0014.md.
+
 ## SES-0017 · INV-0007 · 14/12/2026
 Adicionada investigação sobre os harmônicos do deslocamento logarítmico com experimento de intervalos para períodos de 2 a 8. Registro 61 nesta branch sobre o PR #33. Revisão independente pendente.
+
 ## SES-0018 · INV-0007 · 14/12/2026
 Recuperação por fase em seis períodos. As 60000 janelas foram identificadas por resíduos, com nove verificações diretas adicionais. Proposta em revisão pendente no PR #36.
 
@@ -84,6 +126,7 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 ## [0.1.9] — 2026-12-13 (`feat/task-dispatcher-ops` / `SES-0010` + reconciliação PR #23 — Dispatcher de Tarefas Issue #21)
 - **Dispatcher de Tarefas (`agents/dispatcher/`, `npm run dispatch`, `agents/prompts/dispatcher.md`, `DEC-0020`):** Suporte completo aos modos `SCI`, `ENG`, `PUB`, `ENG_PUB` (ciclos exclusivamente de engenharia e publicação) e `AUTO` com 1 tarefa/ciclo, classificação de issues (`[SCI]`/`[ENG]`/`[PUB]`/`[OPS]`, `P0`–`P3`, `ready`/`in-progress`/`blocked`/`review`/`done`), alternância `SCI`↔`ENG` em empate, deduplicação contra PRs abertos, detecção de conflito de arquivos (`CONCURRENT_PR_FILE_CONFLICT`), orçamento de passos/tempo, checkpoint e recuperação após interrupção, `--dry-run` por padrão e suíte dedicada em `tests/dispatcher.test.ts`.
 - **Reconciliação com `main` (`0911a4f`):** Preservados integralmente os 48 registros canônicos, `SES-0011`, `REV-0008`, `EXP-0007`, `LEM-0010`/`LEM-0011`, `QST-0005` (`OPEN`), `ScientificDiary.astro` (PR #14) e `DependencyGraph.tsx` (PR #24 / Issue #19).
+
 ## [SES-0009] — 2026-12-13 (`research/inv-0005-spectral-arithmetic` / `SES-0009` — Geometria Espectral da Aritmética, PR independente)
 - **Nova Investigação (`INV-0005`, `INB-0007`, `REV-0007`, `DEC-0019`):** Conecta `INV-0001`, `INV-0003` e `INV-0004` em PR independente sem colisões com o PR #12 (31 → 42 registros: `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006`, `EXP-0006`).
 - **Revisão Matemática & Fronteiras:** Enquadramento na literatura do gás de Riemann (Julia 1990, Spector 1990, Bakas–Bowick 1991, Bost–Connes 1995), isometrias $T_p$, prova functorial de $C(s)$ e $F_k(s)$, fatoração unitária $W$ dando $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s)+1)$, cancelamento em $s = -2j$ pares, polos em $s = -(2j-1)$, equivalência estritamente condicional com a RH (sem validar provas recentes) e distinção frente a Hilbert–Pólya.
@@ -115,7 +158,6 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 ## [0.1.5] — 2026-12-12 (SES-0006, proposta)
 - Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
 - EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.
-
 
 ## [0.1.4] — 2026-12-12 (SES-0005, proposta)
 - Evidência real do CI Lean no commit `219e565c3ba9482beec37252c90f24d006c398e9` (run 49038362059); promoção proposta de THM-0001 e THM-0002 com REV-0003, SHA e axiomas auditados.
