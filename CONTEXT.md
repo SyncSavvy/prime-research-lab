@@ -9,6 +9,13 @@
 - [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
 - Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
 
+## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
+
+- Branch `research/issue-42-prime-semiprime-contrast` (sobre `912eca1`; nenhuma nova `INV-XXXX`, sem alteração de UI ou Lean/CI, reservando `SES-0029`/`DEC-0027` ao PR #43 ENG; registro 70 → **71 itens** com `THM-0024`, `QST-0009` refinada, `INB-0021`, `REV-0015`, `DEC-0028`).
+- **Auditoria `#issuecomment-7753543496` (Teorema 1 — incondicional):** prova do ChatGPT para a obstrução global $R_{\text{global}}(H) \to \infty$ em $H = c X^\alpha \log X$ aprovada integralmente (com verificação explícita do termo de fronteira de Leibniz em $g'(p)$ sobre $[\sqrt{X}, \sqrt{2X}]$ e nitidez assintótica para $J_{\text{drift}}(H)$).
+- **Teoria do destendenciamento sem perda de flutuações (Teorema 2 — incondicional):** $K$ blocos removem fração $1 - 1/(24 V K^2) + O(K^{-4})$ da deriva (qualquer $K = O(1)$ diverge como $X^\alpha/(K^2 L^2)$ e $R_{\text{blk}}$ sofre diluição de denominador $L^2/X^\alpha \to 0$); pelo comutador $[\Pi_K, T_H]$, a largura ótima única é $W^* \asymp X^{2/3} L$ ($K^* \asymp X^{1/3}/L$, erro $O_\alpha(X^{\alpha - 2/3})$); o destendenciamento contínuo ($F_{\text{add}}$, $F^\star$, $F_{\text{loc}}$) tem 0% de perda de flutuações e ponte exata $F^\star - F_{\text{add}} \equiv -\mu(A - f_A)$.
+- **Decaimento incondicional de `HL_tail` (Teorema 3 — incondicional):** corrigida a premissa de `QST-0009`: por duplo cancelamento e Lema 2 de Montgomery–Soundararajan, $\operatorname{HL\_tail}(X, \alpha, \lfloor c X^\alpha \log X\rfloor) = \frac{1+k}{2\alpha k}(\frac{\log\log X}{\log X})^2 + \frac{(1+k)(\log c + \gamma + \log(2\pi) - 1)}{\alpha k}\frac{\log\log X}{(\log X)^2} + O(L^{-2}) \to 0$.
+- **Estimativa condicional de $R_{\text{res}}$ (Teorema 4 — sob $\text{HL}_{\text{unif}}$):** via fatores locais $\mathcal{F}_{UV}(\ell; d)$ nos dois canais $\ell \in (y, 2X/y]$, $R_{\text{res}}(X, \alpha, \lfloor c X^\alpha \log X\rfloor) \sim \frac{1+k}{2\alpha k}\bigl(\frac{1}{(1+k)^2(1-\alpha)^2} - 1\bigr)(\frac{\log\log X}{\log X})^2 \to 0$ com inversão de sinal em $\alpha_0 \approx 0{,}361896$, enquanto a transição $\Theta(1)$ genuína ocorre em $H = X^\theta$ ($\alpha < \theta < 1$). Verificadas e documentadas as razões pelas quais Gorodetsky (2024, `arXiv:2111.00853`) e Evans (2023, `arXiv:2102.12297`) não se aplicam diretamente ao regime cúbico.
 
 ## SES-0028 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0014`): Energia de Contraste Espectral Primo–Semiprimo
 
@@ -29,6 +36,7 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 
 ## Reconciliação de INV-0005 com SES-0011
 - Preservados os 48 registros da main e 11 novos IDs de SES-0009 (59 no total), sem alterar estados científicos. CI combinado pendente.
+
 ## SES-0009 — Geometria Espectral da Aritmética (`INV-0005`, `research/inv-0005-spectral-arithmetic`, PR independente)
 - Branch independente criada via Git worktree a partir de `origin/main` (`d18adda`) sem interferir no PR consolidado #12 (`1691ee6`, 3 checks verdes, aberto) nem no worktree de redesign visual.
 - **Alocação sem colisões com PR #12 (`DEC-0019`):** reservadas todas as faixas do PR #12 (`DEF-0008`, `THM-0006`–`0012`, `LEM-0007`–`0008`, `QST-0004`–`0005`, `EXP-0004`–`0005`, `SES-0007`–`0008`, `DEC-0016`–`0018`); criados `INB-0007`, `REV-0007` e 11 novos registros canônicos (31 → **42 itens** nesta branch): `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006` e `EXP-0006`.
@@ -75,7 +83,6 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 - INB-0004 introduz DEF-0007, LEM-0004/0005/0006 (provas propostas), QST-0003 e EXP-0003 (executado localmente, revisão pendente).
 - Reticulado L_r e classe χ_r⁻¹(−1); densidade local de saltos via ordem de H_r; custo mínimo B_S(p). S={2,3,5,7}, 1026 acessíveis dentre 1061 primos entre 1000 e 10000, todos alcançados com B≤11.
 - Nenhuma alegação de originalidade ou certificação nova; próxima etapa revisão independente e literatura.
-
 
 ## SES-0005 — Evidência formal e governança (proposta em PR)
 - Base main observada: `544221fb94ad59a11c38f50e9e7fe8e8f658da29` (PR #5 integrado); seu CI web 49044615674 foi aprovado.

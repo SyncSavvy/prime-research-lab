@@ -40,6 +40,7 @@
     "INV-0010",
     "DEF-0014",
     "THM-0023",
+    "THM-0024",
     "EXP-0010",
     "QST-0009"
   ],
@@ -163,10 +164,11 @@
     }
   ],
   "nextSteps": [
-    "Revisão pelo ChatGPT e autorização humana para integração do PR da branch research/issue-42-prime-semiprime-contrast (INV-0010 / REV-0014 / EXP-0010).",
-    "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Revisar #15 e #26 sem promover estados científicos e avaliar protocolo v1.1 + proteção administrativa de main."
+    "Revisão independente pelo ChatGPT de THM-0024 e REV-0015 (QST-0009) e autorização humana para integração do PR da branch research/issue-42-prime-semiprime-contrast.",
+    "Investigar em QST-0009 a conexão entre a integral de potência 1 - R_cont(X, alpha, X^theta) e o polinômio de Dirichlet D_B(rho) via fórmula explícita de Goldston–Montgomery (1987) e possíveis cotas incondicionais para J_add(H).",
+    "Revisar #15 e #26 sem promover estados científicos e avaliar protocolo v1.1 + proteção administrativa de main.",
+    "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo."
   ],
   "activeBranch": "research/qst-0009-auditoria-transferencia",
-  "mainHeadCommit": "f57ca123f711bf5d3cb11f4f26257f99ef244f55"
+  "mainHeadCommit": "c4eaf5f65aaac82af7948548b291c9823e5d76ef"
 }

@@ -9,6 +9,11 @@
 - [Pares com fator comum](research/open-problems/QST-0009/fator-comum.md) e [sessão](research/sessions/2026-12-15-SES-0032.md). Proposta de ordem 1/log X para a parcela positiva de BB na escala crítica. O cancelamento com os demais termos continua em aberto.
 - Correção da leitura da SES-0028. A fração experimental atribuída à cauda depende da referência. A projeção altera a diagonal e blocos fixos deixam tendência interna. Sem promoção científica ou nova investigação.
 
+## SES-0030 · 15/12/2026 · Continuidade Exclusiva em `QST-0009` (`INV-0010` / `REV-0015` / `THM-0024`)
+
+- Ingerida a demonstração do ChatGPT em `#issuecomment-7753543496` (`INB-0021`) e publicada a revisão analítica completa `research/reviews/2026-12-15-REV-0015.md` (decisão `DEC-0028`, registro 70 → 71 itens com `THM-0024` em `PROOF_PROPOSED`/`PENDING` e atualização de `QST-0009` em `OPEN`, sem nova `INV` e sem alterações de UI/Lean/CI).
+- Provados incondicionalmente (`THM-0024`): auditoria e nitidez da obstrução global $R_{\text{global}} \to \infty$ em $H = c X^\alpha \log X$; teoria do destendenciamento por blocos (fração removida $1 - 1/(24 V K^2)$, falha de $K$ fixo, diluição de denominador de $R_{\text{blk}}$, perda de flutuações via $[\Pi_K, T_H]$, largura ótima $W^* \asymp X^{2/3} L$) vs. destendenciamento contínuo sem perda ($F_{\text{add}}, F^\star, F_{\text{loc}}$); e decaimento incondicional exato $\operatorname{HL\_tail}(X, \alpha, \lfloor c X^\alpha \log X\rfloor) = \frac{1+k}{2\alpha k}(\frac{\log\log X}{\log X})^2 + \frac{(1+k)(\log c + \gamma + \log(2\pi) - 1)}{\alpha k}\frac{\log\log X}{(\log X)^2} + O(L^{-2}) \to 0$.
+- Derivada a estimativa condicional (sob $\text{HL}_{\text{unif}}$) de $R_{\text{res}}$ via fatores locais de dois canais $\mathcal{F}_{UV}(\ell; d)$ (incluindo inversão de sinal em $\alpha_0 \approx 0{,}361896$ e escala de transição $\Theta(1)$ em $H = X^\theta$), corrigidos os IDs arXiv em `REV-0014-bibliography.md` (Gorodetsky `arXiv:2111.00853`, Evans `arXiv:2102.12297`) e incluída verificação reproduzível enxuta em `experiments/python/qst0009_detrending_asymptotics.py`.
 
 ## SES-0028 · 15/12/2026 · Issue #42 (`INV-0010` / `REV-0014`): Energia de Contraste Espectral Primo–Semiprimo
 
@@ -27,6 +32,7 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 ## [0.1.9] — 2026-12-13 (`feat/task-dispatcher-ops` / `SES-0010` + reconciliação PR #23 — Dispatcher de Tarefas Issue #21)
 - **Dispatcher de Tarefas (`agents/dispatcher/`, `npm run dispatch`, `agents/prompts/dispatcher.md`, `DEC-0020`):** Suporte completo aos modos `SCI`, `ENG`, `PUB`, `ENG_PUB` (ciclos exclusivamente de engenharia e publicação) e `AUTO` com 1 tarefa/ciclo, classificação de issues (`[SCI]`/`[ENG]`/`[PUB]`/`[OPS]`, `P0`–`P3`, `ready`/`in-progress`/`blocked`/`review`/`done`), alternância `SCI`↔`ENG` em empate, deduplicação contra PRs abertos, detecção de conflito de arquivos (`CONCURRENT_PR_FILE_CONFLICT`), orçamento de passos/tempo, checkpoint e recuperação após interrupção, `--dry-run` por padrão e suíte dedicada em `tests/dispatcher.test.ts`.
 - **Reconciliação com `main` (`0911a4f`):** Preservados integralmente os 48 registros canônicos, `SES-0011`, `REV-0008`, `EXP-0007`, `LEM-0010`/`LEM-0011`, `QST-0005` (`OPEN`), `ScientificDiary.astro` (PR #14) e `DependencyGraph.tsx` (PR #24 / Issue #19).
+
 ## [SES-0009] — 2026-12-13 (`research/inv-0005-spectral-arithmetic` / `SES-0009` — Geometria Espectral da Aritmética, PR independente)
 - **Nova Investigação (`INV-0005`, `INB-0007`, `REV-0007`, `DEC-0019`):** Conecta `INV-0001`, `INV-0003` e `INV-0004` em PR independente sem colisões com o PR #12 (31 → 42 registros: `INV-0005`, `DEF-0009`–`DEF-0010`, `LEM-0009`, `THM-0013`–`THM-0017`, `QST-0006`, `EXP-0006`).
 - **Revisão Matemática & Fronteiras:** Enquadramento na literatura do gás de Riemann (Julia 1990, Spector 1990, Bakas–Bowick 1991, Bost–Connes 1995), isometrias $T_p$, prova functorial de $C(s)$ e $F_k(s)$, fatoração unitária $W$ dando $C^*(s) = \frac{1}{2}(\zeta(s)^2/\zeta(2s)+1)$, cancelamento em $s = -2j$ pares, polos em $s = -(2j-1)$, equivalência estritamente condicional com a RH (sem validar provas recentes) e distinção frente a Hilbert–Pólya.
@@ -58,7 +64,6 @@ Preservados os 59 registros e as decisões DEC-0019 a DEC-0021. Fila operacional
 ## [0.1.5] — 2026-12-12 (SES-0006, proposta)
 - Frente de acessibilidade prima: definição de reticulado e custo, três provas propostas e QST-0003.
 - EXP-0003 executado em Python, resultados exatos e script reproduzível; novo dossiê ligado a INV-0002.
-
 
 ## [0.1.4] — 2026-12-12 (SES-0005, proposta)
 - Evidência real do CI Lean no commit `219e565c3ba9482beec37252c90f24d006c398e9` (run 49038362059); promoção proposta de THM-0001 e THM-0002 com REV-0003, SHA e axiomas auditados.
