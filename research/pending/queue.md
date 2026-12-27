@@ -10,8 +10,8 @@ Fila de revisão da consolidação.
 | P0 | `PR-CONSOLIDATION` | PR #12 (`SES-0008` — Momentos Geométricos dos Divisores) integrado na `main` (`a5231dc`) | `INTEGRADO` |
 | P1 | `ISSUE-19` | Grafo ampliado (#24) | `IMPLEMENTADO` |
 | P0 | `ISSUE-22` / `PR-25` | `SES-0011` (`REV-0008`, `LEM-0010`, `LEM-0011`, `EXP-0007`, Lean 51/51) integrada na `main` (`5c54880`); `QST-0005` segue `OPEN` | `INTEGRADO` |
-| P0 | `MAIN-PROTECTION` | Ativar proteção de branch (`Rulesets` / `Branch protection rules`) em `main` no GitHub exigindo PR, revisão humana e workflows obrigatórios sem bypass | `WAITING_HUMAN_ADMIN` (documentado em `CONTRIBUTING.md`) |
-| P0 | `PROTOCOL-V1.1` | Revisar e aprovar `research/pending/protocol-v1.1-proposal.md` (`DEC-0017`) para comunicação via GitHub Issues e experimentos Wolfram opcionais | `WAITING_HUMAN_APPROVAL` |
+| P0 | `MAIN-PROTECTION` | Ruleset #29389691 **ativo**; checks estritos, PR e resolução de conversas, sem bypass, bloqueio de force push/exclusão. Resta alinhar 1 aprovação humana e descarte de aprovações antigas (0/false observados). | `WAITING_HUMAN_ADMIN` (somente controles residuais; DEC-0038) |
+| P0 | `PROTOCOL-V1.1` | Emendas A/B autorizadas; aplicação via PR #71 após CI e autorização humana explícita. | `INTEGRADO` (vigência quando este registro está na main) |
 | P1 | `ISSUE-21` | Dispatcher em modo de simulação por padrão (#23) | `IMPLEMENTADO` |
 | P1 | `ISSUE-18` | Cards responsivos (#27) e ajuste dos avisos Lean | `IMPLEMENTADO` |
 | P1 | `ISSUE-20` | Explorador A/B (#28) | `IMPLEMENTADO` |
@@ -30,9 +30,8 @@ Fila de revisão da consolidação.
 | P0 | `INV-0005-REVIEW` | Revisão independente externa (ChatGPT + Mateus) do PR `research/inv-0005-spectral-arithmetic` (`DEF-0009`–`0010`, `LEM-0009`, `THM-0013`–`0017`, `EXP-0006`, `ArithmeticSpectrum.lean`) e aprovação dos 3 workflows de CI | `WAITING_REVIEW` |
 | P1 | `THM-0015-LINK-PR12` | Após merge do PR consolidado #12 (`1691ee6`), conectar explicitamente `DEF-0008`, `THM-0006` e `THM-0007` às dependências lógicas de `THM-0015` | `READY` (PR #12 integrado; revisar ligações) |
 | P1 | `QST-0006` | Classificar os polos dos momentos primitivos $F_k^*(s) = F_k(s)/\zeta(2s - 2k)$ ($k \ge 1$) e estudar os resíduos de $C^*(s)$ em $\rho/2$ preservando distinção frente a Hilbert–Pólya | `READY` (`OPEN`) |
-| P1 | THM-0030 / THM-0031 | Revisão independente do lema dos giros, níveis baixos, certificado de 44 passos e progressão de Dirichlet (EXP-0016). | PENDING |
-| P1 | QST-0012 | Investigar distribuição assintótica, colisões e infinitude com só uma articulação. | OPEN |
-| P1 | THM-0032 / EXP-0017 | Revisar as 873 classes, checar multiplicidades e estudar o caso de uma articulação. | PENDING |
-| P1 | THM-0033 / EXP-0018 | Revisar os três certificados da cruz e a prova do mínimo de oito passos. | PENDING |
-| P1 | THM-0034 / EXP-0019 | Revisão independente de REV-0019, níveis 0 e 1, passos até o quadrado e concordância com o Zeta Lab. | PENDING |
-| P1 | `THM-0035` | Revisar critério, nível 4 e EXP-0020 | `WAITING_REVIEW` |
+| P1 | `THM-0030` / `THM-0034` / `THM-0035` | PR exclusivo de promoção formal (`REV-0023` / `SES-0062`, commit `b6b964b` sobre `31514dc`, 232 declarações, incl. `D_mul_two_prime_ne_gap`) | `INTEGRADO` (PR #70, `a3a871a`) |
+| P1 | `THM-0031` | Revisado independentemente (`REV-0020`); formalização não iniciada (Dirichlet) | `VERIFIED_INFORMALLY` |
+| P1 | `QST-0012` | Investigar distribuição assintótica, colisões e infinitude com só uma articulação. | `OPEN` |
+| P1 | `THM-0032` / `EXP-0017` | Revisado independentemente (`REV-0020`); formalização não iniciada (TNP em PA) | `VERIFIED_INFORMALLY` |
+| P1 | `THM-0033` / `EXP-0018` | Revisado independentemente (`REV-0020` + protocolo cego Issue #62); minimalidade em $n$ e infinitude seguem em `QST-0012` | `VERIFIED_INFORMALLY` |

@@ -2,7 +2,7 @@
 
 - **Data:** 2026-12-12 (`SES-0007`)
 - **Base normativa:** `prompt.txt` Seção 12 (*Evolução do Protocolo*) e `DECISIONS.md` (`DEC-0017`)
-- **Status:** `PROPOSED` — aguarda revisão e aprovação explícita de **Mateus Nunes** antes de modificar `prompt.txt` e `AGENTS.md` em PR dedicado (respeitando a Seção 12 de `prompt.txt`).
+- **Status:** aprovação humana explícita registrada em 27/12/2026 (`SES-0064` / `DEC-0038`); emendas aplicadas no PR dedicado de governança, integração sujeita a CI e revisão/merge humano (Seção 12 de `prompt.txt`).
 
 ---
 
@@ -42,3 +42,8 @@ Com a integração do ChatGPT via GitHub Issues (inaugurada na [Issue #8](https:
 Conforme a Seção 12 de `prompt.txt`:
 - Esta proposta é registrada sem alterar `prompt.txt` diretamente no PR científico de `INV-0003`.
 - Após aprovação de Mateus Nunes, um PR pequeno e dedicado aplicará as Emendas A e B em `prompt.txt` (bump para v1.1) e `AGENTS.md`.
+
+
+## Registro de aprovação — 27/12/2026
+
+As emendas A e B foram autorizadas pela direção humana. O código dos workflows e os gates permanecem intactos. A aprovação desta proposta não autoriza merge automático, gasto, alteração de permissões ou promoção científica. A versão 1.1 passa a vigorar na main apenas após a integração manual do PR de governança.
