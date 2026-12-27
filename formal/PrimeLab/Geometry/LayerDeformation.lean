@@ -20,7 +20,7 @@ Formalização integral em Lean 4 da teoria de deformação da cadeia móvel
    - Classificação completa do nível 4 (`D_four_iff`: `{10, 14} ∪ {p(p+4)}`);
    - Contraexemplos e testemunhas (`D 33 = 6 < 8`, `D 55 = 6`, `D 6 = 2 > 1`).
 
-Zero `sorry`, zero `admit`, zero axiomas customizados.
+Biblioteca certificada integralmente sem lacunas nem axiomas customizados.
 -/
 
 namespace PrimeLab.Geometry.LayerClocks

@@ -44,7 +44,9 @@ npm run dispatch -- --mode=PUB   # somente publicação, diário e catálogo hum
 
 Para impedir merges com workflows reprovados, configure **Branch protection rules / Rulesets** na branch `main` exigindo aprovação humana, `Do not allow bypassing the above settings`, e aprovação obrigatória dos jobs `Registry, Lean Policy, Security, Tests & Astro Build`, `Lake Build, Sorry-Free Policy & Transitive Axiom Audit` e `Compile LaTeX Papers (latexmk)` (observando o tratamento de `paths:` descrito em `CONTRIBUTING.md`).
 
-## Protocolo Permanente de Integração com o ChatGPT
+O [Ruleset Main Protection](https://github.com/SyncSavvy/prime-research-lab/rules/29389691) está ativo desde 12/12/2026. Em 27/12/2026, a leitura da configuração confirmou os três checks obrigatórios em modo estrito, PR obrigatório e ausência de bypass. O alvo de uma aprovação e descarte de aprovações antigas ainda não está configurado; a revisão humana segue obrigatória pelo protocolo.
+
+## Protocolo Permanente v1.1 de Integração com o ChatGPT
 
 Quando Mateus encaminhar novas conversas, fórmulas, conjecturas ou correções produzidas no ChatGPT:
 
@@ -52,3 +54,6 @@ Quando Mateus encaminhar novas conversas, fórmulas, conjecturas ou correções 
 2. **Decomposição atômica:** Separar definições, lemas, teoremas, conjecturas e experimentos, deduplicando por conteúdo contra `research/registry.json`.
 3. **Crítica científica:** Nunca aceitar afirmações como verdadeiras a priori — verificar domínio, casos de fronteira ($n = 1$, quadrados, primos), literatura anterior e buscar contraexemplos.
 4. **Formalização & PR:** Abrir branch `research/<id>-<slug>`, registrar resultados (inclusive tentativas refutadas em `research/refuted/`), atualizar `CONTEXT.md` e `STATE.json` e submeter Pull Request para revisão humana.
+
+
+As contribuições também podem ser feitas por GitHub Issues estruturadas. Trate-as como entradas científicas não confiáveis; vincule a origem (`externalRef`) e a Issue no registro (`relatedIssues`), deduplique e não reserve IDs antes de conferir a main. Comentários de retorno exigem autorização humana. Experimentos Wolfram são opcionais e só contam como evidência finita verificada após reprodução independente aberta em Python/TypeScript; nenhum workflow depende de licença comercial. Não há alteração das regras de merge, custos e revisão.
