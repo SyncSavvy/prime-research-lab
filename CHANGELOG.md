@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## SES-0039 · 19/12/2026 · QST-0004 e QST-0009
+
+[Distâncias pares e seus dobros](research/sessions/2026-12-19-SES-0039.md). Proposta de controle das obstruções locais e teste até 100 milhões. Revisão independente pendente.
+
 ## Reconciliação do PR #49 · 27/12/2026
 
 Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.
