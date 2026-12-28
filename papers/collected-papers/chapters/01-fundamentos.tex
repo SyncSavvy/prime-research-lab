@@ -35,24 +35,24 @@ A exist\^encia segue por indu\c{c}\~ao forte em $n \ge 1$: para $n = 1$ o produt
 
 A metodologia do Prime Research Lab separa estritamente quatro camadas de trabalho para impedir autoaprova\c{c}\~ao e erros silenciosos de escopo:
 
-\begin{enumerate}[leftmargin=1.8em]
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt, parsep=0pt]
   \item \textbf{Cat\'alogo can\^onico versionado (\texttt{research/registry.json}):} cada defini\c{c}\~ao (\texttt{DEF}), lema (\texttt{LEM}), teorema (\texttt{THM}), conjectura (\texttt{CON}), quest\~ao aberta (\texttt{QST}), problema cl\'assico (\texttt{OPN}), experimento (\texttt{EXP}) e investiga\c{c}\~ao (\texttt{INV}) possui identificador imut\'avel, depend\^encias expl\'icitas, classifica\c{c}\~ao de originalidade (\emph{conhecido}, \emph{reformula\c{c}\~ao}, \emph{derivado} ou \emph{n\~ao avaliado}) e estado epist\^emico validado por schema JSON.
-  \item \textbf{Revis\~ao independente e adversarial (\texttt{REV-0001}--\texttt{REV-0023}):} toda demonstra\c{c}\~ao proposta \'e auditada quanto a casos de fronteira ($n = 1$, $p = 2$, quadrados perfeitos), circularidade envolvendo a Hip\'otese de Riemann, uniformidade de estimativas assint\'oticas e contraexemplos. Tentativas refutadas s\~ao preservadas em arquivo pr\'oprio e resumidas no Ap\^endice~\ref{app:certificados}.
+  \item \textbf{Revis\~ao independente e adversarial (\texttt{REV-0001}--\texttt{REV-0024}):} toda demonstra\c{c}\~ao proposta \'e auditada quanto a casos de fronteira ($n = 1$, $p = 2$, quadrados perfeitos), circularidade envolvendo a Hip\'otese de Riemann, uniformidade de estimativas assint\'oticas e contraexemplos. Tentativas refutadas s\~ao preservadas em arquivo pr\'oprio e resumidas no Ap\^endice~\ref{app:certificados}.
   \item \textbf{Experimentos exatos e reproduz\'iveis (\texttt{EXP-0001}--\texttt{EXP-0020}):} sempre que vi\'avel, verifica\c{c}\~oes finitas empregam aritm\'etica inteira ou racional exata (\texttt{Fraction}, \texttt{BigInt}) ou aritm\'etica intervalar certificada (\texttt{Arb}, \texttt{mpmath} de alta precis\~ao), distinguindo explicitamente valida\c{c}\~ao finita de prova universal.
-  \item \textbf{Formaliza\c{c}\~ao mecanizada em Lean~4 + Mathlib (\texttt{formal/PrimeLab/}):} todos os $18$ m\'odulos certificados ($254$ declara\c{c}\~oes p\'ublicas em \texttt{AuditAxioms.lean}) compilam em Lean~4.14.0 / Mathlib~v4.14.0 com zero ocorr\^encias de \texttt{sorry}, \texttt{admit}, \texttt{sorryAx} ou axiomas customizados. A promo\c{c}\~ao ao estado \texttt{FORMALLY\_VERIFIED} exige que o teorema formalizado cubra \emph{integralmente} o enunciado matem\'atico (n\~ao apenas um caso finito ou n\'ucleo alg\'ebrico parcial), acompanhado de auditoria sem\^antica independente e registro do SHA verificado (Ap\^endice~\ref{app:lean}).
+  \item \textbf{Formaliza\c{c}\~ao mecanizada em Lean~4 + Mathlib (\texttt{formal/PrimeLab/}):} todos os $18$ m\'odulos certificados ($265$ declara\c{c}\~oes p\'ublicas em \texttt{AuditAxioms.lean}) compilam em Lean~4.14.0 / Mathlib~v4.14.0 com zero ocorr\^encias de \texttt{sorry}, \texttt{admit}, \texttt{sorryAx} ou axiomas customizados. A promo\c{c}\~ao ao estado \texttt{FORMALLY\_VERIFIED} exige que o teorema formalizado cubra \emph{integralmente} o enunciado matem\'atico (n\~ao apenas um caso finito ou n\'ucleo alg\'ebrico parcial), acompanhado de auditoria sem\^antica independente e registro do SHA verificado (Ap\^endice~\ref{app:lean}).
 \end{enumerate}
 
 \section{Problemas Cl\'assicos em Aberto de Refer\^encia}
 
 Diversos cap\'itulos deste volume estabelecem conex\~oes estruturais ou equival\^encias estritamente condicionais com dois dos maiores problemas em aberto da teoria dos n\'umeros. Registramo-los aqui para manter clara, desde o in\'icio, a linha divis\'oria entre teoremas provados e barreiras cl\'assicas abertas.
 
-\begin{openquestion}{OPN-0001}{Hip\'otese de Riemann (Problema Aberto Cl\'assico)}
+\begin{openquestion}[before skip=6pt, after skip=5pt]{OPN-0001}{Hip\'otese de Riemann (Problema Aberto Cl\'assico)}
 Todos os zeros n\~ao triviais $\rho \in \C$ da continua\c{c}\~ao anal\'itica da fun\c{c}\~ao zeta de Riemann $\zeta(s)$ (isto \'e, aqueles situados na faixa cr\'itica $0 < \RePart(\rho) < 1$) possuem parte real igual a $\frac{1}{2}$~\cite{riemann1859,titchmarsh1986}.
 
 \smallskip\noindent{\footnotesize\color{OpenText}\textbf{Nota epist\^emica:} Nenhum resultado deste volume demonstra a Hip\'otese de Riemann. Os resultados dos Cap\'itulos~\ref{ch:espectral} (\resref{THM-0017}) e~\ref{ch:intrinseca} (\resref{THM-0020}, \resref{INV-0009}) formulam caracteriza\c{c}\~oes equivalentes ou verifica\c{c}\~oes finitas condicionadas \`a altura certificada ($3 \cdot 10^{12}$~\cite{platttrudgian2021}).}
 \end{openquestion}
 
-\begin{openquestion}{OPN-0002}{Conjectura \texttt{abc} e Tens\~ao entre Adi\c{c}\~ao e Multiplica\c{c}\~ao}
+\begin{openquestion}[before skip=5pt, after skip=5pt]{OPN-0002}{Conjectura \texttt{abc} e Tens\~ao entre Adi\c{c}\~ao e Multiplica\c{c}\~ao}
 Para todo $\varepsilon > 0$, existe uma constante $K_\varepsilon > 0$ tal que, para quaisquer inteiros positivos coprimos $a, b, c \in \Zpos$ satisfazendo $a + b = c$, vale
 \[
   c < K_\varepsilon \, \operatorname{rad}(abc)^{1 + \varepsilon},

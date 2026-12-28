@@ -1,8 +1,10 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
 \newtheorem{theorem}{Teorema}
 \newtheorem{lemma}{Lema}
 \DeclareMathOperator{\sgn}{sgn}
@@ -12,102 +14,225 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Para cada inteiro positivo somamos as fases $i^{b-a}$ dos pares $a\le b$
-com $ab=n$. Provamos que a soma se anula com densidade natural $17/64$.
-Uma restrição de paridade seleciona duas classes de valoração. Em cada
-uma, a ausência de divisores numa banda multiplicativa implica cancelamento.
-Usamos uma estimativa de Ford para mostrar que as exceções têm densidade zero.
+Para cada inteiro positivo $n$ somamos as fases $i^{b-a}$ sobre os pares
+de divisores $ab=n$ com $1\le a\le b$. Provamos incondicionalmente que a
+soma se anula com densidade natural $17/64$. Uma restrição de paridade
+seleciona exatamente duas classes de valoração $2$-ádica ($v_2(n)\in\{1,5\}$).
+Em cada classe, uma identidade de emparelhamento para primos
+$p\equiv3\pmod4$ mostra que a ausência de divisores numa banda
+multiplicativa ao redor de $\sqrt{n}$ força o cancelamento; combinando o
+Teorema~1(v) de Ford sobre divisores em intervalos curtos com o teorema
+chinês dos restos e a divergência de $\sum_{p\equiv3\,(4)}1/p$,
+concluímos que as exceções têm densidade natural zero.
 \end{abstract}
 
 \section{Enunciado}
-Sejam $i^2=-1$, $R(n)=\sum_{ab=n,\,1\le a\le b}i^{b-a}$ e
-$Z(X)=\#\{1\le n\le X:R(n)=0\}$. A ordem importa, pois a inversão
-dos fatores conjuga a fase. Contamos a diagonal uma única vez.
+Sejam $i^2=-1$, $R(n)=\sum_{ab=n,\,1\le a\le b}i^{b-a}$ para $n\ge1$,
+$v_2(n)$ a valoração $2$-ádica de $n$ e
+$Z(X)=\#\{1\le n\le X:R(n)=0\}$. A ordem $a\le b$ importa, pois a
+inversão dos fatores conjuga a fase. Contamos o par diagonal $a=b$ uma
+única vez quando $n$ é quadrado perfeito.
 \begin{theorem}\label{density}
-A diferença simétrica entre o conjunto dos zeros de $R$ e
-$\{n:v_2(n)\in\{1,5\}\}$ tem densidade natural zero. Em particular,
+A diferença simétrica entre o conjunto $A=\{n\ge1:R(n)=0\}$ e
+$B=\{n\ge1:v_2(n)\in\{1,5\}\}$ tem densidade natural zero; mais
+precisamente, $A\subseteq B$ e $B\setminus A$ tem densidade natural zero.
+Em particular,
 \[
 \lim_{X\to\infty}\frac{Z(X)}X=\frac{17}{64}.
 \]
 \end{theorem}
 
 \section{Redução por paridade}
-Escreva $n=2^em$, com $m$ ímpar. Sejam $t=\tau(m)$ o número de divisores
-positivos de $m$ e $\chi(d)=(-1)^{(d-1)/2}$ para $d$ ímpar.
-Para $e=0$, cada fase vale $\chi(a)\chi(b)=\chi(m)$.
-Para $e\ge1$ ponha $q=2^e$ e
+Escreva todo inteiro positivo como $n=2^em$, com $e=v_2(n)\ge0$ e $m\ge1$
+ímpar. Sejam $t=\tau(m)$ o número de divisores positivos de $m$ e
+$\chi(d)=(-1)^{(d-1)/2}$ o caráter não principal módulo quatro para $d$
+ímpar.
+
+Para $e=0$, ambos os fatores $a,b$ são ímpares, logo $b-a$ é par e cada
+fase vale $i^{b-a}=(-1)^{(b-a)/2}=\chi(a)\chi(b)=\chi(m)\in\{\pm1\}$;
+como há $\lceil t/2\rceil\ge1$ pares, resulta
+$R(m)=\chi(m)\lceil t/2\rceil\ne0$, de modo que $R(n)$ nunca se anula
+quando $e=0$.
+
+Para $e\ge1$, ponha $q=2^e$ e
 \[
 S_q(m)=\sum_{d\mid m}\chi(d)\sgn(qm-d^2).
 \]
-O fator ímpar de um par de paridades opostas percorre uma vez os divisores
-$d$ de $m$. Se $d^2<qm$, a fase é $i\chi(d)$ para $e=1$ e $-i\chi(d)$
-para $e\ge2$, por redução módulo quatro. A ordem inversa troca o sinal.
-Assim a parte imaginária é $S_q(m)$ ou $-S_q(m)$, respectivamente.
+Observe que $qm$ é par e $d^2$ é ímpar para todo $d\mid m$, portanto
+$qm-d^2\ne0$ e $\sgn(qm-d^2)\in\{\pm1\}$. O fator ímpar de um par de
+paridades opostas percorre exatamente uma vez os divisores $d$ de $m$
+(com par complementar $q(m/d)$). Se $d^2<qm$, então $d<q(m/d)$ e a
+redução módulo quatro de $q(m/d)-d$ fornece fase $i\chi(d)$ para $e=1$
+(pois $2(m/d)\equiv2\pmod4$) e $-i\chi(d)$ para $e\ge2$ (pois
+$4\mid 2^e$). Se $d^2>qm$, a inversão da ordem conjuga a fase puramente
+imaginária, trocando o sinal. Assim $\operatorname{Im}R(2^em)=S_2(m)$
+para $e=1$ e $\operatorname{Im}R(2^em)=-S_{2^e}(m)$ para $e\ge2$.
 
 Ambos os fatores precisam ser pares para contribuir à parte real. Para
-$e=1$ não há tais pares. Para $e=2$ ambos são congruentes a dois módulo
-quatro e a contribuição total é $\lceil t/2\rceil$. Para $e\ge3$,
-exatamente $t$ pares têm um fator de valoração um e outro de valoração
-$e-1$, contribuindo $-t$. Os demais têm ambos os fatores divisíveis por
-quatro. São $\lceil(e-3)t/2\rceil$ pares, pois há $(e-3)t$ escolhas
-ordenadas e no máximo uma diagonal. Logo a parte real se anula somente
-para $e=1,5$ ou para $e=4$ e $t=1$. Neste último caso $R(16)=-i$.
-Para $q=2,32$ resta provar que $S_q(m)=0$ para quase todo ímpar $m$.
+$e=1$ não há tais pares, logo $\operatorname{Re}R(2m)=0$. Para $e=2$
+ambos os fatores têm valoração $2$-ádica um, logo são congruentes a dois
+módulo quatro ($b-a\equiv0\pmod4$) e a contribuição total é
+$\lceil t/2\rceil\ge1$. Para $e\ge3$, exatamente $t$ pares não ordenados
+têm um fator de valoração um e outro de valoração $e-1$ (distintos pois
+$e-1\ge2$, cada um indexado pelo divisor ímpar do fator de valoração um),
+com $b-a\equiv2\pmod4$, contribuindo $-t$. Os demais pares pares-pares
+têm ambos os fatores divisíveis por quatro ($b-a\equiv0\pmod4$,
+contribuição $+1$ cada). Há exatamente $(e-3)t$ escolhas ordenadas com
+valoração entre $2$ e $e-2$, e a involução de troca tem no máximo um
+ponto fixo (a diagonal $a=b$, que ocorre exatamente quando $e$ é par e
+$m$ é quadrado, isto é, quando $(e-3)t$ é ímpar); logo há exatamente
+$\lceil(e-3)t/2\rceil$ pares não ordenados desse tipo, dando
+$\operatorname{Re}R(2^em)=\lceil(e-3)t/2\rceil-t$.
+
+Consequentemente, $\operatorname{Re}R(2^em)=0$ somente para $e=1$,
+$e=5$ ou para $e=4$ com $t=1$ (pois para $e=3$ vale $-t<0$, para $e=4$
+tem-se $\lceil t/2\rceil=t\iff t=1$, e para $e\ge6$ tem-se
+$(e-3)t/2\ge3t/2>t$). No caso $e=4, t=1$ ($n=16$), tem-se
+$R(16)=-i\ne0$. Isto estabelece a inclusão $A\subseteq B$. Para
+$q\in\{2,32\}$, resta provar que $S_q(m)=0$ para quase todo ímpar $m$.
 
 \section{Uma banda de divisores}
-\begin{lemma}
-Se $p\equiv3\pmod4$ é primo, $v$ é ímpar e $p\nmid v$, então
+\begin{lemma}\label{band}
+Sejam $q=2^e$ com $e\ge1$, $p\equiv3\pmod4$ primo e $v\ge1$ ímpar com
+$p\nmid v$. Então
 \[
 S_q(pv)=2\sum_{\substack{d\mid v\\ \sqrt{qv/p}<d<\sqrt{qpv}}}\chi(d).
 \]
 \end{lemma}
 \begin{proof}
-Agrupe $d$ e $pd$ para cada $d\mid v$. Como $\chi(pd)=-\chi(d)$, a
-diferença dos sinais vale dois dentro da banda e zero fora dela.
-Não há igualdade nas extremidades, pois $q$ tem valoração ímpar.
+Como $p\nmid v$, os divisores de $pv$ particionam-se em pares $\{d,pd\}$
+com $d\mid v$. Como $\chi(pd)=\chi(p)\chi(d)=-\chi(d)$, o par contribui
+\[
+\chi(d)\bigl[\sgn(qpv-d^2)-\sgn(qpv-p^2d^2)\bigr].
+\]
+Como $q$ é par ($e\ge1$) enquanto $d,p,v$ são ímpares, $qpv$ é par e
+tanto $d^2$ quanto $p^2d^2$ são ímpares; logo não ocorre igualdade em
+nenhuma das extremidades. Como $d^2<p^2d^2$, a diferença de sinais vale
+$2$ exatamente quando $d^2<qpv<p^2d^2$, isto é,
+$\sqrt{qv/p}<d<\sqrt{qpv}$, e vale $0$ fora dessa banda.
 \end{proof}
 
-Fixe $p,q$. Usamos a consequência do teorema de Ford \cite{ford} de que
-a quantidade $H(W,y,2y)$ de inteiros até $W$ com divisor em $(y,2y]$
-é $o(W)$ quando $y=C\sqrt W$ para $0<C\le1/2$ fixo.
-Se $W/2<v\le W$ possui divisor na banda, ele ou seu complementar $v/d$
-pertence a $(\sqrt W/(2\sqrt{qp}),\sqrt W]$. De fato, se $d>\sqrt W$,
-então $v/d>\sqrt{v/(qp)}$. O intervalo é coberto por um número fixo
-de intervalos $(2^{-j-1}\sqrt W,2^{-j}\sqrt W]$, $j\ge0$.
-Logo há $o_{p,q}(W)$ exceções no bloco.
-Para $v\le V$ somamos os primeiros $J$ blocos diádicos a partir de $V$,
-obtendo $o_{p,q,J}(V)$, e limitamos o restante por $2^{-J}V$.
-Tomando primeiro $V\to\infty$ e depois $J\to\infty$, o total é $o_{p,q}(V)$.
+Fixe $q\in\{2,32\}$ e um primo $p\equiv3\pmod4$. Denotamos por
+$H(W,y,z)$ a quantidade de inteiros positivos até $W$ que possuem ao
+menos um divisor em $(y,z]$. Pelo Teorema~1(v) de Ford \cite{ford}
+(refinando os limites anteriores de Erd\H{o}s \cite{erdos} e
+Tenenbaum \cite{tenenbaum,halltenenbaum}), uniformemente para
+$100\le y<\sqrt{W}$ e $2y\le z\le y^2$, com $u=\ln(z/y)/\ln y$, vale
+$H(W,y,z)\asymp W u^\delta(\ln(2/u))^{-3/2}$, onde
+$\delta=1-(1+\ln\ln2)/\ln2\approx0{,}086071$. Em particular, para todo
+$C\in(0,1/2]$ fixo e $W$ suficientemente grande ($W\ge(100/C)^2$),
+tomando $y=C\sqrt{W}$ e $z=2y$ obtém-se $H(W,C\sqrt{W},2C\sqrt{W})
+\ll_C W(\ln W)^{-\delta}(\ln\ln W)^{-3/2}=o_C(W)$.
+
+Seja $W>0$ e suponha que $v\in(W/2,W]$ possua divisor $d\mid v$ na banda
+$(\sqrt{qv/p},\sqrt{qpv})$. Afirmamos que $d$ ou seu divisor complementar
+$v/d$ pertence a
+\[
+\left(\frac{\sqrt{W}}{2\sqrt{qp}},\,\sqrt{W}\right]:
+\]
+\begin{itemize}
+\item se $d\le\sqrt{W}$, então $d>\sqrt{qv/p}>\sqrt{qW/(2p)}>\sqrt{W}/(2\sqrt{qp})$
+(pois $q\ge2$);
+\item se $d>\sqrt{W}$, então $v/d<W/\sqrt{W}=\sqrt{W}$ e
+$v/d>v/\sqrt{qpv}=\sqrt{v/(qp)}>\sqrt{W/(2qp)}>\sqrt{W}/(2\sqrt{qp})$.
+\end{itemize}
+Pondo $K:=\lceil\log_2(2\sqrt{qp})\rceil\ge1$ (fixo para $p,q$ fixos),
+o intervalo $(\sqrt{W}/(2\sqrt{qp}),\sqrt{W}]$ está contido na união
+finita $\bigcup_{j=0}^{K-1}(2^{-j-1}\sqrt{W},2^{-j}\sqrt{W}]$. Aplicando
+a estimativa acima com $C_j=2^{-j-1}\in(0,1/2]$ a cada um dos $K$
+subintervalos (para $W\ge100^2\cdot 4^K$), a quantidade de inteiros
+$v\in(W/2,W]$ com divisor na banda é $o_{p,q}(W)$.
+
+Para contar todos os $v\le V$ com divisor na banda, fixe um inteiro
+$J\ge1$ e particione $(0,V]=(0,2^{-J}V]\sqcup\bigsqcup_{r=0}^{J-1}(2^{-r-1}V,2^{-r}V]$.
+O bloco inicial contém no máximo $2^{-J}V$ inteiros, e cada um dos $J$
+blocos diádicos $W_r=2^{-r}V$ contribui $o_{p,q}(2^{-r}V)$. Dividindo
+por $V$ e tomando primeiro $\limsup_{V\to\infty}$ com $p,q,J$ fixos,
+a soma finita sobre $0\le r<J$ anula-se, restando limite superior
+$\le2^{-J}$. Como $J\ge1$ é arbitrário, fazendo $J\to\infty$ concluímos
+que o total de exceções $v\le V$ é $o_{p,q}(V)$.
 
 \section{Passagem à densidade}
 \begin{proof}[Demonstração do Teorema \ref{density}]
-Fixe $Y$. Para cada primo $p\le Y$ congruente a três módulo quatro,
-os ímpares $m\le X$ com $p\parallel m$ e $S_q(m)\ne0$ são $o_{p,q}(X)$
-pelo lema e pela estimativa anterior com $V=X/p$. A união é finita.
-Para os restantes, evitamos $p-1$ classes módulo $p^2$ para cada primo.
-Pelo teorema chinês dos restos, incluindo a condição módulo dois,
-\[
+Fixe $q\in\{2,32\}$ e um real $Y\ge3$. Se $m\le X$ é ímpar e
+$S_q(m)\ne0$, ocorre ao menos uma das alternativas:
+\begin{enumerate}
+\item existe um primo $p\le Y$ com $p\equiv3\pmod4$ tal que
+$p\parallel m$ (isto é, $m=pv$ com $v\le X/p$ ímpar e $p\nmid v$);
+pelo Lema~\ref{band}, $v$ possui divisor na banda
+$(\sqrt{qv/p},\sqrt{qpv})$, o que ocorre para $o_{p,q}(X/p)=o_{p,q}(X)$
+valores de $m$ para cada $p$ fixo; como há finitamente muitos primos
+$p\le Y$, a contribuição total dessa alternativa é $o_{Y,q}(X)$;
+\item para todo primo $p\le Y$ com $p\equiv3\pmod4$, tem-se
+$p\nparallel m$, isto é, $m$ evita exatamente as $p-1$ classes
+$kp\pmod{p^2}$ ($1\le k\le p-1$).
+\end{enumerate}
+Como os módulos $2$ e $p^2$ ($p\le Y$, $p\equiv3\pmod4$) são dois a dois
+coprimos, o teorema chinês dos restos mostra que o número de ímpares
+$m\le X$ na segunda alternativa vale
+$\frac{X}{2}\prod_{p\le Y,\,p\equiv3\,(4)}(1-(p-1)/p^2)+O_Y(1)$.
+Tomando $\limsup_{X\to\infty}$ com $Y$ fixo, obtemos
+\begin{align*}
 \limsup_{X\to\infty}
-\frac{\#\{m\le X:\ m\text{ ímpar},\ S_q(m)\ne0\}}{X/2}
-\le\prod_{\substack{p\le Y\\p\equiv3\ (4)}}(1-(p-1)/p^2).
-\]
-O produto tende a zero, pois a soma dos inversos dos primos nessa
-progressão diverge pelo teorema de Dirichlet \cite{davenport}.
-As duas classes disjuntas têm densidades $2^{-2}$ e $2^{-6}$.
-Multiplicar um conjunto de densidade zero por uma constante inteira
-positiva preserva densidade zero. Isso conclui a prova.
+\frac{\#\{1\le m\le X:\ m\text{ ímpar},\ S_q(m)\ne0\}}{X/2}
+&\le\prod_{\substack{p\le Y\\p\equiv3\ (4)}}\left(1-\frac{p-1}{p^2}\right)\\
+&\le\exp\!\left(-\sum_{\substack{p\le Y\\p\equiv3\ (4)}}\frac{p-1}{p^2}\right).
+\end{align*}
+Como $\sum_p p^{-2}<\infty$ e $\sum_{p\equiv3\,(4)}1/p=\infty$ pelo
+teorema de Dirichlet sobre progressões aritméticas \cite{davenport},
+o lado direito tende a zero quando $Y\to\infty$. Sendo $Y\ge3$
+arbitrário, segue que $\#\{1\le m\le X:m\text{ ímpar},\ S_q(m)\ne0\}=o(X)$
+tanto para $q=2$ quanto para $q=32$.
+
+Pela Seção~2, $A\subseteq B$ e $B\setminus A$ é a união disjunta de
+$\{2m:m\text{ ímpar},\ S_2(m)\ne0\}$ e $\{32m:m\text{ ímpar},\ S_{32}(m)\ne0\}$.
+Logo $\#((B\setminus A)\cap[1,X])=o(X/2)+o(X/32)=o(X)$, provando que
+$A\mathbin{\triangle}B=B\setminus A$ tem densidade natural zero. Como
+as duas classes disjuntas $\{v_2(n)=1\}$ e $\{v_2(n)=5\}$ têm densidades
+naturais $2^{-2}=1/4$ e $2^{-6}=1/64$, conclui-se que
+$Z(X)/X\to 1/4+1/64=17/64$.
 \end{proof}
 
-\paragraph{Escopo.}
-O argumento não fornece a ordem exata do déficit. Uma verificação finita
-por enumeração dos pares, acumulando separadamente as partes inteira real
-e imaginária conforme $(b-a)\bmod4$, dá $Z(10^4)=1456$.
-Essa contagem não é usada na prova. A certificação formal disponível
-abrange apenas resultados finitos associados (THM-0027).
+\section{Contexto bibliográfico e escopo}
+Os ingredientes analíticos da demonstração são clássicos: o caráter
+$\chi$ módulo quatro na soma de divisores remonta a Jacobi~\cite{jacobi}
+($r_2(m)=4\sum_{d\mid m}\chi(d)$), a divergência de
+$\sum_{p\equiv3\,(4)}1/p$ decorre de Dirichlet~\cite{davenport}, e a
+estimativa de divisores em intervalos diádicos $H(W,y,2y)=o(W)$ origina-se
+em Erd\H{o}s~\cite{erdos}, Tenenbaum~\cite{tenenbaum,halltenenbaum} e na
+ordem exata de Ford~\cite{ford}. Buscas direcionadas na literatura de
+divisores, no arXiv e na OEIS (incluindo os primeiros zeros de $R(n)$:
+$10,26,34,42,54,58,66,74,78,82,96,\ldots$) não localizaram formulação
+prévia publicada da densidade $17/64$ para $R(n)=\sum_{ab=n,\,a\le b}i^{b-a}$;
+todavia, a ausência de ocorrência em buscas direcionadas não equivale a
+certificado de prioridade absoluta na literatura histórica completa, não
+se reivindicando ineditismo definitivo sem verificação arquival adicional.
+
+O argumento acima não fornece a ordem exata do déficit $17/64-Z(X)/X$,
+que permanece em aberto. Uma verificação finita independente por
+enumeração exata dos pares, acumulando separadamente as partes inteira
+real e imaginária conforme $(b-a)\bmod4$, fornece $Z(10^4)=1456$ (e
+$Z(10^7)=1\,654\,309$ na auditoria experimental associada). Essa contagem
+não é usada na prova. A formalização em Lean~4 disponível no laboratório
+abrange exclusivamente o núcleo finito e algébrico (redução por paridade,
+obstrução $2$-ádica e Lema~\ref{band}), mantendo a passagem analítica à
+densidade $17/64$ fora da certificação formal (\texttt{THM-0027}).
+
 \begin{thebibliography}{9}
-\bibitem{ford} K. Ford, The distribution of integers with a divisor in a given interval,
-\emph{Annals of Mathematics} 168 (2008), 367--433.
 \bibitem{davenport} H. Davenport, \emph{Multiplicative Number Theory},
-3rd ed., Springer, 2000.
+3rd ed. (revised by H. L. Montgomery), Graduate Texts in Mathematics 74,
+Springer, 2000.
+\bibitem{erdos} P. Erd\H{o}s, An asymptotic inequality in the theory of
+numbers (in Russian), \emph{Vestnik Leningrad.\ Univ.} 15 (1960), no.~13,
+41--49.
+\bibitem{ford} K. Ford, The distribution of integers with a divisor in a
+given interval, \emph{Annals of Mathematics} 168 (2008), no.~2, 367--433.
+\bibitem{halltenenbaum} R. R. Hall and G. Tenenbaum, \emph{Divisors},
+Cambridge Tracts in Mathematics 90, Cambridge University Press, 1988.
+\bibitem{jacobi} C. G. J. Jacobi, \emph{Fundamenta Nova Theoriae
+Functionum Ellipticarum}, Fratrum Borntraeger, K\"onigsberg, 1829.
+\bibitem{tenenbaum} G. Tenenbaum, Sur la probabilit\'e qu'un entier
+poss\`ede un diviseur dans un intervalle donn\'e, \emph{Compositio
+Mathematica} 51 (1984), no.~2, 243--263.
 \end{thebibliography}
 \end{document}

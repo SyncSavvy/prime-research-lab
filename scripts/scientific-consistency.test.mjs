@@ -68,6 +68,24 @@ for (const [path, before, after, error] of [
     "m_\\gamma\\delta",
     /Cap. 08/,
   ],
+  [
+    "07-geometria",
+    "\\beta_0 < 1",
+    "\\beta_0 \\le 1",
+    /Cap. 07/,
+  ],
+  [
+    "intrinsic-arithmetic-geometry/main.tex",
+    "paralelo $s = s_0$",
+    "meridiano $s = s_0$",
+    /THM-0018 terminologia/,
+  ],
+  [
+    "phase-cancellations/main.tex",
+    "q=2^e",
+    "q \\ge 2",
+    /THM-0027 divergente/,
+  ],
 ])
   test("rejeita " + before, () => {
     const result = audit((p) => {
@@ -114,4 +132,37 @@ test("THM-0027: R(16) e cancelamentos até 10000, por pares inteiros", () => {
     }
   assert.deepEqual([re[16], im[16]], [0, -1]);
   assert.equal(re.filter((v, i) => i > 0 && !v && !im[i]).length, 1456);
+});
+test("THM-0024 parte 2: testemunha Y=(1,1,-1,-1) confirma 6X (J=5/2)", () => {
+  const Y = [1, 1, -1, -1];
+  const X = 4,
+    H = 2,
+    K = 2;
+  const m = [0, 1, -1, 0];
+  let direct = 0;
+  for (let start = 1 - H; start < X; start++) {
+    let s = 0;
+    for (let j = 0; j < H; j++) {
+      const idx = start + j;
+      if (idx >= 0 && idx < X) s += Y[idx];
+    }
+    direct += s * s;
+  }
+  const jDirect = direct / X;
+  const sumSq = m[1] ** 2 + m[2] ** 2;
+  const outerDiffSq = (m[1] - m[0]) ** 2 + (m[3] - m[2]) ** 2;
+  const innerDiffSq = (m[2] - m[1]) ** 2;
+  const sumDiffSq = outerDiffSq + innerDiffSq;
+  const jRectified6X =
+    ((H * H) / K) * sumSq - ((H * (H * H - 1)) / (6 * X)) * sumDiffSq;
+  const jOldInternal3X =
+    ((H * H) / K) * sumSq -
+    ((H * (H * H - 1)) / (6 * X)) * outerDiffSq -
+    ((H * (H * H - 1)) / (3 * X)) * innerDiffSq;
+  const jOldAll3X =
+    ((H * H) / K) * sumSq - ((H * (H * H - 1)) / (3 * X)) * sumDiffSq;
+  assert.equal(jDirect, 2.5);
+  assert.equal(jRectified6X, 2.5);
+  assert.equal(jOldInternal3X, 1.5);
+  assert.equal(jOldAll3X, 1);
 });

@@ -22,16 +22,19 @@ const definitions = {
   "03": ["o maior raio quadrado", "1 \\le r \\le k", "$2r\\ne k$", "1/12"],
   "04": [
     "\\pi}\\right| \\le \\sum_{p^e",
+    "\\omega(n) = 1",
     "8 W_n^{\\mathrm{diag}}",
     "8\\sum_{n=1}",
   ],
   "05": ["H_r(X):=\\#", "c_a(n)\\equiv r\\pmod4"],
-  "07": ["1-\\overline{s_0}"],
+  "07": ["1-\\overline{s_0}", "C^*(0) = \\frac{1}{4}", "\\beta_0 < 1"],
   "08": [
     "T_s:=",
     "D_A(s):=",
     "V'^2/(4c^2V)",
+    "paralelos $s = s_0$",
     "\\frac{m_\\gamma}{\\gamma^2}\\delta_{\\gamma^{-2}}",
+    "\\{0\\} \\cup \\{\\gamma^{-2}\\}",
   ],
   "09": ["y\\ge P^+(d)"],
 };
@@ -96,12 +99,28 @@ export function audit(
   if (
     !density?.statement.includes("17/64") ||
     !source(article).includes("\\frac{17}{64}") ||
-    !source(article).includes(density.id)
+    !source(article).includes(density.id) ||
+    !source(article).includes("q=2^e") ||
+    !source(article).includes("Teorema~1(v)")
   )
     errors.push("THM-0027 divergente no preprint");
+  const intrinsicPaper = "papers/intrinsic-arithmetic-geometry/main.tex";
+  const intrinsicMdx =
+    "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx";
+  if (
+    !source(intrinsicPaper).includes("paralelo $s = s_0$") ||
+    source(intrinsicPaper).includes("meridiano $s = s_0$")
+  )
+    errors.push("THM-0018 terminologia paralelo/meridiano divergente no paper");
+  if (
+    !source(intrinsicMdx).includes("paralelos $s = s_0$") ||
+    source(intrinsicMdx).includes("meridianos $s = s_0$")
+  )
+    errors.push("THM-0018 terminologia paralelo/meridiano divergente no MDX");
   for (const file of [
     article,
-    "papers/intrinsic-arithmetic-geometry/main.tex",
+    intrinsicPaper,
+    intrinsicMdx,
     "src/content/docs/analytic-number-theory/intrinsic-geometry-observatory.mdx",
   ])
     fingerprints[file] = digest(source(file));

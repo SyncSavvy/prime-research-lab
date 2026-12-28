@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## Consistência científica (2ª rodada) · SES-0066 · REV-0024 · 28/12/2026
+
+- Publicadas a revisão independente [`REV-0024`](research/reviews/2026-12-28-REV-0024.md) e a sessão [`SES-0066`](research/sessions/2026-12-28-SES-0066.md) na branch `feat/scientific-consistency` (PR #73), sem novas investigações nem promoções de status em `research/registry.json`.
+- Confirmadas as 8 correções de `SES-0065` e aplicadas 7 correções adicionais (`A1`–`A7`), além das demonstrações completas de `INV-0006`, `INV-0007`, `LEM-0012`, `THM-0019`, `LEM-0013`, `INV-0009` (itens 1–3 e cauda de Parte VI) e `THM-0024` (parcelas 1–3, preservando `CHANGES_REQUESTED`).
+- Auditado linha a linha `papers/phase-cancellations/main.tex` (Lema 1 `$q=2^e$`, hipóteses/limites do Teorema 1(v) de Ford 2008, bibliografia primária e Seção 5 de contexto bibliográfico sem reivindicação prematura de ineditismo).
+- Expandida a cobertura Lean 4 em +11 declarações (`254 → 265` em `AuditAxioms.lean`, `lake build` e `#print axioms` com `0` violações) em `IntrinsicArithmeticGeometry.lean`, `DivisorWaveCore.lean`, `PrimeSemiprimeContrast.lean` e `SieveEnergyCRT.lean`.
+- Inspecionados visualmente todos os PDFs compilados (`0` erros, `0` avisos, `0` overfulls), ampliados os testes de consistência (`21/21` em `npm run check:science`) e revisadas manualmente todas as 16 alterações de hash em `research/publication-lock.json`.
+
 ## Consistência científica · SES-0065 · 28/12/2026
 
 Validação de consistência no CI, correções nos capítulos 3–5 e 7–9, escopo Lean e preprint de THM-0027. Sem promoção de status.
