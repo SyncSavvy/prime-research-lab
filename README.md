@@ -1,34 +1,73 @@
-# Prime Research Lab
+<p align="center">
+  <a href="https://syncsavvy.github.io/prime-research-lab/">
+    <img src="./.github/readme/prime-lab.svg" width="100%" alt="Prime Research Lab — Teoria dos números, geometria e Lean 4. Na capa, cada ponto k se liga a 2k módulo 137.">
+  </a>
+</p>
 
-**[Abrir o Prime Research Lab no navegador](https://syncsavvy.github.io/prime-research-lab/)** · [Biblioteca canônica](https://syncsavvy.github.io/prime-research-lab/library/) · [Investigações](https://syncsavvy.github.io/prime-research-lab/investigations/)
+<p align="center">
+  <strong>Um laboratório aberto para explorar os números primos, testar conjecturas e verificar demonstrações.</strong>
+</p>
 
-Laboratório científico aberto dedicado à investigação dos **números primos**, integrando documentação matemática interativa (**Astro Starlight + React + TypeScript + MDX + KaTeX**), registro canônico auditável, experimentação computacional exata, artigos científicos em **LaTeX**, formalização em **Lean 4 + Mathlib** e pesquisa assistida por inteligência artificial.
+<p align="center">
+  <a href="https://syncsavvy.github.io/prime-research-lab/"><strong>Abrir laboratório</strong></a> &nbsp;·&nbsp;
+  <a href="https://syncsavvy.github.io/prime-research-lab/library/">Biblioteca</a> &nbsp;·&nbsp;
+  <a href="https://syncsavvy.github.io/prime-research-lab/provas/">Demonstrações</a> &nbsp;·&nbsp;
+  <a href="https://syncsavvy.github.io/prime-research-lab/investigations/">Investigações</a> &nbsp;·&nbsp;
+  <a href="https://syncsavvy.github.io/zeta-lab/">Zeta&nbsp;Lab</a>
+</p>
 
-- **Repositório oficial:** https://github.com/SyncSavvy/prime-research-lab
-- **Direção científica:** Mateus Nunes / SyncSavvy
-- **Protocolo permanente:** [`prompt.txt`](./prompt.txt) e [`AGENTS.md`](./AGENTS.md)
+<p align="center">
+  <a href="https://github.com/SyncSavvy/prime-research-lab/actions/workflows/ci-web-and-registry.yml"><img alt="Registro e testes" src="https://img.shields.io/github/actions/workflow/status/SyncSavvy/prime-research-lab/ci-web-and-registry.yml?branch=main&amp;label=Testes&amp;style=flat&amp;labelColor=182943"></a>
+  <a href="https://github.com/SyncSavvy/prime-research-lab/actions/workflows/ci-lean.yml"><img alt="Verificação Lean 4" src="https://img.shields.io/github/actions/workflow/status/SyncSavvy/prime-research-lab/ci-lean.yml?branch=main&amp;label=Lean%204&amp;style=flat&amp;labelColor=182943"></a>
+  <a href="https://github.com/SyncSavvy/prime-research-lab/actions/workflows/ci-latex.yml"><img alt="Compilação LaTeX" src="https://img.shields.io/github/actions/workflow/status/SyncSavvy/prime-research-lab/ci-latex.yml?branch=main&amp;label=LaTeX&amp;style=flat&amp;labelColor=182943"></a>
+  <a href="https://github.com/SyncSavvy/prime-research-lab/actions/workflows/pages.yml"><img alt="Publicação do site" src="https://img.shields.io/github/actions/workflow/status/SyncSavvy/prime-research-lab/pages.yml?branch=main&amp;label=Site&amp;style=flat&amp;labelColor=182943"></a>
+</p>
 
----
+## Quando as setas se anulam?
 
-## Como Iniciar Localmente (Windows e Linux)
+Escolha um número e escreva todos os pares de fatores positivos <em>a × b</em>, com <em>a ≤ b</em>. Para cada par, gire uma seta inicialmente voltada para a direita em <em>b − a</em> quartos de volta no sentido anti-horário. Depois, some as setas.
 
-Nenhuma chave de API paga é necessária para desenvolver, testar ou executar o orquestrador em modo `--dry-run`.
+<p align="center">
+  <img src="./.github/readme/phases-10.svg" width="386" alt="Em 10, os pares (1,10) e (2,5) produzem i e −i. A soma é zero.">
+  <img src="./.github/readme/phases-12.svg" width="386" alt="Em 12, (3,4) e (1,12) se cancelam e (2,6) deixa uma seta para a direita.">
+</p>
 
-### Pré-requisitos
-- **Node.js** `>= 20.11` (testado com Node `v24.13.1` / npm `11.8.0`)
-- **Python 3** (para experimentos em `experiments/python/`)
-- *Opcional — Formalização:* **Lean 4 (`elan` / `lake`)** — ver [`src/content/docs/formal-methods/lean4-mathlib.mdx`](./src/content/docs/formal-methods/lean4-mathlib.mdx)
-- *Opcional — Artigos PDF:* **MiKTeX** (Windows) ou **TeX Live** (`latexmk` / `pdflatex`)
+Para **10**, uma seta aponta para cima e a outra para baixo. Para **12**, sobra uma seta para a direita.
 
-### Windows (PowerShell)
-```powershell
-git clone https://github.com/SyncSavvy/prime-research-lab.git
-cd prime-research-lab
-npm ci
-npm run dev
-```
+Com que frequência a soma dá zero? O [THM-0027](https://syncsavvy.github.io/prime-research-lab/provas/thm-0027/) demonstra que a proporção tende a **17/64**. Até 10 mil, há 1.456 cancelamentos. A proporção observada é de 14,56%. Quão rápido ela se aproxima de 26,5625%? A taxa exata permanece em aberto.
 
-### Linux / macOS
+O argumento analítico foi revisado informalmente. A [formalização em Lean](./formal/PrimeLab/Geometry/PhaseCancellations.lean) cobre a parte finita e algébrica.
+
+[**Ler o manuscrito**](./papers/phase-cancellations/main.tex) · [Reproduzir a contagem](./experiments/python/issue58_phase_cancellations.py) · [Ver os artigos em PDF](#artigos-e-pdfs)
+
+## Explore o laboratório
+
+| Pergunta | Explore | Confira a matemática |
+| --- | --- | --- |
+| Como a multiplicação vira uma soma de vetores? | [Espaço de expoentes](https://syncsavvy.github.io/prime-research-lab/multiplicative-geometry/exponent-space/#simulador) | [Formalização em Lean](./formal/PrimeLab/Primes/ExponentMonoid.lean) |
+| Quando todas as setas giram juntas? | [Camadas no Zeta Lab](https://syncsavvy.github.io/zeta-lab/#camadas?n=13&mode=arc) | [Rigidez e primalidade](https://syncsavvy.github.io/prime-research-lab/provas/thm-0030/) |
+| O que os círculos revelam sobre os divisores? | [Geometria dos divisores](https://syncsavvy.github.io/prime-research-lab/divisor-geometry/divisor-circles/) | [Proposta de reconstrução](https://syncsavvy.github.io/prime-research-lab/provas/thm-0026/) |
+| Como medir a distância entre dois primos dados? | [Rotações discretas](./papers/arithmetic-rotations/) | [Distância e deformação](https://syncsavvy.github.io/prime-research-lab/provas/thm-0035/) |
+
+### Como ler os resultados
+
+Cada resultado tem um identificador no [registro científico](./research/registry.json). A [biblioteca](https://syncsavvy.github.io/prime-research-lab/library/) reúne enunciados, hipóteses, provas e revisões. O estado indica o alcance da verificação.
+
+- **Formalmente verificado** · O enunciado cadastrado tem prova em Lean e revisão de correspondência matemática.
+- **Verificado informalmente** · A demonstração passou por revisão matemática. A cobertura em Lean pode ser parcial.
+- **Demonstração proposta** · Há um argumento para examinar. Consulte as [revisões](./research/reviews/) e os [contraexemplos](./research/refuted/).
+- **Em aberto** · A [questão](./research/open-problems/) ainda não tem solução estabelecida no laboratório.
+
+### Artigos e PDFs
+
+[Volume científico consolidado](./papers/collected-papers/) · [Manuscritos em LaTeX](./papers/) · [Catálogo de publicações](https://syncsavvy.github.io/prime-research-lab/publications/latex-papers/)
+
+Para baixar os PDFs, selecione a execução mais recente entre as [compilações aprovadas da main](https://github.com/SyncSavvy/prime-research-lab/actions/workflows/ci-latex.yml?query=branch%3Amain+is%3Asuccess) e procure **prime-research-lab-papers** em **Artifacts**. O download requer uma conta GitHub conectada.
+
+## Execute localmente
+
+Com **Node.js 20.11 ou superior** e npm, execute no PowerShell, Linux ou macOS.
+
 ```bash
 git clone https://github.com/SyncSavvy/prime-research-lab.git
 cd prime-research-lab
@@ -36,47 +75,57 @@ npm ci
 npm run dev
 ```
 
-A interface Starlight abrirá localmente em `http://localhost:4321` (página principal de trabalho: `/investigations/`).
+Abra [localhost:4321](http://localhost:4321/). O site usa Astro Starlight, React, TypeScript, MDX e KaTeX. Você pode desenvolver e testar sem chave de API paga.
+
+<details>
+<summary><strong>Testes, experimentos e compilação</strong></summary>
+
+| Comando | Finalidade |
+| --- | --- |
+| `npm test` | Executar os testes unitários com Vitest |
+| `npm run check` | Validar registro, política Lean, consistência científica, Astro e TypeScript |
+| `npm run build` | Gerar o site em `dist/` |
+| `npm run check:science` | Conferir as fontes e as regressões matemáticas |
+| `npm run validate:registry` | Verificar esquema, caminhos e dependências |
+| `npm run check:lean-policy` | Verificar a política de provas da biblioteca Lean |
+| `npm run experiment:ts` | Reproduzir o experimento de multiplicação e adição transportada |
+| `python experiments/python/divisor_and_dirichlet_exp.py` | Reproduzir o experimento dos divisores e séries de Dirichlet |
+| `python experiments/python/qst0009_interfaces.py` | Testar o termo cruzado da energia por blocos |
+
+Use Python 3 para os [experimentos](./experiments/). Para compilar as provas, siga o [guia de Lean 4 e Mathlib](./src/content/docs/formal-methods/lean4-mathlib.mdx). Para gerar o livro, veja as [instruções de LaTeX](./papers/collected-papers/README.md).
+
+</details>
+
+<details>
+<summary><strong>Estrutura do repositório e automação</strong></summary>
+
+- [Documentação](./src/content/docs/) e [componentes interativos](./src/components/)
+- [Registro, sessões e revisões](./research/) e [protocolo de publicação](./research/PUBLICATION.md)
+- [Biblioteca Lean](./formal/PrimeLab/) e [auditoria de axiomas](./formal/PrimeLab/AuditAxioms.lean)
+- [Agentes](./agents/), [workflows](./.github/workflows/) e [fila de trabalho](./research/pending/queue.md)
+
+Simule o orquestrador ou selecione uma tarefa local sem executar operações pagas.
+
+```bash
+npm run orchestrate -- --dry-run
+npm run dispatch -- --mode=AUTO --source=local --dry-run
+```
+
+Consulte o [protocolo permanente](./prompt.txt) e as [instruções dos agentes](./AGENTS.md).
+
+</details>
+
+## Contribua
+
+Encontrou um contraexemplo ou uma passagem que merece revisão? [Abra uma issue](https://github.com/SyncSavvy/prime-research-lab/issues/new/choose) com o identificador do resultado, as hipóteses e um exemplo reproduzível. Retire dados pessoais e segredos antes de compartilhar qualquer material.
+
+Para registrar uma contribuição do ChatGPT, use o [modelo de issue](./.github/ISSUE_TEMPLATE/chatgpt-ingestion.md) ou execute `npm run ingest:chatgpt -- --title "Título" --file nota.md`. O material entra na fila de análise e precisa de revisão antes de ser incorporado aos resultados.
+
+[Guia de contribuição](./CONTRIBUTING.md) · [Método de pesquisa](./RESEARCH.md) · [Histórico](./CONTEXT.md) · [Planejamento](./ROADMAP.md)
 
 ---
 
-## Comandos Principais
-
-| Comando | Descrição |
-| :--- | :--- |
-| `npm run dev` | Inicia o servidor de desenvolvimento Astro Starlight + React + KaTeX |
-| `npm run check` | Executa validação do registro, política Lean zero-sorry, `astro check` e `tsc --noEmit` |
-| `npm run build` | Gera o build estático de produção em `dist/` |
-| `npm test` | Executa testes unitários (Vitest) de registro, matemática exata e orquestrador |
-| `npm run validate:registry` | Valida `research/registry.json` contra JSON Schema, caminhos, DAG acíclico e gates |
-| `npm run check:lean-policy` | Garante ausência de `sorry`, `admit`, `sorryAx` e `axiom` em `formal/PrimeLab/` |
-| `npm run experiment:ts` | Executa `EXP-0001` (verificação exata do monoide e adição transportada $\oplus$) |
-| `python experiments/python/divisor_and_dirichlet_exp.py` | Executa `EXP-0002` ($c(n)$, $k^2-h^2=4n$ e série de Dirichlet) |
-| `npm run orchestrate -- --dry-run` | Executa o orquestrador de agentes em modo seguro (sem custo ou API externa) |
-| `npm run dispatch -- --mode=AUTO` | Despacha 1 única tarefa pronta (modos `SCI`, `ENG`, `PUB`, `AUTO`; `--dry-run` por padrão) |
-| `npm run ingest:chatgpt -- --title "..." --file nota.md` | Arquiva uma nova contribuição do ChatGPT em `research/inbox/` |
-
----
-
-## Arquitetura do Monorepositório
-
-- `src/content/docs/` — 12 linhas de pesquisa, painel **Investigations**, dossiês `INV-0001`..`INV-0004`, métodos formais e publicações.
-- `src/components/` — 14 componentes científicos reutilizáveis (`Definition`, `Theorem`, `Lemma`, `Proof`, `Conjecture`, `OpenProblem`, `Counterexample`, `LeanProof`, `ResearchStatus`, `ResearchHistory`, `DependencyGraph`, `PrimeFactorization`, `MultiplicativeSpace`, `DivisorGeometry`).
-- `research/` — Registro canônico (`registry.json`), JSON Schema (`schemas/`), `inbox/`, `pending/`, `refuted/`, `reviews/`, `sessions/`, `dependencies/`.
-- `formal/` — Projeto **Lean 4 + Mathlib** (`v4.14.0`) com biblioteca certificada `PrimeLab`.
-- `papers/` — Artigos científicos em **LaTeX** (`multiplicative-geometry/`, `divisor-geometry/`, `riemann-zeta/`) e `bibliography.bib`.
-- `experiments/` — Experimentos reproduzíveis exatos em TypeScript e Python + saídas em `results/`.
-- `agents/` — Papéis independentes (`orchestrator`, `researcher`, `experimentalist`, `formalizer`, `reviewer`, `publisher`) e prompts em `agents/prompts/`.
-- `.github/` — Workflows CI (`ci-web-and-registry.yml`, `ci-lean.yml`, `ci-latex.yml`, `research-orchestrator.yml`) e templates de PR/Issue.
-
----
-
-## Como Encaminhar Contribuições do ChatGPT
-
-O ChatGPT atua como colaborador científico externo. Para incorporar novas conversas, conjecturas, demonstrações ou correções:
-
-1. Salve o trecho relevante (sem dados pessoais ou segredos) em um arquivo de texto ou abra a issue usando o template `.github/ISSUE_TEMPLATE/chatgpt-ingestion.md`.
-2. Execute `npm run ingest:chatgpt -- --title "Título" --file caminho.txt` para registrar em `research/inbox/<data>-INB-XXXX.md`.
-3. Encaminhe o material ao agente de desenvolvimento/formalização em uma branch `research/<id>-<slug>`. Cada afirmação será analisada criticamente, testada contra contraexemplos, vinculada ao registro canônico e formalizada em Lean quando viável.
-
-Consulte [`CONTRIBUTING.md`](./CONTRIBUTING.md) (incluindo a configuração obrigatória de **Branch Protection / Rulesets** no GitHub para bloquear merges com CI reprovado), [`RESEARCH.md`](./RESEARCH.md) e [`CONTEXT.md`](./CONTEXT.md) para detalhes de governança e continuidade.
+<p align="center">
+  <sub>Direção científica · Mateus Nunes / SyncSavvy</sub><br>
+  <sub>A capa liga cada ponto <em>k</em> do círculo a <em>2k mod 137</em>.</sub>
+</p>
