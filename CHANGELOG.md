@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Reconciliação pós-merge · SES-0067 · 28/12/2026
+
+Confirmados os quatro workflows após o merge do PR #73. Atualizados memória, fila e dados editoriais. Corrigida a duplicação de INB-0045. Incluídos nota de trabalho e teste reprodutível de interfaces em QST-0009. Nenhuma alteração no registro científico.
+
 ## Consistência científica (2ª rodada) · SES-0066 · REV-0024 · 28/12/2026
 
 - Publicadas a revisão independente [`REV-0024`](research/reviews/2026-12-28-REV-0024.md) e a sessão [`SES-0066`](research/sessions/2026-12-28-SES-0066.md) na branch `feat/scientific-consistency` (PR #73), sem novas investigações nem promoções de status em `research/registry.json`.

@@ -1,10 +1,16 @@
 # Fila de Pendências Científicas e Técnicas (`research/pending`)
 
-Fila de revisão da consolidação.
+Fila reconciliada em SES-0067. READY se refere à tarefa de revisão. Os estados científicos são os de research/registry.json.
 
 | Prioridade | ID | Tarefa | Estado / Pré-requisito |
 | :--- | :--- | :--- | :--- |
-| P1 | `INV-0009` | Revisar o filtro de Hankel e a cauda aritmética | `OPEN` |
+| P0 | `THM-0024` / `QST-0009` | Revisar a [identidade de interfaces](../open-problems/QST-0009/SES-0067-interfaces.md), estimar somas de borda e controlar o termo cruzado. Permanecem abertas a largura ótima, a equivalência energética e a taxa residual. | `READY` · `CHANGES_REQUESTED` |
+| P1 | `THM-0027` | Consultar MathSciNet e zbMATH antes de submissão. A densidade permanece informal. | `READY` |
+| P1 | `INV-0009` | Revisar condicionantes numéricas de Hankel até ordem 128, separadamente do corte escalar. | `READY` |
+| P1 | `THM-0018`–`0020` e `LEM-0012`–`0013` | Concluir revisão analítica à luz de REV-0024. | `READY` |
+| P1 | `THM-0021`–`0023` | Deliberar sobre elegibilidade após revisão aprovada. | `PROOF_PROPOSED` |
+| P1 | `THM-0026` / `EXP-0013` | Revisão independente do argumento geométrico e analítico e da evidência experimental. | `READY` |
+| P0 | `PR-73` | Integrado em de76fd0. Web, Lean, LaTeX e publicação aprovados na main. | `CONCLUÍDO` |
 | P0 | `CI-LEAN-PR` | CI Lean na main do PR #4: run 49038362059, 26 declarações auditadas | `CONCLUÍDO` |
 | P0 | `LEAN-PROMOTION` | THM-0001 e THM-0002: promoção integrada (PR #6, evidência REV-0004) | `INTEGRADO` |
 | P0 | `PR-CONSOLIDATION` | PR #12 (`SES-0008` — Momentos Geométricos dos Divisores) integrado na `main` (`a5231dc`) | `INTEGRADO` |
@@ -26,9 +32,8 @@ Fila de revisão da consolidação.
 | P1 | `QST-0001` (ex-`CON-0001`) | Expandir `EXP-0001` em pares $S$-suaves até formular desigualdade quantitativa falsificável | `READY` |
 | P1 | `THM-0003` / `LEM-0003` | Formalizar bijeção completa de conjuntos finitos em `k² − h² = 4n` (`LEM-0003`) e ligar `divisorMoment_zero_eq_cFun` à paridade em `THM-0003` | `PENDING` |
 | P2 | `THM-0004` / `THM-0007` | Formalizar séries de Dirichlet $F_0(s)$ e $F_k(s)$ em Lean/Mathlib | `PENDING` (depende de módulos `LSeries` do Mathlib4) |
-
-| P0 | `INV-0005-REVIEW` | Revisão independente externa (ChatGPT + Mateus) do PR `research/inv-0005-spectral-arithmetic` (`DEF-0009`–`0010`, `LEM-0009`, `THM-0013`–`0017`, `EXP-0006`, `ArithmeticSpectrum.lean`) e aprovação dos 3 workflows de CI | `WAITING_REVIEW` |
-| P1 | `THM-0015-LINK-PR12` | Após merge do PR consolidado #12 (`1691ee6`), conectar explicitamente `DEF-0008`, `THM-0006` e `THM-0007` às dependências lógicas de `THM-0015` | `READY` (PR #12 integrado; revisar ligações) |
+| P1 | `INV-0005-REVIEW` | Revisão matemática externa dos resultados espectrais THM-0013 a THM-0017. | `READY` |
+| P1 | `THM-0015-LINK-PR12` | DEF-0008, THM-0006 e THM-0007 constam em dependencies de THM-0015. | `CONCLUÍDO` |
 | P1 | `QST-0006` | Classificar os polos dos momentos primitivos $F_k^*(s) = F_k(s)/\zeta(2s - 2k)$ ($k \ge 1$) e estudar os resíduos de $C^*(s)$ em $\rho/2$ preservando distinção frente a Hilbert–Pólya | `READY` (`OPEN`) |
 | P1 | `THM-0030` / `THM-0034` / `THM-0035` | PR exclusivo de promoção formal (`REV-0023` / `SES-0062`, commit `b6b964b` sobre `31514dc`, 232 declarações, incl. `D_mul_two_prime_ne_gap`) | `INTEGRADO` (PR #70, `a3a871a`) |
 | P1 | `THM-0031` | Revisado independentemente (`REV-0020`); formalização não iniciada (Dirichlet) | `VERIFIED_INFORMALLY` |

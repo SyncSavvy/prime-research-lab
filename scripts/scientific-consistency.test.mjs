@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { audit } from "./scientific-consistency.mjs";
@@ -165,4 +165,14 @@ test("THM-0024 parte 2: testemunha Y=(1,1,-1,-1) confirma 6X (J=5/2)", () => {
   assert.equal(jRectified6X, 2.5);
   assert.equal(jOldInternal3X, 1.5);
   assert.equal(jOldAll3X, 1);
+});
+
+test("identificadores únicos na caixa de entrada científica", () => {
+  const seen = new Map();
+  for (const name of readdirSync("research/inbox")) {
+    const id = name.match(/-(INB-\d+)\.md$/)?.[1];
+    if (!id) continue;
+    assert.ok(!seen.has(id), [seen.get(id), name].join(" / "));
+    seen.set(id, name);
+  }
 });

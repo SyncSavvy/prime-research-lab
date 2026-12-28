@@ -1,8 +1,12 @@
 # ROADMAP.md — Planejamento Científico Dinâmico
 
+## Reconciliação pós-merge · SES-0067 · 28/12/2026
+
+PR #73 integrado e verificado. A prioridade científica é revisar a [fórmula de interfaces](research/open-problems/QST-0009/SES-0067-interfaces.md) e obter controle quantitativo em THM-0024. Seguem a consulta bibliográfica de THM-0027, a Parte VI de INV-0009 e a revisão dos resultados propostos. Sem nova investigação ou promoção automática. Os registros anteriores são históricos.
+
 ## Consistência científica (2ª rodada) · SES-0066 · REV-0024 · 28/12/2026
 
-Concluída a revisão adversarial do PR #73, expansão das demonstrações pendentes nos Capítulos 4, 8 e 9, auditoria linha a linha de `papers/phase-cancellations/main.tex`, ampliação da cobertura Lean 4 para 265 declarações auditadas (sem novas promoções) e inspeção visual integral dos PDFs. Próximas prioridades: aprovação dos workflows remotos e revisão humana do PR #73; fechamento das lacunas analíticas de `THM-0024` (`CHANGES_REQUESTED`); consulta a MathSciNet/zbMATH para originalidade de `THM-0027`; e deliberação externa sobre os itens em `PROOF_PROPOSED`. Nenhuma nova investigação.
+Concluída a revisão adversarial do PR #73, expansão das demonstrações pendentes nos Capítulos 4, 8 e 9, auditoria linha a linha de `papers/phase-cancellations/main.tex`, ampliação da cobertura Lean 4 para 265 declarações auditadas (sem novas promoções) e inspeção visual integral dos PDFs. Após integração do PR #73, seguem o fechamento das lacunas analíticas de `THM-0024` (`CHANGES_REQUESTED`); consulta a MathSciNet/zbMATH para originalidade de `THM-0027`; e deliberação externa sobre os itens em `PROOF_PROPOSED`. Nenhuma nova investigação.
 
 ## Consistência científica · SES-0065 · 28/12/2026
 
