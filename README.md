@@ -127,5 +127,4 @@ Para registrar uma contribuição do ChatGPT, use o [modelo de issue](./.github/
 
 <p align="center">
   <sub>Direção científica · Mateus Nunes / SyncSavvy</sub><br>
-  <sub>A capa liga cada ponto <em>k</em> do círculo a <em>2k mod 137</em>.</sub>
 </p>
