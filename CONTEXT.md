@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0048 · 21/12/2026 · Famílias de norma positiva
+
+[THM-0036](research/inbox/2026-12-21-INB-0034.md) e [verificação](research/sessions/2026-12-21-SES-0048.md). Demonstração por fatoração e pesos de divisores, enumeração até 10.000 e lemas Lean auxiliares. Revisão independente pendente.
+
 ## Reconciliação do PR #49 · 27/12/2026
 
 Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.
