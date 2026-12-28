@@ -1,5 +1,9 @@
 # ROADMAP.md — Planejamento Científico Dinâmico
 
+## Consistência científica · SES-0065 · 28/12/2026
+
+Priorizar revisão dos capítulos 4 e 8, correção de THM-0024 e leitura independente do preprint de THM-0027. Nenhuma nova investigação.
+
 Este roadmap evolui conforme novos resultados, contraexemplos, verificações Lean e contribuições do ChatGPT — não é uma lista fixa.
 
 ## Fase 1 — Infraestrutura Inicial e Confiabilidade (`SES-0001`–`SES-0002`, integradas via PR #2 / PR #3)

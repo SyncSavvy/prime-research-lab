@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Consistência científica · SES-0065 · 28/12/2026
+
+Validação de consistência no CI, correções nos capítulos 3–5 e 7–9, escopo Lean e preprint de THM-0027. Sem promoção de status.
+
 ## Reconciliação do PR #49 · 27/12/2026
 
 Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.

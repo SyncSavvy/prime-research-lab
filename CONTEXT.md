@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Consistência científica · SES-0065 · 28/12/2026
+
+Conferir o relatório de npm run check:science antes de editar o livro. THM-0018 fica em revisão. O preprint de THM-0027 depende de revisão independente.
+
 ## Reconciliação do PR #49 · 27/12/2026
 
 Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.

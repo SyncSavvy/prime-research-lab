@@ -72,7 +72,7 @@ Para todo inteiro $n \ge 2$, ponha $m = \lfloor\sqrt{n-1}\rfloor$, $c_a(n) := \#
     D(n) = 2 \;\iff\; n \in \{6, 8\} \;\text{ ou }\; n = p(p+2) \text{ com } p, p+2 \in \PP
   \]
   (produtos de primos g\^emeos, OEIS \texttt{A037074}~\cite{oeis_A037074}).
-  \item \textbf{Somas acumuladas:} $J(n) := c_m(n) = \lfloor\tau(n)/2\rfloor - 1$ e $\sum_{n=2}^X D(n) = \lfloor\sqrt{X}\rfloor - 1 + 2H_1(X) + 4H_2(X) + 2H_3(X) = O(X^{3/2})$.
+
 \end{enumerate}
 
 \smallskip\noindent{\footnotesize\color{FormalText}\textbf{Certifica\c{c}\~ao Lean~4:} \texttt{D\_zero\_iff\_prime}, \texttt{D\_one\_iff\_prime\_sq}, \texttt{D\_two\_iff}, \texttt{D\_mul\_primes}, \texttt{D\_odd\_iff\_isSquare}, \texttt{D\_eq\_birth\_add\_weightSum} em \texttt{LayerClocks.lean} e \texttt{LayerDeformation.lean}; \texttt{verifiedCommit = b6b964b}; axiomas: \texttt{[propext, Classical.choice, Quot.sound]}.}
@@ -88,8 +88,12 @@ Como $c_1(n) = 0$ e $c_a(n) - c_{a-1}(n) \in \{0, 1\}$, se $n$ possuir algum div
   \item Para $n = pq$ com $p < q$ primos, $b(pq) = 0$, $p \le m = \lfloor\sqrt{pq}\rfloor < q$ e $d_1 = p$ \'e o \'unico divisor em $[2, m]$, dando $D(pq) = (m - p + 1) w(1) = 2(m - p + 1)$.
   \item Se $D(n) = 2$, ent\~ao $b(n) = 0$, $m = \lfloor\sqrt{n}\rfloor$ e $p = \minFac(n) \le m$. Se $p + 1 \le m$, ent\~ao $c_{p+1}(n) \in \{1, 2\} \implies w(c_p) + w(c_{p+1}) \ge 4$, absurdo. Logo $m = p$, de modo que $n = pq$ com $p^2 < pq < (p+1)^2 \implies q \in \{p+1, p+2\}$. Se $p = 2$, $n \in \{6, 8\}$; se $p \ge 3$ \'impar, $q = p+1$ \'e par (contradizendo $\minFac(n) = p$), restando $q = p+2$, que \'e for\c{c}osamente primo (sen\~ao seu menor fator primo $r \le \sqrt{p+2} < p$ dividiria $n$). A rec\'iproca segue diretamente de $D(6) = D(8) = 2$ e de \eqref{eq:D-energy} com $\lfloor\sqrt{p(p+2)}\rfloor = p$.
 \end{itemize}
-As somas acumuladas decorrem de $0 \le D(n) \le 1 + 4(m - 1)$ e da contagem de divisores internos em $[2, m]$.
 \end{proof}
+\paragraph{Corol\'ario de contagem (fora do escopo Lean declarado).}
+Defina $H_r(X):=\#\{(n,a)\in\N^2:2\le n\le X,\ 1\le a\le\lfloor\sqrt{n-1}\rfloor,\ c_a(n)\equiv r\pmod4\}$.
+$c_m(n) = \lfloor\tau(n)/2\rfloor - 1$ e $\sum_{n=2}^X D(n) = \lfloor\sqrt{X}\rfloor - 1 + 2H_1(X) + 4H_2(X) + 2H_3(X) = O(X^{3/2})$.
+De fato, exclu\'idos o par trivial e a diagonal, cada par fornece um divisor interno. Somando a identidade de $D(n)$, cada nascimento contribui uma unidade e as classes $0,1,2,3$ contribuem respectivamente $0,2,4,2$ por seta. H\'a no m\'aximo $X\sqrt X$ setas antigas.
+
 
 \input{figures/fig-moving-chain}
 

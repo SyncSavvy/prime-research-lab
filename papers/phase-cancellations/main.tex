@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}{Lema}
+\DeclareMathOperator{\sgn}{sgn}
+\title{Densidade dos cancelamentos de fases em pares de divisores}
+\author{Prime Research Lab}
+\date{Preprint em revisão}
+\begin{document}
+\maketitle
+\begin{abstract}
+Para cada inteiro positivo somamos as fases $i^{b-a}$ dos pares $a\le b$
+com $ab=n$. Provamos que a soma se anula com densidade natural $17/64$.
+Uma restrição de paridade seleciona duas classes de valoração. Em cada
+uma, a ausência de divisores numa banda multiplicativa implica cancelamento.
+Usamos uma estimativa de Ford para mostrar que as exceções têm densidade zero.
+\end{abstract}
+
+\section{Enunciado}
+Sejam $i^2=-1$, $R(n)=\sum_{ab=n,\,1\le a\le b}i^{b-a}$ e
+$Z(X)=\#\{1\le n\le X:R(n)=0\}$. A ordem importa, pois a inversão
+dos fatores conjuga a fase. Contamos a diagonal uma única vez.
+\begin{theorem}\label{density}
+A diferença simétrica entre o conjunto dos zeros de $R$ e
+$\{n:v_2(n)\in\{1,5\}\}$ tem densidade natural zero. Em particular,
+\[
+\lim_{X\to\infty}\frac{Z(X)}X=\frac{17}{64}.
+\]
+\end{theorem}
+
+\section{Redução por paridade}
+Escreva $n=2^em$, com $m$ ímpar. Sejam $t=\tau(m)$ o número de divisores
+positivos de $m$ e $\chi(d)=(-1)^{(d-1)/2}$ para $d$ ímpar.
+Para $e=0$, cada fase vale $\chi(a)\chi(b)=\chi(m)$.
+Para $e\ge1$ ponha $q=2^e$ e
+\[
+S_q(m)=\sum_{d\mid m}\chi(d)\sgn(qm-d^2).
+\]
+O fator ímpar de um par de paridades opostas percorre uma vez os divisores
+$d$ de $m$. Se $d^2<qm$, a fase é $i\chi(d)$ para $e=1$ e $-i\chi(d)$
+para $e\ge2$, por redução módulo quatro. A ordem inversa troca o sinal.
+Assim a parte imaginária é $S_q(m)$ ou $-S_q(m)$, respectivamente.
+
+Ambos os fatores precisam ser pares para contribuir à parte real. Para
+$e=1$ não há tais pares. Para $e=2$ ambos são congruentes a dois módulo
+quatro e a contribuição total é $\lceil t/2\rceil$. Para $e\ge3$,
+exatamente $t$ pares têm um fator de valoração um e outro de valoração
+$e-1$, contribuindo $-t$. Os demais têm ambos os fatores divisíveis por
+quatro. São $\lceil(e-3)t/2\rceil$ pares, pois há $(e-3)t$ escolhas
+ordenadas e no máximo uma diagonal. Logo a parte real se anula somente
+para $e=1,5$ ou para $e=4$ e $t=1$. Neste último caso $R(16)=-i$.
+Para $q=2,32$ resta provar que $S_q(m)=0$ para quase todo ímpar $m$.
+
+\section{Uma banda de divisores}
+\begin{lemma}
+Se $p\equiv3\pmod4$ é primo, $v$ é ímpar e $p\nmid v$, então
+\[
+S_q(pv)=2\sum_{\substack{d\mid v\\ \sqrt{qv/p}<d<\sqrt{qpv}}}\chi(d).
+\]
+\end{lemma}
+\begin{proof}
+Agrupe $d$ e $pd$ para cada $d\mid v$. Como $\chi(pd)=-\chi(d)$, a
+diferença dos sinais vale dois dentro da banda e zero fora dela.
+Não há igualdade nas extremidades, pois $q$ tem valoração ímpar.
+\end{proof}
+
+Fixe $p,q$. Usamos a consequência do teorema de Ford \cite{ford} de que
+a quantidade $H(W,y,2y)$ de inteiros até $W$ com divisor em $(y,2y]$
+é $o(W)$ quando $y=C\sqrt W$ para $0<C\le1/2$ fixo.
+Se $W/2<v\le W$ possui divisor na banda, ele ou seu complementar $v/d$
+pertence a $(\sqrt W/(2\sqrt{qp}),\sqrt W]$. De fato, se $d>\sqrt W$,
+então $v/d>\sqrt{v/(qp)}$. O intervalo é coberto por um número fixo
+de intervalos $(2^{-j-1}\sqrt W,2^{-j}\sqrt W]$, $j\ge0$.
+Logo há $o_{p,q}(W)$ exceções no bloco.
+Para $v\le V$ somamos os primeiros $J$ blocos diádicos a partir de $V$,
+obtendo $o_{p,q,J}(V)$, e limitamos o restante por $2^{-J}V$.
+Tomando primeiro $V\to\infty$ e depois $J\to\infty$, o total é $o_{p,q}(V)$.
+
+\section{Passagem à densidade}
+\begin{proof}[Demonstração do Teorema \ref{density}]
+Fixe $Y$. Para cada primo $p\le Y$ congruente a três módulo quatro,
+os ímpares $m\le X$ com $p\parallel m$ e $S_q(m)\ne0$ são $o_{p,q}(X)$
+pelo lema e pela estimativa anterior com $V=X/p$. A união é finita.
+Para os restantes, evitamos $p-1$ classes módulo $p^2$ para cada primo.
+Pelo teorema chinês dos restos, incluindo a condição módulo dois,
+\[
+\limsup_{X\to\infty}
+\frac{\#\{m\le X:\ m\text{ ímpar},\ S_q(m)\ne0\}}{X/2}
+\le\prod_{\substack{p\le Y\\p\equiv3\ (4)}}(1-(p-1)/p^2).
+\]
+O produto tende a zero, pois a soma dos inversos dos primos nessa
+progressão diverge pelo teorema de Dirichlet \cite{davenport}.
+As duas classes disjuntas têm densidades $2^{-2}$ e $2^{-6}$.
+Multiplicar um conjunto de densidade zero por uma constante inteira
+positiva preserva densidade zero. Isso conclui a prova.
+\end{proof}
+
+\paragraph{Escopo.}
+O argumento não fornece a ordem exata do déficit. Uma verificação finita
+por enumeração dos pares, acumulando separadamente as partes inteira real
+e imaginária conforme $(b-a)\bmod4$, dá $Z(10^4)=1456$.
+Essa contagem não é usada na prova. A certificação formal disponível
+abrange apenas resultados finitos associados (THM-0027).
+\begin{thebibliography}{9}
+\bibitem{ford} K. Ford, The distribution of integers with a divisor in a given interval,
+\emph{Annals of Mathematics} 168 (2008), 367--433.
+\bibitem{davenport} H. Davenport, \emph{Multiplicative Number Theory},
+3rd ed., Springer, 2000.
+\end{thebibliography}
+\end{document}

@@ -70,7 +70,7 @@ Fixado $x \bmod Q$, pelo Teorema Chin\^es dos Restos o levantamento uniforme $X 
              \prod_{\substack{q \mid Q \\ q \nmid d}} \left(1 - \frac{1}{(q - 1)^2}\right)
   \]
   (sendo $0$ quando $2 \mid Q$ e $d$ \'e \'impar).
-  \item \textbf{Converg\^encia incondicional \`a s\'erie singular $\mathfrak{S}(d)$:} com $Q_y = \prod_{q \le y} q$, para cada $d \ge 2$ par fixo e $y \to \infty$, $G_{Q_y}(d)$ decresce para a s\'erie singular de Hardy--Littlewood~\cite{hardylittlewood1923} $\mathfrak{S}(d) = 2 C_2 \prod_{p \mid d,\, p > 2}\frac{p-1}{p-2}$ (sem assumir a conjectura dos primos g\^emeos), com erro relativo exato $\ln(G_{Q_y}(d)/\mathfrak{S}(d)) \sim \frac{1}{y\ln y}$. Para $d$ par vari\'avel, a converg\^encia relativa \'e uniforme nas fam\'ilias com $\ln d = o(y\ln y)$.
+  \item \textbf{Converg\^encia incondicional \`a s\'erie singular $\mathfrak{S}(d)$:} com $Q_y = \prod_{q \le y} q$, para cada $d \ge 2$ par fixo e $y \to \infty$, $G_{Q_y}(d)$ decresce, a partir de $y\ge P^+(d)$ (maior fator primo de $d$), para a s\'erie singular de Hardy--Littlewood~\cite{hardylittlewood1923} $\mathfrak{S}(d) = 2 C_2 \prod_{p \mid d,\, p > 2}\frac{p-1}{p-2}$ (sem assumir a conjectura dos primos g\^emeos), com erro relativo exato $\ln(G_{Q_y}(d)/\mathfrak{S}(d)) \sim \frac{1}{y\ln y}$. Para $d$ par vari\'avel, a converg\^encia relativa \'e uniforme nas fam\'ilias com $\ln d = o(y\ln y)$.
   \item \textbf{Desvio de Buchstab na transfer\^encia global--local:} em $I = (X, 2X]$ com corte $y = X^\alpha$ ($0 < \alpha < 1$, $u = 1/\alpha$ fixo), a densidade local $\rho_{\mathrm{loc}} = \frac{\Phi(2X, y) - \Phi(X, y)}{X}$ satisfaz $\frac{\rho_{\mathrm{loc}}}{\rho_{Q_y}} \to e^\gamma \omega(u)$ (teorema de Buchstab~\cite{buchstab1937,gorodetsky2024} e Mertens~\cite{mertens1874}), onde $\omega$ \'e a fun\c{c}\~ao de Buchstab. No regime dos primos ($y = \sqrt{2X}$, $u = 2$), $\frac{\rho_{\mathrm{loc}}}{\rho_{Q_y}} \to \frac{e^\gamma}{2} \approx 0{,}890536$, e mesmo em $H = 1$ ap\'os remover o vi\'es persiste um d\'eficit irredut\'ivel de vari\^ancia:
   \[
     \frac{\Var_{\mathrm{loc}}(A_{Q_y}/\rho_{Q_y})}{E_{Q_y}(1)}
@@ -81,6 +81,12 @@ Fixado $x \bmod Q$, pelo Teorema Chin\^es dos Restos o levantamento uniforme $X 
 
 \smallskip\noindent{\footnotesize\color{ProposedText}\textit{N\'ucleo finito em Lean~4 (\texttt{IN\_PROGRESS}):} \texttt{corr\_single\_prime\_dvd}, \texttt{corr\_single\_prime\_not\_dvd}, \texttt{norm\_corr\_single\_prime\_factors}, \texttt{local\_energy\_bias\_variance} em \texttt{SieveEnergyCRT.lean}.}
 \end{proposedresult}
+\begin{proof}
+Para $q\mid Q$ as classes proibidas $0,-d$ coincidem se $q\mid d$ e s\~ao distintas nos demais casos. Dividir a propor\c{c}\~ao permitida por $(1-1/q)^2$ e multiplicar por independ\^encia (CRT) fornece o produto. Para $d$ par fixo e $y\ge P^+(d)$, a cauda logar\'itmica \'e
+$\sum_{p>y}-\ln(1-(p-1)^{-2})=\sum_{p>y}p^{-2}+O(y^{-2})\sim1/(y\ln y)$
+por soma parcial e o teorema dos n\'umeros primos. Antes desse corte pode haver aumento: $G_2(6)=2$, $G_6(6)=3$. Para $d$ vari\'avel, o ajuste nos primos $p>y$ que dividem $d$ custa $O(\sum_{p\mid d,p>y}1/p)=O(\ln d/(y\ln y))$ no logaritmo, suficiente para converg\^encia relativa. Por Buchstab, $\Phi(x,y)\sim x\omega(u)/\ln y$ para $x=X,2X$ com $\ln x/\ln y\to u>1$. Subtrair e usar $\rho_{Q_y}\sim e^{-\gamma}/\ln y$ d\'a o limite. Em $H=1$ basta a vari\^ancia de uma indicadora, $p(1-p)$, e $\omega(2)=1/2$.
+\end{proof}
+
 
 \begin{expbox}{EXP-0009}{Reprodu\c{c}\~ao Exata ($H = 30$) e Transfer\^encia Global--Local at\'e $X = 10^8$}{Verificado Informalmente}
 \textbf{(EXP-A, aritm\'etica racional exata \texttt{Fraction}):} reproduziu exatamente em $H = 30$ por enumera\c{c}\~ao peri\'odica, f\'ormula CRT e DFT (erro $\le 3{,}55\times 10^{-15}$): $E_{Q_p}(30) = 0$ para $p \in \{2, 3, 5\}$, $\frac{215}{32}$ ($p=7$), $\frac{9\,277}{640}$ ($p=11$), $\frac{2\,041\,901}{92\,160}$ ($p=13$) e $\frac{45\,519\,037}{1\,572\,864}$ ($p=17$).
@@ -178,7 +184,7 @@ $0{,}45$ ($3\,981$) & $3000$ & $341\,338{,}6$ & $\mathbf{1{,}1514}$ ($+40{,}77$)
 
 \section{Deriva Macrosc\'opica, Retifica\c{c}\~ao de \texttt{THM-0024} e Ondas Lentas}
 
-\begin{proposedresult}{THM-0024}{Teorema (Ajustes Solicitados) --- Deriva Macrosc\'opica, Proje\c{c}\~ao por Blocos e Cauda \texttt{HL\_tail}}
+\begin{proposedresult}{THM-0024}{Proposta em revis\~ao (Ajustes Solicitados) --- Deriva Macrosc\'opica, Proje\c{c}\~ao por Blocos e Cauda \texttt{HL\_tail}}
 \badgeChanges\ \emph{Mantido em \texttt{PROOF\_PROPOSED} com \texttt{reviewStatus = CHANGES\_REQUESTED} ap\'os a auditoria \texttt{SES-0034}.}
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{Proje\c{c}\~ao por blocos retificada (\texttt{SES-0034}):} para $K$ blocos de largura $W$, m\'edias $m_r$, extens\~ao nula $m_0 = m_{K+1} = 0$ e $1 \le H \le W$, a energia da proje\c{c}\~ao constante por partes $\Pi Y$ satisfaz a identidade exata

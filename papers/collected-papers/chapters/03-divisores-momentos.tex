@@ -184,7 +184,7 @@ Dado um inteiro $n \in \Zpos$ com $m = c(n)$ conhecido, a sequ\^encia dos $m$ pr
 \end{informalresult}
 
 \begin{proof}
-Os valores $M_k(n) = \sum_{i=1}^m (R_i^2)^k$ ($1 \le k \le m$) s\~ao exatamente as somas de pot\^encias de Newton das $m$ ra\'izes reais positivas $R_1^2, \ldots, R_m^2$. Pelas identidades de Newton--Girard, elas determinam univocamente os coeficientes do polin\^omio $\prod_{i=1}^m (T - R_i^2)$ e, logo, suas ra\'izes. Como $d \mapsto R_d^2 = d^2 + (n/d)^2$ \'e estritamente decrescente em $(0, \sqrt{n}]$, o menor raio quadrado determina $n$ via $\max_i R_i^2 = n^2 + 1$ (ou $n$ dado), e cada $R_i^2$ determina o par $\{d, n/d\}$ resolvendo $d^2 + (n/d)^2 = R_i^2$.
+Os valores $M_k(n) = \sum_{i=1}^m (R_i^2)^k$ ($1 \le k \le m$) s\~ao exatamente as somas de pot\^encias de Newton das $m$ ra\'izes reais positivas $R_1^2, \ldots, R_m^2$. Pelas identidades de Newton--Girard, elas determinam univocamente os coeficientes do polin\^omio $\prod_{i=1}^m (T - R_i^2)$ e, logo, suas ra\'izes. Como $d \mapsto R_d^2 = d^2 + (n/d)^2$ \'e estritamente decrescente em $(0, \sqrt{n}]$, o maior raio quadrado determina $n$ via $\max_i R_i^2 = n^2 + 1$ (ou $n$ dado), e cada $R_i^2$ determina o par $\{d, n/d\}$ resolvendo $d^2 + (n/d)^2 = R_i^2$.
 \end{proof}
 
 \begin{informalresult}{LEM-0008}{Lema --- Ponte Hiperb\'olica $H_z(n)$ entre Momentos e o Monoide de Expoentes}
@@ -221,11 +221,14 @@ Na consolida\c{c}\~ao \texttt{REV-0006}, tr\^es extens\~oes anal\'iticas da teor
 Para cada $k \ge 1$, a fun\c{c}\~ao $F_k(s)$ de \resref{THM-0007} estende-se meromorficamente a $\C$. Seus polos localizam-se em:
 \begin{itemize}[leftmargin=1.8em]
   \item $s = 2k + 1$: polo simples de res\'iduo $\zeta(2k+1)$ (proveniente de $j = 0$ e $j = k$, cada um com fator $\frac{1}{2}\zeta(2k+1)$);
-  \item $s = 2k - 2r + 1$ ($1 \le r < k/2$): polo simples de res\'iduo $\binom{k}{r}\zeta(2k - 4r + 1)$;
+  \item $s = 2k - 2r + 1$ ($1 \le r \le k$, $2r\ne k$): polo simples de res\'iduo $\binom{k}{r}\zeta(2k - 4r + 1)$;
   \item $s = k + 1$ quando $k$ \'e par ($j = k/2$): polo duplo proveniente de $\frac{1}{2}\binom{k}{k/2}\zeta(s - k)^2$;
   \item $s = k + \frac{1}{2}$: polo simples proveniente de $2^{k-1}\zeta(2s - 2k)$ com res\'iduo $2^{k-2}$.
 \end{itemize}
 \end{proposedresult}
+\begin{proof}
+Na soma finita de \resref{THM-0007}, apenas os termos de \'indices $r$ e $k-r$ podem contribuir em $2k-2r+1$ para $0\le r\le k$. Se distintos, suas metades se somam e o fator regular vale $\zeta(2k-4r+1)$, n\~ao nulo por ser o argumento um inteiro \'impar diferente de $1$ (produto de Euler ou equa\c{c}\~ao funcional). Se coincidem, sobra $\binom{k}{k/2}\zeta(s-k)^2/2$. O termo diagonal tem argumento de derivada $2$ e polo em um semi-inteiro distinto. N\~ao h\'a outras singularidades. Para $k=1$ o res\'iduo em $1$ \'e $\zeta(-1)=-1/12$.
+\end{proof}
 
 \begin{proposedresult}{THM-0011}{Teorema --- Otimalidade do Termo de Erro $O_k(X^{2k})$ em \resref{THM-0009}}
 Para todo $k \ge 1$ fixo, o erro $E_k(X) := \sum_{n \le X} M_k(n) - \frac{\zeta(2k+1)}{2k+1}X^{2k+1}$ \textbf{n\~ao} \'e $o_k(X^{2k})$ quando $X \to \infty$; mais precisamente, $\limsup_{X \to \infty} |E_k(X)| / X^{2k} \ge \frac{1}{2}$.
@@ -243,6 +246,10 @@ Quando $X \to +\infty$, a soma exponencialmente suavizada de $M_1(n)$ admite a e
 \]
 onde $\frac{\sqrt{\pi}}{4} = \frac{\Gamma(3/2)}{2}$ (proveniente do polo em $s = 3/2$ de $\zeta(2s - 2)$) e os termos em $X$ e $X^{-1}$ decorrem dos res\'iduos da transformada de Mellin inversa $\frac{1}{2\pi\ii}\int_{(c)} F_1(s)\Gamma(s)X^s\,ds$ em $s = 1$ e $s = -1$.
 \end{proposedresult}
+
+\begin{proof}
+Para $c>3$, a converg\^encia absoluta e o decaimento de $\Gamma$ permitem inverter Mellin termo a termo. Temos $F_1(s)=\zeta(s)\zeta(s-2)+\zeta(2s-2)$. Na faixa $-5/2\le\RePart(s)\le c$ e $|\ImPart(s)|\ge 2$, os fatores zeta crescem no m\'aximo polinomialmente pela equa\c{c}\~ao funcional e convexidade em faixas fixas~\cite{titchmarsh1986}. Pela f\'ormula de Stirling, $\Gamma(s)$ fornece o fator $e^{-\pi|\ImPart(s)|/2}$ al\'em de uma pot\^encia. Assim as horizontais desaparecem para $X$ fixo e a integral na reta esquerda \'e $O(X^{-5/2})$ uniformemente em $X\ge1$. Cruzam-se os polos de $F_1$ em $3,3/2,1$, com res\'iduos $\zeta(3),1/2,-1/12$. Os zeros triviais d\~ao $F_1(0)=F_1(-2)=0$, cancelando os polos de $\Gamma$ nesses pontos. Em $-1$, $F_1(-1)=\zeta(-1)\zeta(-3)=-1/1440$ e $\Gamma$ tem res\'iduo $-1$. Multiplicar por $X^s$ fornece a expans\~ao indicada.
+\end{proof}
 
 \section{A Quest\~ao de Injetividade de \texorpdfstring{$M_2(n)$}{M2(n)} e Obstru\c{c}\~oes Congruenciais}\label{sec:m2-obstrucoes}
 
