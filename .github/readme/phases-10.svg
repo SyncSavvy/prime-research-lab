@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 226" width="480" height="226" role="img" aria-labelledby="title">
+  <title id="title">Soma das fases de 10</title>
+  <defs>
+    <g id="axes" fill="none" stroke="#4c6889" stroke-width="1.5">
+      <circle r="72"/><path d="M-84 0H84M0 -84V84" stroke-dasharray="3 5"/>
+    </g>
+    <path id="arrow" d="M-2.5 0V-57H-9L0 -73 9 -57H2.5V0Z"/>
+    <g id="opposites">
+      <use href="#axes"/>
+      <use href="#arrow" fill="#76f1dd"/>
+      <use href="#arrow" transform="rotate(180)" fill="#c6a8ff"/>
+    </g>
+  </defs>
+  <rect width="480" height="226" rx="16" fill="#0d1930"/>
+  <g font-family="monospace" font-size="23">
+    <g transform="translate(116 113)">
+      <use href="#opposites"/>
+      <circle r="6" fill="#fff"/>
+    </g>
+    <text x="229" y="69" fill="#76f1dd">1 × 10 → +i</text>
+    <text x="229" y="104" fill="#c6a8ff">2 × 5 → −i</text>
+    <path d="M229 139H407" stroke="#486080"/>
+    <text x="229" y="181" font-weight="bold" font-size="29" fill="#faf9ff">R(10) = 0</text>
+  </g>
+</svg>

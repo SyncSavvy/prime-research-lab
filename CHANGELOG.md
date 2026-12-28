@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Apresentação do repositório · SES-0068 · 28/12/2026
+
+Nova capa modular e diagramas das fases no README, com navegação para o site, as provas, os experimentos e os artigos. Sem alteração dos resultados científicos.
+
 ## Reconciliação pós-merge · SES-0067 · 28/12/2026
 
 Confirmados os quatro workflows após o merge do PR #73. Atualizados memória, fila e dados editoriais. Corrigida a duplicação de INB-0045. Incluídos nota de trabalho e teste reprodutível de interfaces em QST-0009. Nenhuma alteração no registro científico.

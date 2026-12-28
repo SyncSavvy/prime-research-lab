@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Apresentação do repositório · SES-0068 · 28/12/2026
+
+O README apresenta o exemplo de 10 e 12, os caminhos de leitura e o escopo de THM-0027. A prioridade científica de SES-0067 permanece em THM-0024.
+
 ## Reconciliação pós-merge · SES-0067 · 28/12/2026
 
 O [PR #73](https://github.com/SyncSavvy/prime-research-lab/pull/73) entrou na main em de76fd0. Quatro workflows aprovados, 265 declarações Lean auditadas. A [sessão](research/sessions/2026-12-28-SES-0067.md) retoma THM-0024 com uma identidade finita proposta e teste exato. Revisar a nota antes de inferir qualquer consequência assintótica.
