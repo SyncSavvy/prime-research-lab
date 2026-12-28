@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Fases relativas · SES-0069 · 28/12/2026
+
+[Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.
+
 ## Apresentação do repositório · SES-0068 · 28/12/2026
 
 O README apresenta o exemplo de 10 e 12, os caminhos de leitura e o escopo de THM-0027. A prioridade científica de SES-0067 permanece em THM-0024.

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Fases relativas · SES-0069 · 28/12/2026
+
+[Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.
+
 ## Apresentação do repositório · SES-0068 · 28/12/2026
 
 Nova capa modular e diagramas das fases no README, com navegação para o site, as provas, os experimentos e os artigos. Sem alteração dos resultados científicos.
