@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-28T16:30:00.000Z",
-  "lastSessionId": "SES-0066",
+  "updatedAt": "2026-12-28T17:00:00.000Z",
+  "lastSessionId": "SES-0067",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -72,9 +72,62 @@
     "THM-0035",
     "EXP-0020",
     "OPN-0003",
-    "OPN-0004"
+    "OPN-0004",
+    "THM-0021",
+    "THM-0022",
+    "THM-0026",
+    "EXP-0013"
   ],
   "queue": [
+    {
+      "priority": "P0",
+      "id": "THM-0024",
+      "role": "reviewer",
+      "task": "Revisar independentemente a identidade de interfaces de SES-0067 e a cota normalizada em QST-0009. Manter CHANGES_REQUESTED.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0027",
+      "role": "reviewer",
+      "task": "Verificar antecedentes da densidade 17/64 em MathSciNet e zbMATH antes de submissão. A prova analítica permanece informal.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "INV-0009",
+      "role": "reviewer",
+      "task": "Conferir hipóteses e certificados intervalares da Parte VI até ordem 128, separando o filtro escalar.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "INV-0005",
+      "role": "reviewer",
+      "task": "Revisar THM-0013 a THM-0017, inclusive os vínculos já cadastrados de THM-0015.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0018",
+      "role": "reviewer",
+      "task": "Concluir revisão de THM-0018 a THM-0020 e LEM-0012/0013 com as ressalvas de REV-0024.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0021",
+      "role": "reviewer",
+      "task": "Avaliar elegibilidade de THM-0021 a THM-0023 após revisão aprovada, sem promoção automática.",
+      "status": "READY"
+    },
+    {
+      "priority": "P1",
+      "id": "THM-0026",
+      "role": "reviewer",
+      "task": "Revisar reconstrução, parte analítica e EXP-0013. Conferir o alcance dos lemas finitos.",
+      "status": "READY"
+    },
     {
       "priority": "P0",
       "id": "MAIN-PROTECTION",
@@ -153,32 +206,11 @@
       "status": "PENDING"
     },
     {
-      "priority": "P0",
-      "id": "INV-0005",
-      "role": "reviewer",
-      "task": "Revisar integração espectral #13 e conferir o CI da revisão reconciliada; manter estados científicos propostos até revisão independente.",
-      "status": "WAITING_REVIEW"
-    },
-    {
-      "priority": "P1",
-      "id": "THM-0015",
-      "role": "publisher",
-      "task": "Revisar ligação de THM-0015 a DEF-0008, THM-0006 e THM-0007 após integração; ligar documentação e verificar correspondência semântica.",
-      "status": "PENDING"
-    },
-    {
       "priority": "P1",
       "id": "QST-0006",
       "role": "researcher",
       "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
       "status": "READY"
-    },
-    {
-      "priority": "P1",
-      "id": "THM-0027",
-      "role": "reviewer",
-      "task": "Revisado independentemente (REV-0020 / SES-0057) com núcleo finito 100% formalizado (PhaseCancellations.lean + PhaseCancellationsBridge.lean); parte analítica 17/64 permanece informal pois Mertens/Landau–Ramanujan/Ford não existem no Mathlib v4.14.0. Sem promoção fora do escopo autorizado; a pendência é análise matemática/formal, não simples clique de aprovação humana.",
-      "status": "WAITING_REVIEW"
     }
   ],
   "blockers": [
@@ -194,14 +226,14 @@
     }
   ],
   "nextSteps": [
-    "Conferir os workflows remotos Web, Lean e LaTeX no PR #73 (feat/scientific-consistency, REV-0024 / SES-0066) e aguardar revisão humana antes de qualquer integração na main.",
+    "Revisar a proposta em research/open-problems/QST-0009/SES-0067-interfaces.md e reproduzir experiments/python/qst0009_interfaces.py. PR #73 integrado e quatro workflows da main aprovados.",
     "Manter THM-0024 em PROOF_PROPOSED/CHANGES_REQUESTED até fechar o termo cruzado do comutador [Π, T_H], a otimalidade de W* e a taxa do resíduo real R_res.",
     "Concluir verificação bibliográfica histórica em MathSciNet/zbMATH antes de reivindicar originalidade ou submeter papers/phase-cancellations/main.tex.",
     "THM-0026 e EXP-0013 permanecem propostas/em revisão; a verificação Lean cobre apenas as declarações finitas, sem promoção.",
     "Promoção restrita integrada na main via PR #70; não promover THM-0029, THM-0027 ou THM-0031–0033 fora de escopo.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
-    "Revisão independente formal dos itens ainda em PROOF_PROPOSED (THM-0010 a THM-0023, THM-0026) antes de eventual alteração de status em registry.json."
+    "Revisar THM-0010–0017 e THM-0026 (PENDING), concluir THM-0018–0020 (IN_REVIEW) e deliberar sobre THM-0021–0023 (APPROVED). Sem promoção automática."
   ],
-  "activeBranch": "feat/scientific-consistency",
-  "mainHeadCommit": "16cf9326401fff302e3b9484326cc476c801e07b"
+  "activeBranch": "research/ses-0067-reconciliacao",
+  "mainHeadCommit": "de76fd0238faa788a5e4d6f736cc33f43f078670"
 }

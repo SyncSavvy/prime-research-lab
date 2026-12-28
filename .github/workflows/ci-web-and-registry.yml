@@ -60,3 +60,4 @@ jobs:
         run: |
           npm run experiment:ts
           python3 experiments/python/divisor_and_dirichlet_exp.py
+          python3 experiments/python/qst0009_interfaces.py
