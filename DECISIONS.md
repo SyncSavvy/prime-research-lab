@@ -1,5 +1,9 @@
 # DECISIONS.md — Registro de Decisões Arquiteturais e Científicas
 
+## DEC-0039 · Consistência científica · SES-0065 · 28/12/2026
+
+O registro define os enunciados e hipóteses. Conferir versões de publicação pelo procedimento em research/PUBLICATION.md. A atualização local do manifesto exige revisão do diff e não certifica equivalência matemática.
+
 ## DEC-0001 — Stack Web: Astro Starlight + React + TypeScript + MDX + KaTeX
 - **Data:** 2026-12-12
 - **Decisão:** Adotar Astro 5 + `@astrojs/starlight` + `@astrojs/react` + `remark-math` + `rehype-katex` com `src/content.config.ts`.

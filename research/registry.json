@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:46:17.577Z",
+  "updatedAt": "2026-12-28T15:00:00.000Z",
   "items": [
     {
       "id": "DEF-0001",
@@ -3854,10 +3854,11 @@
       "title": "Geometria Intrínseca de Fubini–Study de Ψ(s,t): Negatividade, Singularidade Removível em s=1 e Limiar Isométrico",
       "domain": "analytic-number-theory",
       "researchLine": 10,
-      "statement": "Para s > 1, a métrica de Fubini–Study de Ψ(s,t) é dℓ² = V(s)(ds²/4 + dt²) com V(s) = (ln ζ)''(s) = ∑_{n≥1} Λ(n)ln(n)n^{−s} > 0, curvatura gaussiana estritamente negativa K(s) = −2(VV'' − V'²)/V³ = −2 Var_w(k ln p)/V(s) < 0, entropia H'(s) = −sV(s) e curvatura geodésica meridiana κ_g(s) = V'(s)/V(s)^{3/2}. Ademais: (1) K(s) tem singularidade removível em s = 1 com K(1) = −4; (2) um único fator de Euler (1 − p^{−s})^{−1} tem K_{p}(s) ≡ −4; (3) imersão isométrica local de revolução em ℝ³ existe se e somente se |V'(s)| ≤ V(s), isto é, s ≥ s_crit ≈ 4,009364.",
+      "statement": "Para s > 1, a métrica de Fubini–Study de Ψ(s,t) é dℓ² = V(s)(ds²/4 + dt²) com V(s) = (ln ζ)''(s) = ∑_{n≥1} Λ(n)ln(n)n^{−s} > 0, curvatura gaussiana estritamente negativa K(s) = −2(VV'' − V'²)/V³ = −2 Var_w(k ln p)/V(s) < 0, entropia H'(s) = −sV(s) e curvatura geodésica dos paralelos κ_g(s) = V'(s)/V(s)^{3/2}. Ademais: (1) K(s) tem singularidade removível em s = 1 com K(1) = −4; (2) um único fator de Euler (1 − p^{−s})^{−1} tem K_{p}(s) ≡ −4; (3) para ângulo ct, z′² = V/4 − V′²/(4c²V) ≥ 0 equivale a |V′| ≤ cV. Para c = 1, a condição pontual vale em s ≥ s_crit ≈ 4,009364. A igualdade não garante imersão em vizinhança aberta.",
       "assumptions": [
         "s > 1",
-        "Convenção dℓ² = ‖dΨ‖² − |⟨Ψ, dΨ⟩|²"
+        "Convenção dℓ² = ‖dΨ‖² − |⟨Ψ, dΨ⟩|²",
+        "No item (3), c > 0 constante e raio √V/c."
       ],
       "status": "PROOF_PROPOSED",
       "editorialStatus": "PUBLISHED",
@@ -3909,8 +3910,8 @@
         }
       ],
       "createdAt": "2026-12-14T23:20:00-03:00",
-      "updatedAt": "2026-12-14T23:20:00-03:00",
-      "revision": 1,
+      "updatedAt": "2026-12-28T15:00:00.000Z",
+      "revision": 2,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [],
       "relatedPRs": [],

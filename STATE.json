@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:46:17.573Z",
-  "lastSessionId": "SES-0064",
+  "updatedAt": "2026-12-28T16:30:00.000Z",
+  "lastSessionId": "SES-0066",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -194,15 +194,14 @@
     }
   ],
   "nextSteps": [
+    "Conferir os workflows remotos Web, Lean e LaTeX no PR #73 (feat/scientific-consistency, REV-0024 / SES-0066) e aguardar revisão humana antes de qualquer integração na main.",
+    "Manter THM-0024 em PROOF_PROPOSED/CHANGES_REQUESTED até fechar o termo cruzado do comutador [Π, T_H], a otimalidade de W* e a taxa do resíduo real R_res.",
+    "Concluir verificação bibliográfica histórica em MathSciNet/zbMATH antes de reivindicar originalidade ou submeter papers/phase-cancellations/main.tex.",
     "THM-0026 e EXP-0013 permanecem propostas/em revisão; a verificação Lean cobre apenas as declarações finitas, sem promoção.",
-    "Consolidação dos PRs #47 e #53–#56 em QST-0004, sem promoção nem nova investigação; preservar limites finitos e hipóteses.",
     "Promoção restrita integrada na main via PR #70; não promover THM-0029, THM-0027 ou THM-0031–0033 fora de escopo.",
-    "Reconciliar os PRs revisados em sequência, por autorização humana explícita, com checks obrigatórios e sem auto-merge ou mudança de proteção.",
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
-    "Revisar a inversão do canal compartilhado e estimar KL E_resto + λ + Δ = o(1) sem presumir a lei de pares. Manter HL_full separado do campo aditivo.",
-    "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009.",
-    "Reproduções REV-0022 e parecer adversarial reconciliados no PR #68; manter QST-0004/0005/0009 abertos e a taxa analítica de THM-0027 fora de certificação."
+    "Revisão independente formal dos itens ainda em PROOF_PROPOSED (THM-0010 a THM-0023, THM-0026) antes de eventual alteração de status em registry.json."
   ],
-  "activeBranch": "research/qst-0004-circulos-fases",
+  "activeBranch": "feat/scientific-consistency",
   "mainHeadCommit": "16cf9326401fff302e3b9484326cc476c801e07b"
 }

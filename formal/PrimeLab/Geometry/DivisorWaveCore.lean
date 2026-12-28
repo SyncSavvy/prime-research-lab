@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
@@ -203,5 +204,81 @@ theorem curvature_cancel_nat (a : ℕ) :
     a * (a + 2) - a * a = 2 * a := by
   have h : a * (a + 2) = a * a + 2 * a := by ring
   omega
+
+/-- Sharp zero-counting discrepancy bound for prime powers `n = p^e` (`INV-0006`):
+    with `x = (e + 1) T log(p) / π`, the exact zero count is `⌊x⌋ - ⌊x / (e + 1)⌋`
+    and its deviation from `(e / (e + 1)) x` is bounded by `e / (e + 1)`. -/
+theorem prime_pow_zero_discrepancy_bound (e : ℕ) (x : ℝ) :
+    |(((⌊x⌋ - ⌊x / ((e : ℝ) + 1)⌋ : ℤ) : ℝ)) - (e : ℝ) / ((e : ℝ) + 1) * x| ≤
+      (e : ℝ) / ((e : ℝ) + 1) := by
+  set k : ℤ := ⌊x⌋
+  set q : ℤ := ⌊x / ((e : ℝ) + 1)⌋
+  have he1 : (0 : ℝ) < (e : ℝ) + 1 := by positivity
+  have hk_le : (k : ℝ) ≤ x := Int.floor_le x
+  have hx_lt : x < (k : ℝ) + 1 := Int.lt_floor_add_one x
+  have hq_le : (q : ℝ) ≤ x / ((e : ℝ) + 1) := Int.floor_le (x / ((e : ℝ) + 1))
+  have hxq_lt : x / ((e : ℝ) + 1) < (q : ℝ) + 1 := Int.lt_floor_add_one (x / ((e : ℝ) + 1))
+  have hq_mul : ((e : ℝ) + 1) * (q : ℝ) ≤ x := by
+    have := (le_div_iff₀ he1).mp hq_le
+    linarith
+  have hq1_mul : x < ((e : ℝ) + 1) * ((q : ℝ) + 1) := by
+    have := (div_lt_iff₀ he1).mp hxq_lt
+    linarith
+  have hk_ge_int : ((e : ℤ) + 1) * q ≤ k := by
+    exact Int.le_floor.mpr (by exact_mod_cast hq_mul)
+  have hk_lt_int : k < ((e : ℤ) + 1) * (q + 1) := by
+    have h1 : (k : ℝ) < (((e : ℤ) + 1) * (q + 1) : ℤ) := by
+      push_cast
+      linarith
+    exact_mod_cast h1
+  have hk_le_int : k ≤ ((e : ℤ) + 1) * q + (e : ℤ) := by
+    have hexp : ((e : ℤ) + 1) * (q + 1) = ((e : ℤ) + 1) * q + (e : ℤ) + 1 := by ring
+    omega
+  have hr0 : (0 : ℝ) ≤ (k : ℝ) - ((e : ℝ) + 1) * (q : ℝ) := by
+    have : (((e : ℤ) + 1) * q : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk_ge_int
+    push_cast at this
+    linarith
+  have hre : (k : ℝ) - ((e : ℝ) + 1) * (q : ℝ) ≤ (e : ℝ) := by
+    have : (k : ℝ) ≤ ((((e : ℤ) + 1) * q + (e : ℤ) : ℤ) : ℝ) := by exact_mod_cast hk_le_int
+    push_cast at this
+    linarith
+  have hdiff :
+      (((k - q : ℤ) : ℝ) - (e : ℝ) / ((e : ℝ) + 1) * x) =
+        (((k : ℝ) - ((e : ℝ) + 1) * (q : ℝ)) - (e : ℝ) * (x - (k : ℝ))) / ((e : ℝ) + 1) := by
+    push_cast
+    field_simp [ne_of_gt he1]
+    ring
+  rw [hdiff, abs_le]
+  have he_nn : (0 : ℝ) ≤ (e : ℝ) := Nat.cast_nonneg e
+  constructor
+  · rw [← neg_div, div_le_div_iff_of_pos_right he1]
+    nlinarith
+  · rw [div_le_div_iff_of_pos_right he1]
+    nlinarith
+
+/-- Sharpness witness for `INV-0006`: for every prime power exponent `e` and every `q : ℕ`,
+    at `x = (e + 1) q + e` (corresponding to `T = (q + e / (e + 1)) π / log p`),
+    the zero-counting discrepancy attains `e / (e + 1)` exactly. -/
+theorem prime_pow_zero_discrepancy_attained (e q : ℕ) :
+    let x : ℝ := (((e + 1) * q + e : ℕ) : ℝ)
+    (((⌊x⌋ - ⌊x / ((e : ℝ) + 1)⌋ : ℤ) : ℝ)) - (e : ℝ) / ((e : ℝ) + 1) * x =
+      (e : ℝ) / ((e : ℝ) + 1) := by
+  intro x
+  have he1 : (0 : ℝ) < (e : ℝ) + 1 := by positivity
+  have hfl1 : ⌊x⌋ = (((e + 1) * q + e : ℕ) : ℤ) := Int.floor_natCast ((e + 1) * q + e)
+  have hfl2 : ⌊x / ((e : ℝ) + 1)⌋ = (q : ℤ) := by
+    rw [Int.floor_eq_iff]
+    dsimp only [x]
+    push_cast
+    constructor
+    · rw [le_div_iff₀ he1]
+      nlinarith
+    · rw [div_lt_iff₀ he1]
+      nlinarith
+  rw [hfl1, hfl2]
+  dsimp only [x]
+  push_cast
+  field_simp [ne_of_gt he1]
+  ring
 
 end PrimeLab.Geometry

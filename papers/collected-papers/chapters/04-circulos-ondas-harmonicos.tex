@@ -10,7 +10,7 @@
 Aprofundamentos de \resref{INV-0003} / \resref{QST-0004} (\resref{THM-0026}, desvio focal, cordas e fus\~oes),
 \resanchor{INV-0006}\texttt{INV-0006} (Ondas dos Divisores, Reticulado Espectral e Curvatura, \badgeInvest) e
 \resanchor{INV-0007}\texttt{INV-0007} (Harm\^onicos dos Momentos Geom\'etricos dos Divisores, \badgeInvest).
-M\'odulos Lean~4: \texttt{DiagonalCircles.lean} ($22$ decls.) e \texttt{DivisorWaveCore.lean} ($16$ decls.).
+M\'odulos Lean~4: \texttt{DiagonalCircles.lean} ($22$ decls.) e \texttt{DivisorWaveCore.lean} ($18$ decls.).
 \end{invbanner}
 
 Neste cap\'itulo reunimos quatro linhas estreitamente interligadas que evolu\'iram a partir da transformada hiperb\'olica $H_z(n)$ (\resref{LEM-0008}) e da geometria dos divisores (\resref{DEF-0005}): (i) a fam\'ilia de c\'irculos diagonais e sua reconstru\c{c}\~ao alg\'ebrica (\resref{THM-0026}); (ii) o desvio focal e a din\^amica de cordas, mapas de lacunas e fus\~oes; (iii) as ondas dos divisores $W_n(z) = H_{\ii z}(n)$, o reticulado de expoentes deslocados $G(m,n)$ e a curvatura espectral $B(n) = \Lambda(n)^2$ (\resref{INV-0006}); e (iv) a an\'alise harm\^onica logar\'itmica $L_k(n)$ e a reconstru\c{c}\~ao de deslocamentos por somas de Ramanujan (\resref{INV-0007}).
@@ -103,12 +103,12 @@ Na investiga\c{c}\~ao \resref{INV-0006} (auditada em \texttt{REV-0009}, com n\'u
 satisfazendo a ponte exata $\sum_{d \mid n}(d^2 + (n/d)^2)^k = n^k \sum_{j=0}^k \binom{k}{j} W_n(\ii(k-2j))$. Os principais resultados auditados em \texttt{REV-0009} (e retificados na auditoria do PR~\#68) s\~ao:
 
 \begin{enumerate}[leftmargin=1.8em]
-  \item \textbf{Janela universal e caracteriza\c{c}\~ao via $Q(n)$ (Proposi\c{c}\~ao~B):} para $n \ge 2$, ponha $Q(n) := \max_{p \mid n} p^{\nu_p(n)+1}$. Ent\~ao $4 \le Q(n) \le n^2$ (com m\'inimo $4$ em $n = 2$, dando a janela m\'inima $T_0 = \frac{\pi}{2\ln 2}$), e $Q(n) = n^2 \iff n \in \PP$ (formalizado em \texttt{DivisorWaveCore.lean}: \texttt{prime\_pow\_succ\_le\_sq}, \texttt{prime\_pow\_succ\_eq\_sq\_iff}). Para $n = 1$, $W_1(t) \equiv 1$ tem conjunto de zeros vazio.
-  \item \textbf{Contagem de zeros e cota estrita de discrep\^ancia:} o n\'umero $N_n(T)$ de zeros positivos de $W_n(t)$ em $(0, T]$ satisfaz a cota fina (provada na auditoria \texttt{REV-0022} / PR~\#68):
+  \item \textbf{Janela universal e caracteriza\c{c}\~ao via $Q(n)$ (Proposi\c{c}\~ao~B):} para $n \ge 2$, ponha $Q(n) := \max_{p \mid n} p^{\nu_p(n)+1}$. Ent\~ao $4 \le Q(n) \le n^2$ (com m\'inimo $4$ em $n = 2$, dando a janela m\'inima $T_0 = \frac{\pi}{2\ln 2}$), e $Q(n) = n^2 \iff n \in \PP$ (formalizado em \texttt{DivisorWaveCore.lean}: \texttt{prime\_pow\_succ\_le\_sq}, \texttt{prime\_pow\_succ\_eq\_sq\_iff}). Ademais, o conjunto exato dos zeros positivos de $W_n$ em $(0, T_0]$ determina univocamente $n$ (para $n = 1$, $W_1(t) \equiv 1$ tem conjunto de zeros vazio).
+  \item \textbf{Contagem de zeros, discrep\^ancia e classifica\c{c}\~ao completa das igualdades:} para $n \ge 2$, $N_n(T)$ conta os zeros positivos de $W_n$ em $(0, T]$. Vale
   \[
-    \left|N_n(T) - \frac{T \ln n}{\pi}\right| < \sum_{p^e \parallel n} \frac{e}{e + 1} < \omega(n)
+    \left|N_n(T) - \frac{T \ln n}{\pi}\right| \le \sum_{p^e \parallel n} \frac{e}{e + 1} < \omega(n).
   \]
-  (pois $\{v\} - \{(e+1)v\} \in (-\frac{e}{e+1}, \frac{e}{e+1}]$), reduzindo-se a $\frac{1}{2}\omega(n)$ para $n$ livre de quadrados.
+  A igualdade no primeiro sinal ocorre \textbf{se e somente se} $\omega(n) = 1$ ($n = p^e$, $e \ge 1$) e $T = \bigl(m + \frac{e}{e+1}\bigr)\frac{\pi}{\ln p}$ para algum $m \in \N$ (menor testemunha: $n = 2$, $T = \frac{\pi}{2\ln 2}$, discrep\^ancia $+\frac{1}{2}$; cota e atingimento formalizados em \texttt{DivisorWaveCore.lean}: \texttt{prime\_pow\_zero\_discrepancy\_bound}, \texttt{prime\_pow\_zero\_discrepancy\_attained}). Sempre que $\omega(n) \ge 2$, a desigualdade \'e \textbf{estrita} para todo $T > 0$, embora o supremo sobre $T > 0$ permane\c{c}a exatamente igual a $\sum_{p^e \parallel n}\frac{e}{e+1}$. Para $n = 1$, a discrep\^ancia \'e identicamente nula.
   \item \textbf{Interse\c{c}\~ao primitiva e parte livre de quadrados (Proposi\c{c}\~ao~E):} pondo $V_n(t) = \prod_{p^e \parallel n} 2\cos(e t \ln p)$, a equa\c{c}\~ao diofantina dos zeros $2ek = (e+1)(2j+1)$ n\~ao tem solu\c{c}\~ao para $e$ par e reproduz exatamente os zeros de $W_p$ para $e$ \'impar (formalizado em \texttt{grid\_no\_sol\_of\_even}, \texttt{grid\_sol\_of\_odd}), dando $Z(W_n) \cap Z(V_n) = Z(W_{s(n)})$ onde $s(n) = \prod_{\nu_p(n)\text{ \'impar}} p$.
   \item \textbf{Reticulado distributivo de expoentes deslocados (Proposi\c{c}\~oes~F, G e~I):} o transporte $\nu_p(n) \mapsto \nu_p(n) + 1$ induz uma ordem parcial $\preceq$ com \'infimo $G(m, n) := \prod_p p^{\mdc(\nu_p(m)+1, \nu_p(n)+1) - 1}$ e supremo $J(m, n) := \prod_p p^{\mmc(\nu_p(m)+1, \nu_p(n)+1) - 1}$, satisfazendo $G(m, n) \mid \mdc(m, n)$ (contraexemplo estrito m\'inimo: $G(2, 4) = 1 < 2$) e $\max_{n \ge 1} G(n, n+h) = h$ para todo $h \ge 1$ (atingido em $n = h$ se $h$ \'impar e em $n = 2^e(2^{e+1}-1)$ se $h = 2^e$, formalizado em \texttt{DivisorWaveCore.lean}).
   \item \textbf{Vari\^ancias e curvatura espectral $B(n) = \Lambda(n)^2$:} a vari\^ancia uniforme ordenada dos \^angulos $t(d)$ vale $V_{\mathrm{ord}}(n) = \sum_{p^e \parallel n} \frac{e(e+2)}{3}(\ln p)^2$ (da identidade inteira $3\sum_{j=0}^e (e - 2j)^2 = e(e+1)(e+2)$, formalizada em \texttt{three\_mul\_sum\_sq\_centered}), enquanto a vari\^ancia sobre pares coprimos vale $V^*(n) = \sum_{p^e \parallel n} e^2 (\ln p)^2$. A combina\c{c}\~ao linear cancela exatamente $e^2$:
@@ -118,29 +118,87 @@ satisfazendo a ponte exata $\sum_{d \mid n}(d^2 + (n/d)^2)^k = n^k \sum_{j=0}^k 
     B(n) := (\mu * A)(n) = \Lambda(n)^2
   \]
   (cancelamento inteiro formalizado em \texttt{curvature\_cancel\_nat}). Note-se a distin\c{c}\~ao anal\'itica cr\'itica (\texttt{REV-0009}): a s\'erie $\sum_{n \ge 1} B(n) n^{-s} = \sum_{p,\, k \ge 1} (\ln p)^2 p^{-ks}$ difere de $(\ln\zeta)''(s) = \sum_{n \ge 1} \Lambda(n)\ln(n)\, n^{-s}$ por um termo de pot\^encias $k \ge 2$ que converge absolutamente em $\RePart(s) > 1/2$.
-  \item \textbf{Obstru\c{c}\~ao ao crivo modular finito de \resref{QST-0005}:} para qualquer lista finita de m\'odulos de produto $L$, escolhendo um primo $q$ com $\mdc(q, L) = 1$ e um m\'ultiplo conveniente $e = 2k L \varphi(L)$, a pot\^encia $n = q^e$ satisfaz todas as congru\^encias locais m\'odulo $L$ de $M_2(n) \equiv (1+r^2)^2 \pmod L$, demonstrando que \textbf{nenhuma lista finita fixa de m\'odulos} pode decidir a injetividade de $M_2$.
+  \item \textbf{Obstru\c{c}\~ao ao crivo modular finito de \resref{QST-0005}:} para qualquer lista finita de m\'odulos positivos, tomando $L$ igual ao $\mmc$ da lista e de $32$, qualquer primo $q \nmid L$ e $e = 2k L \varphi(L)$ ($k \ge 1$), o quadrado \'impar $n = q^e$ satisfaz $c(n) \equiv 1 \pmod 8$ e $M_2(n) \equiv 4 = (1 + 1^2)^2 \pmod L$, demonstrando que \textbf{nenhuma lista finita fixa de m\'odulos} pode decidir a injetividade de $M_2$.
 \end{enumerate}
+
+\begin{proof}[Demonstra\c{c}\~ao completa dos itens~(1)--(6) de \resref{INV-0006}]
+\textbf{(1)} Para qualquer primo $p \mid n$ com $e = \nu_p(n) \ge 1$, tem-se $p^e \le n$ e $p \le n$, logo $p^{e+1} \le n^2$. O m\'inimo ocorre em $p = 2, e = 1$ ($p^{e+1} = 4$). Se $n$ \'e composto, ent\~ao ou $p < n$ (dando $p^{e+1} \le np < n^2$) ou $n = p^e$ com $e \ge 2$ (dando $p^{e+1} \le p^{2e-1} < n^2$); reciprocamente, se $n = p$ \'e primo, $Q(p) = p^2$. Na fatoriza\c{c}\~ao de $W_n(t)$, os zeros positivos do fator $p^e \parallel n$ s\~ao $t_{p,k} = \frac{k\pi}{(e+1)\ln p}$ com $k \ge 1$ e $(e+1)\nmid k$; em particular, o menor deles \'e $t_{p,1} = \frac{\pi}{\ln(p^{e+1})} \le \frac{\pi}{\ln 4} = T_0$. Duas fam\'ilias de primos distintos $p \neq q$ n\~ao compartilham zeros nem possuem raz\~ao racional entre zeros (pois $r\ln p = s\ln q$ com $r, s \in \Zpos$ contradiz \resref{THM-0001}). Iterando a extra\c{c}\~ao do menor zero restante $t$ na janela $(0, T_0]$, obt\'em-se $m = e^{\pi/t} = p^{e+1}$, cujo maior expoente perfeito $b \ge 2$ recupera unicamente $p = m^{1/b}$ e $e = b - 1$; removem-se os m\'ultiplos inteiros de $t$ e repete-se at\'e esgotar o conjunto.
+
+\textbf{(2)} Para $p^e \parallel n$, ponha $v := T\ln p/\pi > 0$. Os zeros positivos do fator $p^e$ em $(0, T]$ correspondem a $1 \le k \le \lfloor(e+1)v\rfloor$ com $(e+1)\nmid k$. Como o n\'umero de m\'ultiplos de $e+1$ nesse intervalo \'e $\lfloor \lfloor(e+1)v\rfloor/(e+1)\rfloor = \lfloor v\rfloor$, tem-se exatamente $N_{p^e}(T) = \lfloor(e+1)v\rfloor - \lfloor v\rfloor$. Escrevendo $v = m + u$ com $m = \lfloor v\rfloor \in \N$ e $u = \{v\} \in [0, 1)$, e pondo $j := \lfloor(e+1)u\rfloor \in \{0, \ldots, e\}$ (de modo que $\frac{j}{e+1} \le u < \frac{j+1}{e+1}$), obtemos:
+\[
+  \Delta_{p^e}(T) := N_{p^e}(T) - ev = j - eu \in \left(\frac{j - e}{e+1},\; \frac{j}{e+1}\right] \subseteq \left(-\frac{e}{e+1},\; \frac{e}{e+1}\right].
+\]
+A cota inferior \'e sempre estrita, enquanto a igualdade superior $\Delta_{p^e}(T) = \frac{e}{e+1}$ ocorre se e somente se $j = e$ e $u = \frac{e}{e+1}$, isto \'e, $T = (m + \frac{e}{e+1})\frac{\pi}{\ln p}$. Como primos distintos n\~ao compartilham zeros positivos, $N_n(T) = \sum_{p^e \parallel n} N_{p^e}(T)$ e $N_n(T) - \frac{T\ln n}{\pi} = \sum_{p^e \parallel n}\Delta_{p^e}(T)$, donde segue a cota $\le \sum_{p^e \parallel n}\frac{e}{e+1} < \omega(n)$. Se $\omega(n) = 1$, a igualdade ocorre exatamente nos $T$ indicados (em $n = 2, m = 0$, $T = \frac{\pi}{2\ln 2}$ d\'a $1 - \frac{1}{2} = \frac{1}{2}$). Se $\omega(n) \ge 2$ com primos distintos $p, q \mid n$, a igualdade simult\^anea exigiria $\frac{T\ln p}{\pi}, \frac{T\ln q}{\pi} \in \Q_{>0}$, for\c{c}ando $\ln p / \ln q \in \Q_{>0}$, absurdo por \resref{THM-0001}; contudo, pela independ\^encia linear sobre $\Q$ de $\{\ln p : p \mid n\}$ e pelo teorema de aproxima\c{c}\~ao diofantina de Kronecker, as partes fracion\'arias $(\{T\ln p/\pi\})_{p \mid n}$ aproximam arbitrariamente $\bigl(\frac{e_p}{e_p+1}\bigr)_{p\mid n}$ por cima, mantendo o supremo igual a $\sum_{p^e \parallel n}\frac{e}{e+1}$. (No intervalo aberto $(0, T)$, a inclus\~ao da fronteira inverte o intervalo para $[-\frac{e}{e+1}, \frac{e}{e+1})$.)
+
+\textbf{(3)} Na escala $u = t\ln p/\pi$, os zeros positivos de $W_{p^e}$ s\~ao $k/(e+1)$ ($(e+1)\nmid k$) e os de $2\cos(et\ln p)$ s\~ao $(2j+1)/(2e)$. Igualando-os obt\'em-se $2ek = (e+1)(2j+1)$. Para $e$ par, o lado esquerdo \'e par e o direito \'e \'impar (sem solu\c{c}\~ao). Para $e = 2m + 1$ \'impar, divide-se por $2$: $(2m+1)k = (m+1)(2j+1)$; como $\mdc(2m+1, m+1) = 1$, tem-se $k = (m+1)\ell$, e $(2m+2)\nmid k \iff \ell$ \'impar, dando exatamente $u = \ell/2$ (os zeros de $W_p$). Como fam\'ilias de primos distintos s\~ao disjuntas, $Z(W_n) \cap Z(V_n) = Z(W_{s(n)})$.
+
+\textbf{(4)} A bije\c{c}\~ao $n \mapsto (\nu_p(n)+1)_p \in \Zpos^{(\PP)}$ transporta a divisibilidade coordenada a coordenada (reticulado distributivo) para $\preceq$, gerando $G$ como \'infimo e $J$ como supremo. Como $\mdc(a+1, b+1) - 1 \le \min(a, b)$ para quaisquer $a, b \in \N$, segue $G(m, n) \mid \mdc(m, n)$ (com desigualdade estrita em $G(2,4) = 2^{\mdc(2,3)-1} = 1 < 2$). Em particular $G(n, n+h) \mid \mdc(n, n+h) \mid h \implies G(n, n+h) \le h$. O valor $h$ \'e atingido por $n = h$ quando $h$ \'e \'impar ($\nu_p(2h) = \nu_p(h)$ para todo $p \mid h$), por $n = 2^e(2^{e+1}-1)$ quando $h = 2^e$ ($\nu_2(n) = e$, $\nu_2(n+h) = 2e+1$, $\mdc(e+1, 2e+2)-1 = e$), e para $h = 2^e h_0$ ($h_0$ \'impar) geral via Teorema Chin\^es dos Restos impondo $n \equiv 2^e(2^{e+1}-1) \pmod{2^{2e+2}}$ e $n \equiv h_0 \pmod{p^{\nu_p(h_0)+1}}$ para cada primo \'impar $p \mid h_0$.
+
+\textbf{(5)} Para $n = \prod p^e$, os expoentes $0 \le j_p \le e$ de um divisor uniforme $d \mid n$ s\~ao vari\'aveis aleat\'orias independentes de m\'edia $e/2$, logo $t(d) = \sum_{p^e \parallel n}(e - 2j_p)\ln p$ tem m\'edia zero e vari\^ancia aditiva $V_{\mathrm{ord}}(n) = \sum_{p^e \parallel n} \frac{1}{e+1}\sum_{j=0}^e (e-2j)^2 (\ln p)^2$. Por indu\c{c}\~ao em $e$, $3\sum_{j=0}^e (e-2j)^2 = e(e+1)(e+2)$, donde $V_{\mathrm{ord}}(n) = \sum_{p^e \parallel n}\frac{e(e+2)}{3}(\ln p)^2$. Nos pares coprimos, cada $j_p$ assume apenas $\{0, e\}$ com probabilidade $1/2$, dando vari\^ancia $V^*(n) = \sum_{p^e \parallel n} e^2(\ln p)^2$. Portanto $(3V_{\mathrm{ord}}(n) - V^*(n))/2 = \sum_{p^e \parallel n} e(\ln p)^2 = \sum_{d \mid n}\Lambda(d)^2$, e a invers\~ao de M\"obius produz $B(n) = \Lambda(n)^2$.
+
+\textbf{(6)} Fixada qualquer lista finita de m\'odulos, tome $L$ igual ao $\mmc$ deles e de $32$, escolha um primo $q \nmid L$ e ponha $e = 2kL\varphi(L)$, $n = q^e$. Ent\~ao $n$ \'e quadrado \'impar com $c(n) = 1 + e/2 = 1 + kL\varphi(L) \equiv 1 \pmod 8$ (pois $32 \mid L$). Pelo teorema de Euler, $q^{\varphi(L)} \equiv 1 \pmod L$, logo a sequ\^encia $j \mapsto q^{4j} \bmod L$ tem per\'iodo divisor de $\varphi(L)$. Os primeiros $e = 2kL\varphi(L)$ termos de $\sigma_4(q^e) = \sum_{j=0}^e q^{4j}$ formam $2kL$ blocos id\^enticos de soma m\'ultipla de $L$, restando apenas $q^{4e} \equiv 1 \pmod L$. Por \resref{THM-0006}, $M_2(q^e) = \sigma_4(q^e) + (\tau(q^e)+2)q^{2e} = \sum_{j=0}^e q^{4j} + (e+3)q^{2e} \equiv 1 + 3\cdot 1 = 4 = (1 + 1^2)^2 \pmod L$, com $1 \in (\Z/L\Z)^\times$, burlando todos os m\'odulos da lista simultaneamente.
+\end{proof}
 
 \section{Harm\^onicos dos Momentos Geom\'etricos e Somas de Ramanujan (\texttt{INV-0007})}
 
-Enquanto \resref{INV-0006} fixa $n$ e varia o par\^ametro cont\'inuo $t$, a investiga\c{c}\~ao \resref{INV-0007} (\badgeInvest, sem revis\~ao independente conclu\'ida nem Lean) fixa um per\'iodo inteiro $q \ge 2$ e mede a m\'edia harm\^onica do excesso logar\'itmico de $M_k(n)$ ao longo de $n$:
+Enquanto \resref{INV-0006} fixa $n$ e varia o par\^ametro cont\'inuo $t$, a investiga\c{c}\~ao \resref{INV-0007} (\badgeInvest, n\'ucleo anal\'itico demonstrado abaixo, ainda sem formaliza\c{c}\~ao Lean nem avalia\c{c}\~ao bibliogr\'afica definitiva de originalidade) fixa um per\'iodo inteiro $q \ge 2$ e mede a m\'edia harm\^onica do excesso logar\'itmico de $M_k(n)$ ao longo de $n$:
 \begin{align*}
   \Delta_k(n) &:= \sqrt{M_k(n)^{1/k} - 1} - n \ge 0,
   \qquad
   L_k(n) := \ln\!\left(1 + \frac{\Delta_k(n)}{n}\right),\\
   A_k(q) &:= \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} L_k(n)\cos\!\left(\frac{2\pi n}{q}\right).
 \end{align*}
-Pela cota som\'avel $\left|2k L_k(n) - \ln S_{2k}(n)\right| \le \frac{(2^{k-1}-1)\tau(n) + k}{n^2} + \frac{2^{k-1}I_\square(n)}{n^k}$ (onde $S_s(n) = \sum_{d\mid n} d^{-s}$), a fatora\c{c}\~ao telesc\'opica $\ln S_s(n) = \sum_{p^j \mid n} b_s(p^j)$ (com $b_s(p^j) = \ln(1 + p^{-sj}/S_s(p^{j-1}))$) transforma o produto multiplicativo em soma sobre pot\^encias de primos. Por ortogonalidade de ra\'izes da unidade (expans\~oes de Ramanujan~\cite{coppola2025}):
-\[
-  2k A_k(q) = \sum_{q \mid p^j} \frac{b_{2k}(p^j)}{p^j},
-  \qquad
-  R_k^{\mathrm{harm}}(q) := \frac{2k q A_k(q)}{\ln(1 + q^{-2k})}.
-\]
-Dessa identidade decorre a tricotomia proposta: (i) $R_k^{\mathrm{harm}}(q) = 0$ se $\omega(q) \ge 2$ (explicando por que a oscila\c{c}\~ao de per\'iodo $6$ se anula enquanto a de per\'iodo $8$ persiste); (ii) $R_k^{\mathrm{harm}}(p) > 1$ para $p \in \PP$; e (iii) $\frac{3}{4} < R_k^{\mathrm{harm}}(p^a) < 1 - \frac{1}{10 q^k}$ para pot\^encias $p^a$ ($a \ge 2$).
+Escreva $s := 2k$, $S_s(n) := \sum_{d \mid n} d^{-s}$ e $b_s(p^j) := \ln\!\bigl(1 + p^{-sj}/S_s(p^{j-1})\bigr)$ para primo $p$ e $j \ge 1$. Ent\~ao valem rigorosamente:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Redu\c{c}\~ao logar\'itmica som\'avel:} para todos $n, k \ge 1$,
+  \[
+    \left|2k L_k(n) - \ln S_{2k}(n)\right| \le \frac{(2^{k-1}-1)\tau(n) + k}{n^2} + \frac{2^{k-1}I_\square(n)}{n^k}.
+  \]
+  \item \textbf{F\'ormula de Fourier e tricotomia de $R_k^{\mathrm{harm}}(q)$:} o limite $A_k(q)$ existe para todo $q \ge 2$ e satisfaz
+  \[
+    2k A_k(q) = \sum_{q \mid p^j} \frac{b_{2k}(p^j)}{p^j},
+    \qquad
+    R_k^{\mathrm{harm}}(q) := \frac{2k q A_k(q)}{\ln(1 + q^{-2k})},
+  \]
+  obedecendo \`a tricotomia exata: (i) $R_k^{\mathrm{harm}}(q) = 0$ se $\omega(q) \ge 2$; (ii) $R_k^{\mathrm{harm}}(p) > 1$ para todo $p \in \PP$; e (iii) $\frac{3}{4} < R_k^{\mathrm{harm}}(p^a) < 1 - \frac{1}{10 q^k}$ para toda pot\^encia pr\'opria $q = p^a$ ($a \ge 2$).
+  \item \textbf{Cota de janela triangular finita ($k = 2$):} definindo $T_H := \frac{1}{H^2}\sum_{u=0}^{H-1}\sum_{v=0}^{H-1} 4 L_2(H + u + v)\cos\!\bigl(\frac{2\pi(H+u+v)}{q}\bigr)$, vale para todos $H \ge 1$ e $q \ge 2$:
+  \[
+    \left|T_H - 4 A_2(q)\right| \le \frac{3\bigl(5 + \ln(3H)\bigr) + q^2/4}{H^2}.
+  \]
+  \item \textbf{Detector de fase por somas de Ramanujan (\texttt{SES-0018}):} para $q = p^a$ e um sinal deslocado $L_k(n+h)$ ($h \ge 1$), a correla\c{c}\~ao com a soma de Ramanujan normalizada~\cite{coppola2025}
+  \[
+    K_q(x) := \frac{1}{\varphi(q)}\sum_{\substack{1 \le r \le q \\ \mdc(r,q)=1}} e^{2\pi\ii r x / q}
+    = \frac{p\,\ind{q \mid x} - \ind{q/p \mid x}}{p - 1}
+  \]
+  converge em m\'edia para $A_k(q) K_q(t - h)$ (m\'aximo \'unico em $t \equiv h \pmod q$), exibindo em $t = 0$ o detector de tr\^es n\'iveis $K_{p^a}(h) \in \{1, -\frac{1}{p-1}, 0\}$ (primeiro n\'ivel negativo exatamente em $a = \nu_p(h) + 1$). Na janela triangular com $1 \le h \le H$, o erro sobre $4q^5 L_2(n+h) K_q(n+t)$ \'e limitado por $E_q = \frac{q^5}{H^2}[4(5+\ln(4H)) + q^2/4]$, certificando o pico quando $E_q < 15/32$.
+\end{enumerate}
 
-Na continua\c{c}\~ao proposta em \texttt{SES-0018}, dado um sinal deslocado $L_k(n + h)$ com $h \ge 1$ desconhecido, a correla\c{c}\~ao com a soma de Ramanujan normalizada para $q = p^a$,
+\begin{proof}[Demonstra\c{c}\~ao completa dos itens~(1)--(4) de \resref{INV-0007}]
+\textbf{(1)} Por \resref{THM-0006}, dividindo por $n^s = n^{2k}$, os termos extremos $j \in \{0, k\}$ produzem exatamente $S_s(n) = \sum_{d \mid n} d^{-s}$. Para cada $1 \le j \le k-1$ e todo par $ab = n$, tem-se $a^{2j}b^{2(k-j)}/n^{2k} = (a/n)^{2j}(b/n)^{2(k-j)} = a^{-2(k-j)}b^{-2j} \le (ab)^{-2} = n^{-2}$ (pois $j \ge 1$ e $k-j \ge 1$). Como $\frac{1}{2}\sum_{j=1}^{k-1}\binom{k}{j} = 2^{k-1} - 1$ e o termo diagonal vale $\frac{1}{2}(2n)^k I_\square(n)/n^{2k} = 2^{k-1}I_\square(n)/n^k$, obtemos:
 \[
-  K_q(x) := \frac{1}{\varphi(q)}\sum_{\substack{1 \le r \le q \\ \mdc(r,q)=1}} e^{2\pi\ii r x / q}
-  = \frac{p\,\ind{q \mid x} - \ind{q/p \mid x}}{p - 1},
+  0 \le \frac{M_k(n)}{n^s} - S_s(n) \le \frac{(2^{k-1}-1)\tau(n)}{n^2} + \frac{2^{k-1}I_\square(n)}{n^k}.
 \]
-converge para $A_k(q) K_q(t - h)$ (m\'aximo \'unico em $t \equiv h \pmod q$) e, fixando $t = 0$ e variando $a = 1, 2, \ldots$, exibe o detector de tr\^es n\'iveis $K_{p^a}(h) \in \{1, -\frac{1}{p-1}, 0\}$, no qual o primeiro n\'ivel negativo identifica exatamente $\nu_p(h) + 1$. Em janelas triangulares de $H = 60\,000$ sobre os seis per\'iodos $\{16, 9, 5, 7, 11, 13\}$ ($\mmc = 720\,720$), \texttt{phase\_recovery.py} reconstruiu corretamente todos os $60\,000$ deslocamentos (erro m\'aximo $0{,}0454$, margem m\'inima $0{,}9678$). Enfatiza-se que o procedimento exige m\'ultiplas medi\c{c}\~oes de $M_2(n+h)$ e n\~ao constitui atalho para fatorar um inteiro isolado.
+Por outro lado, $1 + \Delta_k(n)/n = \sqrt{M_k(n)^{1/k} - 1}/n$, donde $2k L_k(n) = \ln(M_k(n)/n^s) + k\ln(1 - M_k(n)^{-1/k})$. Como $M_k(n) \ge (n^2+1)^k \implies M_k(n)^{-1/k} \le (n^2+1)^{-1}$, temos $0 \le -k\ln(1 - M_k(n)^{-1/k}) \le k\ln(1 + n^{-2}) \le k/n^2$. Como $\ln'(u) = 1/u \le 1$ para $u \ge 1$ e $M_k(n)/n^s \ge S_s(n) \ge 1$, a desigualdade do valor m\'edio d\'a $|\ln(M_k(n)/n^s) - \ln S_s(n)| \le M_k(n)/n^s - S_s(n)$. A desigualdade triangular conclui (1). Note-se que a cota \'e som\'avel em $n \ge 1$ para todo $k \ge 1$: $\sum \tau(n)/n^2 = \zeta(2)^2 < \infty$ e $\sum I_\square(n)/n^k = \zeta(2k) < \infty$ (inclusive em $k = 1$).
+
+\textbf{(2)} Pela somabilidade de (1), a diferen\c{c}a entre $2k L_k(n)$ e $\ln S_s(n)$ contribui $O(1/N) \to 0$ na m\'edia de Ces\`aro. Pela multiplicatividade de $S_s(n) = \prod_{p^a \parallel n} S_s(p^a)$ e pela fatora\c{c}\~ao telesc\'opica $S_s(p^a) = \prod_{j=1}^a (1 + p^{-sj}/S_s(p^{j-1}))$, vale $\ln S_s(n) = \sum_{p^j \mid n} b_s(p^j)$, com $0 < b_s(p^j) \le p^{-sj}$. Como $\sum_{d = p^j} b_s(d) \le \sum_{d \ge 2} d^{-2} < \infty$, a s\'erie converge absoluta e uniformemente em $n$, permitindo trocar soma e limite $N \to \infty$. Para cada $d \ge 2$, num bloco completo de comprimento $\mmc(d, q)$, $\frac{1}{\mmc(d,q)}\sum_{n=1}^{\mmc(d,q)} \ind{d \mid n} e^{2\pi\ii n/q} = \frac{1}{d}\cdot\frac{1}{q/\mdc(d,q)}\sum_{m=1}^{q/\mdc(d,q)} e^{2\pi\ii m d/q}$, que vale $1/d$ se $q \mid d$ e $0$ caso contr\'ario (ortogonalidade de ra\'izes da unidade). Isso prova $2k A_k(q) = \sum_{q \mid p^j} b_s(p^j)/p^j$.
+\begin{itemize}[leftmargin=1.5em]
+  \item Se $\omega(q) \ge 2$, nenhuma pot\^encia de primo $p^j$ \'e m\'ultipla de $q$, logo $A_k(q) = R_k^{\mathrm{harm}}(q) = 0$.
+  \item Se $q = p$ \'e primo, o termo $j = 1$ contribui $b_s(p) = \ln(1 + p^{-s})$, dando $2kp A_k(p) = \ln(1 + p^{-s}) + \sum_{j \ge 2} b_s(p^j)/p^{j-1} > \ln(1 + p^{-s})$, donde $R_k^{\mathrm{harm}}(p) > 1$.
+  \item Se $q = p^a$ ($a \ge 2$), ponha $t := p^{-s} \le 1/4$ e $x := q^{-s} = t^a \le t^2$. O primeiro termo ($j = a$) satisfaz $b_s(p^a) = \ln(1 + x/S_s(p^{a-1})) > \frac{x}{S_s(p^{a-1}) + x} = \frac{x}{S_s(p^a)}$; usando $\ln(1 + x) < x$ e $S_s(p^a) < (1 - t)^{-1}$, obtemos $R_k^{\mathrm{harm}}(q) > 1/S_s(p^a) > 1 - t \ge 3/4$. Por cima, para todo $j \ge a \ge 2$ vale $S_s(p^{j-1}) \ge 1 + t$ e $b_s(p^j) < p^{-sj}/(1+t)$, donde
+  \[
+    2kq A_k(q) = \sum_{j=a}^{\infty}\frac{b_s(p^j)}{p^{j-a}} < \frac{x}{1+t}\sum_{m=0}^{\infty}\left(\frac{t}{p}\right)^m = \frac{x}{D},
+    \qquad D := (1+t)\!\left(1 - \frac{t}{p}\right).
+  \]
+  Como $\ln(1+x) > \frac{x}{1+x}$, segue $1 - R_k^{\mathrm{harm}}(q) > 1 - \frac{1+x}{D} = \frac{D - 1 - x}{D}$. Usando $p \ge 2 \implies D = 1 + t(1 - 1/p) - t^2/p \ge 1 + \frac{t(1-t)}{2}$ e $D < 1 + t$, com $x \le t^2$ e $t \le 1/4$:
+  \[
+    1 - R_k^{\mathrm{harm}}(q) > \frac{t(1-t)/2 - t^2}{1+t} = \frac{t(1 - 3t)}{2(1+t)} \ge \frac{t}{10} \ge \frac{q^{-k}}{10},
+  \]
+  pois $\frac{1-3t}{2(1+t)}$ decresce em $(0, 1/4]$ atingindo exatamente $\frac{1}{10}$ em $t = 1/4$, e $a \ge 2 \implies t = p^{-2k} \ge p^{-ak} = q^{-k}$.
+\end{itemize}
+
+\textbf{(3)} Para $k = 2$ ($s = 4$), a cota (1) d\'a $|4 L_2(n) - \ln S_4(n)| \le (\tau(n) + 4)/n^2$. Na janela triangular $n = H + u + v$ ($0 \le u, v \le H-1$), todo inteiro $n \in [H, 3H-2]$ recebe peso $\le 1/H$, logo a troca de $4 L_2$ por $\ln S_4$ custa no m\'aximo $\frac{1}{H^3}\sum_{n \le 3H}(\tau(n) + 4) \le \frac{1}{H^3}\bigl(3H(1+\ln(3H)) + 12H\bigr) = \frac{3(5+\ln(3H))}{H^2}$ (usando $\sum_{n \le X}\tau(n) = \sum_{a \le X}\lfloor X/a\rfloor \le X(1+\ln X)$). Expandindo $\ind{d \mid n} = \frac{1}{d}\sum_{r=0}^{d-1} e^{2\pi\ii r n/d}$ e multiplicando por $e^{-2\pi\ii n/q}$: os termos com $\alpha = \frac{r}{d} - \frac{1}{q} \in \Z$ somam exatamente $4 A_2(q)$; para qualquer $\alpha \notin \Z$, a dist\^ancia aos inteiros cumpre $\|\alpha\| \ge \frac{1}{dq}$, donde $|\sin(\pi\alpha)| \ge 2\|\alpha\| \ge \frac{2}{dq}$ e a m\'edia triangular fatora-se como $\left|\frac{1}{H}\sum_{u=0}^{H-1} e^{2\pi\ii\alpha u}\right|^2 \le \frac{1}{H^2\sin^2(\pi\alpha)} \le \frac{d^2 q^2}{4H^2}$. Promediando em $r$ e somando sobre todas as pot\^encias primas $d = p^j \ge 2$ (usando $b_4(d) \le d^{-4}$ e $\sum_{d = p^j \ge 2} d^{-2} < \zeta(2) - 1 < 1$), o erro harm\^onico \'e no m\'aximo $\frac{q^2}{4H^2}$, provando (3).
+
+\textbf{(4)} Como $L_k(n)$ \'e limitado, deslocar o \'indice $n \mapsto n + h$ (para $h$ fixo) altera a m\'edia de Ces\`aro por $O(h/N) \to 0$, dando $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N L_k(n+h) e^{2\pi\ii rn/q} = A_k(q) e^{-2\pi\ii rh/q}$ para todo $\mdc(r, q) = 1$ (pois $q \mid rd \iff q \mid d$). Subtraindo da soma de todas as ra\'izes $q$-\'esimas ($q\ind{q\mid x}$) a parcela dos m\'ultiplos de $p$ ($(q/p)\ind{q/p\mid x}$) e dividindo por $\varphi(p^a) = p^{a-1}(p-1)$, resulta $K_{p^a}(x) = \frac{p\ind{p^a \mid x} - \ind{p^{a-1} \mid x}}{p-1}$, cuja avalia\c{c}\~ao em $x = h$ produz diretamente os tr\^es n\'iveis $1$ ($a \le \nu_p(h)$), $-\frac{1}{p-1}$ ($a = \nu_p(h)+1$) e $0$ ($a > \nu_p(h)+1$). Na janela triangular com $1 \le h \le H$, tem-se $H \le n+h < 4H$ e $|K_q| \le 1$, substituindo $3H$ por $4H$ na estimativa (3) (fator $4(5+\ln(4H))$) e multiplicando por $q^5$; como $4q^5 A_2(q) \ge q^4 b_4(q) > 1/S_4(q) > 1 - p^{-4} \ge 15/16$ enquanto todos os demais valores de $K_q$ s\~ao $\le 0$, $E_q < 15/32$ separa estritamente o pico \'unico $t \equiv h \pmod q$.
+\end{proof}
+
+Em janelas triangulares de $H = 60\,000$ sobre os seis per\'iodos $\{16, 9, 5, 7, 11, 13\}$ ($\mmc = 720\,720$), \texttt{phase\_recovery.py} reconstruiu corretamente todos os $60\,000$ deslocamentos (erro m\'aximo $0{,}0454$, margem m\'inima $0{,}9678$). Enfatiza-se que o procedimento exige m\'ultiplas medi\c{c}\~oes de $M_2(n+h)$, n\~ao constitui atalho para fatorar um inteiro isolado e mant\'em em aberto a otimiza\c{c}\~ao do n\'umero de medi\c{c}\~oes sob ru\'ido e a formaliza\c{c}\~ao em Lean~4.

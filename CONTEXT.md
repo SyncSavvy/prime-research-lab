@@ -1,5 +1,13 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Segunda rodada de consistência científica · SES-0066 · REV-0024 · 28/12/2026
+
+Revisão adversarial independente ([`REV-0024`](research/reviews/2026-12-28-REV-0024.md), [`SES-0066`](research/sessions/2026-12-28-SES-0066.md)) sobre o PR #73 (`feat/scientific-consistency`, base `2be07bd`): confirmadas todas as 8 correções de `SES-0065`, aplicadas 7 correções adicionais (incluindo terminologia `paralelo` em `intrinsic-arithmetic-geometry/main.tex` e `inv-0008.mdx`, $\beta_0<1$ e $C^*(0)=1/4$ em `THM-0017`, suporte compacto + Markov em `THM-0020`, corte escalar vs. matriz em `INV-0009`, reconciliação real/inteira em `THM-0011`, classificação completa de igualdades em `INV-0006` e distinção $3/2$ vs. $1$ em `THM-0024`), completadas demonstrações pendentes (`INV-0006`, `INV-0007`, `LEM-0012`, `THM-0019`, `LEM-0013`, `INV-0009` itens 1–3, `THM-0024` partes 1–3 mantendo `CHANGES_REQUESTED`), auditado `papers/phase-cancellations/main.tex` (Lema 1 `$q=2^e$`, Ford Teorema 1(v) e contexto bibliográfico prudente), expandida a biblioteca Lean 4 para **265 declarações auditadas** (+11 em 4 módulos, `lake build` + `#print axioms` 0 violações, sem novas promoções de `FORMALLY_VERIFIED`), inspecionados visualmente todos os PDFs (83, 4 e 3 páginas, 0 erros/avisos/overfulls) e validadas manualmente todas as 16 alterações de hash em `research/publication-lock.json` (`check:science` 21/21). Aguardando CI remoto e revisão humana no PR #73, sem merge automático.
+
+## Consistência científica · SES-0065 · 28/12/2026
+
+Conferir o relatório de npm run check:science antes de editar o livro. THM-0018 fica em revisão. O preprint de THM-0027 depende de revisão independente.
+
 ## Reconciliação do PR #49 · 27/12/2026
 
 Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.

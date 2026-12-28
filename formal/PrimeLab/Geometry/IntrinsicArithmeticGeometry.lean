@@ -307,4 +307,80 @@ theorem rev_embed_cond {V Vp : ℝ} (hV : 0 < V) :
     left
     exact ⟨by linarith, le_of_lt h4V⟩
 
+/-- General angular-speed local isometric revolution embedding criterion (`THM-0018`(3)):
+    for `(r(s) cos(c t), r(s) sin(c t), z(s))` with `c > 0` and `r(s) = √V(s) / c`,
+    `z'(s)² = V/4 - V'²/(4 c² V) ≥ 0 ↔ V'² ≤ c² V²`. -/
+theorem rev_embed_cond_general {V Vp c : ℝ} (hV : 0 < V) (hc : 0 < c) :
+    0 ≤ V / 4 - Vp ^ 2 / (4 * c ^ 2 * V) ↔ Vp ^ 2 ≤ c ^ 2 * V ^ 2 := by
+  have hden : 0 < 4 * c ^ 2 * V := by positivity
+  have heq : V / 4 - Vp ^ 2 / (4 * c ^ 2 * V) = (c ^ 2 * V ^ 2 - Vp ^ 2) / (4 * c ^ 2 * V) := by
+    field_simp [ne_of_gt hV, ne_of_gt hc]
+    ring
+  rw [heq, div_nonneg_iff]
+  constructor
+  · rintro (⟨h1, _⟩ | ⟨_, h2⟩)
+    · linarith
+    · linarith
+  · intro h
+    left
+    exact ⟨by linarith, le_of_lt hden⟩
+
+/-- Non-embeddability half of `THM-0018`(3): whenever `|V'| / V > c > 0`
+    (`c² V² < V'²`), `z'(s)² = V/4 - V'²/(4 c² V) < 0` so no local isometric
+    surface of revolution with angular speed `c` exists in `ℝ³`. -/
+theorem rev_embed_strict_general {V Vp c : ℝ} (hV : 0 < V) (hc : 0 < c)
+    (h : c ^ 2 * V ^ 2 < Vp ^ 2) :
+    V / 4 - Vp ^ 2 / (4 * c ^ 2 * V) < 0 := by
+  have hden : 0 < 4 * c ^ 2 * V := by positivity
+  have heq : V / 4 - Vp ^ 2 / (4 * c ^ 2 * V) = (c ^ 2 * V ^ 2 - Vp ^ 2) / (4 * c ^ 2 * V) := by
+    field_simp [ne_of_gt hV, ne_of_gt hc]
+    ring
+  rw [heq]
+  exact div_neg_of_neg_of_pos (by linarith) hden
+
+/-- Exact Stieltjes measure normalization identity (`THM-0020`):
+    writing `ν(a) = m(a) / γ(a)²` and `u(a) = 1 / γ(a)²`, the `k`-th moment of `ν`
+    equals `∑ m(a) / γ(a)^(2k + 2)`. -/
+theorem stieltjes_weighted_moment_eq {ι : Type*} (s : Finset ι) (m γ : ι → ℝ) (k : ℕ)
+    (hγ : ∀ a ∈ s, γ a ≠ 0) :
+    finiteMoment s (fun a => m a / (γ a) ^ 2) (fun a => 1 / (γ a) ^ 2) k =
+      ∑ a ∈ s, m a / (γ a) ^ (2 * k + 2) := by
+  unfold finiteMoment
+  refine Finset.sum_congr rfl fun a ha => ?_
+  have hγa : γ a ≠ 0 := hγ a ha
+  rw [one_div_pow, ← pow_mul, div_mul_div_comm, mul_one, ← pow_add, add_comm 2 (2 * k)]
+
+/-- Positive semidefiniteness of the Hankel matrix `H_r = (m_{i+j})` for the
+    normalized Stieltjes moment sequence `m_k = ∑ m(a) / γ(a)^(2k + 2)` (`THM-0020`). -/
+theorem stieltjes_weighted_hankel_nonneg {ι : Type*} {r : ℕ} (s : Finset ι)
+    (m γ : ι → ℝ) (v : Fin r → ℝ)
+    (hm : ∀ a ∈ s, 0 ≤ m a) (hγ : ∀ a ∈ s, γ a ≠ 0) :
+    0 ≤ ∑ i : Fin r, ∑ j : Fin r,
+      v i * (∑ a ∈ s, m a / (γ a) ^ (2 * (i.1 + j.1) + 2)) * v j := by
+  have hrew :
+      ∀ i j : Fin r,
+        ∑ a ∈ s, m a / (γ a) ^ (2 * (i.1 + j.1) + 2) =
+          finiteMoment s (fun a => m a / (γ a) ^ 2) (fun a => 1 / (γ a) ^ 2) (i.1 + j.1) :=
+    fun i j => (stieltjes_weighted_moment_eq s m γ (i.1 + j.1) hγ).symm
+  simp_rw [hrew]
+  exact hankel_quadForm_nonneg s (fun a => m a / (γ a) ^ 2) (fun a => 1 / (γ a) ^ 2) v
+    (fun a ha => div_nonneg (hm a ha) (sq_nonneg (γ a)))
+
+/-- Positive semidefiniteness of the shifted Stieltjes–Hankel matrix `H'_r = (m_{i+j+1})`
+    for `m_k = ∑ m(a) / γ(a)^(2k + 2)` (`THM-0020`). -/
+theorem stieltjes_weighted_shifted_hankel_nonneg {ι : Type*} {r : ℕ} (s : Finset ι)
+    (m γ : ι → ℝ) (v : Fin r → ℝ)
+    (hm : ∀ a ∈ s, 0 ≤ m a) (hγ : ∀ a ∈ s, γ a ≠ 0) :
+    0 ≤ ∑ i : Fin r, ∑ j : Fin r,
+      v i * (∑ a ∈ s, m a / (γ a) ^ (2 * (i.1 + j.1 + 1) + 2)) * v j := by
+  have hrew :
+      ∀ i j : Fin r,
+        ∑ a ∈ s, m a / (γ a) ^ (2 * (i.1 + j.1 + 1) + 2) =
+          finiteMoment s (fun a => m a / (γ a) ^ 2) (fun a => 1 / (γ a) ^ 2) (i.1 + j.1 + 1) :=
+    fun i j => (stieltjes_weighted_moment_eq s m γ (i.1 + j.1 + 1) hγ).symm
+  simp_rw [hrew]
+  exact shifted_hankel_quadForm_nonneg s (fun a => m a / (γ a) ^ 2) (fun a => 1 / (γ a) ^ 2) v
+    (fun a ha => div_nonneg (hm a ha) (sq_nonneg (γ a)))
+    (fun a _ => div_nonneg zero_le_one (sq_nonneg (γ a)))
+
 end PrimeLab.Geometry

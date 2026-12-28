@@ -92,6 +92,7 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.corr_single_prime_dvd
 #print axioms PrimeLab.Geometry.corr_single_prime_not_dvd
 #print axioms PrimeLab.Geometry.norm_corr_single_prime_factors
+#print axioms PrimeLab.Geometry.norm_corr_strict_increase_of_dvd
 
 #print axioms PrimeLab.Geometry.contrast_sigma_sq_eq
 #print axioms PrimeLab.Geometry.contrast_sum_eq_zero
@@ -108,6 +109,9 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.stratified_reduces_to_global
 #print axioms PrimeLab.Geometry.contrast_polarization_identity
 #print axioms PrimeLab.Geometry.contrast_defect_at_two_of_no_adj
+#print axioms PrimeLab.Geometry.discrete_interface_sq_sum
+#print axioms PrimeLab.Geometry.block_interface_identity
+#print axioms PrimeLab.Geometry.block_projection_counterexample_6X
 
 #print axioms PrimeLab.Geometry.collision_unit_residue
 #print axioms PrimeLab.Geometry.moment_two_mod_three
@@ -127,6 +131,8 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.sum_centered_eq_zero
 #print axioms PrimeLab.Geometry.three_mul_sum_sq_centered
 #print axioms PrimeLab.Geometry.curvature_cancel_nat
+#print axioms PrimeLab.Geometry.prime_pow_zero_discrepancy_bound
+#print axioms PrimeLab.Geometry.prime_pow_zero_discrepancy_attained
 #print axioms PrimeLab.Geometry.weighted_var_identity
 #print axioms PrimeLab.Geometry.weighted_var_nonneg
 #print axioms PrimeLab.Geometry.weighted_var_pos_of_two
@@ -145,6 +151,11 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.floor_sqrt_rat_iff
 #print axioms PrimeLab.Geometry.half_round_sq_iff
 #print axioms PrimeLab.Geometry.rev_embed_cond
+#print axioms PrimeLab.Geometry.rev_embed_cond_general
+#print axioms PrimeLab.Geometry.rev_embed_strict_general
+#print axioms PrimeLab.Geometry.stieltjes_weighted_moment_eq
+#print axioms PrimeLab.Geometry.stieltjes_weighted_hankel_nonneg
+#print axioms PrimeLab.Geometry.stieltjes_weighted_shifted_hankel_nonneg
 
 #print axioms PrimeLab.Geometry.chi4_mul
 #print axioms PrimeLab.Geometry.chi4_sq_of_odd

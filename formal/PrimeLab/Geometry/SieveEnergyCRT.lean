@@ -316,4 +316,12 @@ theorem norm_corr_single_prime_factors {p : ℝ} (hp : 1 < p) :
   · have hpos : 0 < 1 / (p - 1) ^ 2 := div_pos zero_lt_one (sq_pos_of_pos hp1_pos)
     linarith
 
+/-- Crescimento estrito de `G_Q(d)` ao incorporar um novo eixo primo `p ∣ d` (`THM-0022`):
+    justifica a hipótese necessária `y ≥ P⁺(d)` (ex.: `G_2(6) = 2 < 3 = G_6(6)` ao incluir `p = 3`). -/
+theorem norm_corr_strict_increase_of_dvd {g p : ℝ} (hg : 0 < g) (hp : 1 < p) :
+    g < g * ((1 - 1 / p) / (1 - 1 / p) ^ 2) := by
+  have ⟨heq, hgt, _, _⟩ := norm_corr_single_prime_factors hp
+  rw [heq]
+  nlinarith
+
 end PrimeLab.Geometry

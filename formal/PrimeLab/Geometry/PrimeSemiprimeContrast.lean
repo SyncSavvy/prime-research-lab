@@ -644,4 +644,120 @@ theorem contrast_defect_at_two_of_no_adj (diag σ2 M : ℝ) (C KAA : ℕ → ℝ
   rw [hIco, Finset.sum_singleton, Finset.sum_singleton, hC1, hK1]
   ring
 
+/-! ### 5. Projeção por blocos, identidade retificada `6X` e testemunha `Y = (1, 1, -1, -1)` (`THM-0024`) -/
+
+/-- Identidade discreta exata da energia de interface numa janela de largura `B`
+    deslizando entre dois blocos adjacentes com valores constantes `u` e `v`:
+    `6 ∑_{r=0}^{B-1} ((B - r) u + r v)²
+      = B ((2B² + 3B + 1) u² + 2(B² - 1) u v + (2B² - 3B + 1) v²)`. -/
+theorem discrete_interface_sq_sum (B : ℕ) (u v : ℝ) :
+    6 * ∑ r ∈ Finset.range B, (((B - r : ℕ) : ℝ) * u + (r : ℝ) * v) ^ 2 =
+      (B : ℝ) * ((2 * (B : ℝ) ^ 2 + 3 * (B : ℝ) + 1) * u ^ 2 +
+        2 * ((B : ℝ) ^ 2 - 1) * u * v +
+        (2 * (B : ℝ) ^ 2 - 3 * (B : ℝ) + 1) * v ^ 2) := by
+  have hsum1 : 2 * ∑ r ∈ Finset.range B, (r : ℝ) = (B : ℝ) * ((B : ℝ) - 1) := by
+    induction B with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, mul_add, ih]
+      push_cast
+      ring
+  have hsum2 : 6 * ∑ r ∈ Finset.range B, (r : ℝ) ^ 2 =
+      (B : ℝ) * ((B : ℝ) - 1) * (2 * (B : ℝ) - 1) := by
+    clear hsum1
+    induction B with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, mul_add, ih]
+      push_cast
+      ring
+  have hexp :
+      ∑ r ∈ Finset.range B, (((B - r : ℕ) : ℝ) * u + (r : ℝ) * v) ^ 2 =
+        (B : ℝ) ^ 3 * u ^ 2 +
+          2 * (B : ℝ) * u * (v - u) * (∑ r ∈ Finset.range B, (r : ℝ)) +
+          (v - u) ^ 2 * (∑ r ∈ Finset.range B, (r : ℝ) ^ 2) := by
+    have hpt : ∀ r ∈ Finset.range B,
+        (((B - r : ℕ) : ℝ) * u + (r : ℝ) * v) ^ 2 =
+          (B : ℝ) ^ 2 * u ^ 2 +
+            (2 * (B : ℝ) * u * (v - u)) * (r : ℝ) +
+            (v - u) ^ 2 * (r : ℝ) ^ 2 := by
+      intro r hr
+      have hrB : r ≤ B := Nat.le_of_lt (Finset.mem_range.mp hr)
+      rw [Nat.cast_sub hrB]
+      ring
+    rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, Finset.sum_add_distrib,
+        Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+        ← Finset.mul_sum, ← Finset.mul_sum]
+    ring
+  rw [hexp]
+  linear_combination
+    (6 * (B : ℝ) * u * (v - u)) * hsum1 + (v - u) ^ 2 * hsum2
+
+/-- Identidade exata de projeção por blocos (`THM-0024` parte 2, fator retificado `6X`):
+    para quaisquer alturas de bloco `Y : ℕ → ℝ` com extensão nula `Y 0 = 0` e `Y (K + 1) = 0`,
+    `2 ∑_{k=0}^{K} (Y_k² + Y_k Y_{k+1} + Y_{k+1}²)
+      = 6 ∑_{k=1}^{K} Y_k² - ∑_{k=0}^{K} (Y_{k+1} - Y_k)²`. -/
+theorem block_interface_identity (K : ℕ) (Y : ℕ → ℝ)
+    (h0 : Y 0 = 0) (hK1 : Y (K + 1) = 0) :
+    2 * ∑ k ∈ Finset.range (K + 1), (Y k ^ 2 + Y k * Y (k + 1) + Y (k + 1) ^ 2) =
+      6 * ∑ k ∈ Finset.Icc 1 K, Y k ^ 2 -
+        ∑ k ∈ Finset.range (K + 1), (Y (k + 1) - Y k) ^ 2 := by
+  have hpt : ∀ k ∈ Finset.range (K + 1),
+      2 * (Y k ^ 2 + Y k * Y (k + 1) + Y (k + 1) ^ 2) + (Y (k + 1) - Y k) ^ 2 =
+        3 * Y k ^ 2 + 3 * Y (k + 1) ^ 2 := by
+    intro k _
+    ring
+  have hsum_add :
+      2 * ∑ k ∈ Finset.range (K + 1), (Y k ^ 2 + Y k * Y (k + 1) + Y (k + 1) ^ 2) +
+        ∑ k ∈ Finset.range (K + 1), (Y (k + 1) - Y k) ^ 2 =
+        3 * ∑ k ∈ Finset.range (K + 1), Y k ^ 2 +
+          3 * ∑ k ∈ Finset.range (K + 1), Y (k + 1) ^ 2 := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_congr rfl hpt,
+        Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+  have hleft : ∑ k ∈ Finset.range (K + 1), Y k ^ 2 = ∑ k ∈ Finset.Icc 1 K, Y k ^ 2 := by
+    have hset : Finset.range (K + 1) = insert 0 (Finset.Icc 1 K) := by
+      ext k
+      simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
+      omega
+    rw [hset, Finset.sum_insert (by simp), h0, zero_pow (by decide : 2 ≠ 0), zero_add]
+  have hright : ∑ k ∈ Finset.range (K + 1), Y (k + 1) ^ 2 = ∑ k ∈ Finset.Icc 1 K, Y k ^ 2 := by
+    rw [Finset.sum_range_succ, hK1, zero_pow (by decide : 2 ≠ 0), add_zero]
+    refine Finset.sum_bij (fun k _ => k + 1) ?_ ?_ ?_ ?_
+    · intro k hk
+      have hkK : k < K := Finset.mem_range.mp hk
+      dsimp only
+      exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    · intro k1 _ k2 _ h
+      dsimp only at h
+      omega
+    · intro m hm
+      rcases Finset.mem_Icc.mp hm with ⟨hm1, hmK⟩
+      exact ⟨m - 1, Finset.mem_range.mpr (by omega), by dsimp only; omega⟩
+    · intro _ _
+      rfl
+  rw [hleft, hright] at hsum_add
+  linarith
+
+/-- Testemunha explícita de 4 blocos `Y = (1, 1, -1, -1)` (com `Y 0 = Y 5 = 0`) que refuta
+    o fator `3X` em favor do fator retificado `6X` em `THM-0024` parte 2:
+    `∑_{k=1}^4 Y_k = 0`, `∑_{k=1}^4 Y_k² = 4` e a energia normalizada exata é `3 ≠ 6`. -/
+theorem block_projection_counterexample_6X :
+    let Y : ℕ → ℝ := fun k =>
+      if k = 1 ∨ k = 2 then 1 else if k = 3 ∨ k = 4 then -1 else 0
+    (∑ k ∈ Finset.Icc 1 4, Y k = 0) ∧
+    (∑ k ∈ Finset.Icc 1 4, Y k ^ 2 = 4) ∧
+    ((1 / 3 : ℝ) * ∑ k ∈ Finset.range 5, (Y k ^ 2 + Y k * Y (k + 1) + Y (k + 1) ^ 2) = 3) := by
+  intro Y
+  have hIcc : Finset.Icc 1 4 = {1, 2, 3, 4} := by decide
+  have hRange : Finset.range 5 = {0, 1, 2, 3, 4} := by decide
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hIcc]
+    simp [Y]
+  · rw [hIcc]
+    simp [Y]
+    norm_num
+  · rw [hRange]
+    simp [Y]
+    norm_num
+
 end PrimeLab.Geometry
