@@ -1,5 +1,13 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## SES-0043 · 19/12/2026 · Derivadas na origem
+
+[Reconstrução finita](research/sessions/2026-12-19-SES-0043.md) para compostos, com tratamento da perda de informação em 1 e nos primos. Proposta em revisão.
+
+## SES-0042 · 19/12/2026 · QST-0004
+
+[Independência, energia e deslocamentos](research/sessions/2026-12-19-SES-0042.md). Renumerada a sessão do PR #50 para evitar colisão com o PR #49. Inclui energia individual e cotas focais pela curvatura. Nenhum resultado promovido.
+
 ## Reconciliação do PR #49 · 27/12/2026
 
 Proposta THM-0026 e EXP-0013 com auditoria REV-0017, referências corrigidas e evidência experimental reproduzida. O registro mantém `PROOF_PROPOSED`/`UNDER_REVIEW`; as declarações Lean são auxiliares finitas, não certificam a parte analítica. Nenhuma nova investigação.

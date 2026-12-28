@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-27T20:46:17.573Z",
+  "updatedAt": "2026-12-27T20:50:28.305Z",
   "lastSessionId": "SES-0064",
   "activeIds": [
     "INV-0001",
@@ -203,6 +203,6 @@
     "Revisão independente de THM-0010 a THM-0017 e de INV-0006 a INV-0009.",
     "Reproduções REV-0022 e parecer adversarial reconciliados no PR #68; manter QST-0004/0005/0009 abertos e a taxa analítica de THM-0027 fora de certificação."
   ],
-  "activeBranch": "research/qst-0004-circulos-fases",
-  "mainHeadCommit": "16cf9326401fff302e3b9484326cc476c801e07b"
+  "activeBranch": "research/qst-0004-correlacao",
+  "mainHeadCommit": "4cd89bf2a768c26ce0a8505e37f954530ad33cfa"
 }
