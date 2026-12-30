@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Varetas e cruzamentos · SES-0070 · 30/12/2026
+
+Em INV-0003, DEF-0015 define o mínimo de $a+b$ entre os pares positivos inteiros com $ab=n$. [THM-0037](research/theorems/THM-0037.md) propõe a caracterização dos extremos por quadrados e primos. A unidade atinge as duas cotas. A função coincide com [OEIS A063655](https://oeis.org/A063655). Revisão independente pendente, sem certificação Lean. A prioridade de THM-0024 permanece.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.

@@ -30,6 +30,7 @@ for (const [path, before, after, error] of [
     "\\pi}\\right| < \\sum",
     /Cap. 04/,
   ],
+  ["03-divisores", "V(n)=\\min", "V(n)=\\max", /Cap. 03/],
   ["03-divisores", "1 \\le r \\le k", "1 \\le r < k/2", /Cap. 03/],
   ["12-indice", "\\badgeChanges", "", /THM-0024 ajustes/],
   [

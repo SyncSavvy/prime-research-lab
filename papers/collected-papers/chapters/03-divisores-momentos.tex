@@ -55,6 +55,26 @@ Se $ab = n$ com $1 \le a \le b$, ent\~ao $k = b + a > 0$, $h = b - a \ge 0$, $k 
 
 \input{figures/fig-divisor-hyperbola}
 
+\subsection{Custo mínimo em varetas}
+
+\begin{defbox}{DEF-0015}{Custo mínimo em varetas}{Em revisão}
+Sejam $a,b\in\Zpos$. Cada uma das $a$ varetas verticais cruza todas as $b$ horizontais uma vez. As varetas de cada família são paralelas e distintas. Para realizar exatamente $n$ cruzamentos, o menor custo é
+\[
+  V(n)=\min\{a+b\mid a,b\in\Zpos,\ ab=n\}.
+\]
+O conjunto de pares é finito e contém $(1,n)$. A função coincide com o semiperímetro mínimo de retângulos de lados inteiros e área $n$ (\href{https://oeis.org/A063655}{OEIS A063655}).
+\end{defbox}
+
+\begin{proposedresult}{THM-0037}{Primos e quadrados nos extremos do custo}
+Para todo $n\in\Zpos$, vale $2\sqrt n\le V(n)\le n+1$. A igualdade inferior ocorre exatamente nos quadrados perfeitos. Para $n\ge 2$, a igualdade superior ocorre exatamente nos primos. A unidade atinge ambas as cotas.
+\end{proposedresult}
+
+\begin{proof}
+A identidade $(a+b)^2-4n=(a-b)^2$ dá a cota inferior. A igualdade exige $a=b$, e todo quadrado $m^2$ admite o par $(m,m)$. O par $(1,n)$ dá a cota superior e é o único a menos de ordem para um primo. Se $n$ é composto, algum par tem $a,b\ge 2$ e economiza $(n+1)-(a+b)=(a-1)(b-1)>0$ varetas. Para $n=1$ só há $(1,1)$, de custo $2$.
+\end{proof}
+
+Girar uma vareta de $2\times6$ para $3\times5$ conserva a soma $8$ e muda o produto de $12$ para $15$. Já os arranjos $1\times12$, $2\times6$ e $3\times4$ conservam o produto. Seus custos são $13$, $8$ e $7$. Assim $V(12)=7>2\sqrt{12}$, embora $7=\lceil2\sqrt{12}\rceil$. A máxima eficiência exige igualdade sem arredondamento.
+
 \section{Ponte Anal\'itica com \texorpdfstring{$\zeta(s)$}{zeta(s)}, Produto de Euler e \texorpdfstring{$P(s)$}{P(s)}}
 
 \begin{defbox}{DEF-0006}{Fun\c{c}\~ao Zeta de Riemann $\zeta(s)$ e Fun\c{c}\~ao Zeta dos Primos $P(s)$}{Verificado Informalmente}

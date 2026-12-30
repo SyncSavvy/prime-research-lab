@@ -40,3 +40,4 @@ Fila reconciliada em SES-0067. READY se refere à tarefa de revisão. Os estados
 | P1 | `QST-0012` | Investigar distribuição assintótica, colisões e infinitude com só uma articulação. | `OPEN` |
 | P1 | `THM-0032` / `EXP-0017` | Revisado independentemente (`REV-0020`); formalização não iniciada (TNP em PA) | `VERIFIED_INFORMALLY` |
 | P1 | `THM-0033` / `EXP-0018` | Revisado independentemente (`REV-0020` + protocolo cego Issue #62); minimalidade em $n$ e infinitude seguem em `QST-0012` | `VERIFIED_INFORMALLY` |
+| P2 | `THM-0037` / `DEF-0015` | Revisar a [prova dos extremos do custo em varetas](../theorems/THM-0037.md), a unidade, o exemplo de 12 e a correspondência com A063655. | `READY` · revisão pendente |

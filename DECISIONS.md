@@ -1,5 +1,9 @@
 # DECISIONS.md — Registro de Decisões Arquiteturais e Científicas
 
+## DEC-0040 · Custo de um arranjo de varetas · SES-0070 · 30/12/2026
+
+Em INV-0003, fixamos o número exato de cruzamentos e contamos uma unidade por vareta. A máxima eficiência significa atingir a cota real $2\sqrt n$. Arredondar essa cota incluiria 12 entre os casos de igualdade. A comparação com $n+1$ caracteriza primos apenas para $n\ge 2$. [THM-0037](research/theorems/THM-0037.md) fica como demonstração proposta de um resultado derivado. A função já consta na OEIS como A063655.
+
 ## DEC-0039 · Consistência científica · SES-0065 · 28/12/2026
 
 O registro define os enunciados e hipóteses. Conferir versões de publicação pelo procedimento em research/PUBLICATION.md. A atualização local do manifesto exige revisão do diff e não certifica equivalência matemática.
