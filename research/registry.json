@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-28T15:00:00.000Z",
+  "updatedAt": "2026-12-30T04:27:21.448Z",
   "items": [
     {
       "id": "DEF-0001",
@@ -1215,7 +1215,9 @@
         "THM-0027",
         "EXP-0014",
         "THM-0026",
-        "EXP-0013"
+        "EXP-0013",
+        "DEF-0015",
+        "THM-0037"
       ],
       "sourceRefs": [
         "Protocolo Prime Research Lab (Seção 9D)",
@@ -1259,8 +1261,8 @@
       ],
       "counterexamples": [],
       "createdAt": "2026-12-12T16:30:00-03:00",
-      "updatedAt": "2026-12-27T20:46:17.577Z",
-      "revision": 5,
+      "updatedAt": "2026-12-30T04:27:21.448Z",
+      "revision": 6,
       "reviewStatus": "IN_REVIEW",
       "relatedIssues": [
         "#8",
@@ -6482,6 +6484,92 @@
       ],
       "nextSteps": [
         "Aguardar revisão humana e do ChatGPT no PR #49."
+      ]
+    },
+    {
+      "id": "DEF-0015",
+      "type": "definition",
+      "title": "Custo mínimo em varetas",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "sourceRefs": [
+        "research/inbox/2026-12-30-INB-0049.md",
+        "https://oeis.org/A063655"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Interpretação por varetas proposta em diálogo com ChatGPT. Demonstração redigida com auxílio de IA.",
+        "inboxPath": "research/inbox/2026-12-30-INB-0049.md"
+      },
+      "docPath": "src/content/docs/divisor-geometry/hyperbolas-primality.mdx",
+      "docSlug": "divisor-geometry/hyperbolas-primality",
+      "createdAt": "2026-12-30T04:27:21.448Z",
+      "updatedAt": "2026-12-30T04:27:21.448Z",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "statement": "Para n inteiro positivo, V(n) = min{a+b | a,b inteiros positivos, ab=n} é o menor número de varetas que realizam exatamente n cruzamentos em duas famílias perpendiculares.",
+      "assumptions": [
+        "Varetas distintas e paralelas em cada família. Cada vertical cruza toda horizontal uma vez.",
+        "Custo unitário por vareta, independentemente do comprimento."
+      ],
+      "dependencies": [
+        "DEF-0005"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "LEM-0003",
+        "THM-0037"
+      ],
+      "status": "UNDER_REVIEW",
+      "originalityAssessment": "reformulacao",
+      "nextSteps": [
+        "Revisar a correspondência entre cruzamentos e semiperímetro mínimo em A063655."
+      ]
+    },
+    {
+      "id": "THM-0037",
+      "type": "theorem",
+      "title": "Primos e quadrados nos extremos do custo em varetas",
+      "domain": "divisor-geometry",
+      "researchLine": 7,
+      "editorialStatus": "DRAFT",
+      "formalizationStatus": "NOT_STARTED",
+      "sourceRefs": [
+        "research/inbox/2026-12-30-INB-0049.md",
+        "https://oeis.org/A063655"
+      ],
+      "origin": {
+        "kind": "hybrid",
+        "attribution": "Interpretação por varetas proposta em diálogo com ChatGPT. Demonstração redigida com auxílio de IA.",
+        "inboxPath": "research/inbox/2026-12-30-INB-0049.md"
+      },
+      "docPath": "src/content/docs/divisor-geometry/hyperbolas-primality.mdx",
+      "docSlug": "divisor-geometry/hyperbolas-primality",
+      "createdAt": "2026-12-30T04:27:21.448Z",
+      "updatedAt": "2026-12-30T04:27:21.448Z",
+      "revision": 1,
+      "reviewStatus": "PENDING",
+      "statement": "Para todo inteiro n ≥ 1, 2√n ≤ V(n) ≤ n+1. A igualdade V(n) = 2√n ocorre se e somente se n é quadrado perfeito. Para n ≥ 2, V(n) = n+1 se e somente se n é primo. A unidade satisfaz as duas igualdades.",
+      "assumptions": [
+        "V(n) é o mínimo da DEF-0015 com exatamente n cruzamentos.",
+        "A cota inferior é real, sem arredondamento. A equivalência com primalidade exige n ≥ 2."
+      ],
+      "dependencies": [
+        "DEF-0015",
+        "DEF-0001"
+      ],
+      "thematicLinks": [
+        "INV-0003",
+        "THM-0003",
+        "LEM-0003"
+      ],
+      "status": "PROOF_PROPOSED",
+      "originalityAssessment": "derivado",
+      "proofPath": "research/theorems/THM-0037.md",
+      "nextSteps": [
+        "Revisar independentemente as duas equivalências, a exceção em n=1 e o exemplo n=12."
       ]
     }
   ]

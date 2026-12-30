@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Custo mínimo em varetas · SES-0070 · 30/12/2026
+
+Acrescentamos [DEF-0015 e THM-0037](research/theorems/THM-0037.md) à geometria dos divisores, à biblioteca de provas e ao capítulo 3 do volume consolidado. A proposta distingue os extremos exatos, trata a unidade e ilustra o custo mínimo de 12 cruzamentos. O registro contém 105 itens.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.

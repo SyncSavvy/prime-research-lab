@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-28T18:25:00.000Z",
-  "lastSessionId": "SES-0069",
+  "updatedAt": "2026-12-30T04:27:21.448Z",
+  "lastSessionId": "SES-0070",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -76,7 +76,9 @@
     "THM-0021",
     "THM-0022",
     "THM-0026",
-    "EXP-0013"
+    "EXP-0013",
+    "DEF-0015",
+    "THM-0037"
   ],
   "queue": [
     {
@@ -211,6 +213,13 @@
       "role": "researcher",
       "task": "Classificar os polos de F_k*(s) = F_k(s)/zeta(2s-2k) para k >= 1 e investigar resíduos Res_{s=rho/2} C*(s), preservando a distinção conceitual frente ao programa de Hilbert-Pólya.",
       "status": "READY"
+    },
+    {
+      "priority": "P2",
+      "id": "THM-0037",
+      "role": "reviewer",
+      "task": "Revisar DEF-0015 e THM-0037 em INV-0003. Conferir igualdade exata, unidade e antecedente A063655.",
+      "status": "READY"
     }
   ],
   "blockers": [
@@ -234,6 +243,6 @@
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar THM-0010–0017 e THM-0026 (PENDING), concluir THM-0018–0020 (IN_REVIEW) e deliberar sobre THM-0021–0023 (APPROVED). Sem promoção automática."
   ],
-  "activeBranch": "feat/readme-prime-lab",
-  "mainHeadCommit": "b2ed65419617654123f5ab34f48883e3597b567d"
+  "activeBranch": "research/inv-0003-custo-varetas",
+  "mainHeadCommit": "7798b19eaf13671df742ecb0a0cf34c956caa3e2"
 }

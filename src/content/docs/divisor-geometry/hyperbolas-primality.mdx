@@ -3,6 +3,7 @@ title: "8. Hipérboles, Equação k² − h² = 4n e Critérios de Primalidade"
 description: Caracterização de primos e quadrados por c(n), caso de fronteira n=1 no filtro ⌊1/c(n)⌋ e bijeção com k² − h² = 4n (THM-0003, LEM-0003).
 ---
 
+import Definition from '../../../components/mathematics/Definition.astro';
 import Theorem from '../../../components/mathematics/Theorem.astro';
 import Lemma from '../../../components/mathematics/Lemma.astro';
 import Proof from '../../../components/mathematics/Proof.astro';
@@ -46,6 +47,32 @@ import ResearchHistory from '../../../components/research/ResearchHistory.astro'
 
   Reciprocamente, dada $(k, h)$ com $k^2 - h^2 = 4n$, $k > 0$, $h \ge 0$ e $k \equiv h \pmod{2}$, os inteiros $d = (k - h)/2$ e $q = (k + h)/2$ satisfazem $d q = (k^2 - h^2)/4 = n$, $q \ge d$ e $d > 0$ (pois $d q = n > 0$ e $q > 0$).
 </Proof>
+
+## Custo mínimo em varetas
+
+Duas varetas verticais e seis horizontais produzem doze cruzamentos. Girar uma das horizontais para a vertical conserva as oito varetas e produz quinze cruzamentos. Para obter doze com três verticais, bastam quatro horizontais. A pergunta é quantas varetas são indispensáveis para um número fixo de cruzamentos.
+
+<Definition id="DEF-0015">
+  Cada uma das $a$ verticais cruza todas as $b$ horizontais uma vez. As varetas de cada família são paralelas e distintas. O custo mínimo para $n$ cruzamentos é
+  $$
+  V(n)=\min\{a+b\mid a,b\in\mathbb Z_{>0},\ ab=n\}.
+  $$
+  O conjunto de pares é finito e contém $(1,n)$. Essa medida coincide com o semiperímetro mínimo de retângulos de lados inteiros e área $n$ ([OEIS A063655](https://oeis.org/A063655)).
+</Definition>
+
+<Theorem id="THM-0037">
+  Para todo inteiro $n\ge 1$, vale $2\sqrt n\le V(n)\le n+1$.
+
+  A igualdade inferior ocorre exatamente nos quadrados perfeitos. Para $n\ge 2$, a igualdade superior ocorre exatamente nos primos. A unidade satisfaz ambas as igualdades, pois $V(1)=2$.
+</Theorem>
+
+<Proof title="Demonstração proposta" status="Revisão independente pendente">
+  A identidade $(a+b)^2-4n=(a-b)^2$ dá a cota inferior. A igualdade exige $a=b$, e todo quadrado $m^2$ admite o par $(m,m)$.
+
+  O par $(1,n)$ dá a cota superior. Para um primo é o único par a menos de ordem. Para um composto existe um par com $a,b\ge 2$, que economiza $(n+1)-(a+b)=(a-1)(b-1)>0$ varetas. Para $n=1$ o único par é $(1,1)$.
+</Proof>
+
+A máxima eficiência exige atingir a cota contínua exatamente. Por exemplo, $V(12)=7$ é o mínimo dos custos $13,8,7$, mas $7>2\sqrt{12}$. Já $V(16)=8=2\sqrt{16}$. Para o primo $13$, o menor custo é $14$.
 
 ## Formalização em Lean 4
 

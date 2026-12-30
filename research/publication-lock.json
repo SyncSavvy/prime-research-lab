@@ -1,8 +1,8 @@
 {
-  "papers/collected-papers/chapters/00-frontmatter.tex": "3157ccca100983e5b826aaa1864d12b1c089aa86ae8b46be22c6cd6ab4771d47",
+  "papers/collected-papers/chapters/00-frontmatter.tex": "8d1313cdb26c2bb987c174129a3a61c49d090426ef0fb0185e6217add5a95eed",
   "papers/collected-papers/chapters/01-fundamentos.tex": "fb7b893de3274ebfa9cf4d455f5c78166ddfe0e8a4841edb4fbceddb2029da10",
   "papers/collected-papers/chapters/02-geometria-multiplicativa.tex": "8d3a71b7922cf494cb0a7bff1e53d2fdcca9ae49f6fd76ff013a9080d3baca67",
-  "papers/collected-papers/chapters/03-divisores-momentos.tex": "804fd7cfa45d1b208c88ec38b4939d58aa698428826e1970e1f6e47e1564bc93",
+  "papers/collected-papers/chapters/03-divisores-momentos.tex": "092e15ba392055094e14017d806f2aebc8e6ba4c36f8d8f35c12a456632f53ad",
   "papers/collected-papers/chapters/04-circulos-ondas-harmonicos.tex": "a353a964a3c1b53f252bd08ddb29672b4998dc211a79b8247e1c25b236678bf6",
   "papers/collected-papers/chapters/05-rotacoes-discretas.tex": "ea7affe46482b0f68d7651aa7ab829446e6235c4e6d7c11b623d697f1754c5d3",
   "papers/collected-papers/chapters/06-cancelamentos-fases.tex": "701facdf7b7932d8a9f983ef26a9f3281e18b45f34098d32bbde348ba343d834",
@@ -11,7 +11,7 @@
   "papers/collected-papers/chapters/09-crivo-contraste.tex": "3c989c41882c6b13c93374f2653e155eee2fd9d6d3390f5d5636accf78894228",
   "papers/collected-papers/chapters/10-apendice-lean.tex": "029ee8a513c78e71df2bdaf999e2f2386e823e5f8a7ea28f34a077ddd5361836",
   "papers/collected-papers/chapters/11-apendice-certificados.tex": "98ffcde9938b4b6f0d33f5891bc79c91a614ef2af8cf0535974757f19852ffdd",
-  "papers/collected-papers/chapters/12-indice-cientifico.tex": "5ff5db3b3dab9d9cbe72da4fd8892c877d98ea1c2d129a2b2cf596c817278620",
+  "papers/collected-papers/chapters/12-indice-cientifico.tex": "07411521f54d050023094cd565bbc818c22dcd7884c5a8438ac47f62ab47a4f1",
   "papers/phase-cancellations/main.tex": "41f61665d8a0d4c083968c3646909646e9b71d34a7cc90c3c0294055ea1748ee",
   "papers/intrinsic-arithmetic-geometry/main.tex": "0a73427f533a5cea6d4fd5c447bcc940578e3cec818ffb69a329856555c46b5a",
   "src/content/docs/investigations/inv-0008-intrinsic-arithmetic-geometry.mdx": "95abd4c89883e837cc203f13f9fbed15811d66c42d5b07aabbdedbaaf77258b5",
@@ -32,7 +32,7 @@
   "THM-0002": "ae6a0889970d503cb2ee97717fe63e607c2a62d8b4ba843b08b26995721c4db9",
   "src/content/docs/multiplicative-geometry/exponent-space.mdx": "2e29951237a892aea7099d5c4b39ed527fae9c273770749bb90709098d1f4af6",
   "THM-0003": "121303e8768325f2df4079ee8b383ea9affb4a4e8130bd2a5316dc318c96c621",
-  "src/content/docs/divisor-geometry/hyperbolas-primality.mdx": "1f236ff6cb744d7ba895a3b703f6d45f2a3344e2ab0e74c9a49da6253db953a1",
+  "src/content/docs/divisor-geometry/hyperbolas-primality.mdx": "5af0c1df1bee9123c801ee8d89b02b5ed8b954ce1d33e46e474196a296835457",
   "formal/PrimeLab/Geometry/DivisorCount.lean": "43a98e027d1e59711c880c58cff62b5fdc800011f3fae707f169ca4b02b8b3e3",
   "THM-0004": "b84f1a32c40fcc3c13493223202c5d03d2d3e020fc87bf1259609c4307271846",
   "src/content/docs/analytic-number-theory/dirichlet-series.mdx": "d8669d911e3948bc5ba744719215a2772862fd5dff45d80ffdc1269d97397293",
@@ -92,5 +92,7 @@
   "research/theorems/THM-0035.md": "cd885baa7b80efb431babad9cce172f70451024ec77f2874150f877f1a2e2d2b",
   "THM-0026": "b095386052d748df65be49afb25c82cd4471009cd5564b54c9d05fd896a989d6",
   "research/reviews/2026-12-19-REV-0017.md": "d03a9a2c3be53feb07230d563d2f7e463c99836bcb19660a027201878b841116",
-  "formal/PrimeLab/Geometry/DiagonalCircles.lean": "061c9f4fc7ed2bfb032ba99132875a6720e8de351150f7bafe79ef698b219e7f"
+  "formal/PrimeLab/Geometry/DiagonalCircles.lean": "061c9f4fc7ed2bfb032ba99132875a6720e8de351150f7bafe79ef698b219e7f",
+  "THM-0037": "34ccd195a8301ea218fad5b759d6207936188079af70fa158c630e33c1619eff",
+  "research/theorems/THM-0037.md": "3ab2f3786c1a0d0337f82769dcbd60792039c61fde42409c604be6504617ea94"
 }

@@ -8,7 +8,7 @@ Este diretório reúne o código-fonte LaTeX, o estilo, 10 figuras vetoriais e a
 - `Prime_Research_Lab_Collected_Papers.pdf` — volume compilado e validado (0 erros, 0 avisos de referências/citações/BibTeX).
 - `styles/primelab-book.sty` — capa institucional, paletas semânticas e caixas `tcolorbox` para os 4 níveis epistêmicos (`FORMALLY_VERIFIED`, `VERIFIED_INFORMALLY`, `PROOF_PROPOSED`, `OPEN`/`CONJECTURED`).
 - `bibliography.bib` — bibliografia unificada (61 entradas bibliográficas).
-- `chapters/00-frontmatter.tex` a `12-indice-cientifico.tex` — abertura, 9 capítulos temáticos, 2 apêndices técnicos (Lean 4 e certificados/contraexemplos) e índice mestre dos 103 registros canônicos.
+- `chapters/00-frontmatter.tex` a `12-indice-cientifico.tex` — abertura, 9 capítulos temáticos, 2 apêndices técnicos (Lean 4 e certificados/contraexemplos) e índice mestre dos 105 registros canônicos.
 - `figures/` — 10 figuras vetoriais puras em TikZ e PGFPlots (sem dependências externas).
 
 ## Como compilar localmente

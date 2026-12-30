@@ -19,7 +19,13 @@ const sections = {
     "## 1. Etapa 1 — Demonstração Independente da Energia de Contraste",
 };
 const definitions = {
-  "03": ["o maior raio quadrado", "1 \\le r \\le k", "$2r\\ne k$", "1/12"],
+  "03": [
+    "o maior raio quadrado",
+    "1 \\le r \\le k",
+    "$2r\\ne k$",
+    "1/12",
+    "V(n)=\\min\\{a+b\\mid a,b\\in\\Zpos,\\ ab=n\\}",
+  ],
   "04": [
     "\\pi}\\right| \\le \\sum_{p^e",
     "\\omega(n) = 1",
