@@ -287,3 +287,19 @@ Allowed axioms: `propext`, `Classical.choice`, `Quot.sound` ONLY.
 #print axioms PrimeLab.Geometry.spectral_W_algebraic_identity
 #print axioms PrimeLab.Geometry.four_cos_sq_eq
 #print axioms PrimeLab.Geometry.coprime_factorization_phase_identity
+
+#print axioms PrimeLab.Geometry.stair_diff_int
+#print axioms PrimeLab.Geometry.stair_sum_even
+#print axioms PrimeLab.Geometry.stair_sum_odd
+#print axioms PrimeLab.Geometry.stair_symm
+#print axioms PrimeLab.Geometry.stair_transport_endpoints
+#print axioms PrimeLab.Geometry.stair_transport_lower_row_iff
+#print axioms PrimeLab.Geometry.diagCircle_two_mul_r2_eq
+#print axioms PrimeLab.Geometry.outer_circle_strictly_larger_than_internal
+#print axioms PrimeLab.Geometry.diagR2_closed_form
+#print axioms PrimeLab.Geometry.diagR2_first_diff
+#print axioms PrimeLab.Geometry.diagR2_second_diff
+#print axioms PrimeLab.Geometry.pair_sum_inv_sq_eq
+#print axioms PrimeLab.Geometry.linear_outer_sum_inv_sq_eq
+#print axioms PrimeLab.Geometry.non_integer_negative_shift_witness
+#print axioms PrimeLab.Geometry.rank_swap_counterexample_16_20_24
