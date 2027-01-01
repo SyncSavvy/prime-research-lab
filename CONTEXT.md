@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Cinemática multiplicativa e rastros cicloidais · SES-0070 · 01/01/2027
+
+[Nota de QST-0004/QST-0012](research/open-problems/QST-0004-cinematica-multiplicativa-cicloides.md) (`INB-0049`, vinculada a `SyncSavvy/zeta-lab#40`) com definições, demonstrações elementares, reprodução aberta até $n = 100\,000$ (`experiments/typescript/qst0004-cycloidal-kinematics.ts`) e limitações explícitas das leis não rolantes, pendente de revisão independente. Preservadas a prioridade de `THM-0024` e a situação de `THM-0027`, sem promoção no registro.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.

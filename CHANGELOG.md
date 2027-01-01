@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Cinemática multiplicativa e rastros cicloidais · SES-0070 · 01/01/2027
+
+[Nota de QST-0004/QST-0012](research/open-problems/QST-0004-cinematica-multiplicativa-cicloides.md) (`INB-0049`, `SyncSavvy/zeta-lab#40`) e reprodução aberta independente até $n = 100\,000$, pendentes de revisão independente. Nenhuma alteração em `research/registry.json` nem promoção de status.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.
