@@ -1,4 +1,7 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
+## Memória da tabela em ℤ · SES-0071 · 01/01/2027
+
+[Nota de QST-0004](research/open-problems/QST-0004-janelas.md) sobre colunas sem cabeçalho em INV-0003. Fórmulas propostas e enumeração exata para 2 a 12 camadas. INB-0050 em triagem, sem promoção ou mudança de prioridade de THM-0024.
 
 ## Fases relativas · SES-0069 · 28/12/2026
 
