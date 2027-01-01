@@ -1,0 +1,19 @@
+{
+  "experiment": "qst0004-cycloidal-kinematics",
+  "inboxRef": "INB-0049",
+  "sessionRef": "SES-0070",
+  "zetaLabRef": "SyncSavvy/zeta-lab#40",
+  "rangePrimesVerified": [
+    2,
+    100000
+  ],
+  "primeCount": 9592,
+  "expectedPi100000": 9592,
+  "rigidityMismatches": 0,
+  "alignmentChecks": 12030,
+  "alignmentMismatches": 0,
+  "maxSymmetryError": 0,
+  "maxCollapseError": 0,
+  "syncMismatches": 0,
+  "allPassed": true
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-28T18:25:00.000Z",
-  "lastSessionId": "SES-0069",
+  "updatedAt": "2027-01-01T20:42:00.000Z",
+  "lastSessionId": "SES-0070",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -234,6 +234,6 @@
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar THM-0010–0017 e THM-0026 (PENDING), concluir THM-0018–0020 (IN_REVIEW) e deliberar sobre THM-0021–0023 (APPROVED). Sem promoção automática."
   ],
-  "activeBranch": "feat/readme-prime-lab",
-  "mainHeadCommit": "b2ed65419617654123f5ab34f48883e3597b567d"
+  "activeBranch": "research/qst-0004-cinematica-cicloides",
+  "mainHeadCommit": "7798b19"
 }
