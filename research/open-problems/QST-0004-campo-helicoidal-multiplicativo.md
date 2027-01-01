@@ -51,35 +51,55 @@ Para $n \in \mathbb{Z}_{>0}$ e $a \in \mathbb{Z}_{>0}$:
 - $n < a^2 \implies k_a(n) < 0$ (camada ainda não nascida).
 - Para $a^2 \le n$, a camada é **divisora** se e somente se $a \mid n$ (verificado por resto exato `BigInt`, nunca por tolerância trigonométrica), e **intermediária** caso contrário.
 
-### Identidade 3 (Conservação exata do comprimento no desenvolvimento cilíndrico plano)
+### Identidade 3 (Conservação exata do comprimento no desenvolvimento cilíndrico plano e identidade $R_a \theta_a = x - a^2$)
 
-Para qualquer raio constante $R_a > 0$ e $k_a(x) \ge 0$, o vetor velocidade da hélice $\gamma_a(u)$ possui norma constante:
-
-$$
-\left\|\gamma_a'(u)\right\| = \sqrt{\Bigl(\frac{\pi R_a}{2}\Bigr)^2 + \frac{1}{16}}.
-$$
-
-Logo o comprimento de arco tridimensional de $u = 0$ até $u = k_a(x)$ é exatamente
+Para qualquer raio constante $\rho_a > 0$ e $k_a(x) \ge 0$, o vetor velocidade da hélice $\gamma_a(u)$ possui norma constante:
 
 $$
-S_a^{\text{3D}}(x) = k_a(x)\sqrt{\Bigl(\frac{\pi R_a}{2}\Bigr)^2 + \frac{1}{16}} = \sqrt{\bigl(R_a \theta_a(x)\bigr)^2 + z_a(x)^2},
+\left\|\gamma_a'(u)\right\| = \sqrt{\Bigl(\frac{\pi \rho_a}{2}\Bigr)^2 + \frac{1}{16}}.
 $$
 
-que coincide identicamente com o comprimento euclidiano do segmento reto de $(0,0)$ a $(s_a, z_a) = (R_a \theta_a(x), z_a(x))$ no desenvolvimento cilíndrico plano. $\square$
+Logo o comprimento de arco tridimensional de $u = 0$ até $u = k_a(x)$ coincide identicamente com o comprimento no desenvolvimento cilíndrico plano $(u_a, z_a) = (\rho_a \theta_a(x), z_a(x))$:
 
-### Identidade 4 (Rolamento sem deslizamento)
+$$
+S_a^{\text{3D}}(x) = \sqrt{\bigl(\rho_a \theta_a(x)\bigr)^2 + z_a(x)^2}.
+$$
 
-Para $R_a^{\text{roll}} = 2a/\pi$ e $\varphi_a(x) = \pi x/(2a)$, vale $\frac{d\varphi_a}{dx} \cdot R_a^{\text{roll}} = \frac{\pi}{2a}\cdot\frac{2a}{\pi} = 1$, garantindo rolamento uniforme sem deslizamento com perímetro $C_a = 4a$, cúspides em $x = 4ka$ e altura máxima $2R_a^{\text{roll}} = 4a/\pi$. $\square$
+Em particular, quando o raio helicoidal coincide com o raio físico de rolamento multiplicativo $\rho_a = R_a = \frac{2a}{\pi}$:
 
-### Identidade 5 (Campo de desalinhamento e rigidez prima)
+$$
+u_a(x) = R_a \theta_a(x) = \frac{2a}{\pi}\cdot\frac{\pi}{2}\Bigl(\frac{x}{a} - a\Bigr) = x - a^2 = s_a(x).
+$$
 
-Definindo $D_a(x) = \sin^2(\pi x / a) \in [0, 1]$, para $n \in \mathbb{Z}_{>0}$ tem-se $D_a(n) = 0 \iff a \mid n$. Consequentemente, para $n \ge 2$:
+Assim, o deslocamento horizontal no desenvolvimento cilíndrico coincide **exatamente** com o deslocamento aritmético $s_a(x) = x - a^2$ desde o nascimento da camada (e $\theta_a(x) = s_a(x)/R_a$). Essa equivalência vale para o modelo multiplicativo geral e **não** se estende automaticamente à hierarquia 2-ádica ($R_a = 2^a/\pi$, $T_a = 2^{a+1}$).
+
+Além disso, a abertura isométrica do cilindro para o plano dada por $R(\alpha) = \rho_a / (1-\alpha)$ e $\beta(\alpha) = (1-\alpha)\theta$ ($\alpha \in [0, 1)$) satisfaz $R(\alpha)\beta(\alpha) = \rho_a \theta$ identicamente, preservando os comprimentos intrínsecos da superfície em todo o processo contínuo (distinta da cicloide rolante no plano auxiliar). $\square$
+
+### Identidade 4 (Rolamento sem deslizamento e os quatro estados cardinais da cicloide)
+
+Para $R_a^{\text{roll}} = 2a/\pi$ e $\varphi_a(x) = \pi x/(2a)$, vale $\frac{d\varphi_a}{dx} \cdot R_a^{\text{roll}} = 1$, garantindo rolamento uniforme sem deslizamento ($x = R_a\varphi_a$) com perímetro $C_a = 4a$. A divisibilidade $a \mid n$ manifesta-se nos quatro estados cardinais da cicloide:
+- $x \equiv 0 \pmod{4a}$ ($\varphi_a \equiv 0^\circ$): cúspide, $Y_a = 0$;
+- $x \equiv a \pmod{4a}$ ($\varphi_a \equiv 90^\circ$): ponto lateral ascendente, $Y_a = R_a$;
+- $x \equiv 2a \pmod{4a}$ ($\varphi_a \equiv 180^\circ$): altura máxima, $Y_a = 2R_a$;
+- $x \equiv 3a \pmod{4a}$ ($\varphi_a \equiv 270^\circ$): ponto lateral descendente, $Y_a = R_a$.
+
+Na hierarquia 2-ádica ($R_a = 2^a/\pi$, $T_a = 2^{a+1}$), para as três primeiras camadas ($a = 1, 2, 3$), raios, alturas máximas e períodos obedecem à razão exata $1:2:4$, produzindo $4:2:1$ arcos completos no intervalo de sincronização $[0, 16]$. $\square$
+
+### Identidade 5 (Invariância do campo de desalinhamento e rigidez prima)
+
+Definindo $D_a(x) = \sin^2(\pi x / a) \in [0, 1]$, como $2\varphi_a(x) = \frac{\pi x}{a}$ e $2\theta_a(x) = \frac{\pi x}{a} - \pi a$ com $a \in \mathbb{Z}$, segue da periodicidade $\pi$ de $\sin^2$:
+
+$$
+D_a(x) = \sin^2\!\Bigl(\frac{\pi x}{a}\Bigr) = \sin^2(2\varphi_a(x)) = \sin^2(2\theta_a(x)).
+$$
+
+Portanto, o campo contínuo de desalinhamento é **exatamente invariante** sob a mudança entre o referencial helicoidal ($\theta_a$) e o referencial de rolamento ($\varphi_a$). Para $n \in \mathbb{Z}_{>0}$, $D_a(n) = 0 \iff a \mid n$, e para $n \ge 2$:
 
 $$
 n \text{ é primo} \iff \forall a \in \{2,\dots,\lfloor\sqrt{n}\rfloor\},\; D_a(n) > 0.
 $$
 
-Essa equivalência recodifica a divisibilidade em forma contínua; em código computacional, a primalidade deve continuar sendo decidida por aritmética inteira exata (`BigInt`), e não por limiares de ponto flutuante sobre $D_a(n)$. $\square$
+Essa equivalência recodifica a divisibilidade em forma contínua; em código computacional, a primalidade continua decidida por aritmética inteira exata (`BigInt`), e não por limiares de ponto flutuante sobre $D_a(n)$. $\square$
 
 ### Identidade 6 (Incremento discreto $n \to n + 1$)
 

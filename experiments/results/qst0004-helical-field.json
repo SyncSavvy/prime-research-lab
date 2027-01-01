@@ -47,7 +47,20 @@
   "n12Ok": true,
   "maxPhaseOffsetErr": 1.0658141036401503e-14,
   "maxUnrollLengthErr": 1.4210854715202004e-14,
+  "maxRollUnrollIdErr": 1.4210854715202004e-14,
+  "maxMisalignmentInvarianceErr": 7.105427357601002e-15,
   "maxNoSlipErr": 1.1102230246251565e-16,
+  "dyadicPeriods": [
+    4,
+    8,
+    16
+  ],
+  "dyadicArchesIn16": [
+    4,
+    2,
+    1
+  ],
+  "dyadicRatioOk": true,
   "misalignmentLogicErrors": 0,
   "sieveRange": [
     2,

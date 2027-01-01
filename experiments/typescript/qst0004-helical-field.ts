@@ -51,6 +51,8 @@ const n12Ok =
 // 2. Validate phase offset φ_a - θ_a = πa/2, cylindrical length conservation, no-slip rolling & misalignment
 let maxPhaseOffsetErr = 0;
 let maxUnrollLengthErr = 0;
+let maxRollUnrollIdErr = 0;
+let maxMisalignmentInvarianceErr = 0;
 let maxNoSlipErr = 0;
 let misalignmentLogicErrors = 0;
 
@@ -70,15 +72,39 @@ for (const n of BENCHMARKS) {
     }
 
     const rollR = (2 * a) / Math.PI;
+    // Exact identity: R_a * theta_a(x) === x - a^2
+    maxRollUnrollIdErr = Math.max(maxRollUnrollIdErr, Math.abs(rollR * theta - (n - a * a)));
+
+    // Exact misalignment invariance: sin^2(2 phi_a) === sin^2(2 theta_a) === sin^2(pi x / a)
+    const dBase = Math.sin((Math.PI * n) / a) ** 2;
+    const dPhi = Math.sin(2 * phi) ** 2;
+    const dTheta = Math.sin(2 * theta) ** 2;
+    maxMisalignmentInvarianceErr = Math.max(
+      maxMisalignmentInvarianceErr,
+      Math.abs(dPhi - dBase),
+      Math.abs(dTheta - dBase)
+    );
+
     const omega = Math.PI / (2 * a);
     maxNoSlipErr = Math.max(maxNoSlipErr, Math.abs(omega * rollR - 1));
 
     const div = isDivisorBigInt(n, a);
-    const D = div ? 0 : Math.sin((Math.PI * n) / a) ** 2;
+    const D = div ? 0 : dBase;
     if (div && D !== 0) misalignmentLogicErrors++;
     if (!div && D <= 0) misalignmentLogicErrors++;
   }
 }
+
+// 2-adic hierarchy ratio check (a = 1, 2, 3 on [0, 16])
+const dyadicPeriods = [1, 2, 3].map((a) => 2 ** (a + 1));
+const dyadicArchesIn16 = dyadicPeriods.map((T) => 16 / T);
+const dyadicRatioOk =
+  dyadicPeriods[0] === 4 &&
+  dyadicPeriods[1] === 8 &&
+  dyadicPeriods[2] === 16 &&
+  dyadicArchesIn16[0] === 4 &&
+  dyadicArchesIn16[1] === 2 &&
+  dyadicArchesIn16[2] === 1;
 
 // 3. Validate BigInt primality against Sieve of Eratosthenes on [2, 10_000]
 const sieve = sievePrimes(SIEVE_LIMIT);
@@ -101,7 +127,12 @@ const summary = {
   n12Ok,
   maxPhaseOffsetErr,
   maxUnrollLengthErr,
+  maxRollUnrollIdErr,
+  maxMisalignmentInvarianceErr,
   maxNoSlipErr,
+  dyadicPeriods,
+  dyadicArchesIn16,
+  dyadicRatioOk,
   misalignmentLogicErrors,
   sieveRange: [2, SIEVE_LIMIT],
   primeCount,
@@ -109,8 +140,11 @@ const summary = {
   sieveMismatches,
   allPassed:
     n12Ok &&
+    dyadicRatioOk &&
     maxPhaseOffsetErr < 1e-12 &&
     maxUnrollLengthErr < 1e-12 &&
+    maxRollUnrollIdErr < 1e-12 &&
+    maxMisalignmentInvarianceErr < 1e-12 &&
     maxNoSlipErr < 1e-12 &&
     misalignmentLogicErrors === 0 &&
     primeCount === 1229 &&
