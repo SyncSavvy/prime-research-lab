@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Campo Helicoidal Multiplicativo · SES-0071 · 01/01/2027
+
+[Nota de QST-0004/QST-0012](research/open-problems/QST-0004-campo-helicoidal-multiplicativo.md) (`INB-0050`, vinculada a `SyncSavvy/zeta-lab` `feat/multiplicative-helical-field`) distinguindo identidades demonstradas, convenções de raio, evidências até $n=10\,000$ (`experiments/typescript/qst0004-helical-field.ts`) e questões abertas, pendente de revisão independente. Preservadas a prioridade de `THM-0024` e o registro canônico intacto.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.

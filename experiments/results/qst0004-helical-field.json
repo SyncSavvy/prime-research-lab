@@ -1,0 +1,73 @@
+{
+  "experiment": "qst0004-helical-field",
+  "inboxRef": "INB-0050",
+  "sessionRef": "SES-0071",
+  "zetaLabBranch": "feat/multiplicative-helical-field",
+  "benchmarksTested": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    12,
+    16,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    36,
+    120
+  ],
+  "n12Acceptance": [
+    {
+      "a": 1,
+      "k": 11,
+      "thetaDeg": 990,
+      "z": 2.75,
+      "divisor": true
+    },
+    {
+      "a": 2,
+      "k": 4,
+      "thetaDeg": 360,
+      "z": 1,
+      "divisor": true
+    },
+    {
+      "a": 3,
+      "k": 1,
+      "thetaDeg": 90,
+      "z": 0.25,
+      "divisor": true
+    }
+  ],
+  "n12Ok": true,
+  "maxPhaseOffsetErr": 1.0658141036401503e-14,
+  "maxUnrollLengthErr": 1.4210854715202004e-14,
+  "maxRollUnrollIdErr": 1.4210854715202004e-14,
+  "maxMisalignmentInvarianceErr": 7.105427357601002e-15,
+  "maxNoSlipErr": 1.1102230246251565e-16,
+  "dyadicPeriods": [
+    4,
+    8,
+    16
+  ],
+  "dyadicArchesIn16": [
+    4,
+    2,
+    1
+  ],
+  "dyadicRatioOk": true,
+  "misalignmentLogicErrors": 0,
+  "sieveRange": [
+    2,
+    10000
+  ],
+  "primeCount": 1229,
+  "expectedPi10000": 1229,
+  "sieveMismatches": 0,
+  "allPassed": true
+}

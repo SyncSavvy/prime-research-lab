@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Campo Helicoidal Multiplicativo · SES-0071 · 01/01/2027
+
+[Nota de QST-0004/QST-0012](research/open-problems/QST-0004-campo-helicoidal-multiplicativo.md) (`INB-0050`) e reprodução aberta independente para o Campo Helicoidal Multiplicativo, pendentes de revisão independente. Sem alteração em `research/registry.json`.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.
