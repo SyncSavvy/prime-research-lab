@@ -1,5 +1,9 @@
 # ROADMAP.md — Planejamento Científico Dinâmico
 
+## Escada de 90°, hélice e segunda diferença de R² · SES-0072 · REV-0025 · 01/01/2027
+
+Concluída a revisão adversarial independente, reprodução exata e formalização Lean 4 do núcleo algébrico das Issues #87 e #88 (`INV-0003` / `QST-0004`, `StaircaseHelixR2.lean`, 280/280 declarações auditadas), mantendo intactos o registro canônico e o volume aprovado *Collected Papers*. Permanece prioritário o fechamento analítico de `THM-0024` (`CHANGES_REQUESTED`), a consulta histórica de `THM-0027` e a questão aberta em `QST-0004` sobre reconstrução via espectro de alturas da hélice e paridade de fileira.
+
 ## Reconciliação pós-merge · SES-0067 · 28/12/2026
 
 PR #73 integrado e verificado. A prioridade científica é revisar a [fórmula de interfaces](research/open-problems/QST-0009/SES-0067-interfaces.md) e obter controle quantitativo em THM-0024. Seguem a consulta bibliográfica de THM-0027, a Parte VI de INV-0009 e a revisão dos resultados propostos. Sem nova investigação ou promoção automática. Os registros anteriores são históricos.

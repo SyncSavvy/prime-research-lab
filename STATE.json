@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "SyncSavvy/prime-research-lab",
-  "updatedAt": "2026-12-28T18:25:00.000Z",
-  "lastSessionId": "SES-0069",
+  "updatedAt": "2027-01-01T20:14:00.000Z",
+  "lastSessionId": "SES-0072",
   "activeIds": [
     "INV-0001",
     "INV-0002",
@@ -226,6 +226,7 @@
     }
   ],
   "nextSteps": [
+    "Revisar o PR da SES-0072 (Issues #87 e #88: QST-0004-escada-helice-r2.md, REV-0025, StaircaseHelixR2.lean com 280/280 declarações auditadas) em conjunto com o PR do Zeta Lab (Issue #38 + Raios e ζ(2)); manter registry.json e Collected Papers intactos até deliberação editorial.",
     "Revisar a proposta em research/open-problems/QST-0009/SES-0067-interfaces.md e reproduzir experiments/python/qst0009_interfaces.py. PR #73 integrado e quatro workflows da main aprovados.",
     "Manter THM-0024 em PROOF_PROPOSED/CHANGES_REQUESTED até fechar o termo cruzado do comutador [Π, T_H], a otimalidade de W* e a taxa do resíduo real R_res.",
     "Concluir verificação bibliográfica histórica em MathSciNet/zbMATH antes de reivindicar originalidade ou submeter papers/phase-cancellations/main.tex.",
@@ -234,6 +235,6 @@
     "Avançar QST-0012 (ordem assintótica de ∑ D(n) e infinitude com uma articulação) e taxa de convergência de 17/64 − Z(N)/N em QST-0004.",
     "Revisar THM-0010–0017 e THM-0026 (PENDING), concluir THM-0018–0020 (IN_REVIEW) e deliberar sobre THM-0021–0023 (APPROVED). Sem promoção automática."
   ],
-  "activeBranch": "feat/readme-prime-lab",
-  "mainHeadCommit": "b2ed65419617654123f5ab34f48883e3597b567d"
+  "activeBranch": "research/inv-0003-staircase-helix-r2",
+  "mainHeadCommit": "7798b19364026b44ba4159500a443143801e0c43"
 }

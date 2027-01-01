@@ -1,0 +1,138 @@
+{
+  "experiment": "qst0004_staircase_helix_r2",
+  "linked_issues": [
+    87,
+    88
+  ],
+  "linked_inbox": [
+    "INB-0051",
+    "INB-0052"
+  ],
+  "issue_87_audit": {
+    "range_divisors": [
+      1,
+      10000
+    ],
+    "range_non_divisors": [
+      1,
+      1000
+    ],
+    "canonical_pairs_verified": 46884,
+    "lower_row_pairs_verified": 10005,
+    "real_circles_verified": 164886,
+    "non_divisor_cells_verified": 17065,
+    "outer_circle_strict_separation_checked": 6137,
+    "outer_circle_strict_separation_violations": 0,
+    "n20_a3_witness": {
+      "b": "20/3",
+      "k": "11/3",
+      "r_minus": "46/3",
+      "transported_A": [
+        "25/3",
+        "12"
+      ],
+      "shift": "16/3"
+    },
+    "finding_1_non_integer_negative_shift": {
+      "n": 4,
+      "a": "6/5",
+      "b": "10/3",
+      "k": "32/15",
+      "r_minus": "13/15",
+      "V_r_minus": [
+        "1",
+        "47/15"
+      ],
+      "shift": "-1/5",
+      "a_star_threshold_n4": 1.2360679775
+    },
+    "finding_2_minimal_mod360_collision": {
+      "n": 6,
+      "phase_mod_360_deg": 90,
+      "pairs": [
+        {
+          "a": 1,
+          "b": 6,
+          "k": 5,
+          "delta_z": "5/4"
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "k": 1,
+          "delta_z": "1/4"
+        }
+      ]
+    }
+  },
+  "issue_88_audit": {
+    "range_x": [
+      4,
+      500
+    ],
+    "unit_step_pair_checks": 55517,
+    "integer_only_lcm_checks": 2898,
+    "moment_cutoffs_verified": 497,
+    "m4_exact_harmonic2": "205/144",
+    "finding_4a_rank_swap_counterexample": {
+      "xs": [
+        16,
+        20,
+        24
+      ],
+      "step": 4,
+      "fixed_pair": [
+        2,
+        4
+      ],
+      "swapped_pair_at_24": [
+        3,
+        4
+      ],
+      "R2_fixed": [
+        "50",
+        "145/2",
+        "100"
+      ],
+      "R2_smallest_integer": [
+        "50",
+        "145/2",
+        "125/2"
+      ],
+      "Q_fixed": "5/16",
+      "Q_rank_swapped": "-65/32"
+    },
+    "finding_4b_divisibility_mask_decay": [
+      {
+        "m": 4,
+        "unnormalized_sum": 1.41377315,
+        "divided_by_m_minus_1": 0.47125772,
+        "H_m_2": 1.42361111
+      },
+      {
+        "m": 10,
+        "unnormalized_sum": 2.56212436,
+        "divided_by_m_minus_1": 0.28468048,
+        "H_m_2": 1.54976773
+      },
+      {
+        "m": 25,
+        "unnormalized_sum": 3.75204969,
+        "divided_by_m_minus_1": 0.1563354,
+        "H_m_2": 1.6057234
+      },
+      {
+        "m": 50,
+        "unnormalized_sum": 4.66840349,
+        "divided_by_m_minus_1": 0.09527354,
+        "H_m_2": 1.62513273
+      },
+      {
+        "m": 100,
+        "unnormalized_sum": 5.58846138,
+        "divided_by_m_minus_1": 0.0564491,
+        "H_m_2": 1.6349839
+      }
+    ]
+  }
+}

@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## Escada de 90°, hélice e segunda diferença de R² · SES-0072 · REV-0025 · 01/01/2027
+
+- Ingeridas e revisadas independentemente as Issues #87 (`INB-0051`) e #88 (`INB-0052`) em [`QST-0004-escada-helice-r2.md`](research/open-problems/QST-0004-escada-helice-r2.md), [`REV-0025`](research/reviews/2027-01-01-REV-0025.md) e [`SES-0072`](research/sessions/2027-01-01-SES-0072.md) (`DEC-0041`), sem alterar `research/registry.json` nem o volume aprovado *Collected Papers*.
+- Adicionada reprodução exata em Python (`experiments/python/qst0004_staircase_helix_r2.py` → `experiments/results/qst0004_staircase_helix_r2.json`) com 4 achados adversariais (contraexemplo $s=-1/5$ para $a=6/5$, colisão mod $360^\circ$ em $n=6$, separação estrita dos círculos externos para $c(n)\ge 3$, troca de ordem $-65/32$ e decaimento da máscara de divisibilidade).
+- Formalizados 15 novos teoremas sem `sorry` em `formal/PrimeLab/Geometry/StaircaseHelixR2.lean`, elevando `AuditAxioms.lean` para **280 / 280 declarações auditadas** com `0` violações.
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.

@@ -1,5 +1,9 @@
 # CONTEXT.md — Memória Cumulativa de Continuidade
 
+## Escada de 90°, hélice auxiliar e segunda diferença de $R^2$ ($\zeta(2)$) · SES-0072 · REV-0025 · 01/01/2027
+
+Ingestão e revisão adversarial independente das Issues #87 ([`INB-0051`](research/inbox/2027-01-01-INB-0051.md)) e #88 ([`INB-0052`](research/inbox/2027-01-01-INB-0052.md)) em `INV-0003` / `QST-0004` (`DEC-0041`, [`SES-0072`](research/sessions/2027-01-01-SES-0072.md), [`REV-0025`](research/reviews/2027-01-01-REV-0025.md), nota [`QST-0004-escada-helice-r2.md`](research/open-problems/QST-0004-escada-helice-r2.md)). Reprodução exata independente em Python (`experiments/python/qst0004_staircase_helix_r2.py`) até $n=10\,000$ ($46\,884$ pares, $164\,886$ círculos, $17\,065$ células intermediárias até $1\,000$) e $x \le 500$ ($55\,517$ testes $h=1$, $2\,898$ testes $h=\operatorname{mmc}(a,b)$, $497/497$ cortes para $\zeta(2)$). Quatro achados adversariais: contraexemplo contínuo $s=-1/5 < 0$ em $n=4, a=6/5$; colisão mínima mod $360^\circ$ em $n=6$ exigindo altura $\Delta z$ da hélice; teorema provado e formalizado de separação estrita dos círculos externos para $c(n)\ge 3$; e contraexemplos de troca de ordem ($-65/32$ em $x=16,20,24$) e máscara de divisibilidade ($O(\ln m/m)\to 0$). Adicionados 15 teoremas sem `sorry` em `formal/PrimeLab/Geometry/StaircaseHelixR2.lean` (`lake build` + `AuditAxioms.lean`: **280 / 280 declarações**, `0` violações). Mantidos intactos `research/registry.json`, o volume *Collected Papers* e `publication-lock.json` (`check:science` 22/22). Entrega acompanhada da implementação interativa em PR separado no `SyncSavvy/zeta-lab` (Issue #38 + `Raios e ζ(2)`).
+
 ## Fases relativas · SES-0069 · 28/12/2026
 
 [Nota de QST-0004](research/open-problems/QST-0004-fases-relativas.md) com a correção diagonal e o produto de zetas, pendente de revisão. Preservadas a prioridade de THM-0024 e a situação de THM-0027.
